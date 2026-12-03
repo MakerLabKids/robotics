@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.35 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.36 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -627,7 +627,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.35';
+var EDITOR_VERSION = '0.1.36';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -4842,19 +4842,20 @@ function listLiveExamplePrograms() {
     },
     {
       name: 'Square IF',
-      description: 'sensor + if: if the way is clear drive forward, otherwise turn right and look again',
+      description: 'sensor + if: a 200 mm square, but skip a side when something is in the way; always turn',
       state: (function squareIfState() {
-        // Start it in a corner facing the wall (the other wall on its right): it turns twice, then
-        // drives along the walls, turning at every corner: a square around the room.
+        // Each round: drive forward 200 mm only if nothing is closer than 250 mm, then turn right 90
+        // either way. Started in a corner facing the wall, the first two rounds only turn.
         function say(text) { return { type: 'text_print', inputs: { TEXT: { shadow: { type: 'text', fields: { TEXT: text } } } } }; }
         var start = startBlockWith([
-          make.repeatTimes(40, [
-            make.ifElse(make.seesCloser('sonar', 300),
-              [say('wall: turn'), make.turn(1, 90)],
-              [say('clear: forward'), make.drive(0, 200)])
+          make.repeatTimes(4, [
+            make.ifElse(make.seesCloser('sonar', 250),
+              [say('blocked: no forward')],
+              [say('clear: forward'), make.drive(0, 200)]),
+            make.turn(1, 90)
           ])
         ]);
-        start.icons = { comment: { text: 'Start in a corner, facing the wall. Each time round: if the sonar sees a wall closer than 300 mm, turn right 90 and look again; otherwise drive forward 200 mm. Try other numbers: how close, how far each step, how many times.', pinned: false, height: 110, width: 300 } };
+        start.icons = { comment: { text: 'A 200 mm square with a check: each round, drive forward 200 mm only if the sonar sees nothing closer than 250 mm, then turn right 90 either way. Start it in a corner facing the wall: the first two rounds only turn.', pinned: false, height: 110, width: 300 } };
         return workspaceStateFromTopBlocks([start]);
       })()
     },

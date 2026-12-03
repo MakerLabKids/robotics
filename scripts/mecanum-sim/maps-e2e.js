@@ -121,32 +121,31 @@ const CASES = [
   if (!exampleOk) failures++;
   console.log((exampleOk ? "ok   " : "FAIL ") + "example Forward unless wall on the wall map: went " + JSON.stringify(went) + (exampleBumps ? ", bump lines " + exampleBumps : ""));
   if (!exampleOk) console.log(exampleText.split("\n").slice(-8).join("\n   "));
-  // The Examples program "Square IF": started in the top right corner facing the wall, it turns twice,
-  // then drives round the room along the walls (all four sides) without a bump.
-  await page.evaluate(() => {
+  // The Examples program "Square IF" (4 rounds: forward 200 only if nothing is within 250 mm, then turn
+  // right 90 either way): started in the top right corner facing the wall, rounds 1 and 2 only turn,
+  // rounds 3 and 4 drive; four turns, no bumps.
+  const squareIf = await page.evaluate(() => new Promise((resolve) => {
     chooseSimulatorMap("square");
     editorSettings.simulatorStartRightMm = 650; editorSettings.simulatorStartForwardMm = 650;
     resetSimulatorWorld(true);
+    const start = { x: simulatorWorld.rightMm, y: simulatorWorld.forwardMm, h: simulatorWorld.headingDegrees };
     addProgram("Test Square IF", listLiveExamplePrograms().filter((e) => e.name === "Square IF")[0].state);
     const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
     clearConsoleLines();
     document.getElementById("runButton").click();
-  });
-  const reach = { left: 0, right: 0, top: 0, bottom: 0 };
-  const squareStarted = Date.now();
-  while (Date.now() - squareStarted < 120000) {
-    await sleep(100);
-    const p = await page.evaluate(() => ({ x: simulatorWorld.rightMm, y: simulatorWorld.forwardMm, done: activeRun === null }));
-    reach.left = Math.min(reach.left, p.x); reach.right = Math.max(reach.right, p.x); reach.bottom = Math.min(reach.bottom, p.y); reach.top = Math.max(reach.top, p.y);
-    if (p.done) break;
-  }
-  const squareText = await page.evaluate(() => document.getElementById("consoleLines").innerText);
-  const decisions = (squareText.match(/says: (wall: turn|clear: forward)/g) || []).map((l) => l.replace("says: ", ""));
-  const squareBumps = (squareText.match(/bumped the wall|pushing against the wall/g) || []).length;
-  const allSides = reach.left < -400 && reach.right > 400 && reach.bottom < -400 && reach.top > 400;
-  const squareOk = decisions[0] === "wall: turn" && decisions[1] === "wall: turn" && decisions[2] === "clear: forward" && allSides && squareBumps === 0;
+    const timer = setInterval(() => {
+      if (activeRun !== null) return;
+      clearInterval(timer);
+      resolve({ start, end: { x: simulatorWorld.rightMm, y: simulatorWorld.forwardMm, h: simulatorWorld.headingDegrees }, text: document.getElementById("consoleLines").innerText });
+    }, 100);
+  }));
+  const decisions = (squareIf.text.match(/says: (blocked: no forward|clear: forward)/g) || []).map((l) => l.replace("says: ", ""));
+  const turns = (squareIf.text.match(/turn right 90°/g) || []).length;
+  const squareBumps = (squareIf.text.match(/bumped the wall|pushing against the wall/g) || []).length;
+  const squareOk = JSON.stringify(decisions) === JSON.stringify(["blocked: no forward", "blocked: no forward", "clear: forward", "clear: forward"]) && turns === 4 && squareBumps === 0;
   if (!squareOk) failures++;
-  console.log((squareOk ? "ok   " : "FAIL ") + "example Square IF from the corner: first " + decisions.slice(0, 3).join(", ") + "; " + decisions.filter((d) => d === "wall: turn").length + " turns; reached x " + Math.round(reach.left) + ".." + Math.round(reach.right) + ", y " + Math.round(reach.bottom) + ".." + Math.round(reach.top) + (squareBumps ? ", bumps " + squareBumps : ", no bumps"));
+  console.log((squareOk ? "ok   " : "FAIL ") + "example Square IF from the corner (" + Math.round(squareIf.start.x) + ", " + Math.round(squareIf.start.y) + "): " + decisions.join(", ") + "; " + turns + " turns; ends at (" + Math.round(squareIf.end.x) + ", " + Math.round(squareIf.end.y) + ") heading " + Math.round(squareIf.end.h) + (squareBumps ? ", bumps " + squareBumps : ", no bumps"));
+  if (!squareOk) console.log("   " + squareIf.text.split("\n").slice(-10).join("\n   "));
   // The hidden solutions (mapSolutionState): each one, with the map's random choices pinned, reaches the star.
   const SOLUTION_CASES = [["square", []], ["box", []], ["hallway", []], ["wall", [0.2]], ["wall", [0.9]], ["tile", [0.5]], ["tile", [0.0]],
     ["light", [0.1]], ["light", [0.8]], ["gap", [0.1]], ["gap", [0.5]], ["gap", [0.9]], ["door", [0.3, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]],
