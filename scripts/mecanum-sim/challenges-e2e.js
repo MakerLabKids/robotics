@@ -116,6 +116,52 @@ function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAI
   await open(BASE + "?challenge=nothing");
   check(/no challenge "nothing"/.test(await page.evaluate(() => document.getElementById("consoleLines").innerText)), "?challenge=nothing: a warning");
 
+  // ---- pretend wheels: each wheel's rollers move the way the mecanum mix says
+  const wheels = await page.evaluate(() => {
+    function roll(heading, dRight, dForward, dTurn) {
+      simulatorWorld.rightMm = 0; simulatorWorld.forwardMm = 0; simulatorWorld.headingDegrees = heading; wheelPoseBefore = null; turnSimulatedWheels(); wheelRollMm = [0, 0, 0, 0];
+      simulatorWorld.rightMm = dRight; simulatorWorld.forwardMm = dForward; simulatorWorld.headingDegrees = heading + dTurn; turnSimulatedWheels();
+      return wheelRollMm.map((v) => Math.sign(Math.round(v * 100))).join(" ");
+    }
+    const out = { forward: roll(0, 0, 3, 0), facingRight: roll(90, 3, 0, 0), slideRight: roll(0, 3, 0, 0), turnRight: roll(0, 0, 0, 2), diagonal: roll(0, 2, 2, 0), dragged: roll(0, 800, 0, 0) };
+    resetSimulatorWorld(true);
+    return out;
+  });
+  check(wheels.forward === "1 1 1 1" && wheels.facingRight === "1 1 1 1" && wheels.slideRight === "1 -1 -1 1" && wheels.turnRight === "1 -1 1 -1" && wheels.diagonal === "1 0 0 1" && wheels.dragged === "0 0 0 0",
+    "wheels (FL FR RL RR): forward " + wheels.forward + ", slide right " + wheels.slideRight + ", turn right " + wheels.turnRight + ", diagonal " + wheels.diagonal + ", dragged " + wheels.dragged);
+
+  // ---- the running block: a pointer at it, Auto-scroll keeps it in the middle band, untick: no scrolling
+  check(await page.evaluate(() => !document.getElementById("followRunCheckbox").checked && editorSettings.followRunningBlock === false), "Auto-scroll is off on a fresh computer");
+  await page.evaluate(() => {
+    const blocks = []; for (let i = 0; i < 30; i++) blocks.push({ type: "robot_turn", fields: { DIRECTION: "1" }, inputs: { ANGLE: { shadow: { type: "math_number", fields: { NUM: 90 } } } } });
+    for (let i = blocks.length - 2; i >= 0; i--) blocks[i].next = { block: blocks[i + 1] };
+    chooseSimulatorMap("square");
+    addProgram("Long", { blocks: { languageVersion: 0, blocks: [{ type: "robot_start", x: 20, y: 20, next: { block: blocks[0] } }] } });
+    if (!document.getElementById("followRunCheckbox").checked) document.getElementById("followRunCheckbox").click();
+    const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "1"; sp.dispatchEvent(new Event("change"));
+    blockWorkspace.scroll(blockWorkspace.scrollX, blockWorkspace.scrollY + 900);
+    document.getElementById("runButton").click();
+  });
+  const followed = [];
+  for (let i = 0; i < 3; i++) {
+    await sleep(3500);
+    followed.push(await page.evaluate(() => {
+      const area = document.getElementById("blocklyArea").getBoundingClientRect();
+      const block = blockWorkspace.getBlockById(runningBlockId).getSvgRoot().getBoundingClientRect();
+      const pointer = document.getElementById("runPointer").getBoundingClientRect();
+      return { row: (block.top + 20 - area.top) / area.height, shown: document.getElementById("runPointer").classList.contains("is-shown"), gap: block.left - pointer.right, dy: Math.abs(pointer.top + pointer.height / 2 - (block.top + Math.min(block.height, 46) / 2)) };
+    }));
+  }
+  check(followed.every((f) => f.shown && f.row > 0.2 && f.row < 0.8 && f.gap >= 0 && f.gap < 20 && f.dy < 10), "running: the pointer at the block, kept in the middle band: " + followed.map((f) => Math.round(f.row * 100) + "%").join(", "));
+  await page.click("#followRunCheckbox");
+  const scrollBefore = await page.evaluate(() => blockWorkspace.scrollY);
+  await sleep(6000);
+  const off = await page.evaluate((before) => ({ moved: blockWorkspace.scrollY - before, stored: JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY)).followRunningBlock }), scrollBefore);
+  check(off.moved === 0 && off.stored === false, "Auto-scroll ticked off: the blocks stay put, and it is remembered");
+  await page.evaluate(() => { document.getElementById("stopButton").click(); document.getElementById("followRunCheckbox").click(); });
+  await sleep(500);
+  check(await page.evaluate(() => !document.getElementById("runPointer").classList.contains("is-shown")), "after STOP: no pointer");
+
   // ---- a phone: no room for Challenges with Code, so Challenges holds both lists
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
   await open(BASE);

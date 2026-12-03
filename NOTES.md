@@ -614,6 +614,19 @@ is more accurate and reliable on our bots than sliding, so challenge solutions t
 is as easy (keep a mecanum Code Sample or two). 11. Parking first (people were waiting on its
 link): drive up level with the bay, turn right 90, drive in; no facing-forward rule any more.
 
+Blockly 0.1.42 (2026-12-03): the challenge solutions turn instead of sliding (Four corners, Star
+behind the box, Round trip, Hallway, Slalom); Crab box and Crab zigzag stay as the mecanum Code
+Samples. Pretend wheels: turnSimulatedWheels() turns the robot's move since the last picture
+(ahead, sideways, turning, in its own frame) into each wheel's roll with the mecanum mix (FL =
+a+s+t, FR = a-s-t, RL = a-s+t, RR = a+s-t) and slides the drawn rollers by it, capped under half
+the roller spacing per picture (faster aliases backward); a drag or Back to start does not roll.
+The running block: an orange pointer (runPointer) left of the outermost block (when RUN or the subroutine), level with the running block's row, and a thicker orange outline;
+Auto-scroll (run bar checkbox, editorSettings.followRunningBlock, off by default: the user's choice) scrolls the
+blocks area, never the page, so the running block stays in the middle half (the user asked for
+this exception to "no auto-scroll"). The run bar fits one row down to 1280 px: the sketch menu
+is capped at 170 px, and under 1350 px the labels are Slots... and Share.... challenges-e2e
+checks the wheel directions, the pointer, Auto-scroll and ticking it off.
+
 ## Open items
 
 Robots and firmware:
