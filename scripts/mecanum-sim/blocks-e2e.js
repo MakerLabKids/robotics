@@ -221,7 +221,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check(readBack.count === 9 && readBack.firstSteps === 3, 'readRobotSlots: nine slots, slot 1 has 3 steps (f50 t90 n4)');
   check(JSON.stringify(readBack.lines) === JSON.stringify(exported), 'slots -> blocks -> slots gives the same nine lines');
   check(readBack.robot === 'RoundTrip' && /^Slot 1 from RoundTrip/.test(readBack.tabName), 'tabs belong to robot "RoundTrip" and are named after the slots');
-  check(await page.evaluate(() => { switchToRobot('', 'test'); return editorSettings.robotName === '' && document.getElementById('robotChipButton').textContent === 'Robot: shared ▾'; }), 'back to the shared tabs');
+  check(await page.evaluate(() => { switchToRobot('', 'test'); return editorSettings.robotName === '' && document.getElementById('robotChipButton').textContent === 'Tabs: this computer ▾'; }), 'back to this computer\'s tabs');
 
   // A program that runs another program: tab 2 becomes "forward, turn", tab 9 "run tab 2, back, run tab 2".
   // Sent to slots 2 and 9, run on the robot from slot 9, read back as blocks.

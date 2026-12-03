@@ -100,6 +100,27 @@ const CASES = [
     console.log((ok ? "ok   " : "FAIL ") + (lazy ? "(lazy, must not make it) " : "") + mapId + " " + JSON.stringify(randoms.slice(0, 1)) + ": " + (made || "no star") + (stillRunning ? " (still running, stopped)" : "") + (caught ? ", caught x" + caught : "") + (bumps ? ", bump lines " + bumps : ""));
     if (!ok) console.log(text.split("\n").slice(-6).join("\n   "));
   }
+  // The + New example "Forward unless wall" (sonar + loop + subroutine with inputs): on the
+  // wall map it must stop short of 1500 mm without bumping, then turn, go on and say done.
+  await page.evaluate(() => {
+    chooseSimulatorMap("wall");
+    const example = listLiveExamplePrograms().filter((e) => e.name === "Forward unless wall")[0];
+    addProgram("Test forward unless wall", example.state);
+    const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
+    clearConsoleLines();
+    const realRandom = Math.random; Math.random = () => 0.5;
+    document.getElementById("runButton").click();
+    Math.random = realRandom;
+  });
+  const exampleStarted = Date.now();
+  while (Date.now() - exampleStarted < 60000) { await sleep(250); if (await page.evaluate(() => activeRun === null)) break; }
+  const exampleText = await page.evaluate(() => document.getElementById("consoleLines").innerText);
+  const went = (exampleText.match(/went (\d+)/g) || []).map((line) => Number(line.slice(5)));
+  const exampleBumps = (exampleText.match(/bumped the wall|pushing against the wall/g) || []).length;
+  const exampleOk = went.length === 2 && went[0] < 1500 && /\bdone\b/.test(exampleText) && exampleBumps === 0;
+  if (!exampleOk) failures++;
+  console.log((exampleOk ? "ok   " : "FAIL ") + "example Forward unless wall on the wall map: went " + JSON.stringify(went) + (exampleBumps ? ", bump lines " + exampleBumps : ""));
+  if (!exampleOk) console.log(exampleText.split("\n").slice(-8).join("\n   "));
   console.log("errors:", JSON.stringify(errors), "failures:", failures);
   await browser.close();
   server.kill();

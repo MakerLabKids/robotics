@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.28 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.29 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -419,7 +419,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 </header>
 
 <div class="program-bar">
-  <button type="button" class="program-bar-button robot-chip" id="robotChipButton" title="Whose programs these are: each robot keeps its own tabs on this computer">Robot: shared ▾</button>
+  <button type="button" class="program-bar-button robot-chip" id="robotChipButton" title="Your tabs are saved in this browser only, not on the website. Every computer gets the + New examples; to give someone a program use Share / phone.">Tabs: this computer ▾</button>
   <div class="program-tabs" id="programTabs" role="tablist" aria-label="Programs"></div>
   <button type="button" class="program-bar-button" id="addProgramButton" title="New program">+ New</button>
   <button type="button" class="program-bar-button" id="programMenuButton" title="Rename, duplicate or delete this program"><span class="long-label">This program…</span><span class="short-label" aria-hidden="true">⋯</span></button>
@@ -620,12 +620,12 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.28';
+var EDITOR_VERSION = '0.1.29';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
 
-var PROGRAM_STORAGE_KEY = 'mecanumBlocks.programs.v1';   // the shared set; a robot's set is this + '.robot.' + its name
+var PROGRAM_STORAGE_KEY = 'mecanumBlocks.programs.v1';   // this computer's own set (no robot); a robot's set is this + '.robot.' + its name
 var ROBOTS_STORAGE_KEY = 'mecanumBlocks.robots.v1';         // the robot names this computer has seen
 var MODULE_DEFAULT_NAMES = /^(HC-0[56]|HM-?10|JDY|BT-?0?5|MLT-?BT)/i;   // a Bluetooth module still called what the factory called it
 var PROGRAM_STORE_VERSION = 2;
@@ -4370,6 +4370,54 @@ function toolboxExampleState() {
   return { blocks: { languageVersion: 0, blocks: tops }, variables: variables };
 }
 
+/* + New, "Forward unless wall": drive forward a distance, but stop early if the sonar sees
+   a wall closer than a limit, then carry on with the next block. As a subroutine with two
+   inputs, used twice. */
+function forwardUnlessWallExampleState() {
+  var variables = [];
+  function variable(name) {
+    var id = 'fuw_' + name.replace(/[^a-z0-9]+/gi, '_');
+    if (!variables.some(function (known) { return known.id === id; })) { variables.push({ name: name, id: id }); }
+    return id;
+  }
+  function chain(list) { for (var index = list.length - 2; index >= 0; index--) { list[index].next = { block: list[index + 1] }; } return list[0]; }
+  function number(value) { return { type: 'math_number', fields: { NUM: value } }; }
+  function numberSlot(valueBlock) { return { shadow: number(0), block: valueBlock }; }
+  function get(name) { return { type: 'variables_get', fields: { VAR: { id: variable(name) } } }; }
+  function text(value) { return { type: 'text', fields: { TEXT: value } }; }
+  function say(valueBlock) { return { type: 'text_print', inputs: { TEXT: { shadow: text(''), block: valueBlock } } }; }
+  function call(distance, wall) {
+    return { type: 'procedures_callnoreturn', extraState: { name: 'forward unless wall', params: ['distance', 'wall'] },
+      inputs: { ARG0: { block: number(distance) }, ARG1: { block: number(wall) } } };
+  }
+  var main = { type: 'robot_start', x: 40, y: 0, next: { block: chain([
+    call(1500, 300),
+    { type: 'robot_turn', fields: { DIRECTION: '1' }, inputs: { ANGLE: { shadow: number(90) } } },
+    call(1500, 300),
+    say(text('done'))
+  ]) } };
+  var definition = {
+    type: 'procedures_defnoreturn', x: 40, y: 200, fields: { NAME: 'forward unless wall' },
+    extraState: { params: [{ name: 'distance', id: variable('distance') }, { name: 'wall', id: variable('wall') }] },
+    icons: { comment: { text: 'Go forward distance mm, 100 mm at a time, but stop early when the sonar sees something closer than wall mm. Then the next block runs.', pinned: false, height: 80, width: 260 } },
+    inputs: { STACK: { block: chain([
+      { type: 'variables_set', fields: { VAR: { id: variable('traveled') } }, inputs: { VALUE: { block: number(0) } } },
+      { type: 'controls_whileUntil', fields: { MODE: 'WHILE' }, inputs: {
+        BOOL: { block: { type: 'logic_operation', fields: { OP: 'AND' }, inputs: {
+          A: { block: { type: 'logic_compare', fields: { OP: 'LT' }, inputs: { A: { block: get('traveled') }, B: { block: get('distance') } } } },
+          B: { block: { type: 'logic_negate', inputs: { BOOL: { block: { type: 'robot_sees_closer', fields: { SENSOR: 'sonar' }, inputs: { DISTANCE: numberSlot(get('wall')) } } } } } }
+        } } },
+        DO: { block: chain([
+          { type: 'robot_drive', fields: { DIRECTION: '0' }, inputs: { DISTANCE: { shadow: number(100) } } },
+          { type: 'math_change', fields: { VAR: { id: variable('traveled') } }, inputs: { DELTA: { shadow: number(100) } } }
+        ]) }
+      } },
+      say({ type: 'text_join', extraState: { itemCount: 2 }, inputs: { ADD0: { block: text('went ') }, ADD1: { block: get('traveled') } } })
+    ]) } }
+  };
+  return { blocks: { languageVersion: 0, blocks: [main, definition] }, variables: variables };
+}
+
 function listLiveExamplePrograms() {
   var make = programBlockBuilders();
   return [
@@ -4421,6 +4469,11 @@ function listLiveExamplePrograms() {
           make.ifElse(make.seesCloser('sonar', 300), [make.turn(1, 90)], [make.drive(0, 200)])
         ])
       ])])
+    },
+    {
+      name: 'Forward unless wall',
+      description: 'sonar + subroutine: go forward 1500 mm, but stop early at a wall closer than 300 mm, then turn and do it again',
+      state: forwardUnlessWallExampleState()
     },
     {
       name: 'Moth',
@@ -4534,10 +4587,10 @@ function rememberRobot(name) {
 }
 
 function renderRobotChip() {
-  elementById('robotChipButton').textContent = 'Robot: ' + (editorSettings.robotName || 'shared') + ' ▾';
+  elementById('robotChipButton').textContent = 'Tabs: ' + (editorSettings.robotName || 'this computer') + ' ▾';
 }
 
-// Another robot's tabs: the current ones are saved first. '' = the shared set.
+// Another robot's tabs: the current ones are saved first. '' = this computer's own set (no robot).
 function switchToRobot(name, why) {
   name = tidyRobotName(name);
   if (activeRun !== null) {
@@ -4559,21 +4612,21 @@ function switchToRobot(name, why) {
   loadActiveProgramIntoWorkspace();
   renderProgramTabs();
   renderRobotChip();
-  addConsoleLine('app', (name ? 'Robot "' + name + '"' : 'The shared tabs') + (why ? ' (' + why + ')' : '') + (isNew ? ': a fresh set of tabs with the nine demos. Its programs stay on this computer under its name.' : '.'));
+  addConsoleLine('app', (name ? 'Robot "' + name + '"' : 'This computer\'s tabs') + (why ? ' (' + why + ')' : '') + (isNew ? ': a fresh set of tabs with the nine demos. Its programs stay on this computer under its name.' : '.'));
   return true;
 }
 
 function askWhichRobot(reason) {
   var names = knownRobots();
   var answer = window.prompt((reason || 'Which robot is this?') + ' Its programs are kept under its name on this computer.' +
-    (names.length ? ' Known here: ' + names.join(', ') + '.' : '') + ' Leave empty for the shared tabs.', editorSettings.robotName || '');
+    (names.length ? ' Known here: ' + names.join(', ') + '.' : '') + ' Leave empty for this computer\'s tabs.', editorSettings.robotName || '');
   if (answer === null) { return; }
   switchToRobot(answer, 'chosen');
 }
 
 function openRobotMenu(anchorButton) {
-  var entries = [{ heading: 'Whose tabs are these?' }];
-  entries.push({ label: 'Shared (no robot)', detail: editorSettings.robotName ? '' : 'now', action: function () { switchToRobot('', 'chosen'); } });
+  var entries = [{ heading: 'Your tabs: saved in this browser only' }];
+  entries.push({ label: 'This computer (no robot)', detail: editorSettings.robotName ? '' : 'now', action: function () { switchToRobot('', 'chosen'); } });
   var names = knownRobots();
   for (var index = 0; index < names.length; index++) {
     (function (name) {
@@ -4581,6 +4634,8 @@ function openRobotMenu(anchorButton) {
     })(names[index]);
   }
   entries.push({ label: 'Another robot…', detail: 'type its name', action: function () { askWhichRobot('Which robot?'); } });
+  entries.push({ heading: 'Everyone else' });
+  entries.push({ label: 'Give a program to someone…', detail: 'Share / phone: link, QR code or file', action: openShareDialog });
   if (editorSettings.robotName) {
     entries.push({ heading: 'This robot' });
     entries.push({ label: 'Forget "' + editorSettings.robotName + '" and its tabs…', action: forgetCurrentRobot });
@@ -4906,7 +4961,7 @@ function openNewProgramMenu(anchorButton) {
   var entries = [
     { label: 'Blank program', detail: 'just a start block', action: function addBlankProgram() { addProgram('New program', blankProgramState()); } },
     { label: 'Bring one in…', detail: 'from a link, pasted text or a file', action: function openImport() { openShareDialog(); elementById('importText').focus(); } },
-    { heading: 'A copy of a demo (fits a remote slot)' }
+    { heading: 'Demos, on every computer (fit a remote slot)' }
   ];
   function makeExampleAction(example) {
     return function addExampleProgram() { addProgram(example.name, example.state); };
@@ -4915,7 +4970,7 @@ function openNewProgramMenu(anchorButton) {
   for (var index = 0; index < demos.length; index++) {
     entries.push({ label: (index + 1) + '  ' + demos[index].name, detail: demos[index].description, action: makeExampleAction(demos[index]) });
   }
-  entries.push({ heading: 'Examples that run live from this editor' });
+  entries.push({ heading: 'Examples, on every computer (run live from this editor)' });
   var liveExamples = listLiveExamplePrograms();
   for (var liveIndex = 0; liveIndex < liveExamples.length; liveIndex++) {
     entries.push({ label: liveExamples[liveIndex].name, detail: liveExamples[liveIndex].description, action: makeExampleAction(liveExamples[liveIndex]) });
@@ -5403,6 +5458,7 @@ function fillHelpDialog() {
     '<h3>Get it onto a robot</h3>' +
     '<table class="help-table">' +
     '<tr><td>Run it live</td><td>Connect with Serial (USB or paired Bluetooth, computers) or Bluetooth (Android phones and computers), choose Robot, press RUN. This is the only way programs with sensor blocks can work, because the editor asks the robot what it sees while the program runs.</td></tr>' +
+    '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>+ New</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
     '<tr><td>Computer to phone</td><td>Share / phone… shows a QR code. Scan it and the program opens in this editor on the phone, ready to connect and RUN.</td></tr>' +
     '<tr><td>Remote slots</td><td>Remote slots… turns the moves into lines like <code>p3=f50 t90 f50;</code> for a robot running programming.ino or ir.ino, this tab alone or tabs 1 to 9 together. Moves only: no sensors, waits or diagonal drives. A <b>run program</b> block is sent as one step that runs that tab\'s slot (robots on 0.10.86 or newer).</td></tr>' +
     '</table>' +

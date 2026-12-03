@@ -462,6 +462,20 @@ Not done yet (next steps, in order):
 4. `torch` in ir.ino / programming.ino comments should become `flashlight` (American
    English rule); left alone so the two files stay identical to what was tested.
 
+Blockly 0.1.29 (2026-12-03): the user reported that "the shared code" (a loops + sonar
+example) reached only their own computer. Cause: it was an uncommitted edit in
+mecanum/blocks.html, so the live site never had it. What everyone sees is only what is
+pushed: the + New demos and examples are in the page source; a kid's tabs live in that
+browser's localStorage only. The Robot chip used to say "Robot: shared", which read as
+"shared with everyone"; it is now "Tabs: this computer" (the set with no robot name), its
+menu says "saved in this browser only" and has "Give a program to someone..." (Share /
+phone), the + New headings say "on every computer", Help has "Where programs live". New
+live example "Forward unless wall" (forwardUnlessWallExampleState: subroutine with inputs
+distance and wall, a while loop of 100 mm drives that stops when the sonar sees closer than
+wall); maps-e2e runs it on the wall map. The printed Blockly Screen tour (resources/
+blockly-tour.pdf) still shows the old "Robot: shared" chip in its screenshot until it is
+reshot (scripts/blockly-tour-shots.js); its text is updated.
+
 ## Open items
 
 Robots and firmware:
