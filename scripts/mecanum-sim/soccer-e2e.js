@@ -33,6 +33,7 @@ async function makePlayer(browser, name) {
     link = { kind: "ble", label: "TestBot", write: (bytes) => { window.sentToRobot.push(new TextDecoder().decode(bytes)); return Promise.resolve(); }, close: () => {} };
     sticksToVelocity = () => ({ forward: 0.5, right: 0, spin: 0 });   // a kid holding the stick forward
   });
+  await page.waitForSelector("#soccerButton:not([hidden])", { timeout: 10000 });   // shows once the game server answers
   await page.click("#soccerButton");
   await sleep(1200);
   return page;
@@ -69,6 +70,7 @@ const looks = (page) => page.evaluate(() => ({
   let z = await looks(zippy);
   check(z.joined && z.background !== "rgb(21, 24, 28)", "a joined phone changes color: " + z.background);
   check(z.locked && /Wait for the start/.test(z.phase), "before the start the sticks are locked: " + z.phase + " " + z.clock);
+  await sent(zippy);   // (drive commands from before joining do not count)
   await sleep(1000);
   check(!driving(await sent(zippy)), "  and nothing but stop reaches the robot");
   const names = await referee.evaluate(() => [...document.querySelectorAll("#refPlayers li")].map((li) => li.textContent));
