@@ -526,6 +526,15 @@ back and goes 650. Not in Help on purpose (the user wants it hidden). maps-e2e r
 solution with the random choices pinned (17 cases, all reach the star) and triple-clicks the
 star of map 2 with the mouse.
 
+Blockly 0.1.34 (2026-12-03): the user got a block note (comment bubble) "stuck open with no
+way to close it": the solution's note was pinned open, and Blockly 13's comment textarea stays
+two rows tall inside a resized bubble (its body is a grid; fixed with .blocklyMinimalBody
+grid-template-rows minmax(0, 1fr) and the textarea align-self stretch). The solution note is
+no longer pinned (the alert says the same); Help has "Notes on blocks" (click the ? to open and
+close). Programs built in the page (solutions, Examples) get Blockly's cleanUp via
+tidyBlocksOnScreen(), so their subroutines no longer land on top of each other. maps-e2e
+checks the solution tab: no overlaps, note closed, text fills the bubble.
+
 ## Open items
 
 Robots and firmware:

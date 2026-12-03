@@ -163,6 +163,28 @@ const CASES = [
   const clickOk = after.tabs === star.tabs + 1 && /^Solution 2/.test(after.name) && dialogs.some((d) => /^confirm: Copy a possible solution/.test(d)) && dialogs.some((d) => /^alert: .*adjust the numbers/.test(d));
   if (!clickOk) failures++;
   console.log((clickOk ? "ok   " : "FAIL ") + "three clicks on the star: " + dialogs.map((d) => d.slice(0, 60)).join(" | ") + ", new tab \"" + after.name + "\"");
+  // the solution tab: no block on top of another, the note closed (the ? opens it), and an opened note's text fills its bubble
+  const tidy = await page.evaluate(() => new Promise((resolve) => {
+    const boxes = blockWorkspace.getTopBlocks(false).map((b) => b.getBoundingRectangle());
+    let overlaps = 0;
+    for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+      const a = boxes[i], b = boxes[j];
+      if (a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom) overlaps++;
+    }
+    const start = blockWorkspace.getTopBlocks(true).filter((b) => b.type === "robot_start")[0];
+    const icon = start.getIcon(Blockly.icons.IconType.COMMENT);
+    const closed = !icon.bubbleIsVisible();
+    icon.setBubbleVisible(true);
+    setTimeout(() => {
+      const text = [...document.querySelectorAll("textarea.blocklyCommentText")].pop();
+      const body = text && text.parentElement;
+      resolve({ overlaps, closed, text: text ? text.offsetHeight : -1, body: body ? body.offsetHeight : -1 });
+      icon.setBubbleVisible(false);
+    }, 400);
+  }));
+  const tidyOk = tidy.overlaps === 0 && tidy.closed && tidy.text > 0 && Math.abs(tidy.text - tidy.body) <= 2;
+  if (!tidyOk) failures++;
+  console.log((tidyOk ? "ok   " : "FAIL ") + "the solution tab: " + tidy.overlaps + " blocks on top of others, note " + (tidy.closed ? "closed" : "OPEN") + ", opened its text is " + tidy.text + " of " + tidy.body + " px tall");
   console.log("errors:", JSON.stringify(errors), "failures:", failures);
   await browser.close();
   server.kill();
