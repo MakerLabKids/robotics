@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.38 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.41 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -132,8 +132,16 @@ button[disabled] { opacity: 0.5; cursor: default; }
   text-align: center;
 }
 .program-tab.is-active .tab-number { background: var(--ink); }
-/* the buttons in the tab bar are buttons, not tabs: rounded all round, standing in the bar */
-.program-bar-button { border-radius: 8px; border-bottom-width: 1px; border-bottom-style: solid; flex: none; padding: 5px 10px; align-self: center; margin-bottom: 4px; }
+/* the buttons in the tab bar are buttons, not tabs: tinted pills standing in the bar, with a
+   gap (about one button wide) between the last tab and the first button */
+.program-bar-button { border-radius: 999px; border: 1px solid #b9cbe2; background: #e4eefa; color: #15385e; font-weight: 600; flex: none; padding: 5px 13px; align-self: center; margin-bottom: 5px; }
+.program-bar-button:hover { background: #d3e3f6; border-color: #8fb0d6; }
+#addProgramButton { margin-left: 110px; }
+@media (max-width: 1350px) {
+  #addProgramButton { margin-left: 40px; }
+  .program-bar-button .long-label { display: none; }
+  .program-bar-button .short-label { display: inline; }
+}
 .robot-chip { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 700; }
 .robot-chip:hover { background: #2b3947; }
 /* the Subroutines category: headings over the ready-made ones */
@@ -227,6 +235,7 @@ select { border: 1px solid var(--line); border-radius: var(--radius); background
 .room-button { font-size: 16px; padding-left: 9px; padding-right: 9px; }
 body.more-room .mlk-nav, body.more-room .site-bar { display: none; }
 .short-label { display: none; }
+.tiny-label { display: none; }
 .room-settings { display: inline-flex; align-items: center; gap: 6px 8px; flex-wrap: wrap; }
 .room-settings[open] { flex-basis: 100%; }
 .room-settings summary { cursor: pointer; border: 1px solid var(--line); border-radius: var(--radius); padding: 3px 8px; background: var(--panel); list-style: none; }
@@ -420,7 +429,14 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 @media (max-width: 600px) {
   .program-bar { flex-wrap: wrap; row-gap: 4px; }
   .program-tabs { order: 10; flex: 1 0 100%; }
-  .program-bar-button { margin-bottom: 2px; padding-left: 9px; padding-right: 9px; }
+  .program-bar-button { margin-bottom: 0; padding: 5px 8px; font-size: 13px; }
+  #addProgramButton { margin-left: 0; }
+  /* one row on a phone: Challenges holds both lists, + New is + */
+  #challengesCodeButton { display: none; }
+  .program-bar-button .phone-label { display: none; }
+  .program-bar-button .tiny-label { display: inline; }
+  .program-bar { column-gap: 4px; }
+  #undoButton, #redoButton, #moreRoomButton { padding-left: 6px; padding-right: 6px; }
   .long-label { display: none; }
   .short-label { display: inline; }
 }
@@ -442,11 +458,12 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 </header>
 
 <div class="program-bar">
-  <button type="button" class="program-bar-button robot-chip" id="robotChipButton" title="Your tabs are saved in this browser only, not on the website. Every computer gets the same Examples; to give someone a program use Share / phone."><span class="long-label">Tabs: this computer ▾</span><span class="short-label">Tabs ▾</span></button>
+  <button type="button" class="program-bar-button robot-chip" id="robotChipButton" title="Your tabs are saved in this browser only, not on the website. Every computer gets the same Code Samples; to give someone a program use Share / phone."><span class="long-label">Tabs: this computer ▾</span><span class="short-label">Tabs ▾</span></button>
   <div class="program-tabs" id="programTabs" role="tablist" aria-label="Programs"></div>
-  <button type="button" class="program-bar-button" id="addProgramButton" title="A new empty program, or bring one in">+ New</button>
-  <button type="button" class="program-bar-button" id="examplesButton" title="Demos and examples, the same on every computer: pick one and a copy opens in a new tab">Examples ▾</button>
-  <button type="button" class="program-bar-button" id="programMenuButton" title="Rename, duplicate or delete this program"><span class="long-label">This program…</span><span class="short-label" aria-hidden="true">⋯</span></button>
+  <button type="button" class="program-bar-button" id="addProgramButton" title="A new empty program, or bring one in"><span class="long-label">+ New</span><span class="short-label phone-label">+ New</span><span class="tiny-label">+</span></button>
+  <button type="button" class="program-bar-button" id="examplesButton" title="Demos and examples, the same on every computer: pick one and a copy opens in a new tab"><span class="long-label">Code Samples ▾</span><span class="short-label">Samples ▾</span></button>
+  <button type="button" class="program-bar-button" id="challengesButton" title="A challenge: its map in the simulator, its task, and an empty tab for your program">Challenges ▾</button>
+  <button type="button" class="program-bar-button" id="challengesCodeButton" title="A challenge with a program that solves it: the map and the code, ready to RUN"><span class="long-label">Challenges with Code ▾</span><span class="short-label">+ Code ▾</span></button>
   <button type="button" class="program-bar-button" id="undoButton" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
   <button type="button" class="program-bar-button" id="redoButton" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
   <button type="button" class="program-bar-button room-button" id="moreRoomButton" aria-pressed="false">⤢</button>
@@ -473,6 +490,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
   <span class="bar-spacer"></span>
   <button type="button" class="wide-screen-button" id="exportButton">Remote slots…</button>
   <button type="button" class="wide-screen-button" id="shareButton">Share / phone…</button>
+  <button type="button" class="wide-screen-button" id="programMenuButton" title="This program: rename, duplicate, move its tab, delete">Options…</button>
   <button type="button" class="wide-screen-button" id="helpButton">Help</button>
   <button type="button" class="more-button" id="moreButton">More…</button>
 </div>
@@ -659,7 +677,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.38';
+var EDITOR_VERSION = '0.1.41';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -1546,6 +1564,33 @@ function isSwitchedOn(switchTimes, clock) {
   for (var index = 0; index < switchTimes.changes.length && switchTimes.changes[index] <= clock; index++) { on = !on; }
   return on;
 }
+// A new 3 x 3 maze from the room number: a random walk (Aldous-Broder) that knocks down the wall
+// into every cell it reaches for the first time. One way between any two cells; each of the 192
+// such mazes is as likely as any other. Gives the walls still standing.
+function carveMaze() {
+  var visited = { '0,0': true }, open = {}, reached = 1;
+  var cell = [0, 0];
+  for (var steps = 0; reached < 9 && steps < 5000; steps++) {   // (it always finishes long before)
+    var next = [[1, 0], [-1, 0], [0, 1], [0, -1]].map(function (step) { return [cell[0] + step[0], cell[1] + step[1]]; })
+      .filter(function (n) { return n[0] >= 0 && n[0] < 3 && n[1] >= 0 && n[1] < 3; });
+    var chosen = next[Math.floor(mapRandom() * next.length)];
+    if (!visited[chosen.join(',')]) {
+      visited[chosen.join(',')] = true;
+      reached += 1;
+      open[[Math.min(cell[0], chosen[0]), Math.min(cell[1], chosen[1]), cell[0] === chosen[0] ? 'h' : 'v'].join(',')] = true;
+    }
+    cell = chosen;
+  }
+  var walls = [];
+  for (var column = 0; column < 3; column++) {
+    for (var row = 0; row < 3; row++) {
+      if (column < 2 && !open[[column, row, 'v'].join(',')]) { walls.push(['v', column, row]); }
+      if (row < 2 && !open[[column, row, 'h'].join(',')]) { walls.push(['h', column, row]); }
+    }
+  }
+  return walls;
+}
+
 function mazeWalls(edges) {   // a 3 x 3 maze of 800 mm cells: ['v', column, row] or ['h', column, row]
   return edges.map(function (edge) {
     var column = edge[1], row = edge[2];
@@ -1615,15 +1660,63 @@ var SIMULATOR_MAPS = [
   { id: 'maze', name: '10. The maze', room: [2400, 2400], start: [-800, -800],
     task: 'A different maze every run. Look before you go: turn, check the sonar, pick the open way to the star.',
     build: function (map) {
-      var layouts = [
-        [['v', 0, 0], ['v', 0, 1], ['v', 1, 1], ['v', 1, 2]],
-        [['h', 0, 0], ['h', 1, 0], ['h', 1, 1], ['h', 2, 1]],
-        [['v', 0, 0], ['h', 1, 1], ['v', 1, 2], ['h', 2, 0]]
-      ];
-      map.walls = map.walls.concat(mazeWalls(layouts[Math.floor(mapRandom() * layouts.length)]));
+      map.walls = map.walls.concat(mazeWalls(carveMaze()));
       map.goal = { rightMm: 800, forwardMm: 800, radiusMm: 150 };
+    } },
+  { id: 'parking', name: '11. Parking', room: [2000, 2000], start: [0, -750],
+    task: 'Park in the bay on the right: drive up level with it, turn, drive in, and stop on the star. No bumps.',
+    build: function (map) {
+      map.walls.push(wallBox(450, 700, 1000, 740), wallBox(450, 220, 1000, 260));   // the bay's two side walls
+      map.goal = { rightMm: 720, forwardMm: 480, radiusMm: 120, mustStop: true, noBumps: true };
+    } },
+  { id: 'slalom', name: '12. Slalom', room: [1600, 3200], start: [0, -1400],
+    task: 'Weave through the posts: pass the first one on its left, the second on its right, the third on its left, then on to the star. No bumps.',
+    build: function (map) {
+      map.posts = [-700, 0, 700].map(function (forward, index) { return { rightMm: 0, forwardMm: forward, side: index % 2 ? 1 : -1, passed: 0 }; });
+      map.posts.forEach(function (post) { map.walls.push(wallBox(post.rightMm - 40, post.forwardMm - 40, post.rightMm + 40, post.forwardMm + 40)); });
+      map.goal = { rightMm: 0, forwardMm: 1350, radiusMm: 150, noBumps: true, needsSlalom: true };
     } }
 ];
+
+// The challenges (Challenges and Challenges with Code, over the program tabs): every map's own
+// task, plus tasks of their own on a map. A challenge with a check (made from what the robot did
+// since RUN: map.progress) says Made it itself; the others use their map's star.
+function headingDifference(a, b) { return ((a - b) % 360 + 540) % 360 - 180; }
+function distanceFromStart(world) { return Math.hypot(world.rightMm - editorSettings.simulatorStartRightMm, world.forwardMm - editorSettings.simulatorStartForwardMm); }
+var CHALLENGES = [
+  { id: 'square', map: 'square', name: 'Drive a square', blurb: 'four sides, four turns, back where you started',
+    task: 'Drive a square (sides at least 250 mm) and stop where you started.',
+    check: function (map, progress, world) { return progress.travelled >= 1000 && progress.turned >= 350 && distanceFromStart(world) <= 150 && map.stillSeconds >= 0.3; } },
+  { id: 'corners', map: 'square', name: 'Four corners', blurb: 'visit every corner of the room',
+    task: 'Visit all four corners of the room (get within 30 cm of each), in any order. No bumps.',
+    check: function (map, progress) { return Object.keys(progress.corners).length === 4 && map.bumps === 0; } },
+  { id: 'box', map: 'box', blurb: 'go around the box to the star' },
+  { id: 'roundtrip', map: 'box', name: 'Round trip', blurb: 'to the star behind the box, and back',
+    task: 'Go around the box to the star, then come back and stop where you started.',
+    goalNote: 'the star! Now back to where you started.',
+    check: function (map, progress, world) { return progress.starSeen && distanceFromStart(world) <= 150 && map.stillSeconds >= 0.3; } },
+  { id: 'hallway', map: 'hallway', blurb: 'plan every move' },
+  { id: 'wall', map: 'wall', blurb: 'the sonar: stop without a bump' },
+  { id: 'tile', map: 'tile', blurb: 'the line sensor: find the dark one' },
+  { id: 'light', map: 'light', blurb: 'the light sensors: find the lamp' },
+  { id: 'gap', map: 'gap', blurb: 'the sonar: find the way through' },
+  { id: 'door', map: 'door', blurb: 'wait for it to open' },
+  { id: 'redlight', map: 'redlight', blurb: 'move only while the lamp is on' },
+  { id: 'maze', map: 'maze', blurb: 'look before you go' },
+  { id: 'parking', map: 'parking', blurb: 'drive up, turn, drive in, stop' },
+  { id: 'slalom', map: 'slalom', blurb: 'left, right, left around the posts' }
+];
+CHALLENGES.forEach(function (challenge, index) {
+  var map = SIMULATOR_MAPS.filter(function (definition) { return definition.id === challenge.map; })[0];
+  challenge.number = index + 1;
+  if (!challenge.name) { challenge.name = map.name.replace(/^\d+\. /, ''); }
+  if (!challenge.task) { challenge.task = map.task; }
+});
+function challengeById(id) { return CHALLENGES.filter(function (challenge) { return challenge.id === id; })[0] || null; }
+function activeChallenge() {
+  var challenge = challengeById(editorSettings.challengeId);
+  return challenge && challenge.map === chosenMapDefinition().id ? challenge : null;
+}
 
 function chosenMapDefinition() {
   for (var index = 0; index < SIMULATOR_MAPS.length; index++) {
@@ -1734,20 +1827,65 @@ function advanceSimulatorMap(worldSeconds, isMoving) {
     map.movingInTheDark = !SIMULATED_LAMP.on && isMoving;
   }
   map.stillSeconds = isMoving ? 0 : map.stillSeconds + worldSeconds;
+  var world = simulatorWorld;
+  var progress = map.progress;
+  // what the robot did since RUN: how far, how much it turned, which corners, which side of each post
+  progress.travelled += Math.hypot(world.rightMm - progress.lastRight, world.forwardMm - progress.lastForward);
+  progress.turned += Math.abs(headingDifference(world.headingDegrees, progress.lastHeading));
+  var halfWidth = editorSettings.simulatorRoomWidthMm / 2, halfDepth = editorSettings.simulatorRoomDepthMm / 2;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (corner) {
+    if (Math.hypot(world.rightMm - corner[0] * (halfWidth - 150), world.forwardMm - corner[1] * (halfDepth - 150)) <= 300) { progress.corners[corner.join(',')] = true; }
+  });
+  (map.posts || []).forEach(function (post, index) {
+    if (post.passed === 0 && progress.lastForward < post.forwardMm && world.forwardMm >= post.forwardMm) {
+      post.passed = world.rightMm < post.rightMm ? -1 : 1;
+      var sideName = post.passed < 0 ? 'left' : 'right';
+      if (post.passed === post.side) { addConsoleLine('simulator', 'post ' + (index + 1) + ': passed on its ' + sideName + '. Good.'); }
+      else { addConsoleLine('warning', 'Post ' + (index + 1) + ': passed on its ' + sideName + ', but it should be its ' + (post.side < 0 ? 'left' : 'right') + '.'); }
+    }
+  });
+  progress.lastRight = world.rightMm; progress.lastForward = world.forwardMm; progress.lastHeading = world.headingDegrees;
+  var challenge = activeChallenge();
   var goal = map.goal;
-  if (goal && !map.reached && Math.hypot(simulatorWorld.rightMm - goal.rightMm, simulatorWorld.forwardMm - goal.forwardMm) <= goal.radiusMm &&
+  if (goal && !map.reached && Math.hypot(world.rightMm - goal.rightMm, world.forwardMm - goal.forwardMm) <= goal.radiusMm &&
       (!goal.mustStop || map.stillSeconds >= 0.3)) {
-    map.reached = true;
-    var notes = [];
-    if (goal.noBumps || map.bumps > 0) { notes.push(map.bumps === 0 ? 'no bumps' : map.bumps + ' bump' + (map.bumps === 1 ? '' : 's')); }
-    if (map.redLight) { notes.push(map.caught === 0 ? 'never caught' : 'caught ' + map.caught + ' time' + (map.caught === 1 ? '' : 's')); }
-    addConsoleLine('say', '★ Made it! ' + map.definition.name.replace(/^\d+\. /, '') + ' in ' + map.clockSeconds.toFixed(1) + ' s' + (notes.length ? ', ' + notes.join(', ') : '') + '.');
+    var missing = '';
+    if (goal.faceForward && Math.abs(headingDifference(world.headingDegrees, 0)) > 10) { missing = 'facing the wrong way: park facing forward, like at the start (slide in, do not turn)'; }
+    if (goal.needsSlalom && !map.posts.every(function (post) { return post.passed === post.side; })) { missing = 'not every post was passed on the right side'; }
+    if (missing) {
+      if (!map.goalWarned) { addConsoleLine('warning', 'On the star, but ' + missing + '.'); map.goalWarned = true; }
+    } else {
+      map.reached = true;
+      progress.starSeen = true;
+      if (challenge && challenge.check) {
+        if (challenge.goalNote) { addConsoleLine('simulator', challenge.goalNote); }
+      } else {
+        var notes = [];
+        if (goal.noBumps || map.bumps > 0) { notes.push(map.bumps === 0 ? 'no bumps' : map.bumps + ' bump' + (map.bumps === 1 ? '' : 's')); }
+        if (map.redLight) { notes.push(map.caught === 0 ? 'never caught' : 'caught ' + map.caught + ' time' + (map.caught === 1 ? '' : 's')); }
+        addConsoleLine('say', '★ Made it! ' + (challenge ? 'Challenge ' + challenge.number + ', ' + challenge.name : map.definition.name.replace(/^\d+\. /, '')) + ' in ' + map.clockSeconds.toFixed(1) + ' s' + (notes.length ? ', ' + notes.join(', ') : '') + '.');
+      }
+    }
   }
+  if (challenge && challenge.check && !map.challengeDone && challenge.check(map, progress, world)) {
+    map.challengeDone = true;
+    addConsoleLine('say', '★ Made it! Challenge ' + challenge.number + ', ' + challenge.name + ' in ' + map.clockSeconds.toFixed(1) + ' s' + (map.bumps ? ', ' + map.bumps + ' bump' + (map.bumps === 1 ? '' : 's') : ', no bumps') + '.');
+  }
+}
+
+// What the robot has done since RUN (or Back to start): for the challenges' checks.
+function resetMapProgress(map) {
+  map.progress = { travelled: 0, turned: 0, corners: {}, starSeen: false,
+    lastRight: simulatorWorld.rightMm, lastForward: simulatorWorld.forwardMm, lastHeading: simulatorWorld.headingDegrees };
+  map.challengeDone = false;
+  map.goalWarned = false;
+  (map.posts || []).forEach(function (post) { post.passed = 0; });
 }
 
 // Map picked from the menu: its floor size and start, then build it.
 function chooseSimulatorMap(mapId) {
   editorSettings.simulatorMap = mapId;
+  editorSettings.challengeId = null;
   linkStartHeading = 0;
   var definition = chosenMapDefinition();
   editorSettings.simulatorHasRoom = true;
@@ -1803,6 +1941,7 @@ function resetSimulatorWorld(keepTheMap) {
   } else {
     buildSimulatorMap();
   }
+  resetMapProgress(simulatorMap);
   showSimulatorTask();
   drawSimulator();
 }
@@ -2090,7 +2229,8 @@ function showRoomNumber() {
 function showSimulatorTask() {
   var definition = chosenMapDefinition();
   var task = elementById('simulatorTask');
-  if (task) { task.textContent = definition.name + ': ' + definition.task; }
+  var challenge = activeChallenge();
+  if (task) { task.textContent = challenge ? 'Challenge ' + challenge.number + '. ' + challenge.name + ': ' + challenge.task : definition.name + ': ' + definition.task; }
   var select = elementById('simulatorMapSelect');
   if (select && select.value !== definition.id) { select.value = definition.id; }
 }
@@ -4239,6 +4379,7 @@ var editorSettings = {
   simulatorLampRightMm: SIMULATED_LAMP.rightMm,   // where the lamp sits (drag it there)
   simulatorLampForwardMm: SIMULATED_LAMP.forwardMm,
   simulatorMap: 'square',         // which of SIMULATOR_MAPS
+  challengeId: null,              // which of CHALLENGES, on that map (null: just the map)
   // the layout (see LAYOUT): null = the page's own size for this screen
   sideWidthPx: null,              // the simulator + console panel, dragged wider or narrower
   sidePanelHidden: false,
@@ -4726,7 +4867,11 @@ function mapSolutionState(mapId) {
   var steps;
   switch (mapId) {
     case 'square': steps = [repeat(4, [drive(0, 500), turn(1, 90)])]; break;
+    case 'corners': steps = [drive(0, 600), drive(90, 600), drive(180, 1200), drive(270, 1200), drive(0, 1200)]; break;   // (the middle, then each corner)
     case 'box': steps = [drive(270, 450), drive(0, 1200), drive(90, 450)]; break;
+    case 'roundtrip': steps = [drive(270, 450), drive(0, 1200), drive(90, 450), drive(270, 450), drive(180, 1200), drive(90, 450)]; break;
+    case 'parking': steps = [drive(0, 1230), turn(1, 90), drive(0, 720)]; break;   // (up level with the bay, turn, drive in)
+    case 'slalom': steps = [drive(0, 350), drive(270, 350), drive(0, 700), drive(90, 700), drive(0, 700), drive(270, 700), drive(0, 700), drive(90, 350), drive(0, 300)]; break;
     case 'hallway': steps = [drive(0, 1450), drive(90, 650), drive(180, 1450), drive(90, 650), drive(0, 1450)]; break;
     case 'wall': steps = [call(using('creep to wall'), [100, 45])]; break;
     case 'tile': steps = [call(using('go until dark tile'))]; break;
@@ -4739,7 +4884,7 @@ function mapSolutionState(mapId) {
     ]; break;
     case 'door': steps = [call(using('creep to wall'), [80, 40]), call(using('wait until clear'), [200, 30]), drive(0, 1500)]; break;
     case 'redlight': steps = [call(using('go on green'), [2500, 100, 20])]; break;
-    case 'maze': steps = [repeat(14, [   // the right-hand rule, one cell at a time: right if open, else ahead, else left, else back
+    case 'maze': steps = [repeat(20, [   // the right-hand rule, one cell at a time: right if open, else ahead, else left, else back
       turn(1, 90),
       ifThen(seesCloser(500), [turn(-1, 90), ifThen(seesCloser(500), [turn(-1, 90), ifThen(seesCloser(500), [turn(-1, 90)])])]),
       drive(0, 800)
@@ -4763,6 +4908,8 @@ function mapSolutionState(mapId) {
 function offerMapSolution() {
   var definition = chosenMapDefinition();
   if (activeRun !== null) { addConsoleLine('warning', 'Press STOP first.'); return; }
+  var challengeOn = activeChallenge();
+  if (challengeOn) { definition = { id: challengeOn.id, name: 'Challenge ' + challengeOn.number + '. ' + challengeOn.name }; }
   var state = mapSolutionState(definition.id);
   if (!state) { return; }
   if (!window.confirm('Copy a possible solution for "' + definition.name + '" into a new tab?')) { return; }
@@ -5492,7 +5639,7 @@ function programIsUntouched(program) {
   var mine = comparableProgramText(program.state);
   if (mine === null) { return false; }
   if (mine === comparableProgramText(blankProgramState())) { return true; }
-  var solutions = SIMULATOR_MAPS.map(function (map) { return mapSolutionState(map.id); }).filter(Boolean);
+  var solutions = SIMULATOR_MAPS.map(function (map) { return map.id; }).concat(CHALLENGES.map(function (challenge) { return challenge.id; })).map(mapSolutionState).filter(Boolean);
   return linkablePrograms().map(function (entry) { return entry.state; }).concat(solutions).some(function (state) { return comparableProgramText(state) === mine; });
 }
 
@@ -5573,13 +5720,49 @@ function openNewProgramMenu(anchorButton) {
   openPopupMenu(anchorButton, [
     { label: 'Blank program', detail: 'just a start block', action: function addBlankProgram() { addProgram('New program', blankProgramState()); } },
     { label: 'Bring one in…', detail: 'from a link, pasted text or a file', action: function openImport() { openShareDialog(); elementById('importText').focus(); } },
-    { label: 'A demo or an example…', detail: 'the Examples button', action: function openExamplesFromNew() { openExamplesMenu(elementById('examplesButton')); } }
+    { label: 'A demo or an example…', detail: 'the Code Samples button', action: function openExamplesFromNew() { openExamplesMenu(elementById('examplesButton')); } }
   ].concat(listLiveExamplePrograms().filter(function (example) { return /^Toolbox/.test(example.name); }).map(function (example) {   // the printed guide says "+ New, Toolbox: subroutines"
     return { label: example.name, detail: example.description, action: function addToolbox() { addProgram(example.name, example.state); } };
   })));
 }
 
 // The canned programs (since 0.1.30 they are not in tabs to begin with): a pick opens a copy in a new tab.
+// Challenges: the map, the task under it, and an empty tab named after the challenge.
+// Challenges with Code: the map and a program that solves it.
+function openChallengesMenu(anchorButton, withCode) {
+  var entries = [];
+  // (a phone has no room for Challenges with Code: there Challenges holds both lists)
+  var lists = window.matchMedia('(max-width: 600px)').matches && !withCode ? [false, true] : [withCode];
+  lists.forEach(function (code) {
+    entries.push({ heading: code ? (lists.length > 1 ? 'Challenges with Code: the map and a program that solves it' : 'The map and a program that solves it') : 'The map and its task, and an empty tab for your program' });
+    CHALLENGES.forEach(function (challenge) {
+      entries.push({ label: challenge.number + '. ' + challenge.name, detail: code && lists.length > 1 ? 'with code' : challenge.blurb, action: function pickThisChallenge() { pickChallenge(challenge.id, code); } });
+    });
+  });
+  openPopupMenu(anchorButton, entries);
+}
+
+function pickChallenge(challengeId, withCode) {
+  var challenge = challengeById(challengeId);
+  if (!challenge) { return null; }
+  if (activeRun !== null) { addConsoleLine('warning', 'Press STOP first.'); return null; }
+  chooseSimulatorMap(challenge.map);
+  editorSettings.challengeId = challenge.id;
+  saveEditorSettings();
+  showSimulatorTask();
+  var program;
+  if (withCode) {
+    program = openOrReuseProgram('Solution ' + challenge.number + '. ' + challenge.name, mapSolutionState(challenge.id), true);
+    if (program !== null) { addConsoleLine('app', 'Challenge ' + challenge.number + ', ' + challenge.name + ', with a program that solves it in the simulator: press RUN. On a real robot the numbers (distances, degrees, power) may need changing.'); }
+  } else {
+    var tabName = 'Challenge ' + challenge.number + '. ' + challenge.name;
+    var existing = programStore.programs.filter(function (entry) { return entry.name === tabName; })[0];
+    program = existing ? (switchToProgram(existing.id), existing) : addProgram(tabName, blankProgramState());
+    if (program !== null) { addConsoleLine('app', 'Challenge ' + challenge.number + ', ' + challenge.name + ': ' + challenge.task + ' Build your program in the tab "' + program.name + '", then RUN.'); }
+  }
+  return program;
+}
+
 function openExamplesMenu(anchorButton) {
   var entries = [{ heading: 'Demos: plain moves, fit a remote slot' }];
   function makeExampleAction(example) {
@@ -5801,6 +5984,7 @@ async function bringInProgramFromAddressBar(link) {
      ?room=4821             maps 4 to 10: that room on every RUN, for everyone (seed= works too)
      ?start=650,650,90      where the robot starts: right mm, forward mm, heading (right is +)
      ?menu=off              no site menu                #z=...               a shared program (Give a program to someone)
+     ?challenge=corners     a challenge (its map and task; with program=solution, its solution)
    What a link sets is for this visit only: the settings the kid had stay stored (saveEditorSettings). */
 var linkStartHeading = 0;
 var linkOverrides = null;          // setting -> { ownValue, linkValue } while a link's choice is showing
@@ -5819,6 +6003,11 @@ function readLinkSettings() {
       return definition.id.toLowerCase() === wanted || String(index + 1) === wanted || definition.name.toLowerCase() === wanted;
     })[0];
     if (map) { link.map = map.id; } else { link.problems.push('there is no map "' + mapText + '" (try 1 to ' + SIMULATOR_MAPS.length + ', or ' + SIMULATOR_MAPS.map(function (d) { return d.id; }).join(', ') + ')'); }
+  }
+  var challengeText = value('challenge');
+  if (challengeText) {
+    var challenge = challengeById(challengeText.toLowerCase()) || CHALLENGES.filter(function (entry) { return String(entry.number) === challengeText; })[0];
+    if (challenge) { link.challenge = challenge.id; link.map = challenge.map; } else { link.problems.push('there is no challenge "' + challengeText + '" (try 1 to ' + CHALLENGES.length + ', or ' + CHALLENGES.map(function (entry) { return entry.id; }).join(', ') + ')'); }
   }
   var programText = value('program');
   if (programText) { link.program = programText; }
@@ -5846,7 +6035,7 @@ function readLinkSettings() {
 }
 
 function linkHasSettings(link) {
-  return ['map', 'big', 'zoom', 'speed', 'seed', 'start', 'menuOff'].some(function (key) { return link[key] !== undefined; });
+  return ['map', 'challenge', 'big', 'zoom', 'speed', 'seed', 'start', 'menuOff'].some(function (key) { return link[key] !== undefined; });
 }
 
 // Before the page is drawn: the settings that do not need the layout measured.
@@ -5862,6 +6051,7 @@ function startApplyingLinkSettings(link) {
     editorSettings.simulatorRoomDepthMm = definition.room[1];
     editorSettings.simulatorStartRightMm = definition.start[0];
     editorSettings.simulatorStartForwardMm = definition.start[1];
+    editorSettings.challengeId = link.challenge || null;
   }
   if (link.start) {
     editorSettings.simulatorStartRightMm = link.start.rightMm;
@@ -5909,7 +6099,7 @@ function finishApplyingLinkSettings(link) {
 
 function describeLinkSettings(link) {
   var said = [];
-  if (link.map) { said.push('map ' + chosenMapDefinition().name); }
+  if (link.challenge) { said.push('challenge ' + challengeById(link.challenge).number + ', ' + challengeById(link.challenge).name); } else if (link.map) { said.push('map ' + chosenMapDefinition().name); }
   if (link.seed !== undefined) { said.push('room ' + link.seed + ' (the same room on every RUN; untick Keep this room for new ones)'); }
   if (link.start) { said.push('start ' + link.start.rightMm + ', ' + link.start.forwardMm + ' mm, heading ' + link.start.heading + '°'); }
   if (link.speed !== undefined) { said.push('speed ' + link.speed + '×'); }
@@ -5934,6 +6124,12 @@ function linkablePrograms() {
 function openLinkProgram(wantedName) {
   var wanted = linkProgramName(wantedName);
   if (wanted === 'solution') {
+    var challengeOn = activeChallenge();
+    if (challengeOn) {
+      var solved = openOrReuseProgram('Solution ' + challengeOn.number + '. ' + challengeOn.name, mapSolutionState(challengeOn.id), true);
+      if (solved !== null) { addConsoleLine('app', 'From the link: a program that solves challenge ' + challengeOn.number + ', ' + challengeOn.name + ', in the tab "' + solved.name + '". On a real robot the numbers may need changing: test it.'); }
+      return solved;
+    }
     var definition = chosenMapDefinition();
     var solution = mapSolutionState(definition.id);
     if (!solution) { addConsoleLine('warning', 'Link: map ' + definition.name + ' has no solution to open.'); return null; }
@@ -5972,7 +6168,8 @@ function activeProgramLinkName() {
   captureWorkspaceIntoActiveProgram();
   var mine = comparableProgramText(activeProgram().state);
   if (mine === null) { return null; }
-  var solution = mapSolutionState(chosenMapDefinition().id);
+  var challengeOn = activeChallenge();
+  var solution = mapSolutionState(challengeOn ? challengeOn.id : chosenMapDefinition().id);
   if (solution && comparableProgramText(solution) === mine) { return 'solution'; }
   var match = linkablePrograms().filter(function (entry) { return entry.linkName !== 'toolbox' && comparableProgramText(entry.state) === mine; })[0];
   return match ? match.linkName : null;
@@ -5984,7 +6181,8 @@ async function setupLink(pageAddress, what) {
   var programName = what.program ? activeProgramLinkName() : null;
   if (what.map || programName === 'solution') {
     var definition = chosenMapDefinition();
-    query.push('map=' + encodeURIComponent(definition.id));
+    var challengeOn = activeChallenge();
+    query.push(challengeOn ? 'challenge=' + challengeOn.id : 'map=' + encodeURIComponent(definition.id));
     var startRight = Math.round(editorSettings.simulatorStartRightMm), startForward = Math.round(editorSettings.simulatorStartForwardMm);
     if (startRight !== definition.start[0] || startForward !== definition.start[1] || linkStartHeading) {
       query.push('start=' + startRight + ',' + startForward + (linkStartHeading ? ',' + Math.round(linkStartHeading) : ''));
@@ -6319,23 +6517,25 @@ function fillHelpDialog() {
   elementById('helpBody').innerHTML =
     '<h3>Build</h3>' +
     '<p>Drag blocks from the left and snap them under <b>when RUN is pressed</b>. Blocks that are not joined to a start block or a subroutine turn gray and do nothing.</p>' +
-    '<p>Each tab is one program with its own blocks, variables and subroutines. The number on a tab is its place in the row; tabs 1 to 9 are also the remote\'s slots 1 to 9. A new computer starts with one empty tab; the demos and examples are under <b>Examples</b> (a pick opens a copy in a new tab), and Examples can also put all nine demos in tabs 1 to 9. Make a subroutine in <b>Subroutines</b>, give it a name, then use its call block as often as you like. To reuse one in another tab, select it, copy (Ctrl+C), switch tabs and paste (Ctrl+V).</p>' +
-    '<p>A program can run another program: <b>run program</b> (in Start) runs the tab you pick by its name, then carries on. Give tabs names worth calling (This program…, Rename): the blocks that run a tab follow its new name. With more than one <b>when RUN is pressed</b> block in a tab, they run one after another, top one first.</p>' +
+    '<p>Each tab is one program with its own blocks, variables and subroutines. The number on a tab is its place in the row; tabs 1 to 9 are also the remote\'s slots 1 to 9. A new computer starts with one empty tab; the demos and examples are under <b>Code Samples</b> (a pick opens a copy in a new tab), and Examples can also put all nine demos in tabs 1 to 9. Make a subroutine in <b>Subroutines</b>, give it a name, then use its call block as often as you like. To reuse one in another tab, select it, copy (Ctrl+C), switch tabs and paste (Ctrl+V).</p>' +
+    '<p>A program can run another program: <b>run program</b> (in Start) runs the tab you pick by its name, then carries on. Give tabs names worth calling (Options…, Rename): the blocks that run a tab follow its new name. With more than one <b>when RUN is pressed</b> block in a tab, they run one after another, top one first.</p>' +
     '<h3>Make room</h3>' +
     '<p>Drag the dotted bar between the blocks and the simulator to share the space; its <b>›</b> button hides the simulator and console (<b>‹</b> brings them back). The dotted bar between the simulator and the console works the same way: drag it, or <b>Hide simulator</b>. Double-click a bar to put it back. <b>⤢</b> (next to undo) hides the site menu. On a phone, drag the bar above the Simulator / Console tabs, or press <b>⤢</b> there to fill the screen. This browser remembers the sizes.</p>' +
     '<h3>Try it</h3>' +
     '<p><b>New here?</b> <a href="/mecanum/blockly-guide" target="_blank">Programming with Blockly</a>: first steps, then ten simulator maps to solve (pick one under the simulator: Map). <a href="/mecanum/blockly-tour" target="_blank">The Blockly screen</a>: what every part of this page is. <a href="/mecanum/blockly-tips" target="_blank">Blockly tips and tricks</a>: variables, the gears, right-click menus and keys that are easy to miss. <a href="/mecanum/blockly-debug" target="_blank">Debugging with Blockly</a>: the console, say blocks, and commands to ask the robot what it sees.</p>' +
     '<p><b>Simulator</b> runs the program on a pretend robot, with pretend walls for the laser and sonar. <b>Robot</b> sends each block to the real robot as it runs and lights up the block it is doing. STOP always stops both.</p>' +
     '<p class="dialog-fine">The mat has a thin line every 100 mm and a bold one every 500 mm; the dashed line is what the sensor sees. Drag the robot to choose where it starts (RUN and Back to start put it there), and drag the lamp anywhere, even while a program runs. The robot is a drawing of the kit, not a measured plan; the orange arrow is its nose. The simulator draws moves at ' + PROGRAM_SPEED_MM_PER_SEC + ' mm/s. Its turn speed (' + SIMULATED_TURN_DEGREES_PER_SEC + '°/s) and keep-driving speed (' + SIMULATED_FULL_POWER_MM_PER_SEC + ' mm/s at 100%) are made up; the real robot has its own from calibration. A real robot with a laser stops by itself 120 mm from a wall; the pretend one bumps into it.</p>' +
+    '<h3>Challenges</h3>' +
+    '<p><b>Challenges</b> picks a challenge: its map goes into the simulator, its task shows under the map, and an empty tab named after it opens for your program. RUN: the console says <b>Made it</b> when the robot does it. <b>Challenges with Code</b> opens the same challenge with a program that solves it in the simulator; a real robot may need other numbers. Picking a map under the simulator (Map) leaves the challenge.</p>' +
     '<h3>Links that set it up</h3>' +
     '<p><b>Copy link to this setup</b> (under the map) copies a link that opens this page like yours: the map, the room, where the robot starts, the speed, a big simulator, and this program. What a link sets is just for that visit. Maps 4 to 10 build a new room on every RUN; the <b>Room</b> number under the map builds that room again, and <b>Keep this room</b> keeps it for every RUN.</p>' +
-    '<p class="dialog-fine">By hand, all optional: <code>?map=maze</code> (or a number, 1 to ' + SIMULATOR_MAPS.length + '), <code>&amp;room=4821</code>, <code>&amp;program=square-if</code> (an example or demo by its name in small letters with dashes; <code>program=solution</code> opens the map\'s solution), <code>&amp;view=big</code>, <code>&amp;zoom=close</code>, <code>&amp;speed=0.5</code> (0.1 to 60, 1 = real time), <code>&amp;start=650,650,90</code> (right mm, forward mm, heading), <code>&amp;menu=off</code>.</p>' +
+    '<p class="dialog-fine">By hand, all optional: <code>?map=maze</code> (or a number, 1 to ' + SIMULATOR_MAPS.length + '), <code>?challenge=corners</code> (or 1 to ' + CHALLENGES.length + '), <code>&amp;room=4821</code>, <code>&amp;program=square-if</code> (an example or demo by its name in small letters with dashes; <code>program=solution</code> opens the map\'s solution), <code>&amp;view=big</code>, <code>&amp;zoom=close</code>, <code>&amp;speed=0.5</code> (0.1 to 60, 1 = real time), <code>&amp;start=650,650,90</code> (right mm, forward mm, heading), <code>&amp;menu=off</code>.</p>' +
     '<h3>Get it onto a robot</h3>' +
     '<table class="help-table">' +
     '<tr><td>Run it live</td><td>Connect with Serial (USB or paired Bluetooth, computers) or Bluetooth (Android phones and computers), choose Robot, press RUN. This is the only way programs with sensor blocks can work, because the editor asks the robot what it sees while the program runs.</td></tr>' +
     '<tr><td>Notes on blocks</td><td>A <b>?</b> on a block has a note. Click the <b>?</b> to open the note and click it again to close it. Drag its corner to make it bigger.</td></tr>' +
     '<tr><td>Ready-made subroutines</td><td>At the bottom of <b>Subroutines</b>: about 34 ready-made ones (moves, sonar, find the gap, light, handy). One that uses others brings them along. Drag one into your program and it opens; then use its block from the top of Subroutines, like your own. The same ones are in + New, Toolbox: subroutines.</td></tr>' +
-    '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>Examples</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
+    '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>Code Samples</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
     '<tr><td>Computer to phone</td><td>Share / phone… shows a QR code. Scan it and the program opens in this editor on the phone, ready to connect and RUN.</td></tr>' +
     '<tr><td>Remote slots</td><td>Remote slots… turns the moves into lines like <code>p3=f50 t90 f50;</code> for a robot running programming.ino or ir.ino, this tab alone or tabs 1 to 9 together. Moves only: no sensors, waits or diagonal drives. A <b>run program</b> block is sent as one step that runs that tab\'s slot (robots on 0.10.86 or newer).</td></tr>' +
     '</table>' +
@@ -6385,7 +6585,7 @@ function wireUpPage() {
   document.addEventListener('click', function handleAnyClick(event) {
     var button = event.target.closest('button');
     if (button) { flashPressedButton(button); }
-    if (!event.target.closest('#popupMenu') && !event.target.closest('#addProgramButton') && !event.target.closest('#examplesButton') && !event.target.closest('#robotChipButton') && !event.target.closest('#programMenuButton') && !event.target.closest('#moreButton')) {
+    if (!event.target.closest('#popupMenu') && !event.target.closest('#addProgramButton') && !event.target.closest('#examplesButton') && !event.target.closest('#challengesButton') && !event.target.closest('#challengesCodeButton') && !event.target.closest('#robotChipButton') && !event.target.closest('#programMenuButton') && !event.target.closest('#moreButton')) {
       closePopupMenu();
     }
     if (button && button.hasAttribute('data-close-dialog')) { button.closest('dialog').close(); }
@@ -6402,6 +6602,8 @@ function wireUpPage() {
   });
   elementById('addProgramButton').addEventListener('click', function pressAddProgram() { openNewProgramMenu(elementById('addProgramButton')); });
   elementById('examplesButton').addEventListener('click', function pressExamples() { openExamplesMenu(elementById('examplesButton')); });
+  elementById('challengesButton').addEventListener('click', function pressChallenges() { openChallengesMenu(elementById('challengesButton'), false); });
+  elementById('challengesCodeButton').addEventListener('click', function pressChallengesCode() { openChallengesMenu(elementById('challengesCodeButton'), true); });
   elementById('programMenuButton').addEventListener('click', function pressProgramMenu() { openProgramMenu(elementById('programMenuButton')); });
 
   elementById('undoButton').addEventListener('click', function pressUndo() { blockWorkspace.undo(false); });
@@ -6442,6 +6644,7 @@ function wireUpPage() {
     var entries = [
       { label: 'Share / phone…', detail: 'QR code, link, file, bring one in', action: openShareDialog },
       { label: 'Remote slots…', detail: 'moves for a robot running programming.ino or ir.ino', action: openExportDialog },
+      { label: 'Options…', detail: 'this program: rename, duplicate, move, delete', action: function openOptionsFromMore() { setTimeout(function afterThisClick() { openProgramMenu(elementById('moreButton')); }, 0); } },   // (after this click, or the click-outside check closes it at once)
       { label: 'Help', action: openHelpDialog },
       { heading: 'The robot is running' }
     ];

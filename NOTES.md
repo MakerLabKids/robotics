@@ -586,6 +586,34 @@ buttons (+ New, Examples, This program, undo, redo, more room, the Tabs chip) ar
 buttons standing in the bar, not tab-shaped (the user: they "should not look like tabs").
 links-e2e checks both.
 
+Blockly 0.1.39 (2026-12-03): Examples is now Code Samples; next to it Challenges and Challenges
+with Code (CHALLENGES in blocks.html, 14). A challenge = a map + a task (shown under the map,
+"Challenge 2. Four corners: ...") and editorSettings.challengeId; Challenges opens the map and
+an empty tab "Challenge N. Name", Challenges with Code the map and mapSolutionState(challenge
+id) in "Solution N. Name", no prompt. The 10 maps' own tasks are challenges, plus Drive a
+square (map 1, checked: 1000 mm driven, 350 degrees turned, back within 150 mm, stopped), Four
+corners (map 1, within 30 cm of each corner, no bumps), Round trip (map 2: the star, then back
+to the start), and two new maps: 11. Parking (slide into a bay on the right, facing forward:
+goal.faceForward, within 10 degrees) and 12. Slalom (posts left/right/left, goal.needsSlalom;
+the console says each post's side). Checks run in advanceSimulatorMap from map.progress
+(resetMapProgress on every RUN / Back to start). Picking a map under the simulator ends the
+challenge. The star trick offers the active challenge's solution. Links: ?challenge=corners
+(or 1-14), with program=solution its solution; Copy link writes challenge=. The maze is now
+carved from the room number (carveMaze, Aldous-Broder: all 192 3x3 mazes; the user: "only 4
+or 5 rooms"); its right-hand-rule solution repeats 20 (16 moves always suffice in a 3x3 tree).
+Bar buttons: tinted pills, 110 px gap after the tabs (40 under 1350 px, where the short labels
+show: Samples, + Code, ...); phones: two rows of pills, tabs under them. Test:
+scripts/mecanum-sim/challenges-e2e.js (in run-all): every solution says Made it (random maps
+in two rooms), five wrong programs do not, menus, links. Not redone: the Blockly tour sheet
+(blockly-tour) still shows the old bar and says Examples.
+
+Blockly 0.1.40-0.1.41 (2026-12-03): This program... is now Options... in the row below,
+between Share / phone... and Help (phones: in More...). Phones keep the buttons on one row:
+Challenges holds both lists there (Challenges with Code hidden), + New is +. The user: turning
+is more accurate and reliable on our bots than sliding, so challenge solutions turn where that
+is as easy (keep a mecanum Code Sample or two). 11. Parking first (people were waiting on its
+link): drive up level with the bay, turn right 90, drive in; no facing-forward rule any more.
+
 ## Open items
 
 Robots and firmware:
