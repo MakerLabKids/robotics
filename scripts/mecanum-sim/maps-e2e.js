@@ -121,6 +121,48 @@ const CASES = [
   if (!exampleOk) failures++;
   console.log((exampleOk ? "ok   " : "FAIL ") + "example Forward unless wall on the wall map: went " + JSON.stringify(went) + (exampleBumps ? ", bump lines " + exampleBumps : ""));
   if (!exampleOk) console.log(exampleText.split("\n").slice(-8).join("\n   "));
+  // The hidden solutions (mapSolutionState): each one, with the map's random choices pinned, reaches the star.
+  const SOLUTION_CASES = [["square", []], ["box", []], ["hallway", []], ["wall", [0.2]], ["wall", [0.9]], ["tile", [0.5]], ["tile", [0.0]],
+    ["light", [0.1]], ["light", [0.8]], ["gap", [0.1]], ["gap", [0.5]], ["gap", [0.9]], ["door", [0.3, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5]],
+    ["redlight", []], ["maze", [0.1]], ["maze", [0.5]], ["maze", [0.9]]];
+  for (const [mapId, randoms] of SOLUTION_CASES) {
+    await page.evaluate((mapId, randoms) => {
+      chooseSimulatorMap(mapId);
+      addProgram("Solution test " + mapId, mapSolutionState(mapId));
+      const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
+      clearConsoleLines();
+      const queue = randoms.slice(); const realRandom = Math.random;
+      Math.random = () => (queue.length ? queue.shift() : realRandom());
+      document.getElementById("runButton").click();
+      Math.random = realRandom;
+    }, mapId, randoms);
+    const started = Date.now();
+    while (Date.now() - started < 200000) { await sleep(250); if (await page.evaluate(() => activeRun === null)) break; }
+    const stillRunning = await page.evaluate(() => activeRun !== null);
+    if (stillRunning) await page.evaluate(() => document.getElementById("stopButton").click());
+    const text = await page.evaluate(() => document.getElementById("consoleLines").innerText);
+    const made = (text.match(/★[^\n]*/) || [""])[0];
+    const errorsShown = await page.evaluate(() => document.querySelectorAll("#consoleLines .console-line-error").length);
+    const ok = !stillRunning && errorsShown === 0 && (mapId === "square" ? /Program finished/.test(text) : Boolean(made));
+    if (!ok) failures++;
+    console.log((ok ? "ok   " : "FAIL ") + "solution " + mapId + " " + JSON.stringify(randoms.slice(0, 1)) + ": " + (made || (mapId === "square" ? "drove its square" : "no star")) + (stillRunning ? " (still running, stopped)" : ""));
+    if (!ok) console.log("   " + text.split("\n").slice(-8).join("\n   "));
+  }
+  // Three clicks on the star offer the solution: yes copies it into a new tab and says the numbers need adjusting
+  const dialogs = [];
+  page.removeAllListeners("dialog");
+  page.on("dialog", (d) => { dialogs.push(d.type() + ": " + d.message()); d.type() === "confirm" ? d.accept() : d.dismiss(); });
+  const star = await page.evaluate(() => {
+    chooseSimulatorMap("box");
+    const view = lastSimulatorView, box = document.getElementById("simulatorCanvas").getBoundingClientRect();
+    return { x: box.left + view.cssWidth / 2 + (simulatorMap.goal.rightMm - view.centreRight) * view.pixelsPerMm, y: box.top + view.cssHeight / 2 - (simulatorMap.goal.forwardMm - view.centreForward) * view.pixelsPerMm, tabs: programStore.programs.length };
+  });
+  for (let i = 0; i < 3; i++) { await page.mouse.click(star.x, star.y); await sleep(120); }
+  await sleep(500);
+  const after = await page.evaluate(() => ({ tabs: programStore.programs.length, name: activeProgram().name }));
+  const clickOk = after.tabs === star.tabs + 1 && /^Solution 2/.test(after.name) && dialogs.some((d) => /^confirm: Copy a possible solution/.test(d)) && dialogs.some((d) => /^alert: .*adjust the numbers/.test(d));
+  if (!clickOk) failures++;
+  console.log((clickOk ? "ok   " : "FAIL ") + "three clicks on the star: " + dialogs.map((d) => d.slice(0, 60)).join(" | ") + ", new tab \"" + after.name + "\"");
   console.log("errors:", JSON.stringify(errors), "failures:", failures);
   await browser.close();
   server.kill();

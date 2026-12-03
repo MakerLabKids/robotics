@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.32 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.33 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -624,7 +624,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.32';
+var EDITOR_VERSION = '0.1.33';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -1958,8 +1958,20 @@ function setUpSimulatorDragging() {
     }
     return { rightMm: rightMm, forwardMm: forwardMm };
   }
+  var starClicks = [];
+  function countStarClick(point, view) {   // three quick clicks on the star (map 1: on the lamp) offer a solution
+    var target = simulatorMap && simulatorMap.goal ? simulatorMap.goal : (chosenMapDefinition().lampDraggable ? SIMULATED_LAMP : null);
+    if (!target) { return; }
+    var reachPixels = Math.max(20, Math.min(target.radiusMm || 100, 150) * 0.8 * view.pixelsPerMm);
+    if (Math.hypot((target.rightMm - point.rightMm) * view.pixelsPerMm, (target.forwardMm - point.forwardMm) * view.pixelsPerMm) > reachPixels) { starClicks = []; return; }
+    var now = Date.now();
+    starClicks = starClicks.filter(function (time) { return now - time < 1500; });
+    starClicks.push(now);
+    if (starClicks.length >= 3) { starClicks = []; setTimeout(offerMapSolution, 0); }
+  }
   canvas.addEventListener('pointerdown', function startDragging(event) {
     if (!lastSimulatorView) { return; }
+    countStarClick(floorPoint(event, lastSimulatorView), lastSimulatorView);
     var what = whatIsUnder(floorPoint(event, lastSimulatorView), lastSimulatorView);
     if (!what) { return; }
     dragging = { what: what, view: lastSimulatorView };   // (the view stays put while dragging, so the robot cannot run away with it)
@@ -4511,7 +4523,7 @@ function readyMadeSubroutineLibrary() {
     ], [say('no gap found')])
   ]);
   subroutine('Find the gap', 'find gap by sweeping', ['side', 'wall', 'need', 'step'],
-    'Stand facing a wall about wall mm away. Turn 67 degrees one way, then sweep 135 degrees the other way (side 1 sweeps left to right, -1 right to left), step degrees at a time, stopping to read the sonar. Where it sees well past the wall, that is an opening; when the wall comes back, work out how wide the opening was (gap width; + 115 because the robot turns about its middle, 115 mm behind the sonar, and + one step because each edge is somewhere between two looks). The first one at least need mm wide (try 300): turn to its middle and wait, ready to drive through.', [
+    'Stand facing a wall about wall mm away. Turn 67 degrees one way, then sweep 135 degrees the other way (side 1 sweeps left to right, -1 right to left), step degrees at a time, stopping to read the sonar. Where it sees well past the wall, that is an opening; when the wall comes back, work out how wide the opening was (gap width; + 115 because the robot turns about its middle, 115 mm behind the sonar, and + one step because each edge is somewhere between two looks). The first one at least need mm wide (try 300): turn to its middle and wait, ready to drive through. The variable gap angle then says how far it turned from straight ahead (right is +).', [
     turn(1, times(-67, get('side'))),
     set('angle', number(-67)),
     set('found', bool(false)),
@@ -4539,6 +4551,7 @@ function readyMadeSubroutineLibrary() {
     ]),
     ifThen(get('found'), [
       turn(1, times(get('side'), arithmetic('MINUS', arithmetic('DIVIDE', arithmetic('ADD', get('open from'), get('open to')), 2), get('angle')))),
+      set('gap angle', times(get('side'), arithmetic('DIVIDE', arithmetic('ADD', get('open from'), get('open to')), 2))),
       say('facing the middle of the gap')
     ], [
       turn(1, times(get('side'), arithmetic('MINUS', 0, get('angle')))),
@@ -4603,6 +4616,85 @@ function readyMadeSubroutineLibrary() {
     item.uses = uses;
   });
   return { subroutines: list, variables: variables };
+}
+
+/* A possible solution for each simulator map: three clicks on the star (map 1, which has
+   none: on the lamp) offer to copy it into a new tab. Built from the ready-made
+   subroutines (they come along, with the ones they use). The numbers fit the simulator;
+   on a real robot, or in another program, they need adjusting and testing. */
+function mapSolutionState(mapId) {
+  var library = readyMadeSubroutineLibrary().subroutines;
+  function entry(name) { return library.filter(function (item) { return item.name === name; })[0]; }
+  function chain(list) { for (var index = list.length - 2; index >= 0; index--) { list[index].next = { block: list[index + 1] }; } return list[0]; }
+  function number(value) { return { type: 'math_number', fields: { NUM: value } }; }
+  function slot(value) { return typeof value === 'number' ? { shadow: number(value) } : { shadow: number(0), block: value }; }
+  function drive(bearing, distance) { return { type: 'robot_drive', fields: { DIRECTION: String(bearing) }, inputs: { DISTANCE: slot(distance) } }; }
+  function turn(sign, angle) { return { type: 'robot_turn', fields: { DIRECTION: String(sign) }, inputs: { ANGLE: slot(angle) } }; }
+  function repeat(times, blocks) { return { type: 'controls_repeat_ext', inputs: { TIMES: slot(times), DO: { block: chain(blocks) } } }; }
+  function seesCloser(mm) { return { type: 'robot_sees_closer', fields: { SENSOR: 'sonar' }, inputs: { DISTANCE: slot(mm) } }; }
+  function ifThen(condition, blocks) { return { type: 'controls_if', inputs: { IF0: { block: condition }, DO0: { block: chain(blocks) } } }; }
+  function get(name) { return { type: 'variables_get', fields: { VAR: { id: 'ready_' + name.replace(/[^a-z0-9]+/gi, '_'), name: name } } }; }
+  function arithmetic(op, a, b) { return { type: 'math_arithmetic', fields: { OP: op }, inputs: { A: slot(a), B: slot(b) } }; }
+  function cos(value) { return { type: 'math_trig', fields: { OP: 'COS' }, inputs: { NUM: slot(value) } }; }
+  function call(name, values) {
+    var item = entry(name);
+    var block = { type: 'procedures_callnoreturn', extraState: { name: name, params: item.inputs }, inputs: {} };
+    (values || []).forEach(function (value, index) { block.inputs['ARG' + index] = { block: number(value) }; });
+    return block;
+  }
+  var used = [];
+  function using(name) {
+    [name].concat(entry(name).uses).forEach(function (needed) { if (used.indexOf(needed) === -1) { used.push(needed); } });
+    return name;
+  }
+  var steps;
+  switch (mapId) {
+    case 'square': steps = [repeat(4, [drive(0, 500), turn(1, 90)])]; break;
+    case 'box': steps = [drive(270, 450), drive(0, 1200), drive(90, 450)]; break;
+    case 'hallway': steps = [drive(0, 1450), drive(90, 650), drive(180, 1450), drive(90, 650), drive(0, 1450)]; break;
+    case 'wall': steps = [call(using('creep to wall'), [100, 45])]; break;
+    case 'tile': steps = [call(using('go until dark tile'))]; break;
+    case 'light': steps = [repeat(12, [call(using('face the light')), drive(0, 150)])]; break;
+    case 'gap': steps = [
+      call(using('find gap by sweeping'), [1, 635, 300, 5]),
+      drive(0, arithmetic('DIVIDE', 750, cos(get('gap angle')))),   // to the gap: 750 mm ahead, at an angle
+      turn(1, arithmetic('MINUS', 0, get('gap angle'))),            // straight again
+      drive(0, 650)
+    ]; break;
+    case 'door': steps = [call(using('creep to wall'), [80, 40]), call(using('wait until clear'), [200, 30]), drive(0, 1500)]; break;
+    case 'redlight': steps = [call(using('go on green'), [2500, 100, 20])]; break;
+    case 'maze': steps = [repeat(14, [   // the right-hand rule, one cell at a time: right if open, else ahead, else left, else back
+      turn(1, 90),
+      ifThen(seesCloser(500), [turn(-1, 90), ifThen(seesCloser(500), [turn(-1, 90), ifThen(seesCloser(500), [turn(-1, 90)])])]),
+      drive(0, 800)
+    ])]; break;
+    default: return null;
+  }
+  var start = { type: 'robot_start', x: 40, y: 0, next: { block: chain(steps) },
+    icons: { comment: { text: 'A possible solution, made for the simulator. Change the numbers (distances, degrees, power) and test it to make it work for your robot and your program.', pinned: true, height: 90, width: 280 } } };
+  var tops = [start];
+  var y = 300;
+  used.forEach(function (name) {
+    var definition = JSON.parse(JSON.stringify(entry(name).definition));
+    definition.x = 40;
+    definition.y = y;
+    y += 140 + JSON.stringify(definition).length / 25;
+    tops.push(definition);
+  });
+  return { blocks: { languageVersion: 0, blocks: tops } };
+}
+
+function offerMapSolution() {
+  var definition = chosenMapDefinition();
+  if (activeRun !== null) { addConsoleLine('warning', 'Press STOP first.'); return; }
+  var state = mapSolutionState(definition.id);
+  if (!state) { return; }
+  if (!window.confirm('Copy a possible solution for "' + definition.name + '" into a new tab?')) { return; }
+  var program = addProgram('Solution ' + definition.name.replace(/\. .*/, ''), state);
+  if (program === null) { return; }
+  var note = 'A possible solution is in the new tab "' + program.name + '". You will still need to adjust the numbers (distances, degrees, power) and test it to make it work for your robot and your program.';
+  addConsoleLine('app', note);
+  window.alert(note);
 }
 
 // A ready-made subroutine that calls others: put the ones the program does not have yet next to it.

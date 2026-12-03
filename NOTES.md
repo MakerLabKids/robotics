@@ -515,6 +515,17 @@ single ray; a real HC-SR04 has a cone of about 30 degrees, so on robots openings
 narrower: expect to lower need or use a smaller step. subroutines-e2e runs both on map 7
 with the gap pinned at four places and drives 1200 mm through without touching the wall.
 
+Blockly 0.1.33 (2026-12-03): hidden map solutions. Three quick clicks (within 1.5 s) on the
+star of a simulator map (map 1 has no star: on the lamp) ask "Copy a possible solution for
+... into a new tab?"; yes adds "Solution <n>" (mapSolutionState(mapId)) and an alert plus a
+console line say the numbers (distances, degrees, power) still need adjusting and testing.
+The solutions use the ready-made subroutines (they come along with what they use) and carry
+a pinned comment on the start block. Map 7's uses find gap by sweeping, which now leaves
+"gap angle" (degrees from straight ahead, right +), then drives 750 / cos(gap angle), turns
+back and goes 650. Not in Help on purpose (the user wants it hidden). maps-e2e runs every
+solution with the random choices pinned (17 cases, all reach the star) and triple-clicks the
+star of map 2 with the mouse.
+
 ## Open items
 
 Robots and firmware:
