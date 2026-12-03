@@ -130,10 +130,8 @@ const CONSOLE_FILE = path.join(__dirname, "blockly-debug-console.json");
         chooseSimulatorMap(map);
         const speed = document.getElementById("simulatorSpeedSelect"); speed.value = "60"; speed.dispatchEvent(new Event("change"));
         clearConsoleLines();
-        const realRandom = Math.random;
-        Math.random = () => 0.5;
+        mapTestDraws = new Array(500).fill(0.5);
         document.getElementById("runButton").click();
-        Math.random = realRandom;
       }, scene.map);
       const started = Date.now();
       while (Date.now() - started < 20000) { await sleep(200); if (await page.evaluate(() => activeRun === null)) break; }

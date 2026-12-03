@@ -554,6 +554,30 @@ Test: scripts/mecanum-sim/soccer-e2e.js (in run-all; referee and two players in 
 contexts; SOCCER_BASE=<url> runs it against a running Worker). Limit: a kid could drive with
 plain Sticks instead (not joined); the referee's list shows who is in. Firmware unchanged.
 
+Blockly 0.1.35-0.1.36 (2026-12-03): the example Square IF (Examples, live): repeat 4: if the
+sonar sees something closer than 250 mm say "blocked: no forward", else say "clear: forward"
+and drive 200 mm; then turn right 90 either way. The user's spec: a 200 mm square that only
+skips the drive when obstructed and always turns; started in a corner facing the wall, rounds
+1 and 2 only turn (0.1.35 was a wall follower: wrong). maps-e2e checks it from the corner.
+
+Blockly 0.1.37 (2026-12-03): links that set the page up (section LINKS in blocks.html), all
+optional: ?map=maze (id or 1-10) &room=4821 &program=square-if (demos and live examples by a
+lower-case dashed name; program=solution = the map's solution, no prompt; program=toolbox)
+&view=big (side panel 68% wide, tall mat; phones: the drawer 72%) &zoom=close &speed=0.5
+(0.1-60, 1 = real time; an off-list speed gets its own dropdown option) &start=650,650,90
+(right, forward, heading; the heading is visit-only, linkStartHeading) &menu=off, plus the
+old #z= program. A link's settings are for that visit only: saveEditorSettings stores the
+kid's own value for every setting the link changed (linkOverrides) until the kid changes
+that setting. Opening a program that is already in a tab (comparableProgramText) shows that
+tab instead of adding a copy. Rooms: every build of a map draws a room number (1000-9999,
+Math.random) and builds from a seeded generator (mapRandom, mulberry32 of room/map id); the
+number shows under the map (Room 4821) with Keep this room (linkMapSeed) and Copy link to
+this setup (copySetupLink: map, start, room, speed, big, zoom, menu, the program by name if
+it is a built-in one, else #z=). The share dialog got the same choices as checkboxes.
+Tests pin a map's random choices with mapTestDraws (not Math.random any more). Test:
+scripts/mecanum-sim/links-e2e.js (in run-all). Also: the tab strip no longer shows a vertical
+scroll bar (the active tab's 2px drop made it overflow; padding-bottom/margin-bottom 2px).
+
 ## Open items
 
 Robots and firmware:

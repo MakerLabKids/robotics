@@ -9,7 +9,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const port = "8218";
 const server = spawn("node", [path.join(__dirname, "..", "serve.js"), port], { cwd: path.join(__dirname, ".."), stdio: "ignore" });
 
-// [map id, Math.random values for the build, main program (in page terms), seconds allowed]
+// [map id, values for the map's random choices (mapTestDraws), main program (in page terms), seconds allowed]
 const CASES = [
   ["box", [], "drive:270:450|drive:0:1200|drive:90:450", 30],
   ["hallway", [], "drive:0:1450|drive:90:650|drive:180:1450|drive:90:650|drive:0:1450", 60],
@@ -78,11 +78,8 @@ const CASES = [
       addProgram("Test " + mapId, state);
       const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
       clearConsoleLines();
-      const queue = randoms.slice();
-      const realRandom = Math.random;
-      Math.random = () => (queue.length ? queue.shift() : realRandom());
+      mapTestDraws = randoms.slice();   // the map's random choices, pinned
       document.getElementById("runButton").click();
-      Math.random = realRandom;
     }, mapId, randoms, main);
     const started = Date.now();
     while (Date.now() - started < seconds * 1000) {
@@ -108,9 +105,8 @@ const CASES = [
     addProgram("Test forward unless wall", example.state);
     const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
     clearConsoleLines();
-    const realRandom = Math.random; Math.random = () => 0.5;
+    mapTestDraws = new Array(500).fill(0.5);
     document.getElementById("runButton").click();
-    Math.random = realRandom;
   });
   const exampleStarted = Date.now();
   while (Date.now() - exampleStarted < 60000) { await sleep(250); if (await page.evaluate(() => activeRun === null)) break; }
@@ -156,10 +152,8 @@ const CASES = [
       addProgram("Solution test " + mapId, mapSolutionState(mapId));
       const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
       clearConsoleLines();
-      const queue = randoms.slice(); const realRandom = Math.random;
-      Math.random = () => (queue.length ? queue.shift() : realRandom());
+      mapTestDraws = randoms.slice();
       document.getElementById("runButton").click();
-      Math.random = realRandom;
     }, mapId, randoms);
     const started = Date.now();
     while (Date.now() - started < 200000) { await sleep(250); if (await page.evaluate(() => activeRun === null)) break; }

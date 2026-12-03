@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.36 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.37 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -83,7 +83,10 @@ button[disabled] { opacity: 0.5; cursor: default; }
   border-bottom: 2px solid var(--ink);
   min-width: 0;
 }
-.program-tabs { display: flex; gap: 4px; overflow-x: auto; min-width: 0; scrollbar-width: thin; }
+/* The active tab drops 2px over the bar's bottom line (top: 2px): room for that inside the strip
+   (padding) and the strip pulled down over the line (margin), so it never needs a vertical
+   scroll bar; overflow-y hidden as well, since overflow-x auto would make it auto. */
+.program-tabs { display: flex; gap: 4px; overflow-x: auto; overflow-y: hidden; min-width: 0; scrollbar-width: thin; padding-bottom: 2px; margin-bottom: -2px; }
 .program-tab {
   display: inline-flex;
   align-items: center;
@@ -224,6 +227,11 @@ body.more-room .mlk-nav, body.more-room .site-bar { display: none; }
 .room-settings[open] { display: flex; }
 .simulator-section { padding: 10px; border-bottom: 1px solid var(--line); }
 .simulator-task { margin: 2px 0 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.simulator-room-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; font-size: 13px; }
+.simulator-room-row #simulatorRoomNumber { font-weight: 700; font-variant-numeric: tabular-nums; }
+.simulator-room-row #simulatorRoomNumber:empty { display: none; }
+.simulator-room-row label[hidden] { display: none; }
+.share-setup { border: 1px solid var(--line, #c9ced4); border-radius: 6px; margin: 6px 0; padding: 4px 8px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; }
 .simulator-mat { touch-action: none; }   /* (a finger drags the robot or the lamp, not the page) */
 .simulator-mat {
   display: block;
@@ -475,6 +483,12 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
       <canvas class="simulator-mat" id="simulatorCanvas"></canvas>
       <p class="simulator-readout" id="simulatorReadout"></p>
       <p class="simulator-task" id="simulatorTask"></p>
+      <div class="simulator-room-row" id="simulatorRoomRow">
+        <span id="simulatorRoomNumber" title="Maps 4 to 10 build a new room on every RUN. This number builds this room again."></span>
+        <label id="simulatorKeepRoomLabel" title="Build this same room on every RUN (until you untick it)"><input type="checkbox" id="simulatorKeepRoomCheckbox"> Keep this room</label>
+        <button type="button" id="copySetupLinkButton" title="Copy a link that opens Blockly like this: the map, this room, where the robot starts, the speed, the size, and this program">Copy link to this setup</button>
+        <span id="copySetupFeedback" class="dialog-fine"></span>
+      </div>
       <div class="simulator-controls">
         <label>Map
           <select id="simulatorMapSelect"></select>
@@ -589,6 +603,15 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
         <p id="shareQrMessage" class="dialog-note" hidden></p>
         <label class="dialog-fine" for="sharePageAddressInput">Address of this page on the web</label>
         <input type="text" id="sharePageAddressInput" spellcheck="false">
+        <fieldset class="share-setup">
+          <legend class="dialog-fine">In the link</legend>
+          <label><input type="checkbox" id="shareWithProgram" checked> this program</label>
+          <label><input type="checkbox" id="shareWithMap" checked> the map and where the robot starts</label>
+          <label><input type="checkbox" id="shareWithSpeed"> the speed</label>
+          <label><input type="checkbox" id="shareWithBig"> a big simulator</label>
+          <label><input type="checkbox" id="shareWithMenuOff"> no site menu</label>
+          <label>the same room for everyone (maps 4 to 10): room <input type="text" id="shareSeedInput" inputmode="numeric" size="6" placeholder="none"></label>
+        </fieldset>
         <label class="dialog-fine" for="shareLinkInput">Link</label>
         <input type="text" id="shareLinkInput" readonly>
         <div class="dialog-row">
@@ -627,7 +650,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.36';
+var EDITOR_VERSION = '0.1.37';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -1476,7 +1499,32 @@ function simulatedImu(what) {
 var SIMULATED_ROBOT_RADIUS_MM = 110;      // how close the middle of the robot gets to a wall
 var simulatorMap = null;                  // the chosen map, as built for this run
 
-function randomBetween(lowest, highest) { return lowest + Math.random() * (highest - lowest); }
+// The map's random choices come from a room number: a new one on every build, shown under the
+// map, so a room someone likes can be sent (Copy link: room=...). A kept room number (a link's
+// room=, or Keep this room) builds the same room on every RUN and on every computer.
+// mapTestDraws: tests put exact values here to pin a layout.
+var linkMapSeed = null;
+var mapRandomSource = null;
+var mapTestDraws = null;
+var currentRoomNumber = null;      // the room number of the map on screen, null if it has no random choices
+var mapUsedRandom = false;
+function seededRandomSource(text) {
+  var hash = 2166136261;
+  for (var index = 0; index < text.length; index++) { hash = Math.imul(hash ^ text.charCodeAt(index), 16777619) >>> 0; }
+  return function nextRandom() {   // mulberry32
+    hash = (hash + 0x6D2B79F5) >>> 0;
+    var t = hash;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function mapRandom() {
+  mapUsedRandom = true;
+  if (mapTestDraws && mapTestDraws.length) { return mapTestDraws.shift(); }
+  return mapRandomSource ? mapRandomSource() : Math.random();
+}
+function randomBetween(lowest, highest) { return lowest + mapRandom() * (highest - lowest); }
 function wallBox(r1, f1, r2, f2) { return { r1: Math.min(r1, r2), f1: Math.min(f1, f2), r2: Math.max(r1, r2), f2: Math.max(f1, f2) }; }
 // On / off times for a door or a lamp: [first state, then each change at these seconds]
 function makeSwitchTimes(startsOn, onSeconds, offSeconds) {
@@ -1520,7 +1568,7 @@ var SIMULATOR_MAPS = [
   { id: 'tile', name: '5. Stop on the dark tile', room: [1200, 3000], start: [0, -1300],
     task: 'One tile is dark, a different one every run. Stop on it. "line seen" (Sensors: line) is true over a dark floor.',
     build: function (map) {
-      var dark = Math.floor(Math.random() * 6);
+      var dark = Math.floor(mapRandom() * 6);
       for (var index = 0; index < 6; index++) {
         var middle = -700 + index * 400;
         map.tiles.push({ box: wallBox(-150, middle - 150, 150, middle + 150), dark: index === dark });
@@ -1530,7 +1578,7 @@ var SIMULATOR_MAPS = [
   { id: 'light', name: '6. Find the light', room: [2000, 2000], start: [0, 0],
     task: 'The lamp is in a different corner every run. Find it: the light blocks say how bright it is and which way.',
     build: function (map) {
-      var corner = Math.floor(Math.random() * 4);
+      var corner = Math.floor(mapRandom() * 4);
       map.lamp = { rightMm: corner % 2 ? 750 : -750, forwardMm: corner < 2 ? 750 : -750 };
       map.goal = { rightMm: map.lamp.rightMm, forwardMm: map.lamp.forwardMm, radiusMm: 300 };
     } },
@@ -1563,7 +1611,7 @@ var SIMULATOR_MAPS = [
         [['h', 0, 0], ['h', 1, 0], ['h', 1, 1], ['h', 2, 1]],
         [['v', 0, 0], ['h', 1, 1], ['v', 1, 2], ['h', 2, 0]]
       ];
-      map.walls = map.walls.concat(mazeWalls(layouts[Math.floor(Math.random() * layouts.length)]));
+      map.walls = map.walls.concat(mazeWalls(layouts[Math.floor(mapRandom() * layouts.length)]));
       map.goal = { rightMm: 800, forwardMm: 800, radiusMm: 150 };
     } }
 ];
@@ -1579,8 +1627,14 @@ function buildSimulatorMap() {
   var definition = chosenMapDefinition();
   var map = { definition: definition, walls: [], doors: [], tiles: [], lamp: null, goal: null, clockSeconds: 0,
     reached: false, stillSeconds: 0, bumps: 0, caught: 0, darkSeconds: 0, redLight: false };
-  definition.build(map);
+  var roomNumber = linkMapSeed !== null ? String(linkMapSeed) : String(1000 + Math.floor(Math.random() * 9000));
+  var pinnedByTest = Boolean(mapTestDraws && mapTestDraws.length);
+  mapRandomSource = seededRandomSource(roomNumber + '/' + definition.id);
+  mapUsedRandom = false;
+  try { definition.build(map); } finally { mapRandomSource = null; mapTestDraws = null; }
+  currentRoomNumber = mapUsedRandom && !pinnedByTest ? roomNumber : null;
   simulatorMap = map;
+  showRoomNumber();
   updateMapLamp();
 }
 
@@ -1685,6 +1739,7 @@ function advanceSimulatorMap(worldSeconds, isMoving) {
 // Map picked from the menu: its floor size and start, then build it.
 function chooseSimulatorMap(mapId) {
   editorSettings.simulatorMap = mapId;
+  linkStartHeading = 0;
   var definition = chosenMapDefinition();
   editorSettings.simulatorHasRoom = true;
   editorSettings.simulatorRoomWidthMm = definition.room[0];
@@ -1729,7 +1784,7 @@ function drawSimulatorMap(context, screenX, screenY, pixelsPerMm) {
 function resetSimulatorWorld(keepTheMap) {
   simulatorWorld.rightMm = editorSettings.simulatorStartRightMm;
   simulatorWorld.forwardMm = editorSettings.simulatorStartForwardMm;
-  simulatorWorld.headingDegrees = 0;
+  simulatorWorld.headingDegrees = linkStartHeading;
   simulatorWorld.turnRateDegreesPerSec = 0;
   simulatorWorld.trailPoints = [{ rightMm: simulatorWorld.rightMm, forwardMm: simulatorWorld.forwardMm }];
   simulatorWorld.isTouchingWall = false;
@@ -2012,6 +2067,15 @@ function setUpSimulatorDragging() {
   }
   canvas.addEventListener('pointerup', stopDragging);
   canvas.addEventListener('pointercancel', stopDragging);
+}
+
+function showRoomNumber() {
+  var row = elementById('simulatorRoomRow');
+  if (!row) { return; }
+  var kept = linkMapSeed !== null;
+  elementById('simulatorRoomNumber').textContent = currentRoomNumber !== null ? 'Room ' + currentRoomNumber : (kept ? 'Room ' + linkMapSeed : '');
+  elementById('simulatorKeepRoomLabel').hidden = currentRoomNumber === null && !kept;
+  elementById('simulatorKeepRoomCheckbox').checked = kept;
 }
 
 function showSimulatorTask() {
@@ -5226,7 +5290,17 @@ function scheduleProgramStoreSave() {
 }
 
 function saveEditorSettings() {
-  writeStoredJson(SETTINGS_STORAGE_KEY, editorSettings);
+  if (applyingLinkSettings) { return; }
+  var toStore = editorSettings;
+  if (linkOverrides) {
+    // A setting a link chose is for this visit only: store the kid's own value instead, until
+    // the kid changes that setting (then it is theirs again).
+    toStore = JSON.parse(JSON.stringify(editorSettings));
+    for (var key in linkOverrides) {
+      if (JSON.stringify(editorSettings[key]) === JSON.stringify(linkOverrides[key].linkValue)) { toStore[key] = linkOverrides[key].ownValue; } else { delete linkOverrides[key]; }
+    }
+  }
+  writeStoredJson(SETTINGS_STORAGE_KEY, toStore);
 }
 
 function loadEditorSettings() {
@@ -5618,7 +5692,7 @@ function drawQrCode(text) {
 
 async function refreshShareDialog() {
   var pageAddress = elementById('sharePageAddressInput').value.trim();
-  var link = await sharedProgramLink(pageAddress);
+  var link = await setupLink(pageAddress, shareDialogLinkChoices());
   elementById('shareLinkInput').value = link;
   drawQrCode(link);
 }
@@ -5631,6 +5705,7 @@ function openShareDialog() {
   }
   elementById('shareFeedback').textContent = '';
   elementById('importFeedback').textContent = '';
+  elementById('shareSeedInput').value = currentRoomNumber !== null ? currentRoomNumber : (linkMapSeed !== null ? String(linkMapSeed) : '');
   if (!elementById('shareDialog').open) { elementById('shareDialog').showModal(); }
   refreshShareDialog();
 }
@@ -5657,11 +5732,254 @@ function saveActiveProgramAsFile() {
   elementById('shareFeedback').textContent = 'Saved ' + link.download + '.';
 }
 
-async function bringInProgramFromAddressBar() {
-  if (location.hash.indexOf('#z=') !== 0 && location.hash.indexOf('#j=') !== 0) { return; }
-  var program = await bringInSharedText(location.href, null);
-  history.replaceState(null, '', location.pathname + location.search);
-  if (program !== null) { addConsoleLine('app', 'Opened the shared program "' + program.name + '" from the link.'); }
+async function bringInProgramFromAddressBar(link) {
+  if (location.hash.indexOf('#z=') === 0 || location.hash.indexOf('#j=') === 0) {
+    var shared = null;
+    try { shared = await programFromSharedText(location.href); } catch (problem) { addConsoleLine('error', 'Could not bring in the program from the link: ' + problem.message + '.'); }
+    history.replaceState(null, '', location.pathname + location.search);
+    if (shared) {
+      var program = openOrReuseProgram(shared.name, shared.state, false);
+      if (program !== null) { addConsoleLine('app', 'Opened the shared program "' + program.name + '" from the link.'); }
+    }
+    return;
+  }
+  if (link && link.program) { openLinkProgram(link.program); }
+}
+
+/* ============================ LINKS ============================
+   Every part is optional:
+     ?map=gap (or 7)        that simulator map          ?program=square-if   a built-in program by its short name
+     ?program=solution      the map's solution, no prompt  ?view=big        the simulator takes most of the screen
+     ?zoom=close            the close-up view           ?speed=0.5            0.1 to 60, 1 = real time
+     ?room=4821             maps 4 to 10: that room on every RUN, for everyone (seed= works too)
+     ?start=650,650,90      where the robot starts: right mm, forward mm, heading (right is +)
+     ?menu=off              no site menu                #z=...               a shared program (Give a program to someone)
+   What a link sets is for this visit only: the settings the kid had stay stored (saveEditorSettings). */
+var linkStartHeading = 0;
+var linkOverrides = null;          // setting -> { ownValue, linkValue } while a link's choice is showing
+var applyingLinkSettings = false;
+var linkSettingsSnapshot = null;
+var LINK_SPEED_LOWEST = 0.1, LINK_SPEED_HIGHEST = 60;
+
+function readLinkSettings() {
+  var query = new URLSearchParams(location.search);
+  var link = { notes: [], problems: [] };
+  function value(name) { var text = query.get(name); return text === null ? null : text.trim(); }
+  var mapText = value('map');
+  if (mapText) {
+    var wanted = mapText.toLowerCase();
+    var map = SIMULATOR_MAPS.filter(function (definition, index) {
+      return definition.id.toLowerCase() === wanted || String(index + 1) === wanted || definition.name.toLowerCase() === wanted;
+    })[0];
+    if (map) { link.map = map.id; } else { link.problems.push('there is no map "' + mapText + '" (try 1 to ' + SIMULATOR_MAPS.length + ', or ' + SIMULATOR_MAPS.map(function (d) { return d.id; }).join(', ') + ')'); }
+  }
+  var programText = value('program');
+  if (programText) { link.program = programText; }
+  var viewText = (value('view') || '').toLowerCase();
+  if (viewText === 'big') { link.big = true; } else if (viewText) { link.problems.push('view can only be big'); }
+  var zoomText = (value('zoom') || '').toLowerCase();
+  if (zoomText === 'close' || zoomText === 'closeup') { link.zoom = 'closeUp'; } else if (zoomText === 'room' || zoomText === 'floor') { link.zoom = 'room'; } else if (zoomText) { link.problems.push('zoom can be close or room'); }
+  var speedText = value('speed');
+  if (speedText) {
+    var speed = Number(speedText);
+    if (isFinite(speed) && speed > 0) { link.speed = clampNumber(speed, LINK_SPEED_LOWEST, LINK_SPEED_HIGHEST); } else { link.problems.push('speed must be a number like 0.5, 1 or 10'); }
+  }
+  var seedText = value('room') || value('seed');
+  if (seedText) { link.seed = seedText.slice(0, 40); }
+  var startText = value('start');
+  if (startText) {
+    var parts = startText.split(',').map(function (part) { return Number(part); });
+    if (parts.length >= 2 && parts.length <= 3 && parts.every(function (part) { return isFinite(part); })) {
+      link.start = { rightMm: parts[0], forwardMm: parts[1], heading: parts.length === 3 ? parts[2] : 0 };
+    } else { link.problems.push('start must be right,forward or right,forward,heading (mm and degrees)'); }
+  }
+  var menuText = (value('menu') || '').toLowerCase();
+  if (menuText === 'off' || menuText === 'no' || menuText === '0' || menuText === 'hide') { link.menuOff = true; } else if (menuText === 'on') { link.menuOff = false; }
+  return link;
+}
+
+function linkHasSettings(link) {
+  return ['map', 'big', 'zoom', 'speed', 'seed', 'start', 'menuOff'].some(function (key) { return link[key] !== undefined; });
+}
+
+// Before the page is drawn: the settings that do not need the layout measured.
+function startApplyingLinkSettings(link) {
+  if (!linkHasSettings(link)) { return; }
+  linkSettingsSnapshot = JSON.parse(JSON.stringify(editorSettings));
+  applyingLinkSettings = true;
+  if (link.map) {
+    var definition = SIMULATOR_MAPS.filter(function (map) { return map.id === link.map; })[0];
+    editorSettings.simulatorMap = definition.id;
+    editorSettings.simulatorHasRoom = true;
+    editorSettings.simulatorRoomWidthMm = definition.room[0];
+    editorSettings.simulatorRoomDepthMm = definition.room[1];
+    editorSettings.simulatorStartRightMm = definition.start[0];
+    editorSettings.simulatorStartForwardMm = definition.start[1];
+  }
+  if (link.start) {
+    editorSettings.simulatorStartRightMm = link.start.rightMm;
+    editorSettings.simulatorStartForwardMm = link.start.forwardMm;
+    linkStartHeading = link.start.heading;
+  }
+  if (link.speed !== undefined) { editorSettings.simulatorSpeed = String(link.speed); }
+  if (link.zoom) { editorSettings.simulatorView = link.zoom; }
+  if (link.seed !== undefined) { linkMapSeed = link.seed; }
+  if (link.menuOff !== undefined) { editorSettings.moreRoom = link.menuOff; }
+}
+
+// After the layout is wired up: the big simulator needs the screen measured. Then remember
+// which settings the link changed, so they are not stored as the kid's own.
+function finishApplyingLinkSettings(link) {
+  if (!linkSettingsSnapshot) { return; }
+  if (link.big) {
+    editorSettings.sidePanelHidden = false;
+    editorSettings.simulatorHidden = false;
+    editorSettings.simulatorIsBig = false;
+    if (isSmallLayout()) {
+      var workArea = document.querySelector('.work-area');
+      editorSettings.drawerMaximized = false;
+      editorSettings.drawerHeightPx = Math.round(workArea.clientHeight * 0.72);
+      openSidePane('simulator');
+    } else {
+      var areaWidth = document.querySelector('.work-area').clientWidth;
+      editorSettings.sideWidthPx = Math.round(Math.max(LAYOUT_MIN_SIDE_PX, Math.min(largestSideWidth(), areaWidth * 0.68)));
+      editorSettings.matHeightPx = null;
+      applyLayout();
+      editorSettings.matHeightPx = Math.round(Math.max(LAYOUT_MIN_MAT_PX, largestMatHeight(true)));
+    }
+  }
+  showSimulatorSettings();
+  applyLayout();
+  linkOverrides = {};
+  for (var key in editorSettings) {
+    if (JSON.stringify(editorSettings[key]) !== JSON.stringify(linkSettingsSnapshot[key])) {
+      linkOverrides[key] = { ownValue: linkSettingsSnapshot[key], linkValue: JSON.parse(JSON.stringify(editorSettings[key])) };
+    }
+  }
+  applyingLinkSettings = false;
+  linkSettingsSnapshot = null;
+}
+
+function describeLinkSettings(link) {
+  var said = [];
+  if (link.map) { said.push('map ' + chosenMapDefinition().name); }
+  if (link.seed !== undefined) { said.push('room ' + link.seed + ' (the same room on every RUN; untick Keep this room for new ones)'); }
+  if (link.start) { said.push('start ' + link.start.rightMm + ', ' + link.start.forwardMm + ' mm, heading ' + link.start.heading + '°'); }
+  if (link.speed !== undefined) { said.push('speed ' + link.speed + '×'); }
+  if (link.big) { said.push('big simulator'); }
+  if (link.zoom) { said.push(link.zoom === 'closeUp' ? 'close up' : 'whole floor'); }
+  if (link.menuOff) { said.push('no site menu'); }
+  if (said.length) { addConsoleLine('app', 'From the link: ' + said.join(', ') + '. Just for this visit: your own settings stay saved.'); }
+  link.problems.forEach(function (problem) { addConsoleLine('warning', 'Link: ' + problem + '.'); });
+}
+
+// The built-in programs a link can name: the demos and the examples, by a short name.
+function linkProgramName(name) { return name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); }
+function linkablePrograms() {
+  var list = listDemoPrograms().concat(listLiveExamplePrograms()).map(function (example) {
+    return { linkName: linkProgramName(example.name), name: example.name, state: example.state };
+  });
+  var toolbox = list.filter(function (entry) { return entry.linkName === 'toolbox-subroutines'; })[0];
+  if (toolbox) { list.push({ linkName: 'toolbox', name: toolbox.name, state: toolbox.state }); }
+  return list;
+}
+
+function openLinkProgram(wantedName) {
+  var wanted = linkProgramName(wantedName);
+  if (wanted === 'solution') {
+    var definition = chosenMapDefinition();
+    var solution = mapSolutionState(definition.id);
+    if (!solution) { addConsoleLine('warning', 'Link: map ' + definition.name + ' has no solution to open.'); return null; }
+    var program = openOrReuseProgram('Solution ' + definition.name.replace(/\. .*/, ''), solution, true);
+    if (program !== null) { addConsoleLine('app', 'From the link: a possible solution for ' + definition.name + ' in the tab "' + program.name + '". The numbers (distances, degrees, power) may need changing for your robot: test it.'); }
+    return program;
+  }
+  var match = linkablePrograms().filter(function (entry) { return entry.linkName === wanted; })[0];
+  if (!match) {
+    addConsoleLine('warning', 'Link: there is no program "' + wantedName + '". Try one of: ' + linkablePrograms().map(function (entry) { return entry.linkName; }).join(', ') + ', solution.');
+    return null;
+  }
+  var opened = openOrReuseProgram(match.name, match.state, true);
+  if (opened !== null) { addConsoleLine('app', 'From the link: "' + opened.name + '".'); }
+  return opened;
+}
+
+// Opening the same link twice shows the tab it made the first time instead of adding a copy.
+function openOrReuseProgram(name, state, tidy) {
+  if (activeRun !== null) { addConsoleLine('warning', 'Press STOP first.'); return null; }
+  captureWorkspaceIntoActiveProgram();
+  var wanted = comparableProgramText(state);
+  var same = wanted === null ? null : programStore.programs.filter(function (program) { return comparableProgramText(program.state) === wanted; })[0];
+  if (same) {
+    switchToProgram(same.id);
+    return same;
+  }
+  var added = addProgram(name, state);
+  if (added !== null && tidy) { tidyBlocksOnScreen(); }
+  return added;
+}
+
+// Give a program to someone: the link can carry the setup on the screen as well. A program that
+// is one of the built-in ones goes in by its short name (a short link, a small QR code).
+function activeProgramLinkName() {
+  captureWorkspaceIntoActiveProgram();
+  var mine = comparableProgramText(activeProgram().state);
+  if (mine === null) { return null; }
+  var solution = mapSolutionState(chosenMapDefinition().id);
+  if (solution && comparableProgramText(solution) === mine) { return 'solution'; }
+  var match = linkablePrograms().filter(function (entry) { return entry.linkName !== 'toolbox' && comparableProgramText(entry.state) === mine; })[0];
+  return match ? match.linkName : null;
+}
+
+// what: { program, map, room, speed, big, zoom, menuOff } (true = put it in the link)
+async function setupLink(pageAddress, what) {
+  var query = [];
+  var programName = what.program ? activeProgramLinkName() : null;
+  if (what.map || programName === 'solution') {
+    var definition = chosenMapDefinition();
+    query.push('map=' + encodeURIComponent(definition.id));
+    var startRight = Math.round(editorSettings.simulatorStartRightMm), startForward = Math.round(editorSettings.simulatorStartForwardMm);
+    if (startRight !== definition.start[0] || startForward !== definition.start[1] || linkStartHeading) {
+      query.push('start=' + startRight + ',' + startForward + (linkStartHeading ? ',' + Math.round(linkStartHeading) : ''));
+    }
+  }
+  if (what.room) { query.push('room=' + encodeURIComponent(what.room)); }
+  if (what.speed) { query.push('speed=' + encodeURIComponent(editorSettings.simulatorSpeed)); }
+  if (what.big) { query.push('view=big'); }
+  if (what.zoom && editorSettings.simulatorView === 'closeUp') { query.push('zoom=close'); }
+  if (what.menuOff) { query.push('menu=off'); }
+  if (programName) { query.push('program=' + programName); }
+  var address = pageAddress + (query.length ? '?' + query.join('&') : '');
+  if (what.program && !programName) { address = await sharedProgramLink(address); }
+  return address;
+}
+
+function shareDialogLinkChoices() {
+  return { program: elementById('shareWithProgram').checked, map: elementById('shareWithMap').checked,
+    room: elementById('shareSeedInput').value.trim(), speed: elementById('shareWithSpeed').checked,
+    big: elementById('shareWithBig').checked, zoom: elementById('shareWithMap').checked, menuOff: elementById('shareWithMenuOff').checked };
+}
+
+function simulatorLooksBig() {
+  if (editorSettings.simulatorIsBig) { return true; }
+  var workArea = document.querySelector('.work-area');
+  return !editorSettings.sidePanelHidden && !isSmallLayout() && elementById('sidePanel').offsetWidth > workArea.clientWidth * 0.6;
+}
+
+function pageAddressForLinks() {
+  var isOnTheWeb = location.protocol === 'https:' || location.protocol === 'http:';
+  return isOnTheWeb ? location.origin + location.pathname : PUBLISHED_PAGE_ADDRESS;
+}
+
+// Copy link to this setup (under the map): everything on the screen, in one link.
+async function copySetupLink() {
+  var feedback = elementById('copySetupFeedback');
+  var link = await setupLink(pageAddressForLinks(), { program: true, map: true, room: currentRoomNumber !== null ? currentRoomNumber : (linkMapSeed !== null ? String(linkMapSeed) : ''),
+    speed: true, big: simulatorLooksBig(), zoom: true, menuOff: Boolean(editorSettings.moreRoom) });
+  await copyTextWithFeedback(link, feedback, 'Copied.');
+  addConsoleLine('app', 'Link to this setup: ' + link);
+  setTimeout(function clearCopied() { feedback.textContent = ''; }, 4000);
+  return link;
 }
 
 /* ============================ SIDE PANEL, SETTINGS, HELP ============================ */
@@ -5917,7 +6235,16 @@ function chooseRunTarget(targetName) {
 }
 
 function showSimulatorSettings() {
-  elementById('simulatorSpeedSelect').value = String(editorSettings.simulatorSpeed);
+  var speedSelect = elementById('simulatorSpeedSelect');
+  var speedText = String(editorSettings.simulatorSpeed);
+  if (!Array.prototype.some.call(speedSelect.options, function (option) { return option.value === speedText; })) {
+    var linkOption = document.createElement('option');
+    var speed = Number(speedText);
+    linkOption.value = speedText;
+    linkOption.textContent = speed < 1 ? speedText + '× (slow motion)' : speedText + '× faster';
+    speedSelect.appendChild(linkOption);
+  }
+  speedSelect.value = speedText;
   elementById('simulatorViewSelect').value = editorSettings.simulatorView === 'closeUp' ? 'closeUp' : 'room';
   elementById('simulatorBiggerButton').textContent = editorSettings.simulatorIsBig ? 'Smaller' : 'Bigger';
   document.querySelector('.work-area').classList.toggle('has-big-simulator', Boolean(editorSettings.simulatorIsBig));
@@ -5953,6 +6280,9 @@ function fillHelpDialog() {
     '<p><b>New here?</b> <a href="/mecanum/blockly-guide" target="_blank">Programming with Blockly</a>: first steps, then ten simulator maps to solve (pick one under the simulator: Map). <a href="/mecanum/blockly-tour" target="_blank">The Blockly screen</a>: what every part of this page is. <a href="/mecanum/blockly-tips" target="_blank">Blockly tips and tricks</a>: variables, the gears, right-click menus and keys that are easy to miss. <a href="/mecanum/blockly-debug" target="_blank">Debugging with Blockly</a>: the console, say blocks, and commands to ask the robot what it sees.</p>' +
     '<p><b>Simulator</b> runs the program on a pretend robot, with pretend walls for the laser and sonar. <b>Robot</b> sends each block to the real robot as it runs and lights up the block it is doing. STOP always stops both.</p>' +
     '<p class="dialog-fine">The mat has a thin line every 100 mm and a bold one every 500 mm; the dashed line is what the sensor sees. Drag the robot to choose where it starts (RUN and Back to start put it there), and drag the lamp anywhere, even while a program runs. The robot is a drawing of the kit, not a measured plan; the orange arrow is its nose. The simulator draws moves at ' + PROGRAM_SPEED_MM_PER_SEC + ' mm/s. Its turn speed (' + SIMULATED_TURN_DEGREES_PER_SEC + '°/s) and keep-driving speed (' + SIMULATED_FULL_POWER_MM_PER_SEC + ' mm/s at 100%) are made up; the real robot has its own from calibration. A real robot with a laser stops by itself 120 mm from a wall; the pretend one bumps into it.</p>' +
+    '<h3>Links that set it up</h3>' +
+    '<p><b>Copy link to this setup</b> (under the map) copies a link that opens this page like yours: the map, the room, where the robot starts, the speed, a big simulator, and this program. What a link sets is just for that visit. Maps 4 to 10 build a new room on every RUN; the <b>Room</b> number under the map builds that room again, and <b>Keep this room</b> keeps it for every RUN.</p>' +
+    '<p class="dialog-fine">By hand, all optional: <code>?map=maze</code> (or a number, 1 to ' + SIMULATOR_MAPS.length + '), <code>&amp;room=4821</code>, <code>&amp;program=square-if</code> (an example or demo by its name in small letters with dashes; <code>program=solution</code> opens the map\'s solution), <code>&amp;view=big</code>, <code>&amp;zoom=close</code>, <code>&amp;speed=0.5</code> (0.1 to 60, 1 = real time), <code>&amp;start=650,650,90</code> (right mm, forward mm, heading), <code>&amp;menu=off</code>.</p>' +
     '<h3>Get it onto a robot</h3>' +
     '<table class="help-table">' +
     '<tr><td>Run it live</td><td>Connect with Serial (USB or paired Bluetooth, computers) or Bluetooth (Android phones and computers), choose Robot, press RUN. This is the only way programs with sensor blocks can work, because the editor asks the robot what it sees while the program runs.</td></tr>' +
@@ -6088,6 +6418,15 @@ function wireUpPage() {
 
   elementById('shareButton').addEventListener('click', openShareDialog);
   elementById('sharePageAddressInput').addEventListener('input', function changePageAddress() { refreshShareDialog(); });
+  ['shareWithProgram', 'shareWithMap', 'shareWithSpeed', 'shareWithBig', 'shareWithMenuOff', 'shareSeedInput'].forEach(function (id) {
+    elementById(id).addEventListener(id === 'shareSeedInput' ? 'input' : 'change', function changeLinkChoices() { refreshShareDialog(); });
+  });
+  elementById('copySetupLinkButton').addEventListener('click', copySetupLink);
+  elementById('simulatorKeepRoomCheckbox').addEventListener('change', function keepThisRoom() {
+    linkMapSeed = elementById('simulatorKeepRoomCheckbox').checked ? (currentRoomNumber !== null ? currentRoomNumber : linkMapSeed) : null;
+    addConsoleLine('app', linkMapSeed !== null ? 'Keeping room ' + linkMapSeed + ': every RUN builds this same room.' : 'A new room on every RUN again.');
+    showRoomNumber();
+  });
   elementById('shareCopyLinkButton').addEventListener('click', function pressCopyLink() {
     copyTextWithFeedback(elementById('shareLinkInput').value, elementById('shareFeedback'), 'Link copied.');
   });
@@ -6202,6 +6541,8 @@ function startEditor() {
     return;
   }
   loadEditorSettings();
+  var link = readLinkSettings();
+  startApplyingLinkSettings(link);
   loadProgramStore();
   wireUpPage();
   fillHelpDialog();
@@ -6215,12 +6556,14 @@ function startEditor() {
   loadActiveProgramIntoWorkspace();
   showSidePane();
   wireUpLayout();
+  finishApplyingLinkSettings(link);
   resetSimulatorWorld();
   addConsoleLine('app', 'Mecanum Blocks v' + EDITOR_VERSION + ' ready. RUN uses the simulator until a robot is connected.');
+  describeLinkSettings(link);
   if (!('serial' in navigator) && !('bluetooth' in navigator)) {
     addConsoleLine('warning', 'This page cannot talk to a robot here: the browser offers neither Web Serial nor Web Bluetooth. Building, the simulator and sharing all still work. To connect, use Chrome or Edge and open the page from an https address or http://localhost, not from a file.');
   }
-  bringInProgramFromAddressBar();
+  bringInProgramFromAddressBar(link);
 }
 
 startEditor();

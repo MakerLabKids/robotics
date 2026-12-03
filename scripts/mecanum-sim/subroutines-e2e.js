@@ -94,9 +94,8 @@ const CALLS = {
       addProgram("Test " + item.name, { blocks: { languageVersion: 0, blocks: [{ type: "robot_start", x: 0, y: 0, next: { block: body } }, definition].concat(helpers) }, variables: library.variables });
       const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
       clearConsoleLines();
-      const realRandom = Math.random; Math.random = () => 0.5;
+      mapTestDraws = new Array(500).fill(0.5);
       document.getElementById("runButton").click();
-      Math.random = realRandom;
     }, item, map, inputs);
     const started = Date.now();
     while (Date.now() - started < seconds * 1000) { await sleep(200); if (await page.evaluate(() => activeRun === null)) break; }
@@ -145,9 +144,8 @@ const CALLS = {
       addProgram("Gap test", { blocks: { languageVersion: 0, blocks: [{ type: "robot_start", x: 0, y: 0, next: { block: body[0] } }].concat(definitions) }, variables: library.variables });
       const sp = document.getElementById("simulatorSpeedSelect"); sp.value = "60"; sp.dispatchEvent(new Event("change"));
       clearConsoleLines();
-      const realRandom = Math.random; Math.random = () => random;
+      mapTestDraws = new Array(500).fill(random);
       document.getElementById("runButton").click();
-      Math.random = realRandom;
     }, random, steps);
     const started = Date.now();
     while (Date.now() - started < 150000) { await sleep(250); if (await page.evaluate(() => activeRun === null)) break; }

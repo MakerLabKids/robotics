@@ -169,6 +169,11 @@ tunable sensor subroutines. Test: `node scripts/mecanum-sim/maps-e2e.js` (in run
 a toolbox solution on every map with the random choices pinned, plus lazy programs that
 must fail.
 
+Links (2026-12-03, LINKS section): `?map= &room= &program= &view=big &zoom=close &speed= &start=
+&menu=off` (all optional, settings for that visit only) and the room number under the map
+(Keep this room, Copy link to this setup). Map randomness goes through mapRandom() (seeded by
+the room number); tests pin it with `mapTestDraws`, never Math.random. Test: links-e2e.
+
 ## Tune the robot (mecanum/tune.html)
 
 `mecanum/tune.html` (2026-11-05) calibrates a robot running ir.ino or programming.ino from
