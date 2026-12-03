@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.29 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.30 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -419,9 +419,10 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 </header>
 
 <div class="program-bar">
-  <button type="button" class="program-bar-button robot-chip" id="robotChipButton" title="Your tabs are saved in this browser only, not on the website. Every computer gets the + New examples; to give someone a program use Share / phone.">Tabs: this computer ▾</button>
+  <button type="button" class="program-bar-button robot-chip" id="robotChipButton" title="Your tabs are saved in this browser only, not on the website. Every computer gets the same Examples; to give someone a program use Share / phone."><span class="long-label">Tabs: this computer ▾</span><span class="short-label">Tabs ▾</span></button>
   <div class="program-tabs" id="programTabs" role="tablist" aria-label="Programs"></div>
-  <button type="button" class="program-bar-button" id="addProgramButton" title="New program">+ New</button>
+  <button type="button" class="program-bar-button" id="addProgramButton" title="A new empty program, or bring one in">+ New</button>
+  <button type="button" class="program-bar-button" id="examplesButton" title="Demos and examples, the same on every computer: pick one and a copy opens in a new tab">Examples ▾</button>
   <button type="button" class="program-bar-button" id="programMenuButton" title="Rename, duplicate or delete this program"><span class="long-label">This program…</span><span class="short-label" aria-hidden="true">⋯</span></button>
   <button type="button" class="program-bar-button" id="undoButton" title="Undo (Ctrl+Z)" aria-label="Undo">↶</button>
   <button type="button" class="program-bar-button" id="redoButton" title="Redo (Ctrl+Shift+Z)" aria-label="Redo">↷</button>
@@ -620,7 +621,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.29';
+var EDITOR_VERSION = '0.1.30';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -4186,7 +4187,7 @@ function programBlockBuilders() {
   };
 }
 
-/* The nine demos: tab 1 to tab 9, which are the remote's slots 1 to 9.
+/* The nine demos (Examples menu; Examples can put them in tabs 1 to 9, the remote's slots 1 to 9).
    Every one is plain moves and at most 16 steps, so it fits its slot.
    name is the short name shown on the tab. */
 function listDemoPrograms() {
@@ -4587,7 +4588,16 @@ function rememberRobot(name) {
 }
 
 function renderRobotChip() {
-  elementById('robotChipButton').textContent = 'Tabs: ' + (editorSettings.robotName || 'this computer') + ' ▾';
+  var chip = elementById('robotChipButton');   // phones: just "Tabs" or the robot's name
+  chip.textContent = '';
+  var longLabel = document.createElement('span');
+  longLabel.className = 'long-label';
+  longLabel.textContent = 'Tabs: ' + (editorSettings.robotName || 'this computer') + ' ▾';
+  var shortLabel = document.createElement('span');
+  shortLabel.className = 'short-label';
+  shortLabel.textContent = (editorSettings.robotName || 'Tabs') + ' ▾';
+  chip.appendChild(longLabel);
+  chip.appendChild(shortLabel);
 }
 
 // Another robot's tabs: the current ones are saved first. '' = this computer's own set (no robot).
@@ -4609,10 +4619,11 @@ function switchToRobot(name, why) {
   if (name) { rememberRobot(name); }
   var isNew = name && !readStoredJson(programStorageKey());
   loadProgramStore();
+  tidyDemoTabsOnce();
   loadActiveProgramIntoWorkspace();
   renderProgramTabs();
   renderRobotChip();
-  addConsoleLine('app', (name ? 'Robot "' + name + '"' : 'This computer\'s tabs') + (why ? ' (' + why + ')' : '') + (isNew ? ': a fresh set of tabs with the nine demos. Its programs stay on this computer under its name.' : '.'));
+  addConsoleLine('app', (name ? 'Robot "' + name + '"' : 'This computer\'s tabs') + (why ? ' (' + why + ')' : '') + (isNew ? ': a fresh set with one empty tab. Its programs stay on this computer under its name.' : '.'));
   return true;
 }
 
@@ -4680,23 +4691,77 @@ function robotMayBeNameless() {
 
 function loadProgramStore() {
   var stored = readStoredJson(programStorageKey());
-  var demoTabs = freshDemoTabs();
   if (stored && Array.isArray(stored.programs) && stored.programs.length > 0) {
     if (stored.storeVersion === PROGRAM_STORE_VERSION) {
       programStore = stored;
       if (activeProgram() === null) { programStore.activeProgramId = programStore.programs[0].id; }
       return;
     }
-    programStore = { storeVersion: PROGRAM_STORE_VERSION, programs: demoTabs, activeProgramId: demoTabs[0].id };
-    for (var index = 0; index < stored.programs.length; index++) {
-      var olderProgram = stored.programs[index];
-      olderProgram.name = uniqueProgramName(olderProgram.name);
-      programStore.programs.push(olderProgram);
-    }
-    addConsoleLine('app', 'The nine demos are now in tabs 1 to 9. The ' + stored.programs.length + ' program' + (stored.programs.length === 1 ? '' : 's') + ' already saved in this browser moved to the tabs after them.');
+    programStore = { storeVersion: PROGRAM_STORE_VERSION, programs: stored.programs, activeProgramId: stored.programs[0].id, demosTidied: true };
     return;
   }
-  programStore = { storeVersion: PROGRAM_STORE_VERSION, programs: demoTabs, activeProgramId: demoTabs[0].id };
+  programStore = freshProgramStore();
+}
+
+function freshProgramStore() {
+  var first = { id: makeProgramId(), name: 'My program', state: blankProgramState() };
+  return { storeVersion: PROGRAM_STORE_VERSION, programs: [first], activeProgramId: first.id, demosTidied: true };
+}
+
+// A program as Blockly would save it, without ids or positions, for "is this tab still the demo?".
+function comparableProgramText(state) {
+  var scratch = new Blockly.Workspace();
+  try {
+    Blockly.serialization.workspaces.load(JSON.parse(JSON.stringify(state)), scratch);
+    var saved = Blockly.serialization.workspaces.save(scratch);
+    return JSON.stringify(withoutAnyIds(saved));
+  } catch (problem) {
+    return null;
+  } finally {
+    scratch.dispose();
+  }
+}
+function withoutAnyIds(value) {
+  if (Array.isArray(value)) { return value.map(withoutAnyIds); }
+  if (value === null || typeof value !== 'object') { return value; }
+  var copy = {};
+  for (var key in value) { if (key !== 'id' && key !== 'x' && key !== 'y') { copy[key] = withoutAnyIds(value[key]); } }   // where a block sits is no change
+  return copy;
+}
+
+// Takes away the demo tabs nobody changed (each demo is under Examples); a demo that a kept
+// program's "run program" block names stays. Returns how many went.
+function removeUntouchedDemoTabs() {
+  var demoTextByName = {};
+  listDemoPrograms().forEach(function (demo) { demoTextByName[demo.name] = comparableProgramText(demo.state); });
+  function isUntouchedDemo(program) {
+    var demoText = demoTextByName[program.name];
+    return Boolean(demoText) && comparableProgramText(program.state) === demoText;
+  }
+  var kept = programStore.programs.filter(function (program) { return !isUntouchedDemo(program); });
+  var named = {};
+  kept.forEach(function (program) {
+    var text = JSON.stringify(program.state || {});
+    var pattern = /"PROGRAM":"((?:[^"\\]|\\.)*)"/g;
+    var match;
+    while ((match = pattern.exec(text)) !== null) { named[JSON.parse('"' + match[1] + '"')] = true; }
+  });
+  var before = programStore.programs.length;
+  programStore.programs = programStore.programs.filter(function (program) { return !isUntouchedDemo(program) || named[program.name]; });
+  if (programStore.programs.length === 0) { programStore.programs = freshProgramStore().programs; }
+  if (activeProgram() === null) { programStore.activeProgramId = programStore.programs[0].id; }
+  return before - programStore.programs.length;
+}
+
+// Once per saved set (stores from before 0.1.30 started with the nine demos in tabs 1 to 9).
+function tidyDemoTabsOnce() {
+  if (programStore.demosTidied) { return; }
+  var removed = removeUntouchedDemoTabs();
+  programStore.demosTidied = true;
+  writeStoredJson(programStorageKey(), programStore);
+  if (removed > 0) {
+    addConsoleLine('app', 'Fewer tabs: the ' + removed + ' demo tab' + (removed === 1 ? '' : 's') + ' you never changed went away. Every demo is under Examples.');
+  }
 }
 
 function putTheDemosBack() {
@@ -4704,16 +4769,23 @@ function putTheDemosBack() {
     addConsoleLine('warning', 'Press STOP before putting the demos back.');
     return;
   }
-  var replacedCount = Math.min(IR_SLOT_COUNT, programStore.programs.length);
-  if (!window.confirm('Replace tabs 1 to ' + replacedCount + ' with the nine demos? What is in those tabs now is thrown away. Tabs after 9 are kept.')) { return; }
+  if (!window.confirm('Put the nine demos in tabs 1 to 9? Your own tabs move after them (tab 10 on); nothing is thrown away.')) { return; }
+  putDemosInFirstTabs();
+}
+
+function putDemosInFirstTabs() {
+  captureWorkspaceIntoActiveProgram();
+  removeUntouchedDemoTabs();
+  var ownTabs = programStore.programs.filter(function (program) { return program.name !== 'My program' || comparableProgramText(program.state) !== comparableProgramText(blankProgramState()); });
   var demoTabs = freshDemoTabs();
-  programStore.programs = demoTabs.concat(programStore.programs.slice(IR_SLOT_COUNT));
+  programStore.programs = demoTabs;
+  ownTabs.forEach(function (program) { program.name = uniqueProgramName(program.name); programStore.programs.push(program); });
   programStore.activeProgramId = demoTabs[0].id;
   loadActiveProgramIntoWorkspace();
   renderProgramTabs();
   clearTimeout(saveTimer);
   writeStoredJson(programStorageKey(), programStore);
-  addConsoleLine('app', 'Tabs 1 to 9 are the nine demos again.');
+  addConsoleLine('app', 'Tabs 1 to 9 are the nine demos.');
 }
 
 function captureWorkspaceIntoActiveProgram() {
@@ -4958,25 +5030,32 @@ function closePopupMenu() {
 }
 
 function openNewProgramMenu(anchorButton) {
-  var entries = [
+  openPopupMenu(anchorButton, [
     { label: 'Blank program', detail: 'just a start block', action: function addBlankProgram() { addProgram('New program', blankProgramState()); } },
     { label: 'Bring one in…', detail: 'from a link, pasted text or a file', action: function openImport() { openShareDialog(); elementById('importText').focus(); } },
-    { heading: 'Demos, on every computer (fit a remote slot)' }
-  ];
+    { label: 'A demo or an example…', detail: 'the Examples button', action: function openExamplesFromNew() { openExamplesMenu(elementById('examplesButton')); } }
+  ].concat(listLiveExamplePrograms().filter(function (example) { return /^Toolbox/.test(example.name); }).map(function (example) {   // the printed guide says "+ New, Toolbox: subroutines"
+    return { label: example.name, detail: example.description, action: function addToolbox() { addProgram(example.name, example.state); } };
+  })));
+}
+
+// The canned programs (since 0.1.30 they are not in tabs to begin with): a pick opens a copy in a new tab.
+function openExamplesMenu(anchorButton) {
+  var entries = [{ heading: 'Demos: plain moves, fit a remote slot' }];
   function makeExampleAction(example) {
     return function addExampleProgram() { addProgram(example.name, example.state); };
   }
   var demos = listDemoPrograms();
   for (var index = 0; index < demos.length; index++) {
-    entries.push({ label: (index + 1) + '  ' + demos[index].name, detail: demos[index].description, action: makeExampleAction(demos[index]) });
+    entries.push({ label: demos[index].name, detail: demos[index].description, action: makeExampleAction(demos[index]) });
   }
-  entries.push({ heading: 'Examples, on every computer (run live from this editor)' });
+  entries.push({ heading: 'Examples that run live (sensors, loops)' });
   var liveExamples = listLiveExamplePrograms();
   for (var liveIndex = 0; liveIndex < liveExamples.length; liveIndex++) {
     entries.push({ label: liveExamples[liveIndex].name, detail: liveExamples[liveIndex].description, action: makeExampleAction(liveExamples[liveIndex]) });
   }
-  entries.push({ heading: 'Start over' });
-  entries.push({ label: 'Put the nine demos back in tabs 1 to 9…', action: putTheDemosBack });
+  entries.push({ heading: 'For the remote' });
+  entries.push({ label: 'All nine demos in tabs 1 to 9…', detail: 'your tabs move after them', action: putTheDemosBack });
   openPopupMenu(anchorButton, entries);
 }
 
@@ -5447,7 +5526,7 @@ function fillHelpDialog() {
   elementById('helpBody').innerHTML =
     '<h3>Build</h3>' +
     '<p>Drag blocks from the left and snap them under <b>when RUN is pressed</b>. Blocks that are not joined to a start block or a subroutine turn gray and do nothing.</p>' +
-    '<p>Each tab is one program with its own blocks, variables and subroutines. The number on a tab is its place in the row; tabs 1 to 9 are also the remote\'s slots 1 to 9, and they start out holding nine demos (+ New can put them back). Make a subroutine in <b>Subroutines</b>, give it a name, then use its call block as often as you like. To reuse one in another tab, select it, copy (Ctrl+C), switch tabs and paste (Ctrl+V).</p>' +
+    '<p>Each tab is one program with its own blocks, variables and subroutines. The number on a tab is its place in the row; tabs 1 to 9 are also the remote\'s slots 1 to 9. A new computer starts with one empty tab; the demos and examples are under <b>Examples</b> (a pick opens a copy in a new tab), and Examples can also put all nine demos in tabs 1 to 9. Make a subroutine in <b>Subroutines</b>, give it a name, then use its call block as often as you like. To reuse one in another tab, select it, copy (Ctrl+C), switch tabs and paste (Ctrl+V).</p>' +
     '<p>A program can run another program: <b>run program</b> (in Start) runs the tab you pick by its name, then carries on. Give tabs names worth calling (This program…, Rename): the blocks that run a tab follow its new name. With more than one <b>when RUN is pressed</b> block in a tab, they run one after another, top one first.</p>' +
     '<h3>Make room</h3>' +
     '<p>Drag the dotted bar between the blocks and the simulator to share the space; its <b>›</b> button hides the simulator and console (<b>‹</b> brings them back). The dotted bar between the simulator and the console works the same way: drag it, or <b>Hide simulator</b>. Double-click a bar to put it back. <b>⤢</b> (next to undo) hides the site menu. On a phone, drag the bar above the Simulator / Console tabs, or press <b>⤢</b> there to fill the screen. This browser remembers the sizes.</p>' +
@@ -5458,7 +5537,7 @@ function fillHelpDialog() {
     '<h3>Get it onto a robot</h3>' +
     '<table class="help-table">' +
     '<tr><td>Run it live</td><td>Connect with Serial (USB or paired Bluetooth, computers) or Bluetooth (Android phones and computers), choose Robot, press RUN. This is the only way programs with sensor blocks can work, because the editor asks the robot what it sees while the program runs.</td></tr>' +
-    '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>+ New</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
+    '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>Examples</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
     '<tr><td>Computer to phone</td><td>Share / phone… shows a QR code. Scan it and the program opens in this editor on the phone, ready to connect and RUN.</td></tr>' +
     '<tr><td>Remote slots</td><td>Remote slots… turns the moves into lines like <code>p3=f50 t90 f50;</code> for a robot running programming.ino or ir.ino, this tab alone or tabs 1 to 9 together. Moves only: no sensors, waits or diagonal drives. A <b>run program</b> block is sent as one step that runs that tab\'s slot (robots on 0.10.86 or newer).</td></tr>' +
     '</table>' +
@@ -5508,7 +5587,7 @@ function wireUpPage() {
   document.addEventListener('click', function handleAnyClick(event) {
     var button = event.target.closest('button');
     if (button) { flashPressedButton(button); }
-    if (!event.target.closest('#popupMenu') && !event.target.closest('#addProgramButton') && !event.target.closest('#programMenuButton') && !event.target.closest('#moreButton')) {
+    if (!event.target.closest('#popupMenu') && !event.target.closest('#addProgramButton') && !event.target.closest('#examplesButton') && !event.target.closest('#robotChipButton') && !event.target.closest('#programMenuButton') && !event.target.closest('#moreButton')) {
       closePopupMenu();
     }
     if (button && button.hasAttribute('data-close-dialog')) { button.closest('dialog').close(); }
@@ -5522,6 +5601,7 @@ function wireUpPage() {
     if (event.target.closest('.program-tab.is-active')) { renameActiveProgram(); }
   });
   elementById('addProgramButton').addEventListener('click', function pressAddProgram() { openNewProgramMenu(elementById('addProgramButton')); });
+  elementById('examplesButton').addEventListener('click', function pressExamples() { openExamplesMenu(elementById('examplesButton')); });
   elementById('programMenuButton').addEventListener('click', function pressProgramMenu() { openProgramMenu(elementById('programMenuButton')); });
 
   elementById('undoButton').addEventListener('click', function pressUndo() { blockWorkspace.undo(false); });
@@ -5709,6 +5789,7 @@ function startEditor() {
   chooseRunTarget(editorSettings.runTarget);
   showSimulatorSettings();
   createBlockWorkspace();
+  if (!programStore.demosTidied) { tidyDemoTabsOnce(); loadActiveProgramIntoWorkspace(); }
   renderProgramTabs();
   loadActiveProgramIntoWorkspace();
   showSidePane();

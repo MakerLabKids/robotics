@@ -34,6 +34,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.setViewport({ width: 1280, height: 800 });
   await page.goto('http://127.0.0.1:8198/mecanum/blocks.html', { waitUntil: 'load' });
   await sleep(2000);
+  await page.evaluate(() => putDemosInFirstTabs());   // since 0.1.30 a fresh page has one empty tab; these checks use the nine demos
   check(await page.evaluate(() => typeof Interpreter === 'function'), 'JS-Interpreter loaded under the CSP');
   check(/script-src 'self'/.test(documentCsp) && !/unsafe-eval/.test(documentCsp), 'the page was served with the site CSP (no unsafe-eval): ' + documentCsp.slice(0, 60));
 

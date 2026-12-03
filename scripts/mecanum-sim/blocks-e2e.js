@@ -54,6 +54,31 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   page.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
   await page.goto(`http://127.0.0.1:${PORT}/mecanum/blocks.html`, { waitUntil: 'load' });
   await sleep(1500);
+  // 0.1.30: a fresh computer starts with one empty tab; the demos are under Examples
+  const fresh = await page.evaluate(() => programStore.programs.map((p) => p.name));
+  check(fresh.length === 1 && fresh[0] === 'My program', 'a fresh computer opens with one empty tab: ' + JSON.stringify(fresh));
+  for (const [buttonId, wanted] of [['robotChipButton', 'This computer (no robot)'], ['examplesButton', 'Forward unless wall'], ['addProgramButton', 'Toolbox: subroutines']]) {
+    await page.click('#' + buttonId);
+    await sleep(200);
+    const menuText = await page.evaluate(() => document.getElementById('popupMenu').classList.contains('is-open') ? document.getElementById('popupMenu').textContent : '(closed)');
+    check(menuText.includes(wanted), 'the ' + buttonId + ' menu opens and stays open, with "' + wanted + '"');
+    await page.mouse.click(5, 300);
+  }
+  // A set saved before 0.1.30 (nine demos, one changed, one own tab, a demo named by a run program block): the untouched demos go
+  const tidied = await page.evaluate(() => {
+    const demos = freshDemoTabs();
+    demos[2].state = JSON.parse(JSON.stringify(demos[2].state)); demos[2].state.blocks.blocks[0].x = 300;   // moved: still the demo
+    Blockly.serialization.workspaces.load(demos[0].state, blockWorkspace); demos[0].state = Blockly.serialization.workspaces.save(blockWorkspace); loadActiveProgramIntoWorkspace();   // opened and saved by the editor: still the demo
+    demos[3].state = { blocks: { languageVersion: 0, blocks: [{ type: 'robot_start', x: 0, y: 0 }] } };      // changed
+    const own = { id: 'own1', name: 'Mine', state: { blocks: { languageVersion: 0, blocks: [{ type: 'robot_start', x: 0, y: 0, next: { block: { type: 'robot_run_program', extraState: { program: demos[5].name }, fields: { PROGRAM: demos[5].name } } } }] } } };
+    localStorage.setItem(PROGRAM_STORAGE_KEY + '.robot.Oldset', JSON.stringify({ storeVersion: PROGRAM_STORE_VERSION, programs: demos.concat([own]), activeProgramId: demos[0].id }));
+    switchToRobot('Oldset', 'test');
+    const names = programStore.programs.map((p) => p.name);
+    switchToRobot('', 'test');
+    return { names, demo3: demos[3].name, demo5: demos[5].name };
+  });
+  check(JSON.stringify(tidied.names) === JSON.stringify([tidied.demo3, tidied.demo5, 'Mine']), 'an old set keeps the changed demo, the one a run program block names, and its own tab: ' + JSON.stringify(tidied.names));
+  await page.evaluate(() => putDemosInFirstTabs());   // the checks below use the nine demos in tabs 1 to 9
   await page.exposeFunction('simWrite', (bytes) => sim.stdin.write(Buffer.from(bytes)));
   sim.stdout.on('data', (chunk) => {
     simLog += chunk.toString();
@@ -221,7 +246,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check(readBack.count === 9 && readBack.firstSteps === 3, 'readRobotSlots: nine slots, slot 1 has 3 steps (f50 t90 n4)');
   check(JSON.stringify(readBack.lines) === JSON.stringify(exported), 'slots -> blocks -> slots gives the same nine lines');
   check(readBack.robot === 'RoundTrip' && /^Slot 1 from RoundTrip/.test(readBack.tabName), 'tabs belong to robot "RoundTrip" and are named after the slots');
-  check(await page.evaluate(() => { switchToRobot('', 'test'); return editorSettings.robotName === '' && document.getElementById('robotChipButton').textContent === 'Tabs: this computer ▾'; }), 'back to this computer\'s tabs');
+  check(await page.evaluate(() => { switchToRobot('', 'test'); return editorSettings.robotName === '' && document.getElementById('robotChipButton').querySelector('.long-label').textContent === 'Tabs: this computer ▾'; }), 'back to this computer\'s tabs');
 
   // A program that runs another program: tab 2 becomes "forward, turn", tab 9 "run tab 2, back, run tab 2".
   // Sent to slots 2 and 9, run on the robot from slot 9, read back as blocks.

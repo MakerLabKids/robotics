@@ -45,7 +45,7 @@ def legend(entries, cls="legend"):
 PAGE1 = [
     ("1", B["robotChip"], "tl", "Robot", "Whose tabs these are, saved in this browser only. Leave it on <i>this computer</i>. Connecting a robot never changes your tabs."),
     ("2", B["tabs"], "tl", "Program tabs", "Each tab is one program. Click one to open it. Tabs 1 to 9 are also the remote's slots 1 to 9."),
-    ("3", B["newProgram"], "tl", "+ New", "A blank program, a copy of a demo, an example (like <i>Look first</i>), or the <i>Toolbox</i> of subroutines."),
+    ("3", B["newProgram"], "tl", "+ New", "A blank program, or the <i>Toolbox</i> of subroutines. <b>Examples</b> next to it: a copy of a demo or an example (like <i>Look first</i>) in a new tab."),
     ("4", B["programMenu"], "tl", "This program...", "Rename, duplicate or delete the open program."),
     ("5", B["undo"], "tl", "Undo, redo", "Take back the last change (Ctrl+Z), or put it back."),
     ("6", B["run"], "tl", "RUN", "Runs the program in the open tab, on the simulator or on the robot."),

@@ -476,6 +476,19 @@ wall); maps-e2e runs it on the wall map. The printed Blockly Screen tour (resour
 blockly-tour.pdf) still shows the old "Robot: shared" chip in its screenshot until it is
 reshot (scripts/blockly-tour-shots.js); its text is updated.
 
+Blockly 0.1.30 (2026-12-03): fewer tabs. The class uses shared Chromebooks; the user gives
+each kid the same one for now (programs live in that browser; saving per robot on the site
+would need Cloudflare KV, which the user set aside). A fresh set is one empty tab, "My
+program"; the demos and live examples moved to an Examples ▾ button (a pick opens a copy in
+a new tab); + New is Blank, Bring one in, the Toolbox (the printed guide says "+ New,
+Toolbox: subroutines"). Sets saved before 0.1.30 (demosTidied missing) lose, once, the demo
+tabs nobody changed (compared through a headless Blockly round trip, no ids or x/y), except
+a demo that a kept "run program" block names. Examples, "All nine demos in tabs 1 to 9..."
+puts them in front and moves the kid's tabs after (nothing thrown away; tests call
+putDemosInFirstTabs()). Bug fixed: the Tabs (robot) chip's menu closed on the same click
+(missing from the outside-click list). Phones: the chip shows "Tabs" or the robot's name.
+The tour and guide PDFs still picture the old bar until reshot.
+
 ## Open items
 
 Robots and firmware:
