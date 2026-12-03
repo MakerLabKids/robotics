@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.42 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.43 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -445,6 +445,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
   .program-bar-button .phone-label { display: none; }
   .program-bar-button .tiny-label { display: inline; }
   .program-bar { column-gap: 4px; }
+  .run-bar .follow-toggle { display: none; }   /* (no room on a phone: Auto-scroll is in More...) */
   #undoButton, #redoButton, #moreRoomButton { padding-left: 6px; padding-right: 6px; }
   .long-label { display: none; }
   .short-label { display: inline; }
@@ -687,7 +688,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.42';
+var EDITOR_VERSION = '0.1.43';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -6738,6 +6739,8 @@ function wireUpPage() {
     var entries = [
       { label: 'Share / phone…', detail: 'QR code, link, file, bring one in', action: openShareDialog },
       { label: 'Remote slots…', detail: 'moves for a robot running programming.ino or ir.ino', action: openExportDialog },
+      { label: 'Auto-scroll: ' + (editorSettings.followRunningBlock ? 'on' : 'off'), detail: 'while it runs, keep the running block on screen (tap to turn ' + (editorSettings.followRunningBlock ? 'off)' : 'on)'),
+        action: function toggleFollowFromMore() { elementById('followRunCheckbox').click(); } },
       { label: 'Options…', detail: 'this program: rename, duplicate, move, delete', action: function openOptionsFromMore() { setTimeout(function afterThisClick() { openProgramMenu(elementById('moreButton')); }, 0); } },   // (after this click, or the click-outside check closes it at once)
       { label: 'Help', action: openHelpDialog },
       { heading: 'The robot is running' }

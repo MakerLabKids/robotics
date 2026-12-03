@@ -626,6 +626,7 @@ blocks area, never the page, so the running block stays in the middle half (the 
 this exception to "no auto-scroll"). The run bar fits one row down to 1280 px: the sketch menu
 is capped at 170 px, and under 1350 px the labels are Slots... and Share.... challenges-e2e
 checks the wheel directions, the pointer, Auto-scroll and ticking it off.
+Blockly 0.1.43: on a phone the Auto-scroll checkbox made the run bar a third row (layout-e2e failed): there it is in More... (Auto-scroll: on/off) instead.
 
 ## Open items
 
