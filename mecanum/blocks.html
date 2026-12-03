@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.31 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.32 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -624,7 +624,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.31';
+var EDITOR_VERSION = '0.1.32';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -3342,6 +3342,7 @@ function createBlockWorkspace() {
     if (block && block.data === 'ready-made') {
       block.data = null;
       block.setCollapsed(false);
+      addSubroutinesItUses(block);
     }
   });
   blockWorkspace.addChangeListener(handleWorkspaceChange);
@@ -4329,6 +4330,21 @@ function readyMadeSubroutineLibrary() {
   function join(a, b) { return { type: 'text_join', extraState: { itemCount: 2 }, inputs: { ADD0: { block: typeof a === 'string' ? text(a) : a }, ADD1: { block: typeof b === 'string' ? text(b) : b } } }; }
   function seconds() { return { type: 'robot_seconds' }; }
   function light() { return { type: 'robot_light_level' }; }
+  function value(v) { return typeof v === 'number' ? number(v) : v; }
+  function times(a, b) { return { type: 'math_arithmetic', fields: { OP: 'MULTIPLY' }, inputs: { A: slot(a), B: slot(b) } }; }
+  function cos(degrees) { return { type: 'math_trig', fields: { OP: 'COS' }, inputs: { NUM: slot(degrees) } }; }
+  function squareRoot(v) { return { type: 'math_single', fields: { OP: 'ROOT' }, inputs: { NUM: slot(v) } }; }
+  function bool(isTrue) { return { type: 'logic_boolean', fields: { BOOL: isTrue ? 'TRUE' : 'FALSE' } }; }
+  function call(name, args) {   // a subroutine that gives nothing back
+    var block = { type: 'procedures_callnoreturn', extraState: { name: name, params: args.map(function (pair) { return pair[0]; }) }, inputs: {} };
+    args.forEach(function (pair, index) { block.inputs['ARG' + index] = { block: value(pair[1]) }; });
+    return block;
+  }
+  function ask(name, args) {    // a subroutine that gives a number back
+    var block = call(name, args);
+    block.type = 'procedures_callreturn';
+    return block;
+  }
   var list = [];
   function subroutine(group, name, inputs, about, blocks, returnBlock) {
     var definition = {
@@ -4459,6 +4475,77 @@ function readyMadeSubroutineLibrary() {
     ])
   ], arithmetic('DIVIDE', get('total'), 3));
 
+  // ---- find the gap (map 7); they use the subroutines above them
+  subroutine('Find the gap', 'look to the side', ['side'], 'Turn 90 degrees to the side (1 = right, -1 = left), measure with the sonar (wall distance), turn back. Gives back what it saw, in mm.', [
+    turn(1, times(90, get('side'))),
+    wait(0.1),
+    set('seen', ask('wall distance', [])),
+    turn(1, times(-90, get('side')))
+  ], get('seen'));
+  subroutine('Find the gap', 'gap width', ['near', 'far', 'angle'], 'How wide a gap is, from the robot: the sonar saw one edge near mm away and the other far mm away, angle degrees apart. (The law of cosines: the third side of a triangle.)', [
+    set('width', squareRoot(arithmetic('MINUS', arithmetic('ADD', times(get('near'), get('near')), times(get('far'), get('far'))),
+      times(times(2, times(get('near'), get('far'))), cos(get('angle'))))))
+  ], get('width'));
+  subroutine('Find the gap', 'find gap by looking sideways', ['side', 'wall', 'need', 'step', 'how far'],
+    'Drive along a wall that is on the side (1 = right, -1 = left), wall mm away. Every step mm: turn, look, turn back. Where the sonar sees past the wall, that is an opening; keep going until the opening is need mm wide (the robot is about 220 mm wide, so try 300), then back up to its middle and turn to face it, ready to drive through. Gives up after how far mm.', [
+    set('open', number(0)),
+    set('open looks', number(0)),
+    set('traveled', number(0)),
+    repeatWhile(and(compare('LT', get('open'), get('need')), compare('LTE', get('traveled'), get('how far'))), [
+      ifThen(compare('GT', ask('look to the side', [['side', get('side')]]), arithmetic('ADD', get('wall'), 200)), [
+        ifThen(compare('GT', get('open looks'), 0), [change('open', get('step'))]),
+        change('open looks', 1)
+      ], [
+        set('open looks', number(0)),
+        set('open', number(0))
+      ]),
+      ifThen(compare('LT', get('open'), get('need')), [
+        drive(0, get('step')),
+        change('traveled', get('step'))
+      ])
+    ]),
+    ifThen(compare('GTE', get('open'), get('need')), [
+      say(join('found a gap at least this wide: ', get('open'))),
+      drive(180, arithmetic('DIVIDE', get('open'), 2)),
+      turn(1, times(90, get('side')))
+    ], [say('no gap found')])
+  ]);
+  subroutine('Find the gap', 'find gap by sweeping', ['side', 'wall', 'need', 'step'],
+    'Stand facing a wall about wall mm away. Turn 67 degrees one way, then sweep 135 degrees the other way (side 1 sweeps left to right, -1 right to left), step degrees at a time, stopping to read the sonar. Where it sees well past the wall, that is an opening; when the wall comes back, work out how wide the opening was (gap width; + 115 because the robot turns about its middle, 115 mm behind the sonar, and + one step because each edge is somewhere between two looks). The first one at least need mm wide (try 300): turn to its middle and wait, ready to drive through.', [
+    turn(1, times(-67, get('side'))),
+    set('angle', number(-67)),
+    set('found', bool(false)),
+    set('in gap', bool(false)),
+    set('near', get('wall')),
+    repeatWhile(and(not(get('found')), compare('LTE', get('angle'), 67)), [
+      wait(0.1),
+      set('seen', ask('wall distance', [])),
+      ifThen(compare('GT', times(get('seen'), cos(get('angle'))), arithmetic('ADD', get('wall'), 300)), [
+        ifThen(not(get('in gap')), [set('in gap', bool(true)), set('open from', get('angle'))]),
+        set('open to', get('angle'))
+      ], [
+        ifThen(get('in gap'), [
+          set('in gap', bool(false)),
+          set('width', ask('gap width', [['near', arithmetic('ADD', get('near'), 115)], ['far', arithmetic('ADD', get('seen'), 115)], ['angle', arithmetic('ADD', arithmetic('MINUS', get('open to'), get('open from')), get('step'))]])),
+          say(join('an opening about this wide: ', { type: 'math_round', fields: { OP: 'ROUND' }, inputs: { NUM: slot(get('width')) } })),
+          ifThen(compare('GTE', get('width'), get('need')), [set('found', bool(true))])
+        ]),
+        set('near', get('seen'))
+      ]),
+      ifThen(not(get('found')), [
+        turn(1, times(get('side'), get('step'))),
+        change('angle', get('step'))
+      ])
+    ]),
+    ifThen(get('found'), [
+      turn(1, times(get('side'), arithmetic('MINUS', arithmetic('DIVIDE', arithmetic('ADD', get('open from'), get('open to')), 2), get('angle')))),
+      say('facing the middle of the gap')
+    ], [
+      turn(1, times(get('side'), arithmetic('MINUS', 0, get('angle')))),
+      say('no gap wide enough')
+    ])
+  ]);
+
   // ---- light
   subroutine('Light', 'wait for green', [], 'Wait here until the lamp is on (the light level goes over 20).', [
     repeatUntil(compare('GT', light(), 20), [wait(0.1)])
@@ -4500,7 +4587,45 @@ function readyMadeSubroutineLibrary() {
     say(join('sonar ', sonar())),
     say(join('light ', light()))
   ]);
+  list.forEach(function (item) {
+    var uses = [];
+    function collect(name) {
+      list.filter(function (other) { return other.name === name; }).forEach(function (other) {
+        var text = JSON.stringify(other.definition.inputs);
+        var pattern = /"type":"procedures_call(?:no)?return","extraState":\{"name":"([^"]+)"/g;
+        var match;
+        while ((match = pattern.exec(text)) !== null) {
+          if (uses.indexOf(match[1]) === -1 && match[1] !== item.name) { uses.push(match[1]); collect(match[1]); }
+        }
+      });
+    }
+    collect(item.name);
+    item.uses = uses;
+  });
   return { subroutines: list, variables: variables };
+}
+
+// A ready-made subroutine that calls others: put the ones the program does not have yet next to it.
+function addSubroutinesItUses(block) {
+  var item = readyMadeSubroutineLibrary().subroutines.filter(function (entry) { return entry.name === block.getFieldValue('NAME'); })[0];
+  if (!item || !item.uses.length) { return; }
+  var have = {};
+  blockWorkspace.getTopBlocks(false).forEach(function (top) { if (/^procedures_def/.test(top.type)) { have[top.getFieldValue('NAME')] = true; } });
+  var library = readyMadeSubroutineLibrary().subroutines;
+  var place = block.getRelativeToSurfaceXY();
+  var x = place.x + block.getHeightWidth().width + 40;
+  var y = place.y;
+  var added = [];
+  item.uses.forEach(function (name) {
+    if (have[name]) { return; }
+    var definition = JSON.parse(JSON.stringify(library.filter(function (entry) { return entry.name === name; })[0].definition));
+    definition.x = x;
+    definition.y = y;
+    var helper = Blockly.serialization.blocks.append(definition, blockWorkspace);
+    y += helper.getHeightWidth().height + 30;
+    added.push(name);
+  });
+  if (added.length) { addConsoleLine('app', '"' + item.name + '" uses ' + added.map(function (name) { return '"' + name + '"'; }).join(' and ') + ': added next to it.'); }
 }
 
 /* The Subroutines category: Blockly's own blocks, then the ready-made ones, folded
@@ -5708,7 +5833,7 @@ function fillHelpDialog() {
     '<h3>Get it onto a robot</h3>' +
     '<table class="help-table">' +
     '<tr><td>Run it live</td><td>Connect with Serial (USB or paired Bluetooth, computers) or Bluetooth (Android phones and computers), choose Robot, press RUN. This is the only way programs with sensor blocks can work, because the editor asks the robot what it sees while the program runs.</td></tr>' +
-    '<tr><td>Ready-made subroutines</td><td>At the bottom of <b>Subroutines</b>: about 30 ready-made ones (moves, sonar, light, handy). Drag one into your program and it opens; then use its block from the top of Subroutines, like your own. The same ones are in + New, Toolbox: subroutines.</td></tr>' +
+    '<tr><td>Ready-made subroutines</td><td>At the bottom of <b>Subroutines</b>: about 34 ready-made ones (moves, sonar, find the gap, light, handy). One that uses others brings them along. Drag one into your program and it opens; then use its block from the top of Subroutines, like your own. The same ones are in + New, Toolbox: subroutines.</td></tr>' +
     '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>Examples</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
     '<tr><td>Computer to phone</td><td>Share / phone… shows a QR code. Scan it and the program opens in this editor on the phone, ready to connect and RUN.</td></tr>' +
     '<tr><td>Remote slots</td><td>Remote slots… turns the moves into lines like <code>p3=f50 t90 f50;</code> for a robot running programming.ino or ir.ino, this tab alone or tabs 1 to 9 together. Moves only: no sensors, waits or diagonal drives. A <b>run program</b> block is sent as one step that runs that tab\'s slot (robots on 0.10.86 or newer).</td></tr>' +

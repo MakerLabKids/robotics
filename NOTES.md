@@ -502,6 +502,19 @@ the category, a real mouse drag, and every subroutine run in the simulator on a 
 Running six puppeteer suites at once timed blocks-e2e out (load, not a bug); run-all's 4 at a
 time is fine. To add one: a subroutine(...) line in the library and a CALLS entry in the test.
 
+Blockly 0.1.32 (2026-12-03): "Find the gap" group in the ready-made subroutines, built
+from smaller ones: look to the side (turn 90 x side, wall distance, turn back), gap width
+(law of cosines), find gap by looking sideways (drive along the wall, look every step; the
+opening counts as (open looks - 1) x step; when it reaches need, back up half of it and turn
+to it), find gap by sweeping (turn -67 x side, sweep 135 in step degrees; open when
+reading x cos(angle) > wall + 300; at the closing edge gap width with both edge readings +
+115 (sonar to turning point) and the open span + one step; first one >= need: turn to the
+middle). Library items carry uses (subroutines they call, all the way down);
+addSubroutinesItUses() adds the missing ones next to a dropped one. The simulated sonar is a
+single ray; a real HC-SR04 has a cone of about 30 degrees, so on robots openings look
+narrower: expect to lower need or use a smaller step. subroutines-e2e runs both on map 7
+with the gap pinned at four places and drives 1200 mm through without touching the wall.
+
 ## Open items
 
 Robots and firmware:
