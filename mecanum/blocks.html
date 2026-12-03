@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.30 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.31 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -124,6 +124,9 @@ button[disabled] { opacity: 0.5; cursor: default; }
 .program-bar-button { border-radius: 8px 8px 0 0; border-bottom: none; flex: none; padding: 6px 10px; }
 .robot-chip { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 700; }
 .robot-chip:hover { background: #2b3947; }
+/* the Subroutines category: headings over the ready-made ones */
+.ready-made-heading { font-weight: 700 !important; font-size: 15px !important; fill: #1f2a35 !important; }
+.ready-made-group { font-weight: 700 !important; fill: #4b5a68 !important; }
 .robot-slots-list { list-style: none; margin: 6px 0; padding: 0; }
 .robot-slots-list li { display: flex; gap: 8px; align-items: center; padding: 4px 0; border-bottom: 1px solid var(--line); }
 .robot-slots-list li span { flex: 1 1 auto; }
@@ -621,7 +624,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.30';
+var EDITOR_VERSION = '0.1.31';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -3296,6 +3299,17 @@ function createBlockWorkspace() {
 
   defineRobotBlocks();
   defineRobotBlockGenerators();
+  // A folded subroutine shows its whole name and inputs (Blockly cuts folded text at 30
+  // characters; the ready-made subroutines come folded in the Subroutines category).
+  var plainBlockText = Blockly.Block.prototype.toString;
+  Blockly.Block.prototype.toString = function (maxLength, emptyToken) {
+    if (this.isCollapsed() && /^procedures_def/.test(this.type)) {
+      var inputs = this.arguments_ || [];
+      if (!inputs.length && typeof this.getProcedureModel === 'function') { inputs = this.getProcedureModel().getParameters().map(function (parameter) { return parameter.getName(); }); }
+      return 'subroutine ' + this.getFieldValue('NAME') + (inputs.length ? ' with ' + inputs.join(', ') : '');
+    }
+    return plainBlockText.call(this, maxLength, emptyToken);
+  };
 
   var isSmallScreen = window.matchMedia('(max-width: 900px)').matches;
   blockWorkspace = Blockly.inject('blocklyDiv', {
@@ -3319,7 +3333,17 @@ function createBlockWorkspace() {
       return item;
     });
   });
+  blockWorkspace.registerToolboxCategoryCallback('PROCEDURE', subroutinesCategoryContents);
   blockWorkspace.addChangeListener(Blockly.Events.disableOrphans);
+  // A ready-made subroutine comes out of the category folded; dropped in the program it opens.
+  blockWorkspace.addChangeListener(function openReadyMadeSubroutine(event) {
+    if (event.type !== Blockly.Events.BLOCK_DRAG || event.isStart) { return; }
+    var block = blockWorkspace.getBlockById(event.blockId);
+    if (block && block.data === 'ready-made') {
+      block.data = null;
+      block.setCollapsed(false);
+    }
+  });
   blockWorkspace.addChangeListener(handleWorkspaceChange);
 
   if ('ResizeObserver' in window) {
@@ -4257,33 +4281,38 @@ function listDemoPrograms() {
 
 /* Examples that need RUN from this editor: sensors, waits, diagonal drives. They do not fit a remote slot. */
 
-/* The subroutine toolbox (+ New, "Toolbox: subroutines"): ready-made subroutines that
-   use the sensors well, simple ones first, then tunable ones with inputs. Copy the ones
-   you need into your own tab (select, Ctrl+C, switch tabs, Ctrl+V). */
-function toolboxExampleState() {
+/* Ready-made subroutines: the bottom of the Subroutines category (drag one into the program;
+   it comes in folded and opens when dropped) and the + New "Toolbox: subroutines" program
+   (toolboxExampleState). One list for both. Each: group, name, about (the comment on it),
+   definition (the procedures_def block as JSON). Variables share ids by name, so two
+   subroutines that both use "traveled" use one variable, as Blockly does anyway. */
+function readyMadeSubroutineLibrary() {
   var variables = [];
   function variable(name) {
-    var id = 'toolbox_' + name.replace(/[^a-z0-9]+/gi, '_');
+    var id = 'ready_' + name.replace(/[^a-z0-9]+/gi, '_');
     if (!variables.some(function (known) { return known.id === id; })) { variables.push({ name: name, id: id }); }
     return id;
   }
   function chain(list) { for (var index = list.length - 2; index >= 0; index--) { list[index].next = { block: list[index + 1] }; } return list[0]; }
   function number(value) { return { type: 'math_number', fields: { NUM: value } }; }
   function shadowNumber(value) { return { shadow: number(value) }; }
-  function get(name) { return { type: 'variables_get', fields: { VAR: { id: variable(name) } } }; }
-  function numberSlot(valueBlock) { return { shadow: number(0), block: valueBlock }; }
-  function set(name, valueBlock) { return { type: 'variables_set', fields: { VAR: { id: variable(name) } }, inputs: { VALUE: { block: valueBlock } } }; }
-  function change(name, valueBlock) { return { type: 'math_change', fields: { VAR: { id: variable(name) } }, inputs: { DELTA: numberSlot(valueBlock) } }; }
-  function seesCloser(distanceBlock) { return { type: 'robot_sees_closer', fields: { SENSOR: 'sonar' }, inputs: { DISTANCE: numberSlot(distanceBlock) } }; }
+  function get(name) { return { type: 'variables_get', fields: { VAR: { id: variable(name), name: name } } }; }
+  function slot(value) { return typeof value === 'number' ? shadowNumber(value) : { shadow: number(0), block: value }; }
+  function set(name, valueBlock) { return { type: 'variables_set', fields: { VAR: { id: variable(name), name: name } }, inputs: { VALUE: { block: valueBlock } } }; }
+  function change(name, value) { return { type: 'math_change', fields: { VAR: { id: variable(name), name: name } }, inputs: { DELTA: slot(value) } }; }
+  function seesCloser(value) { return { type: 'robot_sees_closer', fields: { SENSOR: 'sonar' }, inputs: { DISTANCE: slot(value) } }; }
+  function sonar() { return { type: 'robot_distance', fields: { SENSOR: 'sonar' } }; }
   function not(conditionBlock) { return { type: 'logic_negate', inputs: { BOOL: { block: conditionBlock } } }; }
   function and(a, b) { return { type: 'logic_operation', fields: { OP: 'AND' }, inputs: { A: { block: a }, B: { block: b } } }; }
-  function compare(op, a, b) { return { type: 'logic_compare', fields: { OP: op }, inputs: { A: { block: a }, B: { block: b } } }; }
-  function arithmetic(op, a, b) { return { type: 'math_arithmetic', fields: { OP: op }, inputs: { A: numberSlot(a), B: numberSlot(b) } }; }
-  function wait(seconds) { return { type: 'robot_wait', inputs: { SECONDS: shadowNumber(seconds) } }; }
+  function compare(op, a, b) { return { type: 'logic_compare', fields: { OP: op }, inputs: { A: { block: typeof a === 'number' ? number(a) : a }, B: { block: typeof b === 'number' ? number(b) : b } } }; }
+  function arithmetic(op, a, b) { return { type: 'math_arithmetic', fields: { OP: op }, inputs: { A: slot(a), B: slot(b) } }; }
+  function wait(seconds) { return { type: 'robot_wait', inputs: { SECONDS: slot(seconds) } }; }
   function stop() { return { type: 'robot_stop' }; }
-  function keepDriving(direction, powerBlock) { return { type: 'robot_keep_driving', fields: { DIRECTION: direction }, inputs: { POWER: numberSlot(powerBlock) } }; }
-  function drive(distanceBlock) { return { type: 'robot_drive', fields: { DIRECTION: '0' }, inputs: { DISTANCE: numberSlot(distanceBlock) } }; }
-  function turn(sign, angleBlock) { return { type: 'robot_turn', fields: { DIRECTION: String(sign) }, inputs: { ANGLE: numberSlot(angleBlock) } }; }
+  function keepDriving(direction, power) { return { type: 'robot_keep_driving', fields: { DIRECTION: direction }, inputs: { POWER: slot(power) } }; }
+  function drive(bearing, distance) { return { type: 'robot_drive', fields: { DIRECTION: String(bearing) }, inputs: { DISTANCE: slot(distance) } }; }
+  function toward(bearing, distance) { return { type: 'robot_drive_toward', inputs: { BEARING: slot(bearing), DISTANCE: slot(distance) } }; }
+  function turn(sign, angle) { return { type: 'robot_turn', fields: { DIRECTION: String(sign) }, inputs: { ANGLE: slot(angle) } }; }
+  function repeat(times, blocks) { return { type: 'controls_repeat_ext', inputs: { TIMES: slot(times), DO: { block: chain(blocks) } } }; }
   function repeatWhile(conditionBlock, blocks) { return { type: 'controls_whileUntil', fields: { MODE: 'WHILE' }, inputs: { BOOL: { block: conditionBlock }, DO: { block: chain(blocks) } } }; }
   function repeatUntil(conditionBlock, blocks) { return { type: 'controls_whileUntil', fields: { MODE: 'UNTIL' }, inputs: { BOOL: { block: conditionBlock }, DO: { block: chain(blocks) } } }; }
   function ifThen(conditionBlock, thenBlocks, elseBlocks) {
@@ -4291,84 +4320,226 @@ function toolboxExampleState() {
     if (elseBlocks) { block.extraState = { hasElse: true }; block.inputs.ELSE = { block: chain(elseBlocks) }; }
     return block;
   }
-  function say(text) { return { type: 'text_print', inputs: { TEXT: { shadow: { type: 'text', fields: { TEXT: text } } } } }; }
-  var y = 40;
-  function subroutine(name, inputs, about, blocks, returnBlock) {
-    var block = {
-      type: returnBlock ? 'procedures_defreturn' : 'procedures_defnoreturn', x: 40, y: y,
+  function ifElseIf(condition1, blocks1, condition2, blocks2, elseBlocks) {
+    return { type: 'controls_if', extraState: { elseIfCount: 1, hasElse: true }, inputs: {
+      IF0: { block: condition1 }, DO0: { block: chain(blocks1) }, IF1: { block: condition2 }, DO1: { block: chain(blocks2) }, ELSE: { block: chain(elseBlocks) } } };
+  }
+  function text(value) { return { type: 'text', fields: { TEXT: value } }; }
+  function say(value) { return { type: 'text_print', inputs: { TEXT: typeof value === 'string' ? { shadow: text(value) } : { shadow: text(''), block: value } } }; }
+  function join(a, b) { return { type: 'text_join', extraState: { itemCount: 2 }, inputs: { ADD0: { block: typeof a === 'string' ? text(a) : a }, ADD1: { block: typeof b === 'string' ? text(b) : b } } }; }
+  function seconds() { return { type: 'robot_seconds' }; }
+  function light() { return { type: 'robot_light_level' }; }
+  var list = [];
+  function subroutine(group, name, inputs, about, blocks, returnBlock) {
+    var definition = {
+      type: returnBlock ? 'procedures_defreturn' : 'procedures_defnoreturn',
       fields: { NAME: name },
       icons: { comment: { text: about, pinned: false, height: 80, width: 260 } },
       inputs: { STACK: { block: chain(blocks) } }
     };
-    if (inputs.length) { block.extraState = { params: inputs.map(function (input) { return { name: input, id: variable(input) }; }) }; }
-    if (returnBlock) { block.inputs.RETURN = { block: returnBlock }; }
-    y += 110 + blocks.length * 50;
-    return block;
+    if (inputs.length) { definition.extraState = { params: inputs.map(function (input) { return { name: input, id: variable(input) }; }) }; }
+    if (returnBlock) { definition.inputs.RETURN = { block: returnBlock }; }
+    list.push({ group: group, name: name, inputs: inputs, about: about, definition: definition });
   }
-  var light = { type: 'robot_light_level' };
-  var tops = [
-    { type: 'robot_start', x: 40, y: 0, next: { block: say('The toolbox: copy the subroutines you need into your own tab (select one, Ctrl+C, go to your tab, Ctrl+V).') } },
-    // simple
-    subroutine('go until wall', [], 'Simple: drive forward until the sonar sees something closer than 30 cm, then stop.', [
-      keepDriving('forward', number(40)),
-      repeatUntil(seesCloser(number(300)), [wait(0.05)]),
-      stop()
+
+  // ---- moves: no sensors, also fit a remote slot
+  subroutine('Moves', 'square', ['size'], 'Drive a square: size mm a side, turning right.', [
+    repeat(4, [drive(0, get('size')), turn(1, 90)])
+  ]);
+  subroutine('Moves', 'shape', ['sides', 'size'], 'Any shape with straight sides: 3 is a triangle, 5 a pentagon, 6 a hexagon. size mm a side.', [
+    repeat(get('sides'), [drive(0, get('size')), turn(1, arithmetic('DIVIDE', 360, get('sides')))])
+  ]);
+  subroutine('Moves', 'crab box', ['size'], 'A square without ever turning: forward, slide right, back, slide left.', [
+    drive(0, get('size')), drive(90, get('size')), drive(180, get('size')), drive(270, get('size'))
+  ]);
+  subroutine('Moves', 'turn around', [], 'Turn half way round, to face the other way.', [turn(1, 180)]);
+  subroutine('Moves', 'spin', ['times'], 'Spin all the way round, times times.', [repeat(get('times'), [turn(1, 360)])]);
+  subroutine('Moves', 'wiggle', [], 'Shake the nose left and right twice: "I am done" or "hello".', [
+    repeat(2, [turn(1, 20), turn(-1, 40), turn(1, 20)])
+  ]);
+  subroutine('Moves', 'back and forth', ['distance', 'times'], 'Forward distance mm and back again, times times.', [
+    repeat(get('times'), [drive(0, get('distance')), drive(180, get('distance'))])
+  ]);
+  subroutine('Moves', 'zigzag', ['size', 'times'], 'Slide forward-right, then forward-left, times times, nose straight ahead.', [
+    repeat(get('times'), [toward(45, get('size')), toward(-45, get('size'))])
+  ]);
+  subroutine('Moves', 'circle', ['size'], 'Something close to a circle: 12 short sides of size mm with 30 degree turns.', [
+    repeat(12, [drive(0, get('size')), turn(1, 30)])
+  ]);
+  subroutine('Moves', 'dance', [], 'Wiggle, slide right and left, back up, spin.', [
+    repeat(2, [turn(1, 20), turn(-1, 40), turn(1, 20)]),
+    drive(90, 150), drive(270, 300), drive(90, 150),
+    drive(180, 100), drive(0, 100),
+    turn(1, 360)
+  ]);
+
+  // ---- sonar
+  subroutine('Sonar (distance sensor)', 'go until wall', [], 'Drive forward until the sonar sees something closer than 30 cm, then stop.', [
+    keepDriving('forward', 40),
+    repeatUntil(seesCloser(300), [wait(0.05)]),
+    stop()
+  ]);
+  subroutine('Sonar (distance sensor)', 'creep to wall', ['stop at', 'power'], 'Fast until 20 cm before the stop distance, then slow, then stop at stop at mm from the wall. Try power 30 to 60.', [
+    keepDriving('forward', get('power')),
+    repeatUntil(seesCloser(arithmetic('ADD', get('stop at'), 200)), [wait(0.02)]),
+    keepDriving('forward', arithmetic('DIVIDE', get('power'), 3)),
+    repeatUntil(seesCloser(get('stop at')), [wait(0.02)]),
+    stop()
+  ]);
+  subroutine('Sonar (distance sensor)', 'forward unless wall', ['distance', 'wall'], 'Go forward distance mm, 100 mm at a time, but stop early when the sonar sees something closer than wall mm. Then the next block runs.', [
+    set('traveled', number(0)),
+    repeatWhile(and(compare('LT', get('traveled'), get('distance')), not(seesCloser(get('wall')))), [
+      drive(0, 100),
+      change('traveled', 100)
     ]),
-    subroutine('wait for green', [], 'Simple: wait here until the lamp is on (the light level goes over 20).', [
-      repeatUntil(compare('GT', light, number(20)), [wait(0.1)])
-    ]),
-    subroutine('face the light', [], 'Simple: turn so the nose points at the brightest light.', [
-      turn(1, { type: 'robot_light_direction' })
-    ]),
-    subroutine('go until dark tile', [], 'Simple: creep forward until the line sensor feels a dark floor, then roll on to its middle.', [
-      keepDriving('forward', number(30)),
-      repeatUntil({ type: 'robot_line_seen' }, [wait(0.02)]),
-      stop(),
-      drive(number(150))
-    ]),
-    // tunable
-    subroutine('forward if clear', ['distance', 'step', 'clearance'], 'Tunable: go forward up to distance mm in steps of step mm, but only while nothing is closer than clearance mm. Gives back how far it really went.', [
-      set('traveled', number(0)),
-      repeatWhile(and(compare('LT', get('traveled'), get('distance')), not(seesCloser(get('clearance')))), [
-        drive(get('step')),
-        change('traveled', get('step'))
-      ])
-    ], get('traveled')),
-    subroutine('creep to wall', ['stop at', 'power'], 'Tunable: fast until 20 cm before the stop distance, then slow, then stop at stop at mm from the wall. Try power 30 to 60.', [
-      keepDriving('forward', get('power')),
-      repeatUntil(seesCloser(arithmetic('ADD', get('stop at'), number(200))), [wait(0.02)]),
-      keepDriving('forward', arithmetic('DIVIDE', get('power'), number(3))),
-      repeatUntil(seesCloser(get('stop at')), [wait(0.02)]),
-      stop()
-    ]),
-    subroutine('wait until clear', ['clearance', 'timeout'], 'Tunable: wait while something is closer than clearance mm (a closed door), but never longer than timeout seconds.', [
-      set('started', { type: 'robot_seconds' }),
-      repeatWhile(and(seesCloser(get('clearance')), compare('LT', arithmetic('MINUS', { type: 'robot_seconds' }, get('started')), get('timeout'))), [wait(0.1)])
-    ]),
-    subroutine('slide right until gap', ['clearance', 'power'], 'Tunable: slide sideways while the wall is closer than clearance mm, stop where the sonar sees through a gap, then slide 20 cm more so the whole robot fits through. For the other way, change both to left.', [
-      keepDriving('slideRight', get('power')),
-      repeatWhile(seesCloser(get('clearance')), [wait(0.02)]),
-      stop(),
-      { type: 'robot_drive', fields: { DIRECTION: '90' }, inputs: { DISTANCE: shadowNumber(200) } }
-    ]),
-    subroutine('find open side', ['clearance'], 'Tunable: look right, then left, then back, and stay facing the first way with nothing closer than clearance mm.', [
-      turn(1, number(90)),
-      ifThen(seesCloser(get('clearance')), [
-        turn(-1, number(180)),
-        ifThen(seesCloser(get('clearance')), [turn(-1, number(90))])
-      ])
-    ]),
-    subroutine('go on green', ['distance', 'step', 'brightness'], 'Tunable: go forward distance mm, step by step, but only while the light level is over brightness. Wait in the dark.', [
-      set('traveled', number(0)),
-      repeatWhile(compare('LT', get('traveled'), get('distance')), [
-        ifThen(compare('GT', { type: 'robot_light_level' }, get('brightness')), [
-          drive(get('step')),
-          change('traveled', get('step'))
-        ], [wait(0.1)])
-      ])
+    say(join('went ', get('traveled')))
+  ]);
+  subroutine('Sonar (distance sensor)', 'forward if clear', ['distance', 'step', 'clearance'], 'Go forward up to distance mm in steps of step mm, but only while nothing is closer than clearance mm. Gives back how far it really went.', [
+    set('traveled', number(0)),
+    repeatWhile(and(compare('LT', get('traveled'), get('distance')), not(seesCloser(get('clearance')))), [
+      drive(0, get('step')),
+      change('traveled', get('step'))
     ])
-  ];
-  return { blocks: { languageVersion: 0, blocks: tops }, variables: variables };
+  ], get('traveled'));
+  subroutine('Sonar (distance sensor)', 'back away', ['space'], 'Back up 50 mm at a time until nothing is closer than space mm (at most 20 steps).', [
+    set('steps', number(0)),
+    repeatWhile(and(seesCloser(get('space')), compare('LT', get('steps'), 20)), [
+      drive(180, 50),
+      change('steps', 1)
+    ])
+  ]);
+  subroutine('Sonar (distance sensor)', 'wait until clear', ['clearance', 'timeout'], 'Wait while something is closer than clearance mm (a closed door), but never longer than timeout seconds.', [
+    set('started', seconds()),
+    repeatWhile(and(seesCloser(get('clearance')), compare('LT', arithmetic('MINUS', seconds(), get('started')), get('timeout'))), [wait(0.1)])
+  ]);
+  subroutine('Sonar (distance sensor)', 'turn until clear', ['clearance'], 'Turn right 30 degrees at a time until nothing is closer than clearance mm (at most once round).', [
+    set('turns', number(0)),
+    repeatWhile(and(seesCloser(get('clearance')), compare('LT', get('turns'), 12)), [
+      turn(1, 30),
+      change('turns', 1)
+    ])
+  ]);
+  subroutine('Sonar (distance sensor)', 'find open side', ['clearance'], 'Look right, then left, then back, and stay facing the first way with nothing closer than clearance mm.', [
+    turn(1, 90),
+    ifThen(seesCloser(get('clearance')), [
+      turn(-1, 180),
+      ifThen(seesCloser(get('clearance')), [turn(-1, 90)])
+    ])
+  ]);
+  subroutine('Sonar (distance sensor)', 'slide right until gap', ['clearance', 'power'], 'Slide sideways while the wall is closer than clearance mm, stop where the sonar sees through a gap, then slide 20 cm more so the whole robot fits through. For the other way, change both to left.', [
+    keepDriving('slideRight', get('power')),
+    repeatWhile(seesCloser(get('clearance')), [wait(0.02)]),
+    stop(),
+    drive(90, 200)
+  ]);
+  subroutine('Sonar (distance sensor)', 'explore the room', ['times'], 'Drive to a wall, turn right, and again, times times.', [
+    repeat(get('times'), [
+      keepDriving('forward', 40),
+      repeatUntil(seesCloser(300), [wait(0.05)]),
+      stop(),
+      turn(1, 90)
+    ])
+  ]);
+  subroutine('Sonar (distance sensor)', 'follow my hand', ['keep at', 'seconds'], 'For seconds seconds: back up when a hand is closer than keep at mm, come closer when it is a little farther, stand still otherwise.', [
+    set('started', seconds()),
+    repeatWhile(compare('LT', arithmetic('MINUS', seconds(), get('started')), get('seconds')), [
+      ifElseIf(
+        seesCloser(arithmetic('MINUS', get('keep at'), 50)), [drive(180, 50)],
+        and(not(seesCloser(arithmetic('ADD', get('keep at'), 50))), seesCloser(arithmetic('ADD', get('keep at'), 400))), [drive(0, 50)],
+        [wait(0.1)])
+    ])
+  ]);
+  subroutine('Sonar (distance sensor)', 'wall distance', [], 'Measure three times and give back the middle-ish answer (the average), in mm. -1 readings (nothing in range) count as 2000.', [
+    set('total', number(0)),
+    repeat(3, [
+      set('reading', sonar()),
+      ifThen(compare('LT', get('reading'), 0), [set('reading', number(2000))]),
+      change('total', get('reading')),
+      wait(0.05)
+    ])
+  ], arithmetic('DIVIDE', get('total'), 3));
+
+  // ---- light
+  subroutine('Light', 'wait for green', [], 'Wait here until the lamp is on (the light level goes over 20).', [
+    repeatUntil(compare('GT', light(), 20), [wait(0.1)])
+  ]);
+  subroutine('Light', 'wait for dark', ['brightness'], 'Wait here until the light level drops under brightness (someone covers the robot, or the lamp goes off).', [
+    repeatUntil(compare('LT', light(), get('brightness')), [wait(0.1)])
+  ]);
+  subroutine('Light', 'face the light', [], 'Turn so the nose points at the brightest light.', [
+    turn(1, { type: 'robot_light_direction' })
+  ]);
+  subroutine('Light', 'go to the light', ['steps'], 'Face the light and drive 150 mm, steps times: a slow moth.', [
+    repeat(get('steps'), [turn(1, { type: 'robot_light_direction' }), drive(0, 150)])
+  ]);
+  subroutine('Light', 'go on green', ['distance', 'step', 'brightness'], 'Go forward distance mm, step by step, but only while the light level is over brightness. Wait in the dark.', [
+    set('traveled', number(0)),
+    repeatWhile(compare('LT', get('traveled'), get('distance')), [
+      ifThen(compare('GT', light(), get('brightness')), [
+        drive(0, get('step')),
+        change('traveled', get('step'))
+      ], [wait(0.1)])
+    ])
+  ]);
+
+  // ---- line sensor (the simulator has one; the class robots do not)
+  subroutine('Line sensor (simulator)', 'go until dark tile', [], 'Creep forward until the line sensor feels a dark floor, then roll on to its middle.', [
+    keepDriving('forward', 30),
+    repeatUntil({ type: 'robot_line_seen' }, [wait(0.02)]),
+    stop(),
+    drive(0, 150)
+  ]);
+
+  // ---- handy
+  subroutine('Handy', 'countdown', ['from'], 'Say from, from - 1, ... 1, go! in the console, one a second.', [
+    set('count', get('from')),
+    repeatWhile(compare('GT', get('count'), 0), [say(get('count')), wait(1), change('count', -1)]),
+    say('go!')
+  ]);
+  subroutine('Handy', 'say where I am', [], 'Say the sonar distance and the light level in the console: handy for finding bugs.', [
+    say(join('sonar ', sonar())),
+    say(join('light ', light()))
+  ]);
+  return { subroutines: list, variables: variables };
+}
+
+/* The Subroutines category: Blockly's own blocks, then the ready-made ones, folded
+   (data 'ready-made' opens them when they land in the program). */
+function subroutinesCategoryContents(workspace) {
+  var items = Blockly.Procedures.flyoutCategory(workspace, false);
+  var library = readyMadeSubroutineLibrary();
+  items.push({ kind: 'label', text: 'Ready-made: drag one into your program', 'web-class': 'ready-made-heading' });
+  var lastGroup = '';
+  library.subroutines.forEach(function (item) {
+    if (item.group !== lastGroup) {
+      items.push({ kind: 'label', text: item.group, 'web-class': 'ready-made-group' });
+      lastGroup = item.group;
+    }
+    var block = JSON.parse(JSON.stringify(item.definition));
+    block.kind = 'block';
+    block.collapsed = true;
+    block.data = 'ready-made';
+    block.gap = 12;
+    items.push(block);
+  });
+  return items;
+}
+
+/* The subroutine toolbox (+ New, "Toolbox: subroutines"): the ready-made subroutines
+   that use the sensors, in one program to copy from (select, Ctrl+C, your tab, Ctrl+V). */
+function toolboxExampleState() {
+  var library = readyMadeSubroutineLibrary();
+  var y = 40;
+  var tops = [{ type: 'robot_start', x: 40, y: 0, next: { block: { type: 'text_print', inputs: { TEXT: { shadow: { type: 'text', fields: { TEXT: 'The toolbox: copy the subroutines you need into your own tab (select one, Ctrl+C, go to your tab, Ctrl+V). They are also at the bottom of Subroutines, to drag in.' } } } } } } }];
+  library.subroutines.forEach(function (item) {
+    if (item.group === 'Moves' || item.group === 'Handy') { return; }
+    var block = JSON.parse(JSON.stringify(item.definition));
+    block.x = 40;
+    block.y = y;
+    y += 160 + JSON.stringify(block).length / 25;
+    tops.push(block);
+  });
+  return { blocks: { languageVersion: 0, blocks: tops }, variables: library.variables };
 }
 
 /* + New, "Forward unless wall": drive forward a distance, but stop early if the sonar sees
@@ -5537,6 +5708,7 @@ function fillHelpDialog() {
     '<h3>Get it onto a robot</h3>' +
     '<table class="help-table">' +
     '<tr><td>Run it live</td><td>Connect with Serial (USB or paired Bluetooth, computers) or Bluetooth (Android phones and computers), choose Robot, press RUN. This is the only way programs with sensor blocks can work, because the editor asks the robot what it sees while the program runs.</td></tr>' +
+    '<tr><td>Ready-made subroutines</td><td>At the bottom of <b>Subroutines</b>: about 30 ready-made ones (moves, sonar, light, handy). Drag one into your program and it opens; then use its block from the top of Subroutines, like your own. The same ones are in + New, Toolbox: subroutines.</td></tr>' +
     '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>Examples</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
     '<tr><td>Computer to phone</td><td>Share / phone… shows a QR code. Scan it and the program opens in this editor on the phone, ready to connect and RUN.</td></tr>' +
     '<tr><td>Remote slots</td><td>Remote slots… turns the moves into lines like <code>p3=f50 t90 f50;</code> for a robot running programming.ino or ir.ino, this tab alone or tabs 1 to 9 together. Moves only: no sensors, waits or diagonal drives. A <b>run program</b> block is sent as one step that runs that tab\'s slot (robots on 0.10.86 or newer).</td></tr>' +

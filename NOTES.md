@@ -489,6 +489,19 @@ putDemosInFirstTabs()). Bug fixed: the Tabs (robot) chip's menu closed on the sa
 (missing from the outside-click list). Phones: the chip shows "Tabs" or the robot's name.
 The tour and guide PDFs still picture the old bar until reshot.
 
+Blockly 0.1.31 (2026-12-03): ready-made subroutines. The user wanted "a lot of subroutines"
+at the bottom of the Subroutines category to drop into a program. readyMadeSubroutineLibrary()
+holds 30 (Moves 10, Sonar 12, Light 5, Line sensor 1, Handy 2), each with a comment saying
+what it does; subroutinesCategoryContents() (the PROCEDURE category callback) lists Blockly's
+own blocks, then the library under group labels, folded (data 'ready-made'); a BLOCK_DRAG end
+in the program unfolds it. Folded subroutine definitions show "subroutine <name> with
+<inputs>" (Blockly.Block.prototype.toString wrapped: the minified Blockly inlines
+COLLAPSE_CHARS 30, so setting it does nothing). + New, Toolbox: subroutines is built from the
+same library (sensor groups only). Test: scripts/mecanum-sim/subroutines-e2e.js (in run-all):
+the category, a real mouse drag, and every subroutine run in the simulator on a fitting map.
+Running six puppeteer suites at once timed blocks-e2e out (load, not a bug); run-all's 4 at a
+time is fine. To add one: a subroutine(...) line in the library and a CALLS entry in the test.
+
 ## Open items
 
 Robots and firmware:
