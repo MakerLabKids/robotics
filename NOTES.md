@@ -535,6 +535,25 @@ close). Programs built in the page (solutions, Examples) get Blockly's cleanUp v
 tidyBlocksOnScreen(), so their subroutines no longer land on top of each other. maps-e2e
 checks the solution tab: no overlaps, note closed, text fills the bubble.
 
+Robot soccer (Sticks 0.1.20, 2026-12-03): the user runs a soccer game (1-6 robots, more
+dodgeballs than robots, taped square goals, kids drive with Sticks) and wanted to start and
+stop it on their command. No codes: a kid taps Robot soccer in Sticks, gives a name (robot's
+name suggested), the phone turns purple (visible across the room) and shows the referee's
+clock; the sticks only drive while the game runs. Locked before the start, paused, after the
+end, and when the server has not answered for 2.5 s; on locking the phone sends stop three
+times. The last 5 seconds flash white/purple. Referee: Robot soccer, then Referee, code
+"supersecret" (checked by the server): set the time (setup or paused), Start / Resume, Pause
+(the clock stops), Stop, Reset, and the list of who has joined (players unheard for 15 s drop
+off). One game for the whole site, no rooms. Server: worker/soccer.js (pure logic) in the
+Worker's Durable Object SoccerGame (worker/index.js, wrangler.jsonc: name robotics, assets
+with run_worker_first /api/*, migration v1 new_sqlite_classes); scripts/serve.js answers the
+same locally. The Robot soccer button only shows where /api/soccer answers. Checked before
+the first push with wrangler 4.170 on a clean copy of the repo: dry run (300 files) and
+`wrangler dev` (pages, _headers CSP, /index.html 307, worker/ and wrangler.jsonc 404, the API).
+Test: scripts/mecanum-sim/soccer-e2e.js (in run-all; referee and two players in three browser
+contexts; SOCCER_BASE=<url> runs it against a running Worker). Limit: a kid could drive with
+plain Sticks instead (not joined); the referee's list shows who is in. Firmware unchanged.
+
 ## Open items
 
 Robots and firmware:

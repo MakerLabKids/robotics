@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
-<title>Mecanum Sticks 0.1.19 - Maker Lab Kids</title>
+<title>Mecanum Sticks 0.1.20 - Maker Lab Kids</title>
 <style>
   :root {
     --bg: #15181c;
@@ -92,6 +92,37 @@
   /* Full screen: no nav, no title, no readout line, so the sticks get the whole screen. */
   #fullscreenButton { border-color: var(--orange); }
   body.big .mlk-nav, body.big .mlk-subnav, body.big .title, body.big .readout { display: none; }
+  /* Robot soccer: a joined phone is purple from across the room; the banner says what the game is doing */
+  #soccerButton { background: #6a1b9a; border-color: #9c4dcc; color: #fff; }
+  body.soccer-joined { background: #5e1a8c; }
+  body.soccer-joined .bar, body.soccer-joined .readout { background: #4a136f; }
+  body.soccer-joined .stick .base { fill: #4a136f; }
+  .soccer-banner { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; justify-content: center; padding: 8px 12px; background: #2a0b40; border-bottom: 2px solid #9c4dcc; }
+  .soccer-banner[hidden], .referee[hidden], .pads[hidden], #soccerButton[hidden] { display: none; }
+  .soccer-phase { font-weight: 900; font-size: 20px; letter-spacing: 0.04em; }
+  .soccer-clock { font-family: var(--mono); font-weight: 900; font-size: 34px; min-width: 4.2ch; text-align: center; }
+  .soccer-name { font-size: 13px; color: #e0c8f0; }
+  .soccer-banner.running .soccer-phase { color: var(--green); }
+  .soccer-banner.paused .soccer-phase, .soccer-banner.lost .soccer-phase { color: #ffd23f; }
+  .soccer-banner.over .soccer-phase { color: var(--red); }
+  body.soccer-locked .pads { opacity: 0.35; }
+  body.soccer-flash { animation: soccer-flash 0.5s steps(1) infinite; }
+  @keyframes soccer-flash { 0% { background: #ffffff; } 50% { background: #5e1a8c; } }
+  .referee { flex: 1 1 auto; overflow: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; align-items: center; background: #15181c; }
+  .referee h2 { margin: 0; font-size: 18px; }
+  .referee .ref-clock { font-family: var(--mono); font-weight: 900; font-size: 64px; }
+  .referee .ref-phase { font-weight: 900; font-size: 22px; }
+  .referee .row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; align-items: center; }
+  .referee input { font: inherit; font-size: 18px; width: 4.5em; padding: 6px; border-radius: 8px; border: 1px solid #3a434e; background: #1e2329; color: var(--ink); text-align: center; }
+  .referee .big-button { font-size: 18px; padding: 12px 22px; }
+  .referee .go { background: var(--green); color: var(--bg); border-color: var(--green); }
+  .referee .halt { background: #ffd23f; color: var(--bg); border-color: #ffd23f; }
+  .referee .end { background: #cc2b2b; color: #fff; border-color: #cc2b2b; }
+  .referee ul { list-style: none; margin: 0; padding: 0; width: min(420px, 100%); }
+  .referee li { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-bottom: 1px solid #2b323b; font-size: 18px; }
+  .referee li .seen { width: 14px; height: 14px; border-radius: 50%; background: #9c4dcc; flex: none; }
+  .referee li .seen.late { background: #ffd23f; }
+  .referee .ref-error { color: var(--red); min-height: 1.2em; }
   body.big .bar { padding-left: max(12px, env(safe-area-inset-left)); padding-right: max(12px, env(safe-area-inset-right)); }
 </style>
 <link rel="stylesheet" href="/css/nav.css">
@@ -103,7 +134,7 @@
 <!-- /mlk-nav -->
   <div class="bar">
     <button id="fullscreenButton">Full screen</button>
-    <div class="title">Mecanum Sticks <span>0.1.19</span></div>
+    <div class="title">Mecanum Sticks <span>0.1.20</span></div>
     <div class="status"><div class="dot" id="statusDot"></div><span id="statusText">Not connected</span></div>
     <div class="spacer"></div>
     <div class="mode" role="group" aria-label="Stick mode">
@@ -112,7 +143,15 @@
     </div>
     <button id="connectBleButton">Bluetooth</button>
     <button id="connectUsbButton">Serial</button>
+    <button id="soccerButton" hidden>Robot soccer</button>
     <button id="stopButton">STOP</button>
+  </div>
+  <div class="soccer-banner" id="soccerBanner" hidden>
+    <span class="soccer-phase" id="soccerPhase">Joining...</span>
+    <span class="soccer-clock" id="soccerClock">-:--</span>
+    <span class="soccer-name" id="soccerName"></span>
+    <button id="soccerLeaveButton">Leave</button>
+    <button id="refereeButton">Referee</button>
   </div>
   <div class="notice" id="notice" hidden></div>
   <div class="notice" id="showAllRow" hidden>Robot not in the list? <button id="showAllButton">Show every Bluetooth device</button></div>
@@ -122,6 +161,26 @@
     <span>turn <b id="spinReadout">0</b></span>
     <span id="speedItem">speed <b id="speedReadout">-</b></span>
     <span id="robotSays"></span>
+  </div>
+  <div class="referee" id="refereePanel" hidden>
+    <h2>Robot soccer: referee</h2>
+    <div class="ref-phase" id="refPhase">-</div>
+    <div class="ref-clock" id="refClock">-:--</div>
+    <div class="row">
+      <label>Time <input id="refMinutes" type="number" min="0" max="60" value="3" inputmode="numeric"> min</label>
+      <input id="refSeconds" type="number" min="0" max="59" value="0" inputmode="numeric" aria-label="seconds"> s
+      <button id="refSetTime">Set time</button>
+    </div>
+    <div class="row">
+      <button class="big-button go" id="refStart">Start</button>
+      <button class="big-button halt" id="refPause">Pause</button>
+      <button class="big-button end" id="refStop">Stop</button>
+      <button class="big-button" id="refReset">Reset</button>
+    </div>
+    <div class="ref-error" id="refError"></div>
+    <div><b id="refCount">0</b> joined</div>
+    <ul id="refPlayers"></ul>
+    <div class="row"><button id="refClear">Clear the list</button><button id="refLeave">Leave referee</button></div>
   </div>
   <div class="pads">
     <div class="stick" id="leftStick"><svg></svg><div class="caption" id="leftCaption"></div></div>
@@ -151,7 +210,7 @@
 //   turn, its corners pick the speed.
 // ---------------------------------------------------------------------------
 
-var APP_VERSION = "0.1.19";
+var APP_VERSION = "0.1.20";
 var FIRMWARE_COMPAT = "0.10.8";      // first sketch with the v command
 var SERIAL_BAUD = 9600;
 var BLE_SERVICE_UUID = 0xFFE0;
@@ -759,7 +818,7 @@ function ease(target) {
 }
 
 function tick() {
-  var velocity = ease(sticksToVelocity());
+  var velocity = soccerLocked() ? (eased = { forward: 0, right: 0, spin: 0 }) : ease(sticksToVelocity());
   var command = velocityCommand(velocity);
   document.getElementById("forwardReadout").textContent = Math.round(velocity.forward * 100);
   document.getElementById("rightReadout").textContent = Math.round(velocity.right * 100);
@@ -879,6 +938,207 @@ fullscreenButton.addEventListener("click", function () {
     rightStick.render();
   });
 });
+
+// ---------------------------------------------------------------------------
+// Robot soccer: Robot soccer joins the class game (no code). The phone turns
+// purple, shows the referee's clock, and the sticks only drive while the game
+// is running: before the start, paused, after the end, or with no word from
+// the referee for SOCCER_LOST_MS, every stick says stop (stop goes out three
+// times: the Bluetooth link can drop a command). The last 5 seconds flash.
+// The referee (code "supersecret", checked by the server) sets the time,
+// starts, pauses, stops and sees who has joined. Server: worker/soccer.js.
+// ---------------------------------------------------------------------------
+
+var SOCCER_URL = "/api/soccer";
+var SOCCER_POLL_MS = 500;
+var SOCCER_LOST_MS = 2500;
+var SOCCER_ID_KEY = "mecanumSoccerId";
+var SOCCER_NAME_KEY = "mecanumSoccerName";
+var soccer = { joined: false, referee: null, state: null, heardAt: 0, timer: null, wasLocked: false, available: false };
+
+function soccerId() {
+  var id = storageGet(SOCCER_ID_KEY);
+  if (!id) { id = "p" + Math.random().toString(36).slice(2, 10); storageSet(SOCCER_ID_KEY, id); }
+  return id;
+}
+
+function soccerRemainingMs() {
+  if (!soccer.state) { return 0; }
+  if (soccer.state.phase !== "running") { return soccer.state.remainingMs; }
+  return Math.max(0, soccer.state.remainingMs - (Date.now() - soccer.heardAt));
+}
+
+function soccerLocked() {
+  if (!soccer.joined) { return false; }
+  var fresh = Date.now() - soccer.heardAt < SOCCER_LOST_MS;
+  return !(soccer.state && soccer.state.phase === "running" && fresh && soccerRemainingMs() > 0);
+}
+
+function clockText(ms) {
+  var seconds = Math.ceil(ms / 1000);
+  return Math.floor(seconds / 60) + ":" + ("0" + (seconds % 60)).slice(-2);
+}
+
+function soccerPhaseWords(phase) {
+  return { setup: "Wait for the start", running: "GO!", paused: "Paused", over: "Game over" }[phase] || "...";
+}
+
+function showSoccer() {
+  var banner = document.getElementById("soccerBanner");
+  var locked = soccerLocked();
+  var lost = soccer.joined && Date.now() - soccer.heardAt >= SOCCER_LOST_MS;
+  var remaining = soccerRemainingMs();
+  var phase = soccer.state ? soccer.state.phase : "";
+  if (soccer.joined && phase === "running" && remaining <= 0) { phase = "over"; }
+  banner.hidden = !soccer.joined;
+  banner.className = "soccer-banner " + (lost ? "lost" : phase);
+  document.getElementById("soccerPhase").textContent = lost ? "No word from the referee" : soccerPhaseWords(phase);
+  document.getElementById("soccerClock").textContent = soccer.state ? clockText(remaining) : "-:--";
+  document.body.classList.toggle("soccer-joined", soccer.joined);
+  document.body.classList.toggle("soccer-locked", locked);
+  document.body.classList.toggle("soccer-flash", soccer.joined && !lost && phase === "running" && remaining > 0 && remaining <= 5000);
+  document.getElementById("soccerButton").hidden = !soccer.available || soccer.joined || soccer.referee !== null;
+  if (locked && !soccer.wasLocked) { soccerStopRobot(); }
+  soccer.wasLocked = locked;
+  if (soccer.referee !== null) { showReferee(); }
+}
+
+// Locked: stop now, three times, a little apart (half-duplex Bluetooth).
+function soccerStopRobot() {
+  leftStick.release();
+  rightStick.release();
+  lastSent = "x";
+  [0, 120, 240].forEach(function (delay) { setTimeout(function () { send("xx"); }, delay); });
+}
+
+function soccerAsk(leaving) {
+  var name = storageGet(SOCCER_NAME_KEY) || "";
+  var url = SOCCER_URL + "?id=" + encodeURIComponent(soccerId()) + "&name=" + encodeURIComponent(name) + (leaving ? "&leave=1" : "");
+  return fetch(url, { cache: "no-store" }).then(function (response) { return response.json(); });
+}
+
+function soccerPoll() {
+  if (!soccer.joined) { return; }
+  soccerAsk(false).then(function (state) {
+    if (!soccer.joined) { return; }
+    soccer.state = state;
+    soccer.heardAt = Date.now();
+  }).catch(function () { /* no answer: soccerLocked() locks after SOCCER_LOST_MS */ });
+}
+
+function joinSoccer() {
+  var suggested = storageGet(SOCCER_NAME_KEY) || (link && link.label && !/^(USB|Bluetooth)/.test(link.label) ? link.label : "");
+  var name = window.prompt("Robot soccer! Your name (or your robot's):", suggested);
+  if (name === null) { return; }
+  name = name.trim() || suggested || "player";
+  storageSet(SOCCER_NAME_KEY, name);
+  soccer.joined = true;
+  soccer.state = null;
+  soccer.heardAt = 0;
+  document.getElementById("soccerName").textContent = name;
+  soccerPoll();
+  clearInterval(soccer.timer);
+  soccer.timer = setInterval(soccerPoll, SOCCER_POLL_MS);
+  showSoccer();
+}
+
+function leaveSoccer() {
+  if (soccer.joined) { soccerAsk(true).catch(function () { /* gone anyway after 15 s */ }); }
+  soccer.joined = false;
+  clearInterval(soccer.timer);
+  soccer.timer = null;
+  showSoccer();
+}
+
+// ---- the referee
+function refereeSend(action, extra) {
+  var body = { code: soccer.referee, action: action };
+  Object.keys(extra || {}).forEach(function (key) { body[key] = extra[key]; });
+  return fetch(SOCCER_URL, { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+    .then(function (response) { return response.json().then(function (answer) { return { ok: response.ok, answer: answer }; }); })
+    .then(function (result) {
+      document.getElementById("refError").textContent = result.ok ? "" : result.answer.error;
+      if (result.ok) { soccer.state = result.answer; soccer.heardAt = Date.now(); showReferee(); }
+      return result;
+    })
+    .catch(function () { document.getElementById("refError").textContent = "No answer from the server."; return { ok: false, answer: {} }; });
+}
+
+function showReferee() {
+  var state = soccer.state;
+  document.getElementById("refPhase").textContent = state ? { setup: "Ready: set the time, then Start", running: "Running", paused: "Paused", over: "Game over" }[state.phase] : "-";
+  document.getElementById("refClock").textContent = state ? clockText(soccerRemainingMs()) : "-:--";
+  if (!state) { return; }
+  document.getElementById("refStart").textContent = state.phase === "paused" ? "Resume" : "Start";
+  document.getElementById("refStart").disabled = !(state.phase === "setup" || state.phase === "paused");
+  document.getElementById("refPause").disabled = state.phase !== "running";
+  document.getElementById("refStop").disabled = state.phase === "over";
+  document.getElementById("refSetTime").disabled = state.phase === "running";
+  var players = state.players || [];
+  document.getElementById("refCount").textContent = players.length;
+  var list = document.getElementById("refPlayers");
+  var text = players.map(function (player) { return player.name + (player.seenMsAgo > SOCCER_LOST_MS ? " late" : ""); }).join("|");
+  if (list.dataset.text === text) { return; }
+  list.dataset.text = text;
+  list.textContent = "";
+  players.forEach(function (player) {
+    var item = document.createElement("li");
+    var dot = document.createElement("span");
+    dot.className = "seen" + (player.seenMsAgo > SOCCER_LOST_MS ? " late" : "");
+    dot.title = player.seenMsAgo > SOCCER_LOST_MS ? "not heard from for a while" : "in the game";
+    item.appendChild(dot);
+    item.appendChild(document.createTextNode(player.name));
+    list.appendChild(item);
+  });
+}
+
+function enterReferee() {
+  var code = window.prompt("Referee code:");
+  if (!code) { return; }
+  soccer.referee = code;
+  refereeSend("look").then(function (result) {
+    if (!result.ok) { soccer.referee = null; window.alert(result.answer.error || "No answer from the server."); return; }
+    if (soccer.joined) { leaveSoccer(); }
+    soccer.state = result.answer;
+    document.getElementById("refereePanel").hidden = false;
+    document.querySelector(".pads").hidden = true;
+    document.getElementById("refMinutes").value = Math.floor(result.answer.durationMs / 60000);
+    document.getElementById("refSeconds").value = Math.round(result.answer.durationMs / 1000) % 60;
+    clearInterval(soccer.timer);
+    soccer.timer = setInterval(function () { refereeSend("look"); }, 700);
+    showSoccer();
+  });
+}
+
+function leaveReferee() {
+  soccer.referee = null;
+  clearInterval(soccer.timer);
+  soccer.timer = null;
+  document.getElementById("refereePanel").hidden = true;
+  document.querySelector(".pads").hidden = false;
+  leftStick.render();
+  rightStick.render();
+  showSoccer();
+}
+
+document.getElementById("soccerButton").addEventListener("click", joinSoccer);
+document.getElementById("soccerLeaveButton").addEventListener("click", leaveSoccer);
+document.getElementById("refereeButton").addEventListener("click", enterReferee);
+document.getElementById("refLeave").addEventListener("click", leaveReferee);
+document.getElementById("refSetTime").addEventListener("click", function () {
+  var seconds = (Number(document.getElementById("refMinutes").value) || 0) * 60 + (Number(document.getElementById("refSeconds").value) || 0);
+  refereeSend("time", { seconds: seconds });
+});
+document.getElementById("refStart").addEventListener("click", function () { refereeSend("start"); });
+document.getElementById("refPause").addEventListener("click", function () { refereeSend("pause"); });
+document.getElementById("refStop").addEventListener("click", function () { refereeSend("stop"); });
+document.getElementById("refReset").addEventListener("click", function () { refereeSend("reset"); });
+document.getElementById("refClear").addEventListener("click", function () { if (window.confirm("Take everyone off the list? Players still in the game come back within a second.")) { refereeSend("clear"); } });
+setInterval(showSoccer, 100);
+// The button only shows where the game server answers (a copy of the page with no server has no soccer).
+fetch(SOCCER_URL, { cache: "no-store" }).then(function (response) { return response.ok ? response.json() : null; })
+  .then(function (state) { soccer.available = Boolean(state && state.phase); showSoccer(); })
+  .catch(function () { /* no server: no button */ });
 
 setMode(mode);
 setConnectedState();
