@@ -578,6 +578,14 @@ Tests pin a map's random choices with mapTestDraws (not Math.random any more). T
 scripts/mecanum-sim/links-e2e.js (in run-all). Also: the tab strip no longer shows a vertical
 scroll bar (the active tab's 2px drop made it overflow; padding-bottom/margin-bottom 2px).
 
+Blockly 0.1.38 (2026-12-03): every tab has a close button (x, a span inside the tab button:
+closeProgramTab). An untouched tab (empty, or a demo, example or map solution as it came:
+programIsUntouched) closes at once; one with the kid's own work asks first, since closing
+deletes it from this computer. Closing the last tab leaves an empty New program. The bar's
+buttons (+ New, Examples, This program, undo, redo, more room, the Tabs chip) are rounded
+buttons standing in the bar, not tab-shaped (the user: they "should not look like tabs").
+links-e2e checks both.
+
 ## Open items
 
 Robots and firmware:

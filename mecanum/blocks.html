@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.37 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.38 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -97,11 +97,19 @@ button[disabled] { opacity: 0.5; cursor: default; }
   padding: 6px 12px;
   white-space: nowrap;
   color: var(--ink-soft);
-  max-width: 220px;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  max-width: 240px;
   flex: none;
 }
+.tab-name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tab-close {
+  flex: none;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 20px; height: 20px; margin: 0 -6px 0 6px;
+  border-radius: 50%;
+  font-size: 15px; line-height: 1; font-weight: 400;
+  color: var(--ink-soft);
+}
+.tab-close:hover { background: #d9dee3; color: var(--ink); }
 .program-tab.is-active {
   background: var(--panel);
   border-color: var(--ink);
@@ -124,7 +132,8 @@ button[disabled] { opacity: 0.5; cursor: default; }
   text-align: center;
 }
 .program-tab.is-active .tab-number { background: var(--ink); }
-.program-bar-button { border-radius: 8px 8px 0 0; border-bottom: none; flex: none; padding: 6px 10px; }
+/* the buttons in the tab bar are buttons, not tabs: rounded all round, standing in the bar */
+.program-bar-button { border-radius: 8px; border-bottom-width: 1px; border-bottom-style: solid; flex: none; padding: 5px 10px; align-self: center; margin-bottom: 4px; }
 .robot-chip { background: var(--ink); color: #fff; border-color: var(--ink); font-weight: 700; }
 .robot-chip:hover { background: #2b3947; }
 /* the Subroutines category: headings over the ready-made ones */
@@ -411,7 +420,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 @media (max-width: 600px) {
   .program-bar { flex-wrap: wrap; row-gap: 4px; }
   .program-tabs { order: 10; flex: 1 0 100%; }
-  .program-bar-button:not(.robot-chip) { border-radius: 8px; border-bottom: 1px solid var(--line); margin-bottom: 2px; padding-left: 9px; padding-right: 9px; }
+  .program-bar-button { margin-bottom: 2px; padding-left: 9px; padding-right: 9px; }
   .long-label { display: none; }
   .short-label { display: inline; }
 }
@@ -650,7 +659,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.37';
+var EDITOR_VERSION = '0.1.38';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
@@ -5363,7 +5372,17 @@ function renderProgramTabs() {
     tabNumber.className = 'tab-number';
     tabNumber.textContent = String(index + 1);
     tab.appendChild(tabNumber);
-    tab.appendChild(document.createTextNode(program.name));
+    var tabName = document.createElement('span');
+    tabName.className = 'tab-name';
+    tabName.textContent = program.name;
+    tab.appendChild(tabName);
+    var closer = document.createElement('span');   // (a span: a button cannot sit inside the tab's button)
+    closer.className = 'tab-close';
+    closer.textContent = '×';
+    closer.setAttribute('role', 'button');
+    closer.setAttribute('aria-label', 'Close ' + program.name);
+    closer.title = 'Close this tab';
+    tab.appendChild(closer);
     tab.title = program.name + (index < IR_SLOT_COUNT ? ' (tab ' + (index + 1) + ', remote slot ' + (index + 1) + ')' : ' (tab ' + (index + 1) + ', no remote slot)');
     tabs.appendChild(tab);
   }
@@ -5454,13 +5473,41 @@ function deleteActiveProgram() {
     return;
   }
   if (!window.confirm('Delete "' + program.name + '"? This cannot be undone.')) { return; }
+  removeProgram(program);
+}
+
+// The x on a tab. A tab with nothing of the kid's in it (empty, or an example or demo as it
+// came) closes at once; one with their own work asks first, since closing deletes it from
+// this computer.
+function closeProgramTab(programId) {
+  if (activeRun !== null) { addConsoleLine('warning', 'Press STOP before closing a tab.'); return; }
+  captureWorkspaceIntoActiveProgram();
+  var program = programStore.programs.filter(function (entry) { return entry.id === programId; })[0];
+  if (!program) { return; }
+  if (!programIsUntouched(program) && !window.confirm('Close "' + program.name + '"? It is deleted from this computer, and this cannot be undone.')) { return; }
+  removeProgram(program);
+}
+
+function programIsUntouched(program) {
+  var mine = comparableProgramText(program.state);
+  if (mine === null) { return false; }
+  if (mine === comparableProgramText(blankProgramState())) { return true; }
+  var solutions = SIMULATOR_MAPS.map(function (map) { return mapSolutionState(map.id); }).filter(Boolean);
+  return linkablePrograms().map(function (entry) { return entry.state; }).concat(solutions).some(function (state) { return comparableProgramText(state) === mine; });
+}
+
+function removeProgram(program) {
   var position = programStore.programs.indexOf(program);
+  var wasActive = program.id === programStore.activeProgramId;
   programStore.programs.splice(position, 1);
   if (programStore.programs.length === 0) {
     programStore.programs.push({ id: makeProgramId(), name: 'New program', state: blankProgramState() });
+    wasActive = true;
   }
-  programStore.activeProgramId = programStore.programs[Math.max(0, position - 1)].id;
-  loadActiveProgramIntoWorkspace();
+  if (wasActive) {
+    programStore.activeProgramId = programStore.programs[Math.max(0, position - 1)].id;
+    loadActiveProgramIntoWorkspace();   // (closing another tab leaves this one, and its undo, alone)
+  }
   renderProgramTabs();
   clearTimeout(saveTimer);
   writeStoredJson(programStorageKey(), programStore);
@@ -6346,9 +6393,11 @@ function wireUpPage() {
 
   elementById('programTabs').addEventListener('click', function pressProgramTab(event) {
     var tab = event.target.closest('.program-tab');
+    if (tab && event.target.closest('.tab-close')) { closeProgramTab(tab.dataset.programId); return; }
     if (tab) { switchToProgram(tab.dataset.programId); }
   });
   elementById('programTabs').addEventListener('dblclick', function doubleClickProgramTab(event) {
+    if (event.target.closest('.tab-close')) { return; }
     if (event.target.closest('.program-tab.is-active')) { renameActiveProgram(); }
   });
   elementById('addProgramButton').addEventListener('click', function pressAddProgram() { openNewProgramMenu(elementById('addProgramButton')); });

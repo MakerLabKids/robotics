@@ -154,6 +154,40 @@ function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAI
   const shareLink = await page.$eval("#shareLinkInput", (input) => input.value);
   check(/view=big/.test(shareLink) && /program=wall-bounce/.test(shareLink), "share dialog: ticking a big simulator puts view=big in the link");
 
+  // ---- every tab has a close button (the x): untouched tabs close at once, own work asks first
+  const tabsPage = await newPage(await browser.createBrowserContext());
+  await open(tabsPage, BASE);
+  await tabsPage.evaluate(() => {
+    addProgram("Wall bounce", listLiveExamplePrograms().filter((e) => e.name === "Wall bounce")[0].state);
+    addProgram("Mine", { blocks: { languageVersion: 0, blocks: [{ type: "robot_start", x: 0, y: 0, next: { block: { type: "robot_turn", fields: { DIRECTION: "1" }, inputs: { ANGLE: { shadow: { type: "math_number", fields: { NUM: 77 } } } } } } }] } });
+  });
+  const closers = await tabsPage.evaluate(() => Array.from(document.querySelectorAll("#programTabs .program-tab")).map((tab) => Boolean(tab.querySelector(".tab-close"))));
+  check(closers.length >= 3 && closers.every(Boolean), "every tab has a close button (" + closers.length + " tabs)");
+  const tabNames = () => tabsPage.evaluate(() => programStore.programs.map((p) => p.name));
+  const closeTab = (name) => tabsPage.evaluate((name) => {
+    const index = programStore.programs.findIndex((p) => p.name === name);
+    document.querySelectorAll("#programTabs .program-tab")[index].querySelector(".tab-close").click();
+  }, name);
+  dialogs.length = 0;
+  await closeTab("Wall bounce");
+  await sleep(200);
+  check(!(await tabNames()).includes("Wall bounce") && dialogs.length === 0 && (await tabsPage.evaluate(() => activeProgram().name)) === "Mine", "an example as it came closes at once, no question; the tab on screen stays");
+  await closeTab("Mine");
+  await sleep(200);
+  check((await tabNames()).includes("Mine") && dialogs.length === 1 && /Close "Mine"\?/.test(dialogs[0]), "a tab with the kid's own work asks first (dismissed: still there)");
+  tabsPage.removeAllListeners("dialog");
+  tabsPage.on("dialog", (d) => d.accept());
+  await closeTab("Mine");
+  await sleep(200);
+  check(!(await tabNames()).includes("Mine"), "  and said yes: closed");
+  while ((await tabNames()).length > 1) { await closeTab((await tabNames())[0]); await sleep(150); }
+  await closeTab((await tabNames())[0]);
+  await sleep(200);
+  const last = await tabNames();
+  check(last.length === 1 && last[0] === "New program", "closing the last tab leaves an empty New program: " + JSON.stringify(last));
+  const barButtons = await tabsPage.evaluate(() => Array.from(document.querySelectorAll(".program-bar-button")).map((b) => getComputedStyle(b).borderBottomLeftRadius));
+  check(barButtons.every((r) => parseFloat(r) > 0), "the bar's buttons are rounded all round, not tab-shaped");
+
   // ---- mistakes in a link: warnings, nothing breaks
   await open(page, BASE + "?map=nowhere&speed=fast&start=1,2,3,4&program=no-such-thing&view=huge");
   const warned = await consoleText(page);
