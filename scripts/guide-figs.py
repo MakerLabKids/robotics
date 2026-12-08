@@ -94,13 +94,219 @@ def battery_holder():
     out.append(cell(58, 40, 252, 50, True))
     out.append(spring(330, 120, 50, False))
     out.append(cell(68, 120, 252, 50, False))
-    out.append(text(185, 212, "the flat end (&#8722;) goes against the spring", 15, "middle", "600", INK))
+    out.append(text(185, 212, "the flat end (&#8722;) goes against the spring", 18, "middle", "600", INK))
     # the switch on the side
     out.append('<rect x="350" y="86" width="14" height="38" rx="3" fill="#444b55" stroke="#000" stroke-width="1.5"/><rect x="352" y="90" width="10" height="14" rx="2" fill="#e8ecef"/>')
-    out.append(text(372, 100, "switch", 14, "start", "600", INK))
+    out.append(text(372, 100, "switch", 18, "start", "600", INK))
     svg("battery-holder.svg", "10 10 420 215", "\n".join(out),
         "The battery holder from above: two 18650 cells side by side, pointing opposite ways. Each flat minus end sits against a spring, the bumped plus end at the other side. The switch is on the side of the holder.")
 
 
+
+# ---- 3. assembly: the plate from above (or below), one step at a time --------------
+# Millimeters, front (the sonar end) up, the robot's left on the left when seen from above.
+# Parts in their real colors; the step's new parts get a thick orange outline, parts
+# already on are faded, parts under the plate are dashed outlines when seen from above.
+ORANGE = "#d24a00"
+
+
+def plate_outline():
+    return ("M-58 -111 Q-58 -122 -46 -122 L46 -122 Q58 -122 58 -111 L58 -34 L74 -30 L74 30 L58 34 "
+            "L58 111 Q58 122 46 122 L-46 122 Q-58 122 -58 111 L-58 34 L-74 30 L-74 -30 L-58 -34 Z")
+
+
+def R(x, y, w, h, fill, stroke="#0c0e11", sw=1.2, rx=2):
+    return '<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%s" fill="%s" stroke="%s" stroke-width="%s"/>' % (x, y, w, h, rx, fill, stroke, sw)
+
+
+def draw_part(name):
+    """(drawing, outline rects for highlight/dash)"""
+    if name == "battery":
+        d = R(-21, -40, 42, 80, "#16191e", rx=5) + R(-17, -36, 15, 72, "#2a6fd0", rx=6) + R(2, -36, 15, 72, "#2a6fd0", rx=6)
+        d += '<path d="M-21 -20 C-40 -20 -48 -12 -66 -8" fill="none" stroke="#e33b2e" stroke-width="2.5"/><path d="M-21 -16 C-40 -16 -48 -8 -66 -4" fill="none" stroke="#111" stroke-width="2.5"/>'
+        return d, [(-21, -40, 42, 80)]
+    if name == "pillars":
+        d = "".join('<circle cx="%d" cy="%d" r="4.5" fill="#c9a227" stroke="#7a5c00" stroke-width="1.2"/>' % (x, y) for x, y in ((-24, -32), (24, -32), (-24, 28), (24, 28)))
+        return d, [(x - 6, y - 6, 12, 12) for x, y in ((-24, -32), (24, -32), (-24, 28), (24, 28))]
+    if name == "arduino":
+        d = R(-27, -40, 54, 74, "#1d5fa8") + R(-33, -34, 14, 12, "#c9ced6", "#6b7480") + R(-31, -8, 10, 10, "#16191e")
+        d += R(-24, 22, 48, 4, "#111") + R(-24, -37, 48, 4, "#111")
+        return d, [(-33, -40, 60, 74)]
+    if name == "shield":
+        d = R(-26, -38, 52, 68, "#2c7be5") + R(-26, -30, 9, 26, "#3d8ce6", "#1a4f9c") + R(17, -30, 9, 26, "#3d8ce6", "#1a4f9c")
+        d += R(4, 10, 18, 8, "#f2f2f2", "#888") + R(-9, -24, 9, 22, "#111") + R(3, -24, 9, 22, "#111")
+        return d, [(-26, -38, 52, 68)]
+    if name == "sonar":
+        d = R(-24, -112, 48, 6, "#16191e") + R(-23, -121, 46, 9, "#1f62c4") + R(-19, -129, 14, 8, "#c9ced6", "#6b7480", rx=3) + R(5, -129, 14, 8, "#c9ced6", "#6b7480", rx=3)
+        d += R(-10, -106, 20, 14, "#16191e")
+        return d, [(-24, -129, 48, 37)]
+    if name == "brackets":
+        rects = [(-50, -78, 5, 26), (45, -78, 5, 26), (-50, 52, 5, 26), (45, 52, 5, 26)]
+        return "".join(R(x, y, w, h, "#cdd2d8", "#6b7480") for x, y, w, h in rects), rects
+    if name == "motors":
+        d = ""
+        rects = []
+        for side in (-1, 1):
+            for end in (-1, 1):
+                x0 = -70 if side < 0 else 50          # on the outside of the bracket
+                gy = -96 if end < 0 else 56           # gearbox at the wheel
+                cy = -56 if end < 0 else 32           # silver can toward the middle
+                d += R(x0, gy, 20, 40, "#f6c21c", "#a77f00")
+                d += R(x0 + 2, cy, 16, 24, "#c9ced6", "#6b7480", rx=6)
+                d += R(x0 - 12 if side < 0 else x0 + 20, (gy + 12), 12, 8, "#f4f6f8", "#888")      # shaft
+                wy = cy + (24 if end < 0 else 0)
+                d += '<path d="M%d %d l%d %d" stroke="#e33b2e" stroke-width="2"/><path d="M%d %d l%d %d" stroke="#111" stroke-width="2"/>' % (x0 + 7, wy, 0, 8 * -end * -1, x0 + 13, wy, 0, 8 * -end * -1)
+                rects.append((x0 - (12 if side < 0 else 0), gy, 32, 64))
+        return d, rects
+    if name == "wheels":
+        d = ""
+        rects = []
+        for n, (side, end) in enumerate(((-1, -1), (1, -1), (-1, 1), (1, 1))):
+            wx, wy = side * 96 - (0 if side > 0 else 0), end * 64
+            x, y = (wx - 17.5 if side > 0 else wx - 17.5), wy - 32
+            slope = side * end
+            clip = "whclip%d" % n
+            d += '<clipPath id="%s"><rect x="%.1f" y="%.1f" width="35" height="64" rx="7"/></clipPath>' % (clip, x, y)
+            d += R(x, y, 35, 64, "#f6c21c", "#7a5c00", rx=7)
+            d += '<g clip-path="url(#%s)" stroke="#15181c" stroke-width="7" stroke-linecap="round">%s</g>' % (clip, "".join(
+                '<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f"/>' % (wx - 9, wy + i * 15.5 - slope * 9, wx + 9, wy + i * 15.5 + slope * 9) for i in range(-3, 4)))
+            rects.append((x, y, 35, 64))
+        return d, rects
+    if name == "bluetooth":
+        return R(12, 40, 22, 6, "#1f62c4"), [(12, 40, 22, 6)]
+    raise KeyError(name)
+
+
+UNDER = {"battery", "brackets", "motors"}
+ORDER = ["battery", "brackets", "motors", "wheels", "pillars", "arduino", "shield", "sonar", "bluetooth"]
+
+
+def asm_view(name, new, done, labels, from_below=False, alt="", view="-240 -165 480 330", extra=""):
+    """labels: (part_x, part_y, label_x, label_y, text, anchor) in plate millimeters as
+    seen in the picture (from below the picture is mirrored, so give picture coordinates)."""
+    g = ['<path d="%s" fill="#2b3038" stroke="#0c0e11" stroke-width="2"/>' % plate_outline()]
+    hidden, shown = [], []
+    for part in ORDER:
+        if part not in new and part not in done:
+            continue
+        drawing, rects = draw_part(part)
+        is_hidden = (part in UNDER) != from_below
+        if is_hidden:
+            hidden.extend('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="4" fill="none" stroke="#9aa3ad" stroke-width="2" stroke-dasharray="6 4"/>' % r for r in rects)
+            continue
+        if part in new:
+            shown.append(drawing + "".join('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="5" fill="none" stroke="%s" stroke-width="3.5"/>' % (x - 3, y - 3, w + 6, h + 6, ORANGE) for x, y, w, h in rects))
+        else:
+            shown.append('<g opacity="0.5">%s</g>' % drawing)
+    flip = ' transform="scale(-1 1)"' if from_below else ""
+    out = ['<g%s>%s%s%s</g>' % (flip, g[0], "".join(hidden), "".join(shown))]
+    out.append(extra)
+    out.append(text(0, -140, "FRONT", 20, "middle", "700", DIM))
+    left, right = ("RIGHT", "LEFT") if from_below else ("LEFT", "RIGHT")
+    out.append(text(-80, 6, left, 18, "end", "700", DIM) + text(80, 6, right, 18, "start", "700", DIM))
+    if from_below:
+        out.append(text(0, 158, "upside down, seen from below", 20, "middle", "700", DIM))
+    for px, py, lx, ly, t, anc in labels:
+        out.append(callout((px, py), lx, ly, t, anc).replace('font-size="19"', 'font-size="21"'))
+    svg(name, view, "\n".join(out), alt)
+
+
+def assembly():
+    asm_view("asm-battery.svg", {"battery"}, set(), [(60, -6, 100, -60, "cable", "start"), (-14, 30, -100, 96, "battery box", "end")], True,
+             "Upside down, seen from below: the battery box in the middle of the plate, its cable toward the robot's left wing.")
+    asm_view("asm-arduino.svg", {"pillars", "arduino"}, {"battery"}, [(24, 28, 96, 96, "brass pillar", "start"), (-26, -28, -96, -96, "USB plug", "end"), (-26, -3, -96, 60, "power jack", "end")], False,
+             "From above: four brass pillars in the middle, the Arduino screwed on top, its USB plug and power jack toward the robot's left.")
+    asm_view("asm-shield.svg", {"shield"}, {"battery", "pillars", "arduino"}, [(22, -16, 96, -96, "motor terminals", "start"), (14, 14, 96, 96, "pins", "start")], False,
+             "From above: the motor shield pushed down onto the Arduino, its motor terminals on the left and right edges.")
+    asm_view("asm-sonar.svg", {"sonar"}, {"battery", "pillars", "arduino", "shield"}, [(12, -125, 96, -96, "eyes forward", "start")], False,
+             "From above: the sonar on its bracket at the front edge of the plate, its eyes looking forward.")
+    asm_view("asm-brackets.svg", {"brackets"}, {"battery", "sonar"}, [(47, -65, 96, -100, "bracket", "start")], True,
+             "Upside down, seen from below: a metal motor bracket near each corner, its flat faces toward the sides.")
+    asm_view("asm-motors.svg", {"motors"}, {"battery", "brackets", "sonar"}, [(60, -44, 120, -10, "silver end", "start"), (60, -76, 120, -96, "gearbox", "start"), (-64, -84, -120, -96, "shaft", "end")], True,
+             "Upside down, seen from below: a motor on the outside of each bracket, gearbox at the corner, silver end toward the middle, the shaft sticking out sideways.")
+    x = ('<path d="M-96 -64 L96 64 M96 -64 L-96 64" stroke="%s" stroke-width="3" stroke-dasharray="9 6" fill="none"/>' % ORANGE)
+    for (wx, wy, letter) in ((-96, -64, "L"), (96, -64, "R"), (-96, 64, "R"), (96, 64, "L")):
+        bx = wx + (-34 if wx < 0 else 34)
+        x += '<circle cx="%d" cy="%d" r="16" fill="#fff" stroke="%s" stroke-width="2.5"/>' % (bx, wy, INK) + text(bx, wy + 8, letter, 22, "middle", "700")
+    asm_view("asm-wheels.svg", {"wheels"}, {"battery", "pillars", "arduino", "shield", "sonar", "brackets", "motors"}, [], False,
+             "From above: the four mecanum wheels. The wheels marked L go front left and back right, the ones marked R front right and back left. The top rollers of all four point toward the middle and make an X.", extra=x)
+
+
+def closeups():
+    # the shield going onto the Arduino: side view, every pin over a socket
+    g = []
+    g.append(R(20, 150, 300, 14, "#1d5fa8", "#0c2f5c", 1.5))                       # Arduino board
+    for i in range(14):
+        g.append(R(34 + i * 19, 132, 13, 18, "#16191e", "#000", 1))                    # its sockets
+    g.append(R(20, 60, 300, 12, "#2c7be5", "#1a4f9c", 1.5))                         # shield
+    for i in range(14):
+        g.append('<path d="M%d 72 V118" stroke="#9aa3ad" stroke-width="3"/>' % (40 + i * 19))   # its pins
+    g.append('<path d="M335 60 V128 M326 116 l9 12 l9 -12" stroke="%s" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' % ORANGE)
+    g.append(text(20, 44, "shield: every pin over a socket", 22))
+    g.append(text(20, 200, "Arduino: push down until flat", 22))
+    svg("shield-pins.svg", "0 18 370 192", "\n".join(g),
+        "Side view: the motor shield above the Arduino. Each of the shield's pins sits right over a socket, and the shield goes straight down until it is flat.")
+
+    # the sonar on its bracket: board, spacer, bracket, nut
+    g = []
+    g.append(R(40, 40, 16, 150, "#1f62c4", "#0c2f5c", 1.5))        # sonar board (edge on)
+    g.append(R(20, 70, 20, 34, "#c9ced6", "#6b7480", 1.2, 4))      # an eye
+    g.append(R(20, 128, 20, 34, "#c9ced6", "#6b7480", 1.2, 4))
+    g.append(R(56, 52, 18, 14, "#16191e", "#000", 1) + R(56, 164, 18, 14, "#16191e", "#000", 1))   # spacers
+    g.append(R(74, 30, 12, 172, "#2b3038", "#000", 1.5))           # bracket
+    g.append(R(74, 190, 120, 12, "#2b3038", "#000", 1.5))          # its foot
+    g.append(R(86, 52, 12, 14, "#9aa3ad", "#555", 1) + R(86, 164, 12, 14, "#9aa3ad", "#555", 1))   # nuts
+    g.append('<path d="M18 59 H104 M18 171 H104" stroke="#555" stroke-width="2.5"/>')
+    for (y, lab) in ((40, "sonar board"), (100, "spacer between board and bracket"), (148, "bracket"), (226, "tiny nut behind")):
+        pass
+    g.append(callout((65, 59), 150, 74, "spacer", "start").replace('font-size="19"', 'font-size="17"'))
+    g.append(callout((80, 120), 150, 122, "bracket", "start").replace('font-size="19"', 'font-size="17"'))
+    g.append(callout((92, 171), 150, 170, "tiny nut", "start").replace('font-size="19"', 'font-size="17"'))
+    g.append(callout((22, 76), 2, 22, "eyes face out", "start").replace('font-size="19"', 'font-size="17"'))
+    g.append(text(48, 228, "pins point down", 15, "middle", "600", DIM))
+    g.append('<path d="M48 190 V208" stroke="#9aa3ad" stroke-width="4"/>')
+    svg("sonar-spacers.svg", "-10 0 300 245", "\n".join(g),
+        "Side view of the sonar on its bracket: the eyes face out, a small spacer sits between the board and the bracket at each screw, a tiny nut goes on behind, and the pins point down.")
+
+
+def terminals():
+    # the shield from above with the two motor terminal blocks and where each motor goes
+    g = [R(110, 40, 160, 220, "#2c7be5", "#1a4f9c", 2, 6)]
+    rows = [("M1", "back left"), ("M1", None), ("Gnd", "empty"), ("M2", "back right"), ("M2", None)]
+    rows_r = [("M4", "front left"), ("M4", None), ("Gnd", "empty"), ("M3", "front right"), ("M3", None)]
+    for side, rr, x in (("left", rows, 110), ("right", rows_r, 240)):
+        g.append(R(x, 70, 30, 160, "#3d8ce6", "#1a4f9c", 1.5, 3))
+        for i, (m, where) in enumerate(rr):
+            y = 86 + i * 32
+            g.append('<circle cx="%d" cy="%d" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M%d %d h12" stroke="#555" stroke-width="2"/>' % (x + 15, y, x + 9, y))
+            if where:
+                lx = x - 14 if side == "left" else x + 44
+                anc = "end" if side == "left" else "start"
+                lab = "%s: %s" % (m, where) if m != "Gnd" else "middle: leave empty"
+                g.append(text(lx, y + 13 if m != "Gnd" else y + 6, lab, 16, anc, "700" if m != "Gnd" else "600", INK if m != "Gnd" else DIM))
+    g.append(text(190, 30, "motor shield from above, front of the robot up", 15, "middle", "600", DIM))
+    svg("motor-terminals.svg", "-90 10 560 260", "\n".join(g),
+        "The motor shield from above. Its left terminal block takes M1, the back left motor, on the top two screws and M2, the back right motor, on the bottom two. The right block takes M4, front left, on top and M3, front right, at the bottom. The middle screw of each block stays empty.")
+
+
+def wheel_test():
+    # which way each wheel turns when the robot drives forward: all four roll forward
+    g = []
+    g.append('<path d="%s" fill="#2b3038" stroke="#0c0e11" stroke-width="2"/>' % plate_outline())
+    g.append(draw_part("wheels")[0])
+    for wx, wy in ((-96, -64), (96, -64), (-96, 64), (96, 64)):
+        ax = wx + (-40 if wx < 0 else 40)
+        g.append('<path d="M%d %d V%d m-9 13 l9 -13 l9 13" stroke="%s" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>' % (ax, wy + 22, wy - 22, ORANGE))
+    g.append(text(0, -140, "FRONT", 20, "middle", "700", DIM))
+    svg("wheel-test.svg", "-160 -165 320 300", "\n".join(g),
+        "The robot from above with an arrow beside each wheel: when it drives forward, the top of every wheel rolls toward the front.")
+
+
+
+
 meet_robot()
 battery_holder()
+assembly()
+closeups()
+terminals()
+wheel_test()

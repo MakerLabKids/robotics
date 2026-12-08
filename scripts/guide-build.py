@@ -76,6 +76,7 @@ body_sections = [s for s in sections if s["kind"] == "section"]
 # section-page numbers: page 1 of every section is its contents page
 number = {}
 for s in body_sections:
+    number["section-%s" % s["n"]] = (s["n"], 1, s["name"])
     for i, p in enumerate(s["pages"], 2):
         if p["id"] in number:
             fail("page id used twice: " + p["id"])
@@ -140,7 +141,7 @@ def expand(body, page_id):
         n, i, title = number[to]
         label = "%s-%d" % (n, i) + (" " + title if a.get("t") else "")
         return '<a class="ref" href="#%s">%s</a>' % (to, label)
-    body = re.sub(r"<ref([^>]*)>", ref, body)
+    body = re.sub(r"<ref(\s[^>]*)>", ref, body)
 
     def fig(m):
         a = _attrs(m.group(1))
@@ -154,19 +155,19 @@ def expand(body, page_id):
         style = ' style="--h:%s"' % a["h"] if a.get("h") else ""
         cls = "plate" + (" " + a["class"] if a.get("class") else "")
         return '<div class="%s"%s><img src="%s" alt="%s"></div>' % (cls, style, path, a["alt"])
-    body = re.sub(r"<fig([^>]*)>", fig, body)
+    body = re.sub(r"<fig(\s[^>]*)>", fig, body)
     body = re.sub(r'<qr url="([^"]+)">', lambda m: qr(m.group(1)), body)
 
     def photo(m):
         a = _attrs(m.group(1))
         style = ' style="--h:%s"' % a["h"] if a.get("h") else ""
         return '<div class="photo"%s><span><b>Photo:</b> %s</span></div>' % (style, m.group(2).strip())
-    body = re.sub(r"<photo([^>]*)>(.*?)</photo>", photo, body, flags=re.S)
+    body = re.sub(r"<photo(\s[^>]*)?>(.*?)</photo>", photo, body, flags=re.S)
 
     def note(m):
         a = _attrs(m.group(1))
         return '<fieldset class="note %s"><legend>%s</legend>%s</fieldset>' % (a.get("k", ""), a.get("t", ""), m.group(2))
-    body = re.sub(r"<note([^>]*)>(.*?)</note>", note, body, flags=re.S)
+    body = re.sub(r"<note(\s[^>]*)>(.*?)</note>", note, body, flags=re.S)
     body = re.sub(r"<k>(.*?)</k>", lambda m: '<span class="key %s">%s</span>' % (KEY_CLASS.get(m.group(1), ""), m.group(1)), body)
     body = re.sub(r"<flow>(.*?)</flow>", lambda m: flow(m.group(1), page_id), body, flags=re.S)
     if re.search(r"<(note|ref|fig|qr|photo|flow|q|yes|no|k)[\s>]", body):

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-90 10 560 260" role="img" aria-label="The motor shield from above. Its left terminal block takes M1, the back left motor, on the top two screws and M2, the back right motor, on the bottom two. The right block takes M4, front left, on top and M3, front right, at the bottom. The middle screw of each block stays empty.">
+<title>The motor shield from above. Its left terminal block takes M1, the back left motor, on the top two screws and M2, the back right motor, on the bottom two. The right block takes M4, front left, on top and M3, front right, at the bottom. The middle screw of each block stays empty.</title>
+<rect x="110.0" y="40.0" width="160.0" height="220.0" rx="6" fill="#2c7be5" stroke="#1a4f9c" stroke-width="2"/>
+<rect x="110.0" y="70.0" width="30.0" height="160.0" rx="3" fill="#3d8ce6" stroke="#1a4f9c" stroke-width="1.5"/>
+<circle cx="125" cy="86" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M119 86 h12" stroke="#555" stroke-width="2"/>
+<text x="96.0" y="99.0" font-size="16" text-anchor="end" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">M1: back left</text>
+<circle cx="125" cy="118" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M119 118 h12" stroke="#555" stroke-width="2"/>
+<circle cx="125" cy="150" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M119 150 h12" stroke="#555" stroke-width="2"/>
+<text x="96.0" y="156.0" font-size="16" text-anchor="end" font-weight="600" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">middle: leave empty</text>
+<circle cx="125" cy="182" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M119 182 h12" stroke="#555" stroke-width="2"/>
+<text x="96.0" y="195.0" font-size="16" text-anchor="end" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">M2: back right</text>
+<circle cx="125" cy="214" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M119 214 h12" stroke="#555" stroke-width="2"/>
+<rect x="240.0" y="70.0" width="30.0" height="160.0" rx="3" fill="#3d8ce6" stroke="#1a4f9c" stroke-width="1.5"/>
+<circle cx="255" cy="86" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M249 86 h12" stroke="#555" stroke-width="2"/>
+<text x="284.0" y="99.0" font-size="16" text-anchor="start" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">M4: front left</text>
+<circle cx="255" cy="118" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M249 118 h12" stroke="#555" stroke-width="2"/>
+<circle cx="255" cy="150" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M249 150 h12" stroke="#555" stroke-width="2"/>
+<text x="284.0" y="156.0" font-size="16" text-anchor="start" font-weight="600" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">middle: leave empty</text>
+<circle cx="255" cy="182" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M249 182 h12" stroke="#555" stroke-width="2"/>
+<text x="284.0" y="195.0" font-size="16" text-anchor="start" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">M3: front right</text>
+<circle cx="255" cy="214" r="9" fill="#cdd2d8" stroke="#555" stroke-width="1.5"/><path d="M249 214 h12" stroke="#555" stroke-width="2"/>
+<text x="190.0" y="30.0" font-size="15" text-anchor="middle" font-weight="600" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">motor shield from above, front of the robot up</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 370 192" role="img" aria-label="Side view: the motor shield above the Arduino. Each of the shield's pins sits right over a socket, and the shield goes straight down until it is flat.">
+<title>Side view: the motor shield above the Arduino. Each of the shield's pins sits right over a socket, and the shield goes straight down until it is flat.</title>
+<rect x="20.0" y="150.0" width="300.0" height="14.0" rx="2" fill="#1d5fa8" stroke="#0c2f5c" stroke-width="1.5"/>
+<rect x="34.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="53.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="72.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="91.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="110.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="129.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="148.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="167.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="186.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="205.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="224.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="243.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="262.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="281.0" y="132.0" width="13.0" height="18.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="20.0" y="60.0" width="300.0" height="12.0" rx="2" fill="#2c7be5" stroke="#1a4f9c" stroke-width="1.5"/>
+<path d="M40 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M59 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M78 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M97 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M116 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M135 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M154 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M173 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M192 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M211 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M230 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M249 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M268 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M287 72 V118" stroke="#9aa3ad" stroke-width="3"/>
+<path d="M335 60 V128 M326 116 l9 12 l9 -12" stroke="#d24a00" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="20.0" y="44.0" font-size="22" text-anchor="start" font-weight="600" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">shield: every pin over a socket</text>
+<text x="20.0" y="200.0" font-size="22" text-anchor="start" font-weight="600" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">Arduino: push down until flat</text>
+</svg>

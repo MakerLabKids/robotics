@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 0 300 245" role="img" aria-label="Side view of the sonar on its bracket: the eyes face out, a small spacer sits between the board and the bracket at each screw, a tiny nut goes on behind, and the pins point down.">
+<title>Side view of the sonar on its bracket: the eyes face out, a small spacer sits between the board and the bracket at each screw, a tiny nut goes on behind, and the pins point down.</title>
+<rect x="40.0" y="40.0" width="16.0" height="150.0" rx="2" fill="#1f62c4" stroke="#0c2f5c" stroke-width="1.5"/>
+<rect x="20.0" y="70.0" width="20.0" height="34.0" rx="4" fill="#c9ced6" stroke="#6b7480" stroke-width="1.2"/>
+<rect x="20.0" y="128.0" width="20.0" height="34.0" rx="4" fill="#c9ced6" stroke="#6b7480" stroke-width="1.2"/>
+<rect x="56.0" y="52.0" width="18.0" height="14.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/><rect x="56.0" y="164.0" width="18.0" height="14.0" rx="2" fill="#16191e" stroke="#000" stroke-width="1"/>
+<rect x="74.0" y="30.0" width="12.0" height="172.0" rx="2" fill="#2b3038" stroke="#000" stroke-width="1.5"/>
+<rect x="74.0" y="190.0" width="120.0" height="12.0" rx="2" fill="#2b3038" stroke="#000" stroke-width="1.5"/>
+<rect x="86.0" y="52.0" width="12.0" height="14.0" rx="2" fill="#9aa3ad" stroke="#555" stroke-width="1"/><rect x="86.0" y="164.0" width="12.0" height="14.0" rx="2" fill="#9aa3ad" stroke="#555" stroke-width="1"/>
+<path d="M18 59 H104 M18 171 H104" stroke="#555" stroke-width="2.5"/>
+<path d="M65.0 59.0 L145.0 69.0" stroke="#1c1f24" stroke-width="1.3" fill="none"/><circle cx="65.0" cy="59.0" r="3.2" fill="#1c1f24" stroke="#fff" stroke-width="1"/><text x="150.0" y="74.0" font-size="17" text-anchor="start" font-weight="600" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">spacer</text>
+<path d="M80.0 120.0 L145.0 117.0" stroke="#1c1f24" stroke-width="1.3" fill="none"/><circle cx="80.0" cy="120.0" r="3.2" fill="#1c1f24" stroke="#fff" stroke-width="1"/><text x="150.0" y="122.0" font-size="17" text-anchor="start" font-weight="600" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">bracket</text>
+<path d="M92.0 171.0 L145.0 165.0" stroke="#1c1f24" stroke-width="1.3" fill="none"/><circle cx="92.0" cy="171.0" r="3.2" fill="#1c1f24" stroke="#fff" stroke-width="1"/><text x="150.0" y="170.0" font-size="17" text-anchor="start" font-weight="600" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">tiny nut</text>
+<path d="M22.0 76.0 L-3.0 17.0" stroke="#1c1f24" stroke-width="1.3" fill="none"/><circle cx="22.0" cy="76.0" r="3.2" fill="#1c1f24" stroke="#fff" stroke-width="1"/><text x="2.0" y="22.0" font-size="17" text-anchor="start" font-weight="600" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">eyes face out</text>
+<text x="48.0" y="228.0" font-size="15" text-anchor="middle" font-weight="600" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">pins point down</text>
+<path d="M48 190 V208" stroke="#9aa3ad" stroke-width="4"/>
+</svg>

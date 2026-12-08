@@ -43,6 +43,27 @@ const shotDir = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
       return { i, id: pg.id || (pg.classList.contains("blank") ? "(blank)" : "?"), kind: pg.classList.contains("blank") ? "blank" : pg.classList.contains("cover") ? "cover" : pg.classList.contains("toc") ? "toc" : "page",
         pno: foot ? foot.querySelector(".pno").textContent : "", needed, box: pg.clientHeight, wide, broken, todo, loose: pg.classList.contains("loose") };
     }));
+    // the smallest label in each drawing, at the size it is printed (1 CSS px = 0.75 pt)
+    const small = await page.evaluate(async () => {
+      const out = [];
+      for (const pg of document.querySelectorAll(".page")) {
+        for (const im of pg.querySelectorAll('img[src$=".svg"]')) {
+          const svg = await (await fetch(im.src)).text();
+          const sizes = [...svg.matchAll(/font-size="([\d.]+)"/g)].map((m) => +m[1]);
+          if (!sizes.length) continue;
+          const vb = (svg.match(/viewBox="([^"]+)"/) || [, "0 0 100 100"])[1].split(/\s+/).map(Number);
+          const box = im.getBoundingClientRect();
+          const scale = Math.min(box.width / vb[2], box.height / vb[3]);
+          const pt = Math.min(...sizes) * scale * 0.75;
+          out.push({ page: pg.id, src: im.getAttribute("src"), pt });
+        }
+      }
+      return out;
+    });
+    const MIN_PT = 7.5;
+    for (const f of small) {
+      if (f.pt < MIN_PT) { console.log("SMALL LABELS (" + f.pt.toFixed(1) + " pt) in " + f.src + " on " + f.page); failures++; }
+    }
     for (const r of rows) {
       if (r.kind === "blank") continue;
       const over = r.needed - r.box;
