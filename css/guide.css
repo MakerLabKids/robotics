@@ -208,3 +208,13 @@ p.big .key { font-size: 1em; }
   .page.recto { page: recto; }
   .page.verso { page: verso; }
 }
+
+/* a screenshot with numbered pins on it (left/top in percent) */
+.annot { position: relative; margin: 0 auto; width: 93%; }
+.annot img { width: 100%; display: block; border: 1.5px solid var(--rule); border-radius: 6px; }
+.annot .pin { position: absolute; transform: translate(-50%, -50%); width: 22px; height: 22px; border-radius: 50%;
+  border: 2.5px solid #d24a00; color: #1c1f24; background: #fff; font: 700 12px/17px Lexend, sans-serif; text-align: center; }
+.pinlist { columns: 2; column-gap: 18px; padding: 0; margin: 4px 0; list-style: none; }
+.pinlist li { break-inside: avoid; margin: 0 0 4px; padding-left: 28px; text-indent: -28px; }
+.pinlist li b.n { display: inline-block; width: 20px; height: 20px; margin-right: 8px; text-indent: 0; border: 2px solid #d24a00; border-radius: 50%; text-align: center; font: 700 11px/16px Lexend, sans-serif; }
+.shot.sm { max-height: var(--h, 2in); width: auto; max-width: 100%; }
