@@ -101,7 +101,7 @@ p.big .key { font-size: 1em; }
 
 /* numbered step boxes */
 .steps { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 9px; }
-.steps.c2 { --n: 2; } .steps.c4 { --n: 4; }
+.steps.c1 { --n: 1; } .steps.c2 { --n: 2; } .steps.c4 { --n: 4; }
 .step { margin: 0; border: 2px solid var(--sec); border-radius: 14px; padding: 7px 9px 8px; display: flex; flex-direction: column; gap: 5px; break-inside: avoid; }
 .step h3 { display: flex; align-items: center; gap: 7px; font-size: 0.98em; }
 .step figcaption, .step .cap { font-size: 0.92em; }
@@ -217,4 +217,5 @@ p.big .key { font-size: 1em; }
 .pinlist { columns: 2; column-gap: 18px; padding: 0; margin: 4px 0; list-style: none; }
 .pinlist li { break-inside: avoid; margin: 0 0 4px; padding-left: 28px; text-indent: -28px; }
 .pinlist li b.n { display: inline-block; width: 20px; height: 20px; margin-right: 8px; text-indent: 0; border: 2px solid #d24a00; border-radius: 50%; text-align: center; font: 700 11px/16px Lexend, sans-serif; }
+.stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .shot.sm { max-height: var(--h, 2in); width: auto; max-width: 100%; }

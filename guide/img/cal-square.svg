@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 30 360 320" role="img" aria-label="A square program before tuning: the dashed square is what it should drive, the orange path turns a little too far at every corner and ends short of where it started.">
+<title>A square program before tuning: the dashed square is what it should drive, the orange path turns a little too far at every corner and ends short of where it started.</title>
+<path d="M60 300 H260 V100 H60 Z" fill="none" stroke="#9aa3ad" stroke-width="4" stroke-dasharray="12 9"/>
+<path d="M60 300 L262 306 L282 108 L84 84 L52 270" fill="none" stroke="#d24a00" stroke-width="5" stroke-linejoin="round"/>
+<circle cx="60" cy="300" r="9" fill="#1c1f24"/><circle cx="52" cy="270" r="9" fill="none" stroke="#d24a00" stroke-width="4"/>
+<text x="78.0" y="336.0" font-size="24" text-anchor="start" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">start</text><text x="40.0" y="262.0" font-size="24" text-anchor="end" font-weight="700" fill="#d24a00" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">end</text>
+<text x="160.0" y="60.0" font-size="22" text-anchor="middle" font-weight="700" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">what it should do</text>
+</svg>

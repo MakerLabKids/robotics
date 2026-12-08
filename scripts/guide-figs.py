@@ -529,6 +529,60 @@ def bt_list_fig():
         "The phone's Bluetooth list with three robots, all called HC-06. The one with the most signal bars, held right next to the phone, is yours. Then press Pair.")
 
 
+# ---- 8. calibration ------------------------------------------------------------------
+def cal_figs():
+    from robot_svg import bot_top
+    # turn: on the line, four right turns, where it points after
+    g = ['<path d="M20 170 H620" stroke="#c99a00" stroke-width="10" stroke-linecap="round" opacity="0.7"/>']
+    g.append(bot_top(140, 170, 90, 0.5, False, "ct0"))
+    g.append('<path d="M140 92 a78 78 0 1 1 -1 0" fill="none" stroke="%s" stroke-width="4" stroke-dasharray="10 8"/>' % ORANGE)
+    g.append('<path d="M131 84 l10 8 l-10 8" fill="none" stroke="%s" stroke-width="4"/>' % ORANGE)
+    g.append(text(140, 282, "before: nose", 20, "middle", "700") + text(140, 306, "along the line", 20, "middle", "700"))
+    g.append(text(140, 70, "turn right x 4", 20, "middle", "700", ORANGE))
+    g.append(bot_top(450, 170, 102, 0.5, False, "ct1"))
+    g.append('<path d="M450 170 L620 170" stroke="#6b7480" stroke-width="2" stroke-dasharray="6 5"/><path d="M450 170 L616 205" stroke="%s" stroke-width="3"/>' % ORANGE)
+    g.append(text(620, 240, "12 degrees too far", 19, "end", "700", ORANGE))
+    g.append(text(450, 282, "after: match the", 20, "middle", "700") + text(450, 306, "picture on the page", 20, "middle", "700"))
+    svg("cal-turn.svg", "0 40 640 280", "\n".join(g),
+        "Turn test: the robot starts with its nose along a line and turns right four times. If it ends up pointing a little past the line, it turned too far; you match the picture on the page to it.")
+
+    # meter: start line, 1 m line, the path drifting right
+    g = []
+    g.append('<path d="M40 440 H360" stroke="#1c1f24" stroke-width="4"/><path d="M40 60 H360" stroke="#1c1f24" stroke-width="4"/>')
+    g.append(text(370, 448, "start line", 26, "start", "700") + text(370, 68, "1 meter", 26, "start", "700"))
+    g.append('<path d="M150 440 V40" stroke="#6b7480" stroke-width="2" stroke-dasharray="8 6"/>')
+    g.append('<path d="M150 440 Q150 220 198 82" fill="none" stroke="%s" stroke-width="4"/>' % ORANGE)
+    g.append(bot_top(200, 92, 14, 0.42, False, "cm0"))
+    g.append('<path d="M150 22 H200" stroke="#1c1f24" stroke-width="2.5"/><path d="M150 14 v16 M200 14 v16" stroke="#1c1f24" stroke-width="2.5"/>')
+    g.append(text(214, 30, "how far to the side", 26, "start", "700"))
+    g.append('<path d="M60 440 V60" stroke="#1c1f24" stroke-width="2.5"/><path d="M52 440 h16 M52 60 h16" stroke="#1c1f24" stroke-width="2.5"/>')
+    g.append(text(48, 260, "how far", 26, "end", "700"))
+    g.append(bot_top(150, 478, 0, 0.42, False, "cm1"))
+    svg("cal-meter.svg", "-70 0 610 540", "\n".join(g),
+        "One meter test: the robot starts with its front on the start line. Measure how far its front went, and how far the middle of its front ended up to the side of the straight line ahead.")
+
+    # a square that does not close
+    g = ['<path d="M60 300 H260 V100 H60 Z" fill="none" stroke="#9aa3ad" stroke-width="4" stroke-dasharray="12 9"/>']
+    g.append('<path d="M60 300 L262 306 L282 108 L84 84 L52 270" fill="none" stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % ORANGE)
+    g.append('<circle cx="60" cy="300" r="9" fill="#1c1f24"/><circle cx="52" cy="270" r="9" fill="none" stroke="%s" stroke-width="4"/>' % ORANGE)
+    g.append(text(78, 336, "start", 24, "start", "700") + text(40, 262, "end", 24, "end", "700", ORANGE))
+    g.append(text(160, 60, "what it should do", 22, "middle", "700", DIM))
+    svg("cal-square.svg", "-30 30 360 320", "\n".join(g),
+        "A square program before tuning: the dashed square is what it should drive, the orange path turns a little too far at every corner and ends short of where it started.")
+
+    # slide pairs: the two diagonal pairs
+    g = []
+    g.append(bot_top(0, 0, 0, 0.9, False, "cs0"))
+    for (x, y, col) in ((-70, -58, ORANGE), (70, 58, ORANGE), (70, -58, "#1f62c4"), (-70, 58, "#1f62c4")):
+        g.append('<rect x="%d" y="%d" width="44" height="70" rx="10" fill="none" stroke="%s" stroke-width="6"/>' % (x - 22, y - 35, col))
+    g.append('<path d="M-70 -58 L70 58" stroke="%s" stroke-width="4" stroke-dasharray="10 7"/><path d="M70 -58 L-70 58" stroke="#1f62c4" stroke-width="4" stroke-dasharray="10 7"/>' % ORANGE)
+    g.append(text(-130, -54, "orange", 22, "end", "700", ORANGE) + text(130, 66, "orange", 22, "start", "700", ORANGE))
+    g.append(text(130, -54, "blue", 22, "start", "700", "#1f62c4") + text(-130, 66, "blue", 22, "end", "700", "#1f62c4"))
+    g.append(text(0, -128, "FRONT", 20, "middle", "700", DIM))
+    svg("cal-pairs.svg", "-240 -150 480 260", "\n".join(g),
+        "The robot from above with its two wheel pairs: orange is front left and back right, blue is front right and back left.")
+
+
 meet_robot()
 battery_holder()
 assembly()
@@ -540,3 +594,4 @@ remotes()
 light_figs()
 sticks_fig()
 bt_list_fig()
+cal_figs()

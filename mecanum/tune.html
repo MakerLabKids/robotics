@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
-<title>Tune the Robot 0.1.8 - Maker Lab Kids</title>
+<title>Tune the Robot 0.1.9 - Maker Lab Kids</title>
 <meta name="description" content="Tune the mecanum robot over Bluetooth: square 90 degree turns, a true meter, and a straight sideways slide.">
 <link rel="stylesheet" href="../css/site.css">
 <style>
@@ -144,12 +144,12 @@
     <div class="answer" id="driftAnswer" hidden>
       <p><b>Did it drift to one side?</b> How far is the middle of its front from
       the straight line ahead of where it started?</p>
+      <p class="big-number" id="driftText" style="text-align:center;margin:6px 0">straight</p>
       <div class="tool-row cm-row" style="justify-content:center">
-        <button class="t needs-robot" data-drift="-5">&larr; 5</button>
-        <button class="t needs-robot" data-drift="-1">&larr; 1</button>
-        <span class="big-number" id="driftText">straight</span>
-        <button class="t needs-robot" data-drift="1">1 &rarr;</button>
-        <button class="t needs-robot" data-drift="5">5 &rarr;</button>
+        <button class="t needs-robot" data-drift="-5" style="white-space:nowrap">&larr; 5</button>
+        <button class="t needs-robot" data-drift="-1" style="white-space:nowrap">&larr; 1</button>
+        <button class="t needs-robot" data-drift="1" style="white-space:nowrap">1 &rarr;</button>
+        <button class="t needs-robot" data-drift="5" style="white-space:nowrap">5 &rarr;</button>
       </div>
       <div class="tool-row" style="justify-content:center">
         <button class="t fix needs-robot" id="driftFixButton">Fix the drift</button>
