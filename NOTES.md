@@ -160,6 +160,13 @@ Decisions (the user, 2026-12-07):
   follower would need analog pins, and all six are taken: A0/A1 Bluetooth, A2/A3 sonar,
   A4/A5 light sensors).
 - Help contact in the guide: robotics@makerlabkids.com.
+- Charger: light red while charging, green when done. Remote coin cell: the user
+  recommends CR2032 (common); the thinner CR2025 is the alternative ("CR2032 or CR2025").
+- Blockly keeps showing the laser, tilt and line sensor blocks; the guide does not go
+  into them.
+- Lessons in the appendix: only the generally applicable ones (Robot or Not?, Sideways Is
+  a Direction, When in Doubt Stop, Robots Go Wrong, The 32 KB Backpack); their few gyro,
+  laser and line-follower mentions get trimmed in the guide's copy.
 - Parts links: a QR code and short link on our site (a redirect we can fix) AND the
   printed destination URL, so a reader can still type it if our site is down.
 - Include: Meet your robot, parts list and tools (the user supplies Amazon links),
@@ -206,8 +213,13 @@ To do:
    margin on the left, back pages (verso) on the right (`@page recto` / `@page verso`,
    named pages set per page by the build). The cover is a front page and its back is
    left completely empty (bleed-through). Every section starts on a front page: when a
-   section ends on a front page the build adds a back page that says only "This page is
-   blank on purpose." Blank pages are counted in by the build, never left to the browser.
+   section ends on a front page the build adds a back page that is EMPTY: no "this page
+   is blank" text (the user: "it was a lie"). Blank pages are counted in by the build,
+   never left to the browser.
+   **Nothing that must print is a background fill:** browsers print with "background
+   graphics" off by default, so lines are borders, never filled boxes (the flowchart lines
+   vanished on the user's printout while the border-drawn arrowheads printed). Test PDFs
+   are made with printBackground: false.
    Sample: http://127.0.0.1:8220/temp/guide-styles/book.html, temp/guide-styles/style-book.pdf.
 10. AFTER the guide is done: remake every PDF in resources/ (several are behind their
    pages: Blockly guide, tips, distance sensor, plus every sheet restyled).
