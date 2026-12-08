@@ -80,7 +80,7 @@
 
 /* ---- layout helpers -------------------------------------------------------- */
 .cols { display: grid; gap: 10px; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); align-items: start; }
-.cols.c3 { --n: 3; } .cols.c4 { --n: 4; } .cols.wide-left { grid-template-columns: 1.5fr 1fr; } .cols.wide-right { grid-template-columns: 1fr 1.5fr; }
+.cols.c3 { --n: 3; } .cols.c4 { --n: 4; } .cols.wide-left { grid-template-columns: 1.5fr 1fr; } .cols.wider-left { grid-template-columns: 2.4fr 1fr; } .cols.wide-right { grid-template-columns: 1fr 1.5fr; }
 .cols.stretch { align-items: stretch; }
 .center { text-align: center; }
 .dim { color: var(--dim); }
@@ -212,7 +212,7 @@ p.big .key { font-size: 1em; }
 /* phones: one column, no fixed page height */
 @media screen and (max-width: 760px) {
   .page, .page.verso { padding: 18px 14px; min-height: 0; }
-  .cols, .steps, .cols.wide-left, .cols.wide-right { grid-template-columns: 1fr; }
+  .cols, .steps, .cols.wide-left, .cols.wider-left, .cols.wide-right { grid-template-columns: 1fr; }
   .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .fstep { grid-template-columns: 1fr; grid-template-rows: auto; }
   .fq, .farrow, .fside, .fdown { grid-area: auto; }

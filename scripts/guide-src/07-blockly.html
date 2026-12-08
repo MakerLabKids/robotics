@@ -91,13 +91,13 @@
 </div>
 </page>
 
-<page id="blockly-sensors" title="Sensors, if and repeat until" sub="A program that looks before it moves works on any floor." toc="The sonar, the light sensors, if and not">
-<div class="cols wide-left">
-  <img class="shot" style="max-height:2.3in" src="/img/blockly-guide-ifnot.png" alt="Repeat 4 times: if not sonar sees something closer than 1000 mm, drive forward 1000 mm; then, every time, turn right 90 degrees.">
+<page id="blockly-sensors" title="Sensors, if and repeat until" sub="A program that looks before it moves works on any floor." toc="The sonar, the light sensors, if ... else, say">
+<div class="cols wider-left">
+  <img class="shot" src="/img/blockly-guide-ifsay.png" alt="Repeat 4 times: if sonar sees something closer than 1000 mm, say Too Close to Drive forward, just turn instead, in the console; else drive forward 1000 mm. Then, every time, turn right 90 degrees.">
   <div>
     <h2>Look before you drive</h2>
-    <p>Four times round: if nothing is in the way for a meter, drive a meter. Then turn right, <b>every time</b>, blocked or not. A clear room makes a square; a wall just skips that side.</p>
-    <p class="dim">In Sensors: <b>sonar sees something closer than</b>. In Logic: <b>if</b>, and <b>not</b> to flip the answer. The turn sits <b>under</b> the if, not inside it, so it always runs. The gear on <b>if</b> adds <b>else</b>.</p>
+    <p>Four times round: if something is closer than a meter, <b>say</b> so; else drive a meter. Then turn right, <b>every time</b>. A clear room makes a square.</p>
+    <p class="dim">In Sensors: <b>sonar sees something closer than</b>. In Logic: <b>if ... else</b>. The <b>say</b> tells you in the console which way the program went. The turn sits <b>under</b> the if, not inside it, so it always runs.</p>
   </div>
 </div>
 <div class="cols">

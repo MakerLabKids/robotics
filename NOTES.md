@@ -165,8 +165,10 @@ Second round (the user, 2026-12-08): the motors are NOT wired to the nearest ter
   page seems broken: 2-6 says so in red bold (`.danger`). The light bot and Bluetooth
   "what it does, what to try" pages live in section 10 next to their charts. Screenshots
   are never stretched (guide-check fails on a raster image drawn at another shape). 7-5's
-  program is the user's: repeat 4, if not sonar closer than 1000 drive 1000, then turn
-  right 90 every time (img/blockly-guide-ifnot.png, `node temp/shot-guide-blocks.js ifnot`).
+  program is the user's: repeat 4, if sonar closer than 1000 say why, else drive 1000, then
+  turn right 90 every time (no "not": it reads funny; the say is for debugging; the user's
+  paste had no turn, kept from their earlier "turn each iteration").
+  img/blockly-guide-ifsay.png, `node temp/shot-guide-blocks.js ifsay`.
 Waiting on the user:
 - Amazon links for the parts page (11-5): the short links /parts/<name> (cells, charger,
   coin-cell, jumpers, ir, bluetooth, sonar) all redirect to /guide/#ref-parts in
