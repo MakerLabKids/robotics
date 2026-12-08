@@ -205,10 +205,22 @@ def section_contents(sec):
 
 
 def book_contents():
-    rows = "".join('<li class="s%s"><span class="toc-n">%s</span><a href="#section-%s"><span class="toc-name">%s<small>%s</small></span></a><span class="toc-p">%s-1</span></li>'
-                   % (s["n"], s["n"], s["n"], s["name"], s["blurb"], s["n"]) for s in body_sections)
-    return ('<section class="page toc toc-book" id="contents" aria-label="Contents">%s<ol class="toc-list">%s</ol>%s</section>'
-            % (head(None, "Contents", "Every section starts with its own list of pages. Page numbers are section-page: 9-2 is page 2 of section 9.", plain=True), rows, foot()))
+    # two pages (front and back of the sheet after the cover) once the book has more than 8 sections
+    def rows(secs):
+        return "".join('<li class="s%s"><span class="toc-n">%s</span><a href="#section-%s"><span class="toc-name">%s<small>%s</small></span></a><span class="toc-p">%s-1</span></li>'
+                       % (s["n"], s["n"], s["n"], s["name"], s["blurb"], s["n"]) for s in secs)
+    sub = "Every section starts with its own list of pages. Page numbers are section-page: 9-2 is page 2 of section 9."
+    if len(body_sections) <= 8:
+        parts = [body_sections]
+    else:
+        half = (len(body_sections) + 1) // 2
+        parts = [body_sections[:half], body_sections[half:]]
+    out = []
+    for i, secs in enumerate(parts):
+        title = "Contents" if i == 0 else "Contents, continued"
+        out.append('<section class="page toc toc-book" id="%s" aria-label="%s">%s<ol class="toc-list">%s</ol>%s</section>'
+                   % ("contents" if i == 0 else "contents-2", title, head(None, title, sub if i == 0 else "", plain=True), rows(secs), foot()))
+    return out
 
 
 BLANK = '<section class="page blank" aria-label="Blank page"></section>'
@@ -218,7 +230,7 @@ if cover:
     for p in cover[0]["pages"]:
         pages.append('<section class="page cover" id="%s" aria-label="Cover">%s</section>' % (p["id"], expand(p["body"], p["id"])))
 pages.append(BLANK)                     # the back of the cover stays empty
-pages.append(book_contents())
+pages.extend(book_contents())
 for s in body_sections:
     if len(pages) % 2:                  # the next page would be a back page
         pages.append(BLANK)

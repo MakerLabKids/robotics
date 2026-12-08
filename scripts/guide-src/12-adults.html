@@ -1,0 +1,149 @@
+<section-meta n="12" name="For grown-ups" blurb="Loading a class set, every command, versions, a roster, and five lessons that fit any robot.">
+
+<page id="gu-flash" title="A class set of robots" sub="Loading the program on many robots, naming them, and keeping track." toc="Classroom flashing, names, charging">
+<div class="cols">
+  <note k="adult" t="Loading many robots">
+    <ol>
+      <li>One computer, one robot at a time. Set the board and open programming.ino once (<ref to="upload-steps">).</li>
+      <li>Plug in, pick the port, upload. The port often changes from robot to robot: check it every time.</li>
+      <li>Open the Serial Monitor: the first lines must say <code>programming v0.10.88</code> and <code>ready</code>.</li>
+      <li>Unplug, switch on, tap <k>&#9650;</k> on the remote: it moves. Next robot.</li>
+    </ol>
+    <p>About two minutes a robot after the first one. Saved programs and calibration stay on each robot.</p>
+  </note>
+  <note k="adult" t="Name each robot">
+    <p>Every module calls itself HC-06, so a room full of robots is hard to tell apart. Over USB or Bluetooth, type <code>kNRexy;</code> (no space, up to 16 letters). The robot gives the module the name the next time it is switched on, before any phone connects. Then <code>k?;</code> answers <code>K,name,Rexy</code>.</p>
+    <p class="dim">Some phones keep showing the old name until they forget the robot in Settings.</p>
+  </note>
+</div>
+<div class="cols">
+  <note k="check" t="Label the outside too">
+    <p>A strip of tape with the name on the battery holder and the same name on the remote. Remotes all talk to every robot, so this is only for putting things back together.</p>
+  </note>
+  <note k="warn" t="Charging in class">
+    <p>Charge the 18650 cells only in their charger, on a hard surface, with someone in the room. Take out any cell with a torn wrapper or a dent. Charge both of a robot's cells together.</p>
+  </note>
+</div>
+<h2>Firmware versions</h2>
+<table class="tbl">
+  <tr><th style="width:15%">Version</th><th>What changed</th></tr>
+  <tr><td><b>0.10.88</b></td><td>The distance sensor waits longer for its echo. Before this, some class sensors always said -1 and never stopped the robot.</td></tr>
+  <tr><td>0.10.87</td><td>The distance sensor on A2/A3 is on: forward stops 25 cm from a wall.</td></tr>
+  <tr><td>0.10.86</td><td>A step that runs another saved program (<k>*</k><k>2</k> slot, <code>g</code> in a program line).</td></tr>
+  <tr><td>0.10.85</td><td><k>8</k> repeat can come before the steps it repeats.</td></tr>
+  <tr><td>0.10.84</td><td>Light bot teaching: one shine per side.</td></tr>
+  <tr><td>0.10.83</td><td>Light sensors read higher in brighter light (the rebuilt sensor plugs).</td></tr>
+</table>
+<p class="small dim">Any 0.10.x program speaks the same language to the web pages. Older than 0.10.88: load the current one; nothing saved on the robot is lost.</p>
+</page>
+
+<page id="gu-commands" title="Every command" sub="Over USB (Serial Monitor, 9600 baud) or Bluetooth (the Blockly console). Commands that end in ; need it." toc="The full serial command list">
+<table class="tbl cmds">
+  <tr><th style="width:27%">Command</th><th>What it does</th></tr>
+  <tr><td><code>?</code></td><td>Lists the commands, then <code>ready</code>.</td></tr>
+  <tr><td><code>x</code></td><td>Stop everything. Over Bluetooth send it more than once: a byte sent while the robot is talking is lost.</td></tr>
+  <tr><td><code>i&lt;keys&gt;;</code></td><td>Presses remote keys: <code>U D L R</code> arrows, <code>O</code> OK, <code>* #</code>, <code>0</code>-<code>9</code>. <code>i***;</code> enters program mode.</td></tr>
+  <tr><td><code>p&lt;n&gt;;</code></td><td>Runs slot n (1 to 9; 0 is the circle).</td></tr>
+  <tr><td><code>p?;</code></td><td>Lists every slot as <code>P,&lt;n&gt;,&lt;steps&gt;</code>.</td></tr>
+  <tr><td><code>p&lt;n&gt;=&lt;steps&gt;;</code></td><td>Saves a program in slot n. Steps, with spaces between: <code>f</code> <code>b</code> <code>l</code> <code>r</code> + cm (forward, back, slide left, right), <code>t</code> + degrees (<code>t-90</code> turns left), <code>q</code> <code>e</code> + cm (diagonals), <code>p</code> + seconds (pause), <code>n</code> + times (repeat), <code>g</code> + slot (run that slot). Up to 16 steps. Example: <code>p3=f50 t90 n4;</code></td></tr>
+  <tr><td><code>p&lt;n&gt;=;</code></td><td>Empties slot n.</td></tr>
+  <tr><td><code>u</code></td><td>One distance reading: <code>U,&lt;mm&gt;</code>; <code>-1</code> means nothing seen within about 4 m.</td></tr>
+  <tr><td><code>b</code></td><td>One light reading: <code>B,&lt;direction&gt;,&lt;brightest&gt;,&lt;left&gt;,&lt;right&gt;</code>, 0 to 1000, brighter is higher.</td></tr>
+  <tr><td><code>v&lt;f&gt;,&lt;r&gt;,&lt;s&gt;;</code></td><td>Keep driving: forward, right and clockwise, each -100 to 100 % of full speed. Stops unless repeated within half a second (the Sticks page sends it). No answer.</td></tr>
+  <tr><td><code>m&lt;bearing&gt;,&lt;mm&gt;,&lt;turn&gt;;</code></td><td>One move: travel toward a bearing (0 ahead, 90 right, 180 back, 270 left) for mm while turning so many degrees. <code>m0,500,0;</code> is forward 50 cm.</td></tr>
+  <tr><td><code>k?;</code></td><td>The firmware (<code>K,fw,0.10.88</code>), the program, the name and every motion number.</td></tr>
+  <tr><td><code>km&lt;i&gt;=&lt;v&gt;;</code></td><td>Changes motion number i for now. The Calibration page does this for you.</td></tr>
+  <tr><td><code>kw;</code></td><td>Saves the motion numbers on the robot.</td></tr>
+  <tr><td><code>kd;</code></td><td>Forgets every saved motion number: back to the numbers in the program.</td></tr>
+  <tr><td><code>kN&lt;name&gt;;</code></td><td>Names the robot's Bluetooth module at the next power-on.</td></tr>
+</table>
+<div class="cols">
+  <note k="sec" t="What the robot says on its own">
+    <p><code>ir: up</code> for every remote key, <code>run: slot 3</code> and each <code>step</code>, <code>stop: something ahead</code>, <code>light: ...</code> in the light modes. The start lines again means it restarted.</p>
+  </note>
+  <note k="sec" t="Motion numbers worth knowing">
+    <p>6 spin (turn size), 7 slide, 10 to 13 the wheel strengths (front left, front right, back left, back right; the drift fix), 21 the slide pair share. <code>kd;</code> undoes all of it.</p>
+  </note>
+</div>
+</page>
+
+<page id="gu-roster" title="Robot roster" sub="One row per robot. Copy this page, or keep it in the binder." toc="A roster to copy">
+<table class="tbl roster">
+  <tr><th style="width:15%">Robot name</th><th style="width:16%">Kid</th><th style="width:10%">Version</th><th style="width:7%">IR</th><th style="width:7%">BT</th><th style="width:7%">Sonar</th><th style="width:8%">Light L / R</th><th style="width:10%">Tuned (date)</th><th>Notes</th></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  <tr><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+</table>
+<note k="check" t="The checks, one minute a robot">
+  <p><b>IR</b>: hold <k>&#9650;</k>, it drives until you let go. <b>BT</b>: Sticks connects and drives it. <b>Sonar</b>: hold <k>&#9650;</k> toward a hand, it stops about 25 cm short. <b>Light</b>: <code>b</code> reads 300 to 700 in the room, each side jumps with a flashlight. <b>Version</b>: the start lines or <code>k?;</code>.</p>
+</note>
+</page>
+
+<page id="gu-lessons-1" title="Five lessons: the ideas" sub="Talking points that work with any robot. No order: use them when they fit." toc="Robot or Not?, Sideways Is a Direction, When in Doubt, Stop">
+<note k="sec" t="Robot or Not?">
+  <p><b>The idea:</b> a robot senses, thinks and does, with nobody steering. The same machine can be a robot one minute and a toy the next.</p>
+  <ul>
+    <li>Argue about a toaster, a thermostat, a robot vacuum, a remote-control car and a self-driving car. Write down the reason, not just yes or no.</li>
+    <li>Agree a class test: it senses something, decides something, acts on the world, and nobody is steering it.</li>
+    <li>Put our robot through it three times: driven with the remote (you sense and think), running a saved program (it does, but senses nothing), and in moth mode (it senses the light and decides). Mark each run on an "autonomy slider" from toy to robot.</li>
+  </ul>
+  <p class="dim">Try this: find a machine at home that senses but does not think.</p>
+</note>
+<note k="sec" t="Sideways Is a Direction">
+  <p><b>The idea:</b> each mecanum wheel pushes at a slant. Four slanted pushes add up to forward, sideways, diagonal or a spin: adding arrows.</p>
+  <ul>
+    <li>Look at the rollers from above: they make an X. Draw each wheel's push as an arrow.</li>
+    <li>Four kids are the wheels. Who pushes which way to go sideways? To spin?</li>
+    <li>Drive with Sticks: slide and turn at the same time. Run <k>*</k><k>0</k>, the circle, with a person in the middle: it watches them all the way round.</li>
+    <li>Program a "crab box": slide right, forward, slide left, back. The nose never turns.</li>
+  </ul>
+  <p class="dim">Try this: which of these moves could a car do? Drive a square without turning the nose.</p>
+</note>
+<note k="sec" t="When in Doubt, Stop">
+  <p><b>The idea:</b> a robot must expect things to go wrong, and stopping is usually the safest answer when it is not sure.</p>
+  <ul>
+    <li>Hold <k>&#9650;</k> and let go: it stops a quarter second after the last signal. Why not keep going until told to stop?</li>
+    <li>On Sticks, lock the phone or walk out of range: the robot stops within half a second on its own.</li>
+    <li>Drive toward a wall: it stops 25 cm short and refuses to go forward. Back and sideways still work. Why only forward?</li>
+    <li>Start a program, press any key: it stops. Invent one more safety rule: what should it do when its batteries are low? When someone picks it up?</li>
+  </ul>
+</note>
+</page>
+
+<page id="gu-lessons-2" title="Five lessons: making it work" sub="Debugging, and choosing what fits." toc="Robots Go Wrong, The 32 KB Backpack">
+<note k="sec" t="Robots Go Wrong">
+  <p><b>The idea:</b> every robot goes wrong; engineers just get faster at finding why. Read the clues before touching a wire, and change one thing at a time.</p>
+  <ul>
+    <li>Before class, plant one fault on each of a few robots: a motor wire out, TXD and RXD swapped, the sonar's Echo and Trig swapped, a light sensor plug upside down, the remote's coin cell backward.</li>
+    <li>On the board: 1 read what the robot says, 2 guess, 3 change one thing, 4 test, 5 write it down.</li>
+    <li>Groups rotate, ten minutes a robot, using the charts in section 10 and the clues: <code>ir:</code> lines, <code>U,-1</code>, <code>B,0,0,0,0</code>, the wheel test.</li>
+    <li>Each group tells its fastest find and its slowest.</li>
+  </ul>
+  <p class="dim">Make debugging the hero, not the embarrassment. Praise a good guess even when it was wrong.</p>
+</note>
+<note k="sec" t="The 32 KB Backpack">
+  <p><b>The idea:</b> the Arduino Uno has 32 KB for its program. Every feature costs room, and you cannot have everything: engineering is choosing.</p>
+  <ul>
+    <li>Compile both sketches in the Arduino IDE and read "Sketch uses N bytes". programming.ino fills about 81%; ir.ino, with its demo programs and remote calibration, about 93%.</li>
+    <li>Pins are a budget too. A2 and A3 are either the distance sensor or a third light sensor (<code>USE_LIGHT_BACK</code> at the top of the sketch). A4 and A5 are the light sensors or an I2C part, never both.</li>
+    <li>Each group picks a mission (maze runner, party robot, classroom-safe robot) and decides what goes in its backpack, with a reason for each.</li>
+  </ul>
+  <p class="dim">Try this: a phone has a million times more memory. Why would anyone still build robots on an Uno?</p>
+</note>
+<note k="adult" t="Ages">
+  <p>Younger kids: one idea, acted out, and one robot run. Older kids: the arguments, the numbers and the code. The lessons have longer plans on the site, under Lessons.</p>
+</note>
+</page>

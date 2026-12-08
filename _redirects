@@ -35,3 +35,5 @@
 /mecanum/lessons/09-robots-go-wrong.html /mecanum/lessons/robots-go-wrong 301
 /mecanum/lessons/10-trade-offs /mecanum/lessons/trade-offs 301
 /mecanum/lessons/10-trade-offs.html /mecanum/lessons/trade-offs 301
+# Parts links printed in the user guide (section 11): the guide's parts page until each gets its store link
+/parts/* /guide/#ref-parts 302
