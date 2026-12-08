@@ -15,7 +15,7 @@ HOUSING_TOP = 250
 HOUSING_H = 110
 HW = 38               # housing width
 # The resistor goes between 2 and 3, the LDR between 1 and 3: 5V - resistor - A5 - LDR - Gnd
-# (ir.ino 0.10.83 or newer reads it that way round).
+# (programming.ino reads it that way round).
 WIRES = [("#161616", "1", "Gnd", "black"), ("#d42a2a", "2", "+5V", "red"), ("#1f6fd1", "3", "A5", "blue")]
 ROW_COLOR = {name: color for color, _num, name, _w in WIRES}   # the header rows: +5V, Gnd, A
 LEAD = "#9aa3ad"

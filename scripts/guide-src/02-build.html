@@ -36,36 +36,36 @@
 </page>
 
 <page id="build-base" title="Battery box, Arduino and shield" sub="Steps 1 to 3: the parts that sit in the middle." toc="Steps 1-3">
-<div class="steps rows">
+<div class="steps rows ph">
   <figure class="step"><h3><span class="num">1</span> Battery box under the plate</h3>
-    <fig src="asm-battery.svg" alt="Upside down, seen from below: the battery box in the middle of the plate, its cable toward the robot's left wing." h="2.2in">
-    <figcaption>Turn the plate upside down. The battery box goes in the <b>middle, underneath</b>, with its cable toward the robot's <b>left</b>. Four screws from below, nuts on top. The screw heads must sit flat so the cells lie on them.</figcaption>
-    <photo h="0.85in">The battery box from below: switch and cable</photo></figure>
+    <fig src="asm-battery.svg" alt="Upside down, seen from below, the plate drawn green: the battery box across the middle of the plate, the cells lying left to right, its switch and wires toward the robot's left wing." h="1.6in">
+    <figcaption>Turn the plate upside down (the green drawings are the bottom). The battery box goes in the <b>middle, underneath</b>, the cells lying <b>left to right</b>, its <b>switch and wires</b> at the end toward the robot's <b>left</b>. Four screws from below, nuts on top. The screw heads must sit flat so the cells lie on them.</figcaption>
+    <photo h="1.6in">The battery box from below: the switch and both plugs at its left end</photo></figure>
   <figure class="step"><h3><span class="num">2</span> Pillars and Arduino</h3>
-    <fig src="asm-arduino.svg" alt="From above: four brass pillars in the middle, the Arduino on top, its USB plug and power jack toward the robot's left." h="2.2in">
+    <fig src="asm-arduino.svg" alt="From above: four brass pillars in the middle, the Arduino on top, its USB plug and power jack toward the robot's left." h="1.6in">
     <figcaption>Four brass pillars in the four middle holes. The Arduino goes on top with its <b>USB plug and power jack toward the left</b>. Only one way round fits all four holes. Four screws from above.</figcaption>
-    <photo h="0.85in">Arduino on its pillars, USB plug toward the left</photo></figure>
+    <photo h="1.6in">Arduino on its pillars, USB plug toward the left</photo></figure>
   <figure class="step"><h3><span class="num">3</span> Shield on the Arduino</h3>
-    <fig src="asm-shield.svg" alt="From above: the motor shield on the Arduino, its motor terminals on the left and right edges." h="2.2in">
+    <fig src="asm-shield.svg" alt="From above: the motor shield on the Arduino, its motor terminals on the left and right edges." h="1.6in">
     <figcaption>Line up <b>every pin</b> with a socket, then press straight down until the shield sits flat. The most common mistake: the shield shifted by one pin, or one pin folded under. Look along the side to check.</figcaption>
-    <div class="side"><fig src="shield-pins.svg" alt="Side view: the motor shield above the Arduino, each of its pins right over a socket." h="1.05in"></div></figure>
+    <div class="side"><fig src="shield-pins.svg" alt="Side view: the motor shield above the Arduino, each of its pins right over a socket." h="1.6in"></div></figure>
 </div>
 </page>
 
 <page id="build-sonar-brackets" title="Sonar and motor brackets" sub="Steps 4 to 6." toc="Steps 4-6">
-<div class="steps rows">
+<div class="steps rows ph">
   <figure class="step"><h3><span class="num">4</span> Sonar on its bracket</h3>
-    <fig src="sonar-spacers.svg" alt="Side view of the sonar on its bracket: eyes facing out, a spacer between board and bracket at each screw, a tiny nut behind, pins pointing down." h="2.2in">
+    <fig src="sonar-spacers.svg" alt="Side view of the sonar on its bracket: eyes facing out, a spacer between board and bracket at each screw, a tiny nut behind, pins pointing down." h="1.7in">
     <figcaption>Eyes face <b>out</b>, pins point <b>down</b>. A spacer goes between the board and the bracket at each of the 4 tiny screws, nut behind. Do not overtighten: the board can crack.</figcaption>
-    <photo h="0.85in">Sonar on its bracket from the side: spacers in place</photo></figure>
+    <photo h="1.7in">Sonar on its bracket from the side: spacers in place</photo></figure>
   <figure class="step"><h3><span class="num">5</span> Bracket on the plate</h3>
-    <fig src="asm-sonar.svg" alt="From above: the sonar on its bracket at the front edge of the plate, eyes looking forward." h="2.2in">
+    <fig src="asm-sonar.svg" alt="From above: the sonar on its bracket at the front edge of the plate, eyes looking forward." h="1.7in">
     <figcaption>The sonar bracket goes at the <b>front</b> edge, eyes looking forward, its foot pointing back toward the Arduino. Two screws.</figcaption>
-    <photo h="0.85in">The sonar bracket at the front of the plate</photo></figure>
+    <photo h="1.7in">The sonar bracket at the front of the plate</photo></figure>
   <figure class="step"><h3><span class="num">6</span> Motor brackets</h3>
-    <fig src="asm-brackets.svg" alt="Upside down, seen from below: a motor bracket near each corner, flat faces toward the sides." h="2.2in">
+    <fig src="asm-brackets.svg" alt="Upside down, seen from below: a motor bracket near each corner, flat faces toward the sides." h="1.7in">
     <figcaption>Turn the robot over. A metal bracket near each corner, under the plate. Their <b>flat faces point to the sides</b>, toward where the wheels will be. Two screws each, from the top.</figcaption>
-    <photo h="0.85in">One motor bracket up close: which way it stands</photo></figure>
+    <photo h="1.7in">One motor bracket up close: which way it stands</photo></figure>
 </div>
 </page>
 
@@ -106,8 +106,11 @@
 </div>
 <div class="cols">
   <note k="sec" t="Battery wires">
-    <p>The battery box's <b>red</b> wire goes to <b>+M</b> on the shield's two-screw <b>EXT_PWR</b> terminal, the <b>black</b> wire to <b>GND</b> beside it. Leave the shield's little <b>PWR jumper</b> on: it powers the Arduino from the same batteries.</p>
-    <p class="dim">Some kits also plug the battery into the Arduino's round power jack. With the jumper on, that is the same power, so either is fine.</p>
+    <p>The battery box has <b>two plugs</b>, both coming out at its left end next to the switch:</p>
+    <ul>
+      <li>Two <b>bare wires</b>: into the shield's two-screw <b>EXT_PWR</b> terminal, <b>red</b> to <b>+M</b>, <b>black</b> to <b>GND</b>. They power the motors.</li>
+      <li>A <b>round barrel plug</b>: into the Arduino's <b>power jack</b>, next to its USB plug. It powers the Arduino.</li>
+    </ul>
   </note>
   <photo h="1.6in">Motor wires in a screw terminal: bare copper under the screw, not insulation</photo>
 </div>

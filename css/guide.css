@@ -113,12 +113,24 @@ p.big .key { font-size: 1em; }
 .steps.rows .step > h3, .steps.rows .step > h2 { grid-column: 1 / -1; }
 .steps.rows .step > .plate { grid-column: 1; grid-row: 2 / span 3; }
 .steps.rows .step > figcaption, .steps.rows .step > .cap, .steps.rows .step > .photo, .steps.rows .step > .side { grid-column: 2; }
+/* rows with a photo: the drawing, the photo the same height beside it, then the words */
+.steps.rows.ph .step { grid-template-columns: auto auto minmax(0, 1fr); }
+.steps.rows.ph .step > .plate { grid-column: 1; grid-row: 2 / span 2; }
+.steps.rows.ph .step > .plate img { height: var(--h, 1.6in); width: auto; max-height: none; }
+.steps.rows.ph .step > .photo, .steps.rows.ph .step > .side { grid-column: 2; grid-row: 2 / span 2; }
+.steps.rows.ph .step > figcaption, .steps.rows.ph .step > .cap, .steps.rows.ph .step > .note { grid-column: 3; grid-row: 2; }
+.steps.rows.ph .step > .photo { width: calc(var(--h, 1.6in) * 4 / 3); }
 .num { display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; border: 2.5px solid var(--ink); font-family: var(--head); font-weight: 600; flex: none; font-size: 0.95em; }
 .plate { display: block; }
 .plate img, .plate svg { display: block; width: 100%; height: auto; max-height: var(--h, 1.35in); object-fit: contain; }
 .shot { display: block; max-width: 100%; height: auto; border: 1.5px solid var(--rule); border-radius: 6px; }
-.photo { border: 2px dashed var(--rule); border-radius: 10px; padding: 8px; color: var(--dim); font-size: 0.85em; display: grid; place-items: center; text-align: center; min-height: var(--h, 1.1in); }
+/* a place for a photo: always the shape of a real photo (4:3, landscape), never a strip
+   stretched to fill the page; --h is its height, narrower columns shrink it whole */
+.photo { border: 2px dashed var(--rule); border-radius: 10px; padding: 8px; color: var(--dim); font-size: 0.85em; display: grid; place-items: center; text-align: center; box-sizing: border-box; width: min(100%, calc(var(--h, 1.1in) * 4 / 3)); aspect-ratio: 4 / 3; height: auto; justify-self: center; align-self: start; }
 .photo b { color: var(--ink); }
+/* a part's color key in a table: a border, not a fill, so it prints with backgrounds off */
+.sw { display: inline-block; width: 0; height: 0; border: 0.45em solid var(--c); border-radius: 50%; vertical-align: -0.08em; margin-right: 6px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
 .qr { width: 0.95in; height: 0.95in; display: block; flex: none; }
 .linkrow { display: flex; gap: 10px; align-items: center; }
 .linkrow.stack { flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
@@ -165,15 +177,26 @@ p.big .key { font-size: 1em; }
 .fdown.end::after { bottom: auto; top: 12px; }
 .fdown.end .body { border: 2.5px solid var(--c); border-radius: 14px; padding: 7px 10px; }
 
-/* ---- contents pages ----------------------------------------------------------- */
-.toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
-.toc-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border: 2px solid var(--sec); border-radius: 14px; padding: 8px 13px; margin: 0; }
-.toc-sec-page .toc-list li { grid-template-columns: 1fr auto; border-color: var(--rule); padding: 7px 13px; }
-.toc-n { display: grid; place-items: center; width: 1.9em; height: 1.9em; border: 3px solid var(--sec); border-radius: 8px; color: var(--sec); font-family: var(--head); font-weight: 600; font-size: 1.15em; }
-.toc-name { font-family: var(--head); font-weight: 600; font-size: 1.05em; }
-.toc-name small { display: block; font-family: var(--body); font-weight: 400; font-size: 0.86em; color: var(--dim); }
+/* ---- the book's contents: every section (a colored row) and its pages under it ---- */
+.toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
+.toc-list li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; margin: 0; line-height: 1.16; }
+.toc-list li.toc-sec { grid-template-columns: auto 1fr auto; align-items: center; border: 2px solid var(--sec); border-radius: 10px; padding: 2px 10px; margin-top: 6px; }
+.toc-list li.toc-sec:first-child { margin-top: 0; }
+.toc-list li.toc-pg { padding: 0 12px 0 2.9em; border-bottom: 1px dotted var(--rule); }
+.toc-n { display: grid; place-items: center; width: 1.5em; height: 1.5em; border: 3px solid var(--sec); border-radius: 8px; color: var(--sec); font-family: var(--head); font-weight: 600; font-size: 1.05em; }
+.toc-name { font-family: var(--head); font-weight: 600; }
+.toc-sec .toc-name { font-size: 1.12em; }
+.toc-pg .toc-name { font-family: var(--body); font-weight: 600; font-size: 0.9em; }
+.toc-name small { font-family: var(--body); font-weight: 400; font-size: 0.92em; color: var(--dim); }
 .toc-p { font-family: var(--head); font-weight: 600; color: var(--sec); white-space: nowrap; }
+.toc-pg .toc-p { font-size: 0.9em; }
 .toc-list a { color: inherit; text-decoration: none; }
+
+/* ---- a section's cover: its number, name and one line; its pages start on the back -- */
+.divider-body { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 0.22in; padding: 0 0.25in; }
+.divider-n { font-family: var(--head); font-weight: 600; font-size: 1.9in; line-height: 1; color: var(--sec); border: 6px solid var(--sec); border-radius: 28px; padding: 0.08in 0.4in 0.14in; margin: 0; }
+.divider-name { font-family: var(--head); font-weight: 600; font-size: 0.5in; line-height: 1.1; margin: 0; }
+.divider-blurb { font-size: 1.25em; color: var(--dim); max-width: 5.2in; margin: 0; }
 
 /* cover */
 .cover { justify-content: space-between; }
@@ -231,3 +254,8 @@ p.big .key { font-size: 1em; }
 .tbl.roster th { font-size: 0.85em; }
 .tbl.cmds { font-size: 0.86em; }
 .tbl.cmds td { padding-top: 4px; padding-bottom: 4px; }
+
+/* on a screen the contents rows are finger targets: at least 24 px tall (print keeps them tight) */
+@media screen {
+  .toc-list li.toc-pg a { display: block; min-height: 24px; padding: 3px 0; }
+}

@@ -118,16 +118,16 @@ def robot(light=False):
     for x in (track / 2, -track / 2):          # the motors, under the deck
         for y in (-base / 2, base / 2):
             parts.append(motor(x, y))
+    # the battery box hangs UNDER the lower plate, in the middle, its cells lying across
+    # the robot (left to right); its switch and wires are at the robot's left end
+    parts.append(prism(-40, 40, -21, 21, 22, 36, "#0f1216", "#1a1e24", "#14171c"))
+    parts.append(prism(-46, -40, -10, 0, 26, 33, "#f4f6f8", "#d5d9de", "#c4c9cf"))
     # lower plate (z 40), with a little thickness
     lower = (-58, 58, -111, 111, 16)
     parts.append(poly(rounded_rect(*lower[:4], lower[4], 36), "#0c0d10"))
     parts.append(poly(rounded_rect(*lower[:4], lower[4], 40), "#22262d", "#0c0d10", 1.2))
     for x, y in ((-46, -92), (46, -92), (-46, 0), (46, 0), (-46, 92), (46, 92)):
         parts.append(poly(rounded_rect(x - 2.5, x + 2.5, y - 10, y + 10, 2.4, 40.2, 3), "#3a414b"))
-    # battery holder on the lower plate, toward the back
-    parts.append(prism(-36, 36, -100, -58, 40, 58, "#0f1216", "#1a1e24", "#14171c"))
-    parts.append(prism(-32, 32, -96, -80, 58, 66, "#5a46b8", "#4a3a9c", "#40338a"))
-    parts.append(prism(-32, 32, -76, -62, 58, 66, "#5a46b8", "#4a3a9c", "#40338a"))
     # brass standoffs up to the upper plate
     for x, y in ((-44, -40), (44, -40), (-44, 40), (44, 40)):
         parts.append(path([P(x, y, 40), P(x, y, 82)], "#c9a227", 3.2))

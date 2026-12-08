@@ -1,6 +1,6 @@
 // End-to-end: the Mecanum Sticks page (mecanum/sticks.html) against the
-// real firmware in simavr. Run: node scripts/mecanum-sim/sticks-e2e.js [bt] [programming | ir]
-// (the sketch on the robot: mecanum_holonomic unless programming or ir is given).
+// real firmware in simavr. Run: node scripts/mecanum-sim/sticks-e2e.js [bt] [programming]
+// (the sketch on the robot: mecanum_holonomic unless programming is given).
 // Real multi-touch goes in through the DevTools protocol, the page's link is
 // a bridge to the simulator's UART, and the motor PWM is read back from the
 // simulated timers, so this covers stick -> v command -> wheels.
@@ -10,8 +10,8 @@ const path = require('path');
 const puppeteer = require('puppeteer');
 
 const BT = process.argv.includes('bt');
-const SKETCH = process.argv.includes('programming') ? 'programming' : process.argv.includes('ir') ? 'ir' : 'mecanum_holonomic';
-const PORT = 8194 + (BT ? 10 : 0) + (SKETCH === 'programming' ? 20 : SKETCH === 'ir' ? 40 : 0);
+const SKETCH = process.argv.includes('programming') ? 'programming' : 'mecanum_holonomic';
+const PORT = 8194 + (BT ? 10 : 0) + (SKETCH === 'programming' ? 20 : 0);
 const root = path.resolve(__dirname, '..', '..');
 // Each suite (and its Bluetooth run, and each sketch) builds in its own folder, so they can all run at once.
 const build = path.join(root, 'temp', 'mecanum-sim', path.basename(__filename, '.js') + (SKETCH === 'mecanum_holonomic' ? '' : '-' + SKETCH) + (BT ? '-bt' : ''));

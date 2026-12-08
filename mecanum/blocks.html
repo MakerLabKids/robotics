@@ -2,9 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/mecanum/robot-client.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.43 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.44 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -499,7 +500,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
     <select id="sketchSelect" class="sketch-select" title="Which sketch is flashed on the robot"></select>
   </div>
   <span class="bar-spacer"></span>
-  <button type="button" class="wide-screen-button" id="exportButton" title="Remote slots: moves for a robot running programming.ino or ir.ino"><span class="long-label">Remote slots…</span><span class="short-label">Slots…</span></button>
+  <button type="button" class="wide-screen-button" id="exportButton" title="Remote slots: moves for a robot running programming.ino"><span class="long-label">Remote slots…</span><span class="short-label">Slots…</span></button>
   <button type="button" class="wide-screen-button" id="shareButton" title="Share / phone: QR code, link, file, bring one in"><span class="long-label">Share / phone…</span><span class="short-label">Share…</span></button>
   <button type="button" class="wide-screen-button" id="programMenuButton" title="This program: rename, duplicate, move its tab, delete">Options…</button>
   <button type="button" class="wide-screen-button" id="helpButton">Help</button>
@@ -593,7 +594,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 <dialog id="exportDialog">
   <div class="dialog-head"><h2>Put programs in the remote's slots</h2><button type="button" data-close-dialog>Close</button></div>
   <div class="dialog-body">
-    <p>For a robot running <code>programming.ino</code> or <code>ir.ino</code> (the Remote page), over USB or Bluetooth. Tabs 1 to 9 are the remote's slots 1 to 9. Slot programs are plain steps:
+    <p>For a robot running <code>programming.ino</code> (the Remote page), over USB or Bluetooth. Tabs 1 to 9 are the remote's slots 1 to 9. Slot programs are plain steps:
       <code>f</code> <code>b</code> <code>l</code> <code>r</code> and the diagonals <code>q</code> <code>e</code> in centimeters, <code>t</code> in degrees, <code>p</code> a pause in seconds,
       <code>n</code> "do it all again" so many times. Loops and subroutines are unrolled into those steps (waits are kept), and moves that repeat are written as one stretch and an <code>n</code>, so a long loop still fits a slot.</p>
     <h3>This tab: <span id="exportProgramName"></span></h3>
@@ -619,7 +620,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
     </div>
     <div id="exportAllNotes"></div>
     <h3>What is on the robot now</h3>
-    <p class="dialog-fine">Read the nine slots back from a connected <code>programming.ino</code> or <code>ir.ino</code> robot. Each one can open as blocks: to look at, simulate, change and send back. A slot nobody has saved to shows its built-in demo.</p>
+    <p class="dialog-fine">Read the nine slots back from a connected <code>programming.ino</code> robot. Each one can open as blocks: to look at, simulate, change and send back. A slot nobody has saved to is empty.</p>
     <div class="dialog-row">
       <button type="button" id="readSlotsButton">Read the robot's slots</button>
       <button type="button" id="replaceTabsWithSlotsButton" hidden>Replace tabs 1-9 with these</button>
@@ -689,7 +690,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 /* ============================ CONFIG ============================ */
 
 var EDITOR_VERSION = '0.1.43';
-var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+, programming.ino and ir.ino';
+var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+ and programming.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/mecanum/blocks.html';
 
@@ -789,7 +790,7 @@ var ROBOT_SKETCHES = {
     undocumented: []
   },
   ir: {
-    label: 'programming.ino / ir.ino (remote)',
+    label: 'programming.ino (remote)',
     sensors: {
       laser: { sendCommand: 'rs', replyPrefix: 'R,' },
       sonar: { sendCommand: 'u', replyPrefix: 'U,' }
@@ -970,7 +971,7 @@ function handleIncomingBytes(bytes) {
 function handleRobotLine(line) {
   addConsoleLine('robot', line);
   // The sketch says who it is in its boot line (USB) and in K,role on k? (Bluetooth has no boot line).
-  // programming.ino speaks ir.ino's commands: the same choice.
+  // programming.ino is the remote sketch: the same choice.
   var banner = /^(ir|programming|mecanum_holonomic|calibration) v(\S+)/.exec(line) || /^K,role,(ir|programming|mecanum_holonomic)()$/.exec(line);
   if (banner) {
     var sketchName = banner[1] === 'mecanum_holonomic' ? 'mecanum_holonomic' : (banner[1] === 'ir' || banner[1] === 'programming') ? 'ir' : null;
@@ -4179,7 +4180,7 @@ async function buildAllSlotsExport() {
   return { lines: lines, notes: notes };
 }
 
-var RUN_PROGRAM_STEP_NOTE = 'A "run program" block is sent as one step (g and the slot number). The robot needs programming.ino or ir.ino 0.10.86 or newer for it.';
+var RUN_PROGRAM_STEP_NOTE = 'A "run program" block is sent as one step (g and the slot number). The robot needs programming.ino 0.10.86 or newer for it.';
 
 var latestSlotExport = { lines: [], notes: [], stepCount: 0 };
 var latestAllSlotsExport = { lines: [], notes: [] };
@@ -4234,7 +4235,7 @@ var latestRobotSlots = null;
 function readRobotSlots() {
   return new Promise(function (resolve, reject) {
     var slots = [];
-    var timer = setTimeout(function giveUp() { stopListening(); reject(new Error('the robot did not list its slots (no "P,end" within 6 s). Is it running programming.ino or ir.ino?')); }, 6000);
+    var timer = setTimeout(function giveUp() { stopListening(); reject(new Error('the robot did not list its slots (no "P,end" within 6 s). Is it running programming.ino?')); }, 6000);
     function stopListening() {
       clearTimeout(timer);
       var position = robotLink.lineListeners.indexOf(takeLine);
@@ -5350,7 +5351,7 @@ function forgetCurrentRobot() {
   writeStoredJson(ROBOTS_STORAGE_KEY, knownRobots().filter(function (known) { return known !== name; }));
 }
 
-// The robot said its name (ir.ino: "ir: name <name>" at boot, "K,name,<name>" on k?),
+// The robot said its name (programming.ino: "ir: name <name>" at boot, "K,name,<name>" on k?),
 // or the Bluetooth module is called after it. Connecting NEVER changes the tabs on the
 // screen (since 0.1.22: it used to swap in that robot's own set, and the kids' program
 // seemed to vanish when they went from Simulator to Robot). The Robot menu still
@@ -6632,7 +6633,7 @@ function fillHelpDialog() {
     '<tr><td>Ready-made subroutines</td><td>At the bottom of <b>Subroutines</b>: about 34 ready-made ones (moves, sonar, find the gap, light, handy). One that uses others brings them along. Drag one into your program and it opens; then use its block from the top of Subroutines, like your own. The same ones are in + New, Toolbox: subroutines.</td></tr>' +
     '<tr><td>Where programs live</td><td>Your tabs are saved in this browser only (the <b>Tabs</b> button, top left): nobody else sees them, and another computer starts with its own. The demos and examples under <b>Code Samples</b> come from the website, so every computer has the same ones. To give a program to someone, use Share / phone… (link, QR code or file).</td></tr>' +
     '<tr><td>Computer to phone</td><td>Share / phone… shows a QR code. Scan it and the program opens in this editor on the phone, ready to connect and RUN.</td></tr>' +
-    '<tr><td>Remote slots</td><td>Remote slots… turns the moves into lines like <code>p3=f50 t90 f50;</code> for a robot running programming.ino or ir.ino, this tab alone or tabs 1 to 9 together. Moves only: no sensors, waits or diagonal drives. A <b>run program</b> block is sent as one step that runs that tab\'s slot (robots on 0.10.86 or newer).</td></tr>' +
+    '<tr><td>Remote slots</td><td>Remote slots… turns the moves into lines like <code>p3=f50 t90 f50;</code> for a robot running programming.ino, this tab alone or tabs 1 to 9 together. Moves only: no sensors, waits or diagonal drives. A <b>run program</b> block is sent as one step that runs that tab\'s slot (robots on 0.10.86 or newer).</td></tr>' +
     '</table>' +
     '<h3>What the blocks send</h3>' +
     '<table class="help-table">' +
@@ -6640,7 +6641,7 @@ function fillHelpDialog() {
     '<tr><td>keep driving</td><td><code>v&lt;forward&gt;,&lt;right&gt;,&lt;spin&gt;;</code> repeated every ' + CONTINUOUS_DRIVE_RESEND_MS + ' ms (the robot stops if it hears none for ' + CONTINUOUS_DRIVE_ROBOT_TIMEOUT_MS + ' ms)</td></tr>' +
     '<tr><td>stop</td><td><code>x</code></td></tr>' +
     '<tr><td>heading hold</td><td><code>in</code> / <code>if</code></td></tr>' +
-    '<tr><td>laser, sonar</td><td><code>rs</code> → <code>R,&lt;mm&gt;</code> and <code>ru</code> → <code>U,&lt;mm&gt;</code> (ir.ino: <code>u</code>). -1 means nothing in range.</td></tr>' +
+    '<tr><td>laser, sonar</td><td><code>rs</code> → <code>R,&lt;mm&gt;</code> and <code>ru</code> → <code>U,&lt;mm&gt;</code> (programming.ino: <code>u</code>). -1 means nothing in range.</td></tr>' +
     '<tr><td>heading</td><td><code>iw</code>, reads the first <code>I,&lt;degrees&gt;</code>, then <code>x</code> to end the watch</td></tr>' +
     '</table>' +
     '<p class="dialog-fine">Mecanum Blocks v' + EDITOR_VERSION + ' (' + EDITOR_COMPATIBILITY_NOTE + '). Programs are saved in this browser, on this device.</p>';
@@ -6720,6 +6721,8 @@ function wireUpPage() {
   elementById('connectSerialButton').addEventListener('click', function pressSerial() { addConsoleLine('app', 'Serial pressed.'); connectSerial(); });
   elementById('connectBluetoothButton').addEventListener('click', function pressBluetooth() { addConsoleLine('app', 'Bluetooth pressed.'); connectBluetooth(); });
   elementById('disconnectButton').addEventListener('click', function pressDisconnect() { disconnectRobot(); });
+  // In the shell (mecanum/robot.html) with a robot already connected: use that link.
+  if (window.mlkShell) { window.mlkShell.adopt({ usb: connectSerial, ble: connectBluetooth }); }
 
   function openExportDialog() {
     var tabNumber = programStore.programs.indexOf(activeProgram()) + 1;
@@ -6738,7 +6741,7 @@ function wireUpPage() {
   elementById('moreButton').addEventListener('click', function pressMore() {
     var entries = [
       { label: 'Share / phone…', detail: 'QR code, link, file, bring one in', action: openShareDialog },
-      { label: 'Remote slots…', detail: 'moves for a robot running programming.ino or ir.ino', action: openExportDialog },
+      { label: 'Remote slots…', detail: 'moves for a robot running programming.ino', action: openExportDialog },
       { label: 'Auto-scroll: ' + (editorSettings.followRunningBlock ? 'on' : 'off'), detail: 'while it runs, keep the running block on screen (tap to turn ' + (editorSettings.followRunningBlock ? 'off)' : 'on)'),
         action: function toggleFollowFromMore() { elementById('followRunCheckbox').click(); } },
       { label: 'Options…', detail: 'this program: rename, duplicate, move, delete', action: function openOptionsFromMore() { setTimeout(function afterThisClick() { openProgramMenu(elementById('moreButton')); }, 0); } },   // (after this click, or the click-outside check closes it at once)

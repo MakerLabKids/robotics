@@ -55,7 +55,7 @@ around it.
 Ready for the day it is enabled (both in the home volume, so they survive a recreate):
 - `~/.venvs/bot/bin/python` has pyserial 3.5;
 - `arduino-cli` with `arduino:avr@1.8.8`, so `arduino-cli upload -p /dev/host/ttyUSB0
-  --fqbn arduino:avr:uno ir/ir.ino` is the flash step;
+  --fqbn arduino:avr:uno programming/programming.ino` is the flash step;
 - `scripts/bot-console.py` is the bench version of the instructor console: `--list`,
   `-c '?' -c 'k?;'`, `--listen <s>`, and `--light <s>` for the repeating light reading
   with each sensor's range (the same check as "Watch the light sensors" on the page).
@@ -88,11 +88,22 @@ in resources/).
 
 ## Where things stand
 
-- Firmware line 0.10.x. ir.ino, programming.ino, mecanum_holonomic.ino and calibration.ino
-  are all 0.10.88 (2026-12-07; `grep FIRMWARE_VERSION ir/ir.ino` is the truth) and share one motion engine (`npm run check:shared`, which checks
-  FIRMWARE_VERSION too: bump all four together). ir.ino is what the class runs today;
-  **programming.ino (2026-11-04) is the next one: ir.ino for calibrated robots, with
-  remote AND Bluetooth programming** (see "programming.ino" below). **0.10.83 reads the LDR divider
+- **ir.ino retired 2026-12-08** (the user's decision: "dated and takes up space"): moved to
+  archive/ir/ (a row on /archive/, `_redirects` /ir/* there). Its only extras, the nine
+  built-in demo programs and the `# # #` remote calibration, are no longer wanted.
+  **programming.ino is the one class sketch** (remote AND Bluetooth programming; calibration
+  is the Tune page). ir-e2e.js became remote-e2e.js on programming.ino (the demo and `# # #`
+  cases dropped); programming-e2e starts on programming.ino and re-uploads it; blocks-e2e,
+  tune-e2e and sticks-e2e lost their ir variants; check-mecanum-shared compares three
+  sketches. Pages that still mention ir.ino and were left alone that day because someone
+  else was editing them: sticks.html, blocks.html, tune.html, bluetooth.html, the guide
+  (scripts/guide-src/, guide/). programming.ino's own header comment still calls it "ir.ino
+  for a class whose robots are already calibrated" (a comment-only edit needs a firmware
+  build bump on all three sketches; do it with the next firmware change).
+- Firmware line 0.10.x. programming.ino, mecanum_holonomic.ino and calibration.ino
+  are all 0.10.88 (2026-12-07; `grep FIRMWARE_VERSION programming/programming.ino` is the truth) and share one motion engine (`npm run check:shared`, which checks
+  FIRMWARE_VERSION too: bump all three together). programming.ino is what the class runs
+  (see "programming.ino" below; 81% of flash, 906 bytes of RAM free on 2026-12-08). **0.10.83 reads the LDR divider
   the other way round** (resistor to 5V, LDR to GND, `LIGHT_BRIGHT_READS_HIGH false`): a bot
   must have the new cable build (log entry 4) before it gets 0.10.83, or it sees "light"
   in the dark. **0.10.84 is the two-shine teach-in** (log entry 5): one shine per side,
@@ -121,24 +132,45 @@ in resources/).
 
 ## User guide (started 2026-12-07)
 
-**Status (2026-12-07, end of the overnight build): done, all 12 sections, guide 0.1.38,
-78 pages, PDF resources/robotics-guide.pdf.** Live at /guide/. Build:
+**Status (2026-12-08, after the user's first review): 11 sections (section 12 dropped,
+its "Every command" page moved to 11-4), 74 pages, PDF resources/robotics-guide.pdf.**
+Live at /guide/. Build:
 `python3 -I scripts/guide-build.py` (sources scripts/guide-src/NN-*.html, drawings
 `python3 scripts/guide-figs.py` into guide/img/), check every page:
 `node scripts/guide-check.js [--shots DIR] [--pdf]` (fit, blank share, labels >= 7.5 pt,
 refs, pictures; --pdf writes the PDF with background graphics off). Lighthouse
 accessibility 100 light/dark, desktop/mobile: `node temp/lh-guide.js <out dir>` (step
 titles are h2 for heading order; the text orange is #c94700 for contrast).
+Review round 2026-12-08 (the user's notes, all done):
+- No contents page per section: each section starts with a cover (number, name, one line)
+  on a front page and its first page of content is on the back of it. One detailed
+  contents (every section and every page) on the front and back of the sheet after the cover.
+- Photo spots are always 4:3 (`.photo`, --h = height): never a strip stretched to fill a
+  page ("you are using me to fill space"). Build steps are drawing | photo | words, the
+  photo as tall as the drawing (`.steps.rows.ph`).
+- Drawings seen from below have a green plate (asm-battery, -brackets, -motors), so they
+  never look like the steps seen from above.
+- One color per part in the wiring pictures and tables (`.sw` key, a border so it prints):
+  Bluetooth blue, distance green, left light gold #966800, right light purple #8e44ad;
+  the overview (hdr-all.svg) names each A pin's job under its column.
+- Battery facts (the user): the box is UNDER the robot, the cells lie left to right; two
+  plugs come out at its left end next to the on/off switch: bare wires to the shield's
+  EXT_PWR (red +M, black GND), a barrel plug into the Arduino's power jack. The 3q robot
+  drawing (scripts/draw-bot3q.py) now has the box under the lower plate.
+- Robots are already named: pick your robot's name; HC-06 is a new module not named yet.
+- The program page (9-2) is programming.ino only; ir.ino is retired (archive/ir/).
+- 10-2 "Help yourself": take close-up photos of your robot while it works.
 Waiting on the user:
-- Amazon links for the parts page (11-4): the short links /parts/<name> (cells, charger,
+- Amazon links for the parts page (11-5): the short links /parts/<name> (cells, charger,
   coin-cell, jumpers, ir, bluetooth, sonar) all redirect to /guide/#ref-parts in
   `_redirects` until then; give each its own line and put the amazon.com/dp URL in the
   page's "(to come)" spots.
 - Photos: every `<photo>` spot in scripts/guide-src (grep '<photo') says what to shoot.
-- Questions: batteries to EXT_PWR (assumed) or the barrel jack; where the holder's switch
-  is; SER1 pin order on the kit's shield (S, +, - assumed, S toward the board edge?); does
-  the IR receiver board have a blink LED; the PWR jumper (Tree A).
-- The drift fix (Tune 0.1.9, wheel gains km10-13, f = 2 x 130 mm x drift / 1 m) is untested
+- Questions still open: SER1 pin order on the kit's shield (S, +, - assumed, S toward the
+  board edge?); does the IR receiver board have a blink LED; the PWR jumper (the guide no
+  longer mentions it).
+- The drift fix (Tune 0.1.10: one 1 m run, distance and drift answered together, one Fix;
+  wheel gains km10-13, f = 2 x 130 mm x drift / (distance it really went)^2) is untested
   on a real robot: one run with a known drift, then check the second run is straight.
 - temp/guide-text/troubleshooting.md section 5: the "not seen in class" list to test.
 
@@ -161,11 +193,11 @@ Decisions (the user, 2026-12-07):
   Lighthouse early.
 - Show the user a few style options before building; then one shared style for the guide
   and the site's sheets.
-- Covers programming.ino first. Mention ir.ino exists (more remote-only extras, loses
-  Bluetooth programming and Blockly) but recommend against it.
+- Covers programming.ino only (ir.ino retired 2026-12-08; earlier: "mention ir.ino exists
+  but recommend against it").
 - Assembly: photos AND our drawings side by side; never photos alone. Make new drawings in
   the latest style where there are none.
-- Calibration: the simple one (Tune page, `# # #`) only. Add a "drifts right over 1 m
+- Calibration: the simple one (Tune page) only (`# # #` went with ir.ino, 2026-12-08). Add a "drifts right over 1 m
   straight" fix: the per-wheel gains (M_GAIN0+wheel, `km<i>=<v>;`) already exist and the
   Tune page does not use them, so it can be a Tune page card with no firmware change.
   programming.ino has room anyway (81% flash, 906 bytes RAM free, 2026-12-07).
@@ -247,6 +279,9 @@ To do:
    robot-assembly-instructions.pdf and robot-wiring-guide.pdf are the kit's own.
 
 ## programming.ino (started 2026-11-04)
+
+(2026-12-08: ir.ino is retired to archive/ir/; programming.ino is the only remote sketch. The
+history below compares the two as they were.)
 
 The user: "a new program, programming.ino, where we introduce Bluetooth programming.
 Keep IR programming, but not the current demo programs. The bots are calibrated so we
@@ -768,8 +803,11 @@ Robots and firmware:
    showed before changing any light code.
 2. Troubleshooting guide: asked for 2026-12-07, as part of the user guide (see "User
    guide"). Keep collecting entries in the log below.
-3. Crab walking (strafe) is very poor; the user wants it fixed, ideally inside the remote
-   calibration `# # #` of ir.ino.
+3. TODO (the user, 2026-12-08): the sideways calibration "is just not great". Crab walking
+   (strafe) is still poor after the Tune page's card 3 (the orange / blue pair shares and
+   the creep question). Rethink it: measure a real slide (distance and how far it crept or
+   turned, like the 1 m card does for forward), not only "which pair needs more".
+   (`# # #` went with ir.ino.)
 4. mecanum_holonomic.ino is nearly out of flash (about 32.1 of 32.26 KB). It ships with
    USE_TOF 0 and USE_SONAR 0, so the Blocks page's laser/sonar blocks fault on it (clean
    message, no hang). IMU tilt/accel blocks are simulator-only.
@@ -1133,7 +1171,7 @@ Light bot: plugging the sensor cable onto the shield (every bot):
   Minor and major bumps only with the user's explicit say-so; a change that breaks the
   app/robot protocol is a new minor line and needs asking first (see CLAUDE.md).
 - **Compile every .ino change** and check the size; flash is tight. Run blocks-e2e too
-  after ir.ino changes (it broke once unnoticed).
+  after programming.ino changes (it broke once unnoticed).
 - **Classroom first.** Calibration and setup must work for a teacher with kids: on the
   robot or from the remote, no typing constants, no reflashing, few purposeful steps,
   always clear which numbers the robot is running. Before adding a measurement, say what

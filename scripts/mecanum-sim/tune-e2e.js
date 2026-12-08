@@ -1,6 +1,5 @@
 // End-to-end: the Tune page (mecanum/tune.html) against the real firmware in
-// simavr. Run: node scripts/mecanum-sim/tune-e2e.js [bt] [ir]
-// (the sketch on the robot: programming.ino unless ir is given).
+// simavr, with programming.ino on the robot. Run: node scripts/mecanum-sim/tune-e2e.js [bt]
 // The page's link is a bridge to the simulator's UART, the buttons are
 // clicked as a kid would, and the numbers are read back from the robot's own
 // K,cal lines and after a restart, so this covers button -> test move ->
@@ -11,10 +10,10 @@ const path = require('path');
 const puppeteer = require('puppeteer');
 
 const BT = process.argv.includes('bt');
-const SKETCH = process.argv.includes('ir') ? 'ir' : 'programming';
-const PORT = 8260 + (BT ? 10 : 0) + (SKETCH === 'ir' ? 20 : 0);
+const SKETCH = 'programming';
+const PORT = 8260 + (BT ? 10 : 0);
 const root = path.resolve(__dirname, '..', '..');
-const build = path.join(root, 'temp', 'mecanum-sim', 'tune-e2e' + (SKETCH === 'ir' ? '-ir' : '') + (BT ? '-bt' : ''));
+const build = path.join(root, 'temp', 'mecanum-sim', 'tune-e2e' + (BT ? '-bt' : ''));
 const simBinary = path.join(build, 'uno-sim');
 const sketchCopy = path.join(build, SKETCH);
 const elf = path.join(build, 'out', SKETCH + '.ino.elf');
@@ -137,7 +136,8 @@ const near = (a, b, tolerance) => Math.abs(a - b) <= (tolerance || 0.002);
   await sleep(700);
   check(moving(await pwm()), 'distance: the robot is driving');
   await idle('the meter', 20000);
-  check(await sent('m0,1000,0;') === 1 && !(await hidden('distanceAnswer')), 'distance: one m0,1000,0; move, then asks how far');
+  check(await sent('m0,1000,0;') === 1 && !(await hidden('distanceAnswer')), 'distance: one m0,1000,0; move, then asks how far and how far to the side');
+  check(await text('distanceCm') === '100' && await text('driftText') === 'straight', 'the 1 meter answer starts at 100 cm, straight');
   await press('[data-cm="5"]');
   await press('[data-cm="5"]');
   check(await text('distanceCm') === '110', 'distance: +5 twice = 110 cm');
@@ -147,6 +147,7 @@ const near = (a, b, tolerance) => Math.abs(a - b) <= (tolerance || 0.002);
   check(near(n[2], 368.5, 0.1) && near(n[3], 528, 0.1) && near(n[4], 660, 0.1) && near(n[5], 759, 0.1) && near(n[18], 368.5, 0.1),
     'distance: every speed x 1.1 on the robot: ' + [n[2], n[3], n[4], n[5], n[18]].join(', '));
   check(near(n[6], spinFixed / 1.1) && near(n[7], 0.54 / 1.1), 'distance: the turn and slide numbers / 1.1: ' + n[6] + ', ' + n[7]);
+  check([10, 11, 12, 13].every((i) => near(n[i], 1)) && /: distance\./.test(await text('distanceSay')), 'straight: the wheel strengths stay 1, the page says it fixed the distance');
   await press('#turnOnceButton');
   await sleep(600);
   const turnDutiesAfter = await pwm();
@@ -154,20 +155,37 @@ const near = (a, b, tolerance) => Math.abs(a - b) <= (tolerance || 0.002);
   check(moving(turnDutiesBefore) && turnDutiesAfter && turnDutiesBefore.every((d, i) => Math.abs(d - turnDutiesAfter[i]) <= 1),
     'distance: a turn uses the same motor power as before the fix: ' + JSON.stringify(turnDutiesBefore) + ' -> ' + JSON.stringify(turnDutiesAfter));
 
-  // ---- 2b Drift: ended up 5 cm right of the line, Fix the drift ----
-  check(!(await hidden('driftAnswer')) && await text('driftText') === 'straight', 'drift: asks whether it drifted, starting at straight');
+  // ---- 2, again: spot on, but 5 cm to the right: only the drift is fixed ----
+  await press('#distanceTestButton');
+  await idle('the meter again', 20000);
+  check(!(await hidden('distanceAnswer')) && await text('distanceCm') === '100' && await text('driftText') === 'straight', 'a new run: the answer starts over');
   await press('[data-drift="5"]');
   check(await text('driftText') === '5 cm right', 'drift: 5 -> = 5 cm right');
-  await press('#driftFixButton');
+  await press('#distanceFixButton');
   await idle('the drift fix', 25000);
   n = robotSays();
   check(near(n[10], 0.9935, 0.001) && near(n[12], 0.9935, 0.001) && near(n[11], 1.0065, 0.001) && near(n[13], 1.0065, 0.001) && near(n[5], 759, 0.1),
-    'drift right: left wheels weaker, right wheels stronger by the same share, speeds kept: ' + [n[10], n[11], n[12], n[13]].join(', '));
-  check(await hidden('driftAnswer') && /Fixed/.test(await text('driftSay')) && /0\.99[34], 1\.00[67]/.test(await text('gainNumbers')), 'drift: fixed, and the grown-up table shows the wheel strengths');
-  await press('#driftUndoButton');
-  await idle('undo the drift', 25000);
+    'drift right over 1 m: left wheels weaker, right wheels stronger by the same share, speeds kept: ' + [n[10], n[11], n[12], n[13]].join(', '));
+  check(await hidden('distanceAnswer') && /: drift\./.test(await text('distanceSay')) && /0\.99[34], 1\.00[67]/.test(await text('gainNumbers')), 'drift: fixed, and the grown-up table shows the wheel strengths');
+
+  // ---- 2, a third time: both answers from one run, one Fix ----
+  await press('#distanceTestButton');
+  await idle('the meter a third time', 20000);
+  await press('[data-cm="5"]');
+  await press('[data-drift="-1"]');
+  await press('[data-drift="-1"]');
+  await press('[data-drift="-1"]');
+  check(await text('distanceCm') === '105' && await text('driftText') === '3 cm left', 'one run, two answers: 105 cm, 3 cm left');
+  const gainsBefore = robotSays().slice(10, 14);
+  await press('#distanceFixButton');
+  await idle('the meter fix', 25000);
   n = robotSays();
-  check([10, 11, 12, 13].every((i) => near(n[i], 1)) && await page.evaluate(() => document.getElementById('driftUndoButton').disabled), 'undo the drift fix: every wheel strength 1 again');
+  const f = 2 * 130 * -30 / (1050 * 1050);     // the drift over the 105 cm it really went
+  const wantGains = gainsBefore.map((g, wheel) => g * (wheel === 0 || wheel === 2 ? 1 - f / 2 : 1 + f / 2));
+  check(near(n[2], 368.5 * 1.05, 0.15) && near(n[5], 759 * 1.05, 0.15), 'one Fix: every speed x 1.05: ' + [n[2], n[5]].join(', '));
+  check([10, 11, 12, 13].every((i, k) => near(n[i], wantGains[k], 0.0006)),
+    'one Fix: and the drift, measured over 105 cm, with the same save: ' + [n[10], n[11], n[12], n[13]].join(', ') + ' (want ' + wantGains.map((g) => g.toFixed(4)).join(', ') + ')');
+  check(/distance and drift/.test(await text('distanceSay')), 'the page says both were fixed: ' + await text('distanceSay'));
 
   // ---- 3 Slide: the pair shares ----
   check(/orange pair 66 %\s+blue pair 134 %/.test(await text('splitText')), 'slide: shows the shares: ' + await text('splitText'));
@@ -206,8 +224,8 @@ const near = (a, b, tolerance) => Math.abs(a - b) <= (tolerance || 0.002);
   await page.evaluate(() => { robot.numbers = null; linkOpened(0); });
   await idle('the numbers after a restart', 15000);
   n = await numbers();
-  check(near(n[6], spinFixed / 1.1) && near(n[21], 0) && near(n[5], 759, 0.1) && await page.evaluate(() => robot.saved) && /its own saved numbers/.test(await text('robotLine')),
-    'after a restart the robot still has them (its own saved numbers)');
+  check(near(n[6], spinFixed / 1.155) && near(n[21], 0) && near(n[5], 796.95, 0.1) && near(n[10], 0.998, 0.001) && await page.evaluate(() => robot.saved) && /its own saved numbers/.test(await text('robotLine')),
+    'after a restart the robot still has them (its own saved numbers): turn ' + n[6] + ', top speed ' + n[5] + ', front left strength ' + n[10]);
 
   // ---- STOP in the middle of a move ----
   await press('#distanceTestButton');
@@ -220,11 +238,12 @@ const near = (a, b, tolerance) => Math.abs(a - b) <= (tolerance || 0.002);
   // ---- Undo, each card its own part ----
   await press('#turnUndoButton');
   await idle('undo the turn', 10000);
-  check(near(robotSays()[6], 0.612 / 1.1), 'undo the turn fix: the turn number is 0.612 / 1.1 (the distance fix stays): ' + robotSays()[6]);
+  check(near(robotSays()[6], 0.612 / 1.155), 'undo the turn fix: the turn number is 0.612 / 1.155 (the distance fixes stay): ' + robotSays()[6]);
   await press('#distanceUndoButton');
-  await idle('undo the distance', 25000);
+  await idle('undo the 1 meter fixes', 25000);
   n = robotSays();
-  check(near(n[2], 335, 0.1) && near(n[5], 690, 0.1) && near(n[6], 0.612) && near(n[7], 0.54), 'undo the distance fix: speeds, turn and slide numbers as at the start');
+  check(near(n[2], 335, 0.1) && near(n[5], 690, 0.1) && near(n[6], 0.612) && near(n[7], 0.54), 'undo the 1 meter fixes: speeds, turn and slide numbers as at the start');
+  check([10, 11, 12, 13].every((i) => near(n[i], 1)), 'undo the 1 meter fixes: every wheel strength 1 again (the drift fixes too)');
   await press('#slideUndoButton');
   await idle('undo the slide', 10000);
   check(near(robotSays()[21], 0.34), 'undo the slide changes: 0.34 again');

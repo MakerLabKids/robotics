@@ -162,7 +162,7 @@ page = f'''<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Program a Square 0.1.1 - Maker Lab Kids</title>
+<title>Program a Square 0.1.9 - Maker Lab Kids</title>
 <meta name="description" content="Program the mecanum robot to drive a square with the IR remote, one key press at a time, with a picture of what each step does.">
 <!-- written by scripts/square-figs.py: edit that, then run it and node scripts/site-nav.js -->
 <style>
@@ -212,7 +212,7 @@ page = f'''<!DOCTYPE html>
 <div class="sheet">
   <div class="top">
     <img src="../img/lockup.png" alt="Maker Lab Kids" width="300" height="99">
-    <div><h1>Program a square</h1><div class="sub">With the IR remote, one key at a time. ir.ino on the robot.</div></div>
+    <div><h1>Program a square</h1><div class="sub">With the IR remote, one key at a time. programming.ino on the robot.</div></div>
   </div>
   <div class="note">While you program, the robot <b>does not move</b>. It only wiggles or nods to say it got your keys.
   The pictures show what it will do when you <b>run</b> the program in step 12.</div>
@@ -222,7 +222,7 @@ page = f'''<!DOCTYPE html>
   <div class="tips">
     <div><b>Point and go slow.</b> Aim the remote at the robot's black eye. Press one key at a time and wait for the wiggle or nod.</div>
     <div><b>Made a mistake?</b> Press <span class="key" style="border-color:var(--red);color:var(--red)">#</span> to cancel, then start again at step 1.</div>
-    <div><b>Not quite a square?</b> Every robot is a little different. Calibrate it: see the <a href="/mecanum/remote-guide#calibrate">Remote guide</a>.</div>
+    <div><b>Not quite a square?</b> Every robot is a little different. Calibrate it on the <a href="/mecanum/tune">Calibration</a> page.</div>
   </div>
 </div>
 </body>

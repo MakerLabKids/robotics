@@ -55,7 +55,6 @@ def meet_robot():
         (P(50, 112, 42), L, 160, "Light sensor", "end"),
         (P(-95, 64, 32), L, 238, "Mecanum wheel", "end"),
         (P(20, -50, 124), R, 58, "Bluetooth", "start"),
-        (P(0, -84, 66), R, 104, "Batteries", "start"),
         (P(-6, -14, 104), R, 150, "Motor shield", "start"),
         (P(-27, -42, 88), R, 196, "Arduino Uno", "start"),
         (P(44, 40, 60), R, 244, "Brass pillar", "start"),
@@ -64,7 +63,7 @@ def meet_robot():
     for pt, lx, ly, lab, anc in marks:
         out.append(callout(pt, lx, ly, lab, anc))
     svg("meet-robot.svg", "-120 36 625 250", "\n".join(out),
-        "Our robot from the front left, with its parts named: distance sensor at the front, a light sensor on each front corner, four mecanum wheels each with its own motor, the Arduino Uno with the motor shield on top, the Bluetooth module, the two batteries, and the brass pillars between the decks.")
+        "Our robot from the front left, with its parts named: distance sensor at the front, a light sensor on each front corner, four mecanum wheels each with its own motor, the Arduino Uno with the motor shield on top, the Bluetooth module and the brass pillars between the decks. The battery box is underneath, out of sight.")
 
 
 
@@ -122,9 +121,12 @@ def R(x, y, w, h, fill, stroke="#0c0e11", sw=1.2, rx=2):
 def draw_part(name):
     """(drawing, outline rects for highlight/dash)"""
     if name == "battery":
-        d = R(-21, -40, 42, 80, "#16191e", rx=5) + R(-17, -36, 15, 72, "#2a6fd0", rx=6) + R(2, -36, 15, 72, "#2a6fd0", rx=6)
-        d += '<path d="M-21 -20 C-40 -20 -48 -12 -66 -8" fill="none" stroke="#e33b2e" stroke-width="2.5"/><path d="M-21 -16 C-40 -16 -48 -8 -66 -4" fill="none" stroke="#111" stroke-width="2.5"/>'
-        return d, [(-21, -40, 42, 80)]
+        # the cells lie across the robot (left to right); the switch and both cables are on
+        # the box's left end (the robot's left): bare wires to EXT_PWR, a barrel plug to the Arduino
+        d = R(-40, -21, 80, 42, "#16191e", rx=5) + R(-36, -17, 72, 15, "#2a6fd0", rx=6) + R(-36, 2, 72, 15, "#2a6fd0", rx=6)
+        d += R(-46, -14, 7, 11, "#f4f6f8", "#555", rx=1.5)
+        d += '<path d="M-40 6 C-52 6 -56 10 -68 12" fill="none" stroke="#e33b2e" stroke-width="2.5"/><path d="M-40 10 C-52 10 -56 14 -68 16" fill="none" stroke="#111" stroke-width="2.5"/>'
+        return d, [(-46, -21, 86, 42)]
     if name == "pillars":
         d = "".join('<circle cx="%d" cy="%d" r="4.5" fill="#c9a227" stroke="#7a5c00" stroke-width="1.2"/>' % (x, y) for x, y in ((-24, -32), (24, -32), (-24, 28), (24, 28)))
         return d, [(x - 6, y - 6, 12, 12) for x, y in ((-24, -32), (24, -32), (-24, 28), (24, 28))]
@@ -181,10 +183,12 @@ UNDER = {"battery", "brackets", "motors"}
 ORDER = ["battery", "brackets", "motors", "wheels", "pillars", "arduino", "shield", "sonar", "bluetooth"]
 
 
-def asm_view(name, new, done, labels, from_below=False, alt="", view="-240 -165 480 330", extra=""):
+def asm_view(name, new, done, labels, from_below=False, alt="", view="-255 -168 510 336", extra=""):
     """labels: (part_x, part_y, label_x, label_y, text, anchor) in plate millimeters as
     seen in the picture (from below the picture is mirrored, so give picture coordinates)."""
-    g = ['<path d="%s" fill="#2b3038" stroke="#0c0e11" stroke-width="2"/>' % plate_outline()]
+    # the plate seen from below is drawn in another color, so the upside-down steps never
+    # look like the steps seen from above
+    g = ['<path d="%s" fill="%s" stroke="#0c0e11" stroke-width="2"/>' % (plate_outline(), "#2f5a43" if from_below else "#2b3038")]
     hidden, shown = [], []
     for part in ORDER:
         if part not in new and part not in done:
@@ -201,28 +205,28 @@ def asm_view(name, new, done, labels, from_below=False, alt="", view="-240 -165 
     flip = ' transform="scale(-1 1)"' if from_below else ""
     out = ['<g%s>%s%s%s</g>' % (flip, g[0], "".join(hidden), "".join(shown))]
     out.append(extra)
-    out.append(text(0, -140, "FRONT", 20, "middle", "700", DIM))
+    out.append(text(0, -137, "FRONT", 25, "middle", "700", DIM))
     left, right = ("RIGHT", "LEFT") if from_below else ("LEFT", "RIGHT")
-    out.append(text(-80, 6, left, 18, "end", "700", DIM) + text(80, 6, right, 18, "start", "700", DIM))
+    out.append(text(-80, 8, left, 23, "end", "700", DIM) + text(80, 8, right, 23, "start", "700", DIM))
     if from_below:
-        out.append(text(0, 158, "upside down, seen from below", 20, "middle", "700", DIM))
+        out.append(text(0, 160, "upside down, seen from below", 25, "middle", "700", DIM))
     for px, py, lx, ly, t, anc in labels:
-        out.append(callout((px, py), lx, ly, t, anc).replace('font-size="19"', 'font-size="21"'))
+        out.append(callout((px, py), lx, ly, t, anc).replace('font-size="19"', 'font-size="27"'))
     svg(name, view, "\n".join(out), alt)
 
 
 def assembly():
-    asm_view("asm-battery.svg", {"battery"}, set(), [(60, -6, 100, -60, "cable", "start"), (-14, 30, -100, 96, "battery box", "end")], True,
-             "Upside down, seen from below: the battery box in the middle of the plate, its cable toward the robot's left wing.")
+    asm_view("asm-battery.svg", {"battery"}, set(), [(64, 12, 100, 70, "wires", "start"), (43, -9, 100, -60, "switch", "start"), (-14, 18, -92, 100, "battery box", "end")], True,
+             "Upside down, seen from below, the plate drawn green: the battery box across the middle of the plate, the cells lying left to right, its switch and wires at the end toward the robot's left wing.")
     asm_view("asm-arduino.svg", {"pillars", "arduino"}, {"battery"}, [(24, 28, 96, 96, "brass pillar", "start"), (-26, -28, -96, -96, "USB plug", "end"), (-26, -3, -96, 60, "power jack", "end")], False,
              "From above: four brass pillars in the middle, the Arduino screwed on top, its USB plug and power jack toward the robot's left.")
-    asm_view("asm-shield.svg", {"shield"}, {"battery", "pillars", "arduino"}, [(22, -16, 96, -96, "motor terminals", "start"), (14, 14, 96, 96, "pins", "start")], False,
+    asm_view("asm-shield.svg", {"shield"}, {"battery", "pillars", "arduino"}, [(22, -16, 96, -96, "terminals", "start"), (14, 14, 96, 96, "pins", "start")], False,
              "From above: the motor shield pushed down onto the Arduino, its motor terminals on the left and right edges.")
-    asm_view("asm-sonar.svg", {"sonar"}, {"battery", "pillars", "arduino", "shield"}, [(12, -125, 96, -96, "eyes forward", "start")], False,
+    asm_view("asm-sonar.svg", {"sonar"}, {"battery", "pillars", "arduino", "shield"}, [(12, -125, 84, -66, "eyes", "start")], False,
              "From above: the sonar on its bracket at the front edge of the plate, its eyes looking forward.")
     asm_view("asm-brackets.svg", {"brackets"}, {"battery", "sonar"}, [(47, -65, 96, -100, "bracket", "start")], True,
              "Upside down, seen from below: a metal motor bracket near each corner, its flat faces toward the sides.")
-    asm_view("asm-motors.svg", {"motors"}, {"battery", "brackets", "sonar"}, [(60, -44, 120, -10, "silver end", "start"), (60, -76, 120, -96, "gearbox", "start"), (-64, -84, -120, -96, "shaft", "end")], True,
+    asm_view("asm-motors.svg", {"motors"}, {"battery", "brackets", "sonar"}, [(60, -44, 104, -46, "silver end", "start"), (60, -76, 120, -96, "gearbox", "start"), (-64, -84, -120, -96, "shaft", "end")], True,
              "Upside down, seen from below: a motor on the outside of each bracket, gearbox at the corner, silver end toward the middle, the shaft sticking out sideways.")
     x = ('<path d="M-96 -64 L96 64 M96 -64 L-96 64" stroke="%s" stroke-width="3" stroke-dasharray="9 6" fill="none"/>' % ORANGE)
     for (wx, wy, letter) in ((-96, -64, "L"), (96, -64, "R"), (-96, 64, "R"), (96, 64, "L")):
@@ -259,13 +263,13 @@ def closeups():
     g.append('<path d="M18 59 H104 M18 171 H104" stroke="#555" stroke-width="2.5"/>')
     for (y, lab) in ((40, "sonar board"), (100, "spacer between board and bracket"), (148, "bracket"), (226, "tiny nut behind")):
         pass
-    g.append(callout((65, 59), 150, 74, "spacer", "start").replace('font-size="19"', 'font-size="17"'))
-    g.append(callout((80, 120), 150, 122, "bracket", "start").replace('font-size="19"', 'font-size="17"'))
-    g.append(callout((92, 171), 150, 170, "tiny nut", "start").replace('font-size="19"', 'font-size="17"'))
-    g.append(callout((22, 76), 2, 22, "eyes face out", "start").replace('font-size="19"', 'font-size="17"'))
-    g.append(text(48, 228, "pins point down", 15, "middle", "600", DIM))
+    g.append(callout((65, 59), 150, 74, "spacer", "start").replace('font-size="19"', 'font-size="22"'))
+    g.append(callout((80, 120), 150, 122, "bracket", "start").replace('font-size="19"', 'font-size="22"'))
+    g.append(callout((92, 171), 150, 170, "tiny nut", "start").replace('font-size="19"', 'font-size="22"'))
+    g.append(callout((22, 76), 2, 22, "eyes face out", "start").replace('font-size="19"', 'font-size="22"'))
+    g.append(text(-6, 230, "pins point down", 20, "start", "600", DIM))
     g.append('<path d="M48 190 V208" stroke="#9aa3ad" stroke-width="4"/>')
-    svg("sonar-spacers.svg", "-10 0 300 245", "\n".join(g),
+    svg("sonar-spacers.svg", "-10 0 300 248", "\n".join(g),
         "Side view of the sonar on its bracket: the eyes face out, a small spacer sits between the board and the bracket at each screw, a tiny nut goes on behind, and the pins point down.")
 
 
@@ -305,12 +309,14 @@ def wheel_test():
 
 
 # ---- 3. wiring: the analog header, the servo header, the light sensor plug ----------
-PART_COLORS = {"bt": "#1f62c4", "sonar": "#0d8a5f", "ldr": "#b8860b"}
-PART_NAMES = {"bt": "Bluetooth", "sonar": "distance", "ldr": "light"}
+# one color per part, the same in the pictures and in the guide's tables (css .sw)
+PART_COLORS = {"bt": "#1f62c4", "sonar": "#0d8a5f", "ldrL": "#966800", "ldrR": "#8e44ad"}
+PART_NAMES = {"bt": "Bluetooth", "sonar": "distance", "ldrL": "left light", "ldrR": "right light"}
 # (column, row) -> part; rows 0 +5V, 1 Gnd, 2 A pin
 PLUGS = {(0, 0): "bt", (0, 1): "bt", (0, 2): "bt", (1, 2): "bt",
          (2, 0): "sonar", (2, 1): "sonar", (2, 2): "sonar", (3, 2): "sonar",
-         (4, 0): "ldr", (4, 1): "ldr", (4, 2): "ldr", (5, 0): "ldr", (5, 1): "ldr", (5, 2): "ldr"}
+         (4, 0): "ldrL", (4, 1): "ldrL", (4, 2): "ldrL", (5, 0): "ldrR", (5, 1): "ldrR", (5, 2): "ldrR"}
+ALL_PARTS = {"bt", "sonar", "ldrL", "ldrR"}
 PIN_NAMES = {(0, 0): "VCC", (0, 1): "GND", (0, 2): "TXD", (1, 2): "RXD",
              (2, 0): "VCC", (2, 1): "GND", (2, 2): "Echo", (3, 2): "Trig"}
 
@@ -329,7 +335,7 @@ def header(name, show, focus=None, alt=""):
     for (col, row), part in PLUGS.items():
         if part not in show:
             continue
-        faded = focus and part != focus
+        faded = focus and not part.startswith(focus)
         op = ' opacity="0.35"' if faded else ""
         g.append('<g%s>%s<circle cx="%d" cy="%d" r="13" fill="%s" stroke="#fff" stroke-width="2"/></g>' % (
             op, R(xs[col] - 25, ys[row] - 25, 50, 50, "#202326", "#4a5058", 1.5, 4), xs[col], ys[row], PART_COLORS[part]))
@@ -351,19 +357,37 @@ def header(name, show, focus=None, alt=""):
             if row == 2:
                 g.append(text(xs[col], 294, pin, 21, "middle", "700", ORANGE))
 
-    view = "-30 0 540 %d" % (305 if focus in ("bt", "sonar") else 275)
+    if focus is None:
+        # the overview: every part outlined in its color, the A pin's job under each
+        # column, and a bracket naming the part
+        for c, part in ((0, "bt"), (2, "sonar")):
+            for color, width in (("#ffffff", 9), (PART_COLORS[part], 4.5)):
+                g.append('<path d="M%d %d H%d V%d H%d V%d H%d Z" fill="none" stroke="%s" stroke-width="%s" stroke-linejoin="round"/>' % (
+                    xs[c] - 29, ys[0] - 29, xs[c] + 29, ys[2] - 29, xs[c + 1] + 29, ys[2] + 29, xs[c] - 29, color, width))
+        for c, part in ((4, "ldrL"), (5, "ldrR")):
+            for color, width in (("#ffffff", 9), (PART_COLORS[part], 4.5)):
+                g.append('<rect x="%d" y="%d" width="56" height="176" rx="5" fill="none" stroke="%s" stroke-width="%s"/>' % (xs[c] - 28, ys[0] - 28, color, width))
+        for col, (job, part) in enumerate((("TXD", "bt"), ("RXD", "bt"), ("Echo", "sonar"), ("Trig", "sonar"), ("left", "ldrL"), ("right", "ldrR"))):
+            g.append(text(xs[col], 294, job, 20, "middle", "700", PART_COLORS[part]))
+        for c0, c1, group, part in ((0, 1, "Bluetooth", "bt"), (2, 3, "Distance", "sonar"), (4, 5, "Light sensors", "ldrL")):
+            x0, x1 = xs[c0] - 26, xs[c1] + 26
+            col = PART_COLORS[part]
+            g.append('<path d="M%d 304 V312 H%d V304" fill="none" stroke="%s" stroke-width="3"/>' % (x0, x1, col if c0 < 4 else INK))
+            g.append(text((x0 + x1) / 2, 336, group, 20, "middle", "700", col if c0 < 4 else INK))
+    view = "-30 0 540 %d" % (305 if focus in ("bt", "sonar") else 345 if focus is None else 275)
     svg(name, view, "\n".join(g), alt)
 
 
 def wiring_figs():
-    header("hdr-all.svg", {"bt", "sonar", "ldr"}, None,
+    header("hdr-all.svg", ALL_PARTS, None,
            "The analog header from above, board edge at the bottom: six columns A0 to A5, rows +5V, Gnd and A. "
-           "Bluetooth makes an L at A0 and A1, the distance sensor an L at A2 and A3, and the two light sensors fill the A4 and A5 columns.")
-    header("hdr-bt.svg", {"bt", "sonar", "ldr"}, "bt",
+           "Bluetooth, in blue, makes an L at A0 and A1: TXD on A0, RXD on A1. The distance sensor, in green, an L at A2 and A3: Echo on A2, Trig on A3. "
+           "The left light sensor, in gold, fills the A4 column, the right one, in purple, the A5 column.")
+    header("hdr-bt.svg", ALL_PARTS, "bt",
            "The analog header: the Bluetooth L. VCC on +5V and GND on Gnd in the A0 column, TXD on A0 and RXD on A1 along the board edge.")
-    header("hdr-sonar.svg", {"bt", "sonar", "ldr"}, "sonar",
+    header("hdr-sonar.svg", ALL_PARTS, "sonar",
            "The analog header: the distance sensor L. VCC on +5V and GND on Gnd in the A2 column, Echo on A2 and Trig on A3 along the board edge.")
-    header("hdr-ldr.svg", {"bt", "sonar", "ldr"}, "ldr",
+    header("hdr-ldr.svg", ALL_PARTS, "ldr",
            "The analog header: the two light sensor plugs, the left one on the A4 column and the right one on A5, each covering all three rows.")
 
     # the IR receiver on the SER1 servo header
@@ -512,7 +536,7 @@ def sticks_fig():
 def bt_list_fig():
     g = [R(0, 0, 420, 330, "#ffffff", "#4a5058", 2.5, 16)]
     g.append(text(24, 44, "robotics.makerlabkids.com wants to pair", 19, "start", "700"))
-    rows = [("HC-06", 1), ("HC-06", 4), ("HC-06", 2)]
+    rows = [("Comet", 2), ("Pixel", 4), ("HC-06", 1)]
     for i, (name, bars) in enumerate(rows):
         y = 70 + i * 62
         pick = bars == 4
@@ -522,11 +546,11 @@ def bt_list_fig():
             h = 8 + b * 7
             g.append(R(330 + b * 14, y + 40 - h, 9, h, "#1c1f24" if b < bars else "#e1e5ea", "none", 0, 1))
         if pick:
-            g.append(text(130, y + 34, "yours: most bars", 19, "start", "700", ORANGE))
+            g.append(text(130, y + 34, "your robot's name", 19, "start", "700", ORANGE))
     g.append(R(220, 270, 84, 40, "#ffffff", "#9aa3ad", 1.5, 8) + text(262, 297, "Cancel", 18, "middle", "600"))
     g.append(R(316, 270, 84, 40, "#1f62c4", "#1f62c4", 1.5, 8) + text(358, 297, "Pair", 18, "middle", "700", "#ffffff"))
     svg("bt-list.svg", "-4 -4 428 338", "\n".join(g),
-        "The phone's Bluetooth list with three robots, all called HC-06. The one with the most signal bars, held right next to the phone, is yours. Then press Pair.")
+        "The phone's Bluetooth list with three robots: Comet, Pixel and one called HC-06 (a new module nobody has named yet). Pick your robot's name, here Pixel, the one with the most signal bars when the phone is right next to it. Then press Pair.")
 
 
 # ---- 8. calibration ------------------------------------------------------------------

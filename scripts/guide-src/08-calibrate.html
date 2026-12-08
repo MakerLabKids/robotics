@@ -66,24 +66,28 @@
 </div>
 </page>
 
-<page id="cal-meter" title="2. Drive 1 meter, straight" sub="One drive answers two questions: how far, and how far to the side." toc="Card 2: distance, and the drift fix">
+<page id="cal-meter" title="2. Drive 1 meter, straight" sub="One drive, two measurements: how far forward, and how far to the side. One fix for both." toc="Card 2: distance and drift, one run">
 <div class="cols wide-right">
   <fig src="cal-meter.svg" alt="One meter test: the robot starts with its front on the start line. Measure how far its front went, and how far the middle of its front ended up to the side of the straight line ahead." h="3.6in">
   <div>
     <ol>
       <li>Tape a <b>start line</b>, and another line <b>1 meter</b> (100 cm) away. A strip of tape straight ahead from the middle of the start line helps you see drift.</li>
-      <li>Robot's <b>front on the start line</b>, pointing straight at the far line. Clear floor ahead: it stops by itself if something is close in front.</li>
+      <li>Robot's <b>front on the start line</b>, pointing straight at the far line, clear floor ahead.</li>
       <li>Press <b>Drive 1 meter</b>.</li>
-      <li><b>How far?</b> Measure from the start line to the robot's front. Set the number with <b>-5 -1 +1 +5</b>, then <b>Fix it</b>.</li>
-      <li><b>Did it drift?</b> How far is the middle of its front from the straight line ahead? Set it with the <b>&larr;</b> and <b>&rarr;</b> buttons (left or right, in cm), then <b>Fix the drift</b>.</li>
+      <li>Before you move it, measure <b>two things</b>:
+        <ul>
+          <li><b>How far forward:</b> from the start line to the robot's front. Set it with <b>-5 -1 +1 +5</b>.</li>
+          <li><b>How far to the side:</b> from the straight line ahead to the middle of its front. Set it with <b>&larr;</b> and <b>&rarr;</b> (left or right, in cm).</li>
+        </ul></li>
+      <li>Press <b>Fix it</b> once: it fixes both.</li>
       <li>Drive again to check.</li>
     </ol>
   </div>
 </div>
 <div class="cols wide-left"><div class="stack">
   <note k="sec" t="What the fixes change">
-    <p><b>Fix it</b> makes every speed faster or slower so 100 cm is 100 cm. Turns and slides stay exactly as they were.</p>
-    <p><b>Fix the drift</b> makes the wheels on one side a little stronger and the other side a little weaker, by the same amount. The robot keeps its speed and stops curving.</p>
+    <p>For the distance, every speed gets faster or slower so 100 cm is 100 cm. Turns and slides stay exactly as they were.</p>
+    <p>For the drift, the wheels on one side get a little stronger and the other side a little weaker, by the same amount. The robot keeps its speed and stops curving. <b>Undo my 1 meter fixes</b> takes back both.</p>
   </note>
   <note k="help" t="Still drifting after three fixes?">
     <ul>
@@ -93,7 +97,7 @@
     </ul>
   </note>
 </div>
-<img class="shot sm" style="--h:5in" src="/img/tune-meter.png" alt="The Calibration page's 1 meter card: Drive 1 meter; How far did it go, 94 cm with -5 -1 +1 +5 and Fix it; Did it drift to one side, 4 cm right with arrow buttons and Fix the drift.">
+<img class="shot sm" style="--h:4.45in" src="/img/tune-meter.png" alt="The Calibration page's 1 meter card: Drive 1 meter; How far forward did it go, 94 cm with -5 -1 +1 +5; How far did it drift, 4 cm right with arrow buttons; one Fix it; Undo my 1 meter fixes.">
 </div>
 </page>
 

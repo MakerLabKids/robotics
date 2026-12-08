@@ -1,12 +1,12 @@
 <section-meta n="1" name="Meet your robot" blurb="Its parts, the four ways to drive it, its batteries, and staying safe.">
 
 <page id="meet-parts" title="Your robot" sub="A four-wheel robot that can drive sideways." toc="Its parts and the four ways to drive it">
-<fig src="meet-robot.svg" alt="Our robot from the front left, with its parts named: distance sensor at the front, a light sensor on each front corner, four mecanum wheels each with its own motor, the Bluetooth module, the batteries, the motor shield on the Arduino Uno, and the brass pillars." h="2.6in">
+<fig src="meet-robot.svg" alt="Our robot from the front left, with its parts named: distance sensor at the front, a light sensor on each front corner, four mecanum wheels each with its own motor, the Bluetooth module, the motor shield on the Arduino Uno, and the brass pillars. The battery box is underneath, out of sight." h="2.6in">
 <div class="cols">
   <div>
     <h2>What makes it go</h2>
     <p>The <b>Arduino Uno</b> is the robot's computer. It runs one program, <b>programming.ino</b>, which listens to the remote, the phone and the computer, and decides what each wheel does.</p>
-    <p>The <b>motor shield</b> plugs onto the Arduino and powers the four motors. Its pins are where every sensor plugs in.</p>
+    <p>The <b>motor shield</b> plugs onto the Arduino and powers the four motors. Its pins are where every sensor plugs in. The <b>battery box</b> hangs underneath, between the wheels.</p>
     <p>Each <b>mecanum wheel</b> has rollers set at an angle. Turning the four wheels in different directions moves the robot forward, sideways, diagonally, or around in place.</p>
   </div>
   <div>
@@ -18,8 +18,8 @@
 </div>
 <h2>Four ways to drive it</h2>
 <table class="tbl">
-  <tr><th>With</th><th>You can</th><th>Needs</th><th>Section</th></tr>
-  <tr><td><b>The remote</b></td><td>Drive, and save up to 9 programs on the robot</td><td>Nothing else</td><td><ref to="remote-drive"></td></tr>
+  <tr><th style="width:19%">With</th><th style="width:40%">You can</th><th>Needs</th><th style="width:11%">Section</th></tr>
+  <tr><td><b>IR Remote</b></td><td>Drive, and save up to 9 programs on the robot</td><td>Nothing else</td><td><ref to="remote-drive"></td></tr>
   <tr><td><b>A flashlight</b></td><td>Make it follow the light, or run from it</td><td>The remote to start it</td><td><ref to="light-use"></td></tr>
   <tr><td><b>A phone</b></td><td>Drive with two sticks on the screen, tune the robot</td><td>Android phone with Chrome</td><td><ref to="bt-connect"></td></tr>
   <tr><td><b>A computer</b></td><td>Program with blocks, then run it or save it on the robot</td><td>Chrome or Edge</td><td><ref to="blockly-start"></td></tr>
@@ -31,6 +31,7 @@
   <fig src="battery-holder.svg" alt="The battery holder from above: two 18650 cells side by side, each with its flat minus end against a spring and its bumped plus end at the other side, matching the plus and minus marks in the holder." h="2.5in">
   <div>
     <h2>Putting the cells in</h2>
+    <p>The battery box is <b>under</b> the robot. Its <b>on/off switch</b> is on the box's <b>left</b> side (the robot's left), next to where the wires come out.</p>
     <ol>
       <li>Switch the robot <b>off</b>.</li>
       <li>Look inside the holder: each slot has a <b>+</b> and a <b>-</b> mark. The flat end of the cell (<b>-</b>) goes against the <b>spring</b>.</li>

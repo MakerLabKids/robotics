@@ -1,3 +1,4 @@
+<!-- Retired from the guide 2026-12-08 (the user dropped section 12; Every command moved to section 11). Not built: guide-build.py reads only scripts/guide-src/*.html. -->
 <section-meta n="12" name="For grown-ups" blurb="Loading a class set, every command, versions, a roster, and five lessons that fit any robot.">
 
 <page id="gu-flash" title="A class set of robots" sub="Loading the program on many robots, naming them, and keeping track." toc="Classroom flashing, names, charging">
@@ -35,36 +36,6 @@
   <tr><td>0.10.83</td><td>Light sensors read higher in brighter light (the rebuilt sensor plugs).</td></tr>
 </table>
 <p class="small dim">Any 0.10.x program speaks the same language to the web pages. Older than 0.10.88: load the current one; nothing saved on the robot is lost.</p>
-</page>
-
-<page id="gu-commands" title="Every command" sub="Over USB (Serial Monitor, 9600 baud) or Bluetooth (the Blockly console). Commands that end in ; need it." toc="The full serial command list">
-<table class="tbl cmds">
-  <tr><th style="width:27%">Command</th><th>What it does</th></tr>
-  <tr><td><code>?</code></td><td>Lists the commands, then <code>ready</code>.</td></tr>
-  <tr><td><code>x</code></td><td>Stop everything. Over Bluetooth send it more than once: a byte sent while the robot is talking is lost.</td></tr>
-  <tr><td><code>i&lt;keys&gt;;</code></td><td>Presses remote keys: <code>U D L R</code> arrows, <code>O</code> OK, <code>* #</code>, <code>0</code>-<code>9</code>. <code>i***;</code> enters program mode.</td></tr>
-  <tr><td><code>p&lt;n&gt;;</code></td><td>Runs slot n (1 to 9; 0 is the circle).</td></tr>
-  <tr><td><code>p?;</code></td><td>Lists every slot as <code>P,&lt;n&gt;,&lt;steps&gt;</code>.</td></tr>
-  <tr><td><code>p&lt;n&gt;=&lt;steps&gt;;</code></td><td>Saves a program in slot n. Steps, with spaces between: <code>f</code> <code>b</code> <code>l</code> <code>r</code> + cm (forward, back, slide left, right), <code>t</code> + degrees (<code>t-90</code> turns left), <code>q</code> <code>e</code> + cm (diagonals), <code>p</code> + seconds (pause), <code>n</code> + times (repeat), <code>g</code> + slot (run that slot). Up to 16 steps. Example: <code>p3=f50 t90 n4;</code></td></tr>
-  <tr><td><code>p&lt;n&gt;=;</code></td><td>Empties slot n.</td></tr>
-  <tr><td><code>u</code></td><td>One distance reading: <code>U,&lt;mm&gt;</code>; <code>-1</code> means nothing seen within about 4 m.</td></tr>
-  <tr><td><code>b</code></td><td>One light reading: <code>B,&lt;direction&gt;,&lt;brightest&gt;,&lt;left&gt;,&lt;right&gt;</code>, 0 to 1000, brighter is higher.</td></tr>
-  <tr><td><code>v&lt;f&gt;,&lt;r&gt;,&lt;s&gt;;</code></td><td>Keep driving: forward, right and clockwise, each -100 to 100 % of full speed. Stops unless repeated within half a second (the Sticks page sends it). No answer.</td></tr>
-  <tr><td><code>m&lt;bearing&gt;,&lt;mm&gt;,&lt;turn&gt;;</code></td><td>One move: travel toward a bearing (0 ahead, 90 right, 180 back, 270 left) for mm while turning so many degrees. <code>m0,500,0;</code> is forward 50 cm.</td></tr>
-  <tr><td><code>k?;</code></td><td>The firmware (<code>K,fw,0.10.88</code>), the program, the name and every motion number.</td></tr>
-  <tr><td><code>km&lt;i&gt;=&lt;v&gt;;</code></td><td>Changes motion number i for now. The Calibration page does this for you.</td></tr>
-  <tr><td><code>kw;</code></td><td>Saves the motion numbers on the robot.</td></tr>
-  <tr><td><code>kd;</code></td><td>Forgets every saved motion number: back to the numbers in the program.</td></tr>
-  <tr><td><code>kN&lt;name&gt;;</code></td><td>Names the robot's Bluetooth module at the next power-on.</td></tr>
-</table>
-<div class="cols">
-  <note k="sec" t="What the robot says on its own">
-    <p><code>ir: up</code> for every remote key, <code>run: slot 3</code> and each <code>step</code>, <code>stop: something ahead</code>, <code>light: ...</code> in the light modes. The start lines again means it restarted.</p>
-  </note>
-  <note k="sec" t="Motion numbers worth knowing">
-    <p>6 spin (turn size), 7 slide, 10 to 13 the wheel strengths (front left, front right, back left, back right; the drift fix), 21 the slide pair share. <code>kd;</code> undoes all of it.</p>
-  </note>
-</div>
 </page>
 
 <page id="gu-roster" title="Robot roster" sub="One row per robot. Copy this page, or keep it in the binder." toc="A roster to copy">

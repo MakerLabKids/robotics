@@ -1,5 +1,5 @@
 // End-to-end: the Mecanum Blocks editor against the real firmware in simavr,
-// first mecanum_holonomic.ino, then ir.ino (flashed into the same simulated
+// first mecanum_holonomic.ino, then programming.ino (flashed into the same simulated
 // robot). The page's serial link is pointed at the simulator; programs run on
 // the "robot" target; sensors answer from simulated devices.
 // Run: node scripts/mecanum-sim/blocks-e2e.js
@@ -9,19 +9,19 @@ const os = require('os');
 const path = require('path');
 const puppeteer = require('puppeteer');
 
-// The remote sketch the second half runs on: ir.ino, or programming.ino with
-//   node scripts/mecanum-sim/blocks-e2e.js programming
-const REMOTE_SKETCH = process.argv.includes('programming') ? 'programming' : 'ir';
-const PORT = REMOTE_SKETCH === 'programming' ? 8197 : 8199;
+// The remote sketch the second half runs on (the page calls it the "ir" sketch:
+// remote slots, m moves). ir.ino retired to archive/ir/ on 2026-12-08.
+const REMOTE_SKETCH = 'programming';
+const PORT = 8197;
 const root = path.resolve(__dirname, '..', '..');
-const build = path.join(root, 'temp', 'mecanum-sim', 'blocks-e2e' + (REMOTE_SKETCH === 'programming' ? '-programming' : ''));
+const build = path.join(root, 'temp', 'mecanum-sim', 'blocks-e2e');
 const simBinary = path.join(build, 'uno-sim');
 const arduinoCli = path.join(os.homedir(), '.local', 'bin', 'arduino-cli');
 
 function compileSketch(name, sourceDirectory) {
   const copy = path.join(build, name);
   fs.mkdirSync(copy, { recursive: true });
-  // ir.ino with the sonar on (USE_LIGHT_BACK 0), so the sonar block has something to read
+  // programming.ino with the sonar on (USE_LIGHT_BACK 0), so the sonar block has something to read
   const text = fs.readFileSync(path.join(sourceDirectory, name + '.ino'), 'utf8').replace(/#define USE_LIGHT_BACK \d/, '#define USE_LIGHT_BACK 0');
   fs.writeFileSync(path.join(copy, name + '.ino'), text);
   execSync(`"${arduinoCli}" compile --fqbn arduino:avr:uno --output-dir "${path.join(build, 'out-' + name)}" "${copy}"`, { stdio: 'ignore' });
@@ -189,7 +189,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const stoppedPwm = simLog.slice(simLog.lastIndexOf('[pwm'), simLog.lastIndexOf('[pwm') + 30);
   check(/\[pwm [1-9]/.test(drivingPwm) && /\[pwm 0 0 0 0\]/.test(stoppedPwm), 'keep driving (v40,0,0;) runs the motors, stop (x) halts them: ' + drivingPwm.trim() + ' then ' + stoppedPwm.trim());
 
-  // ---------------- ir.ino ----------------
+  // ---------------- programming.ino (the page's "ir" sketch) ----------------
   control('flash ' + elf.ir);
   control('irpin B 2');
   const remoteBanner = () => new RegExp('^' + REMOTE_SKETCH + ' v0\\.10\\.', 'gm');
@@ -202,11 +202,11 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.evaluate(() => { document.querySelectorAll('#programTabs .program-tab')[0].click(); });
   await sleep(300);
   movesBefore = (simLog.match(/move: done/g) || []).length;
-  await runTab(0, 'Square on ir.ino (8 moves)', 60000);
-  check((simLog.match(/move: done/g) || []).length - movesBefore === 8, '8 x "move: done" from ir.ino');
+  await runTab(0, 'Square on programming.ino (8 moves)', 60000);
+  check((simLog.match(/move: done/g) || []).length - movesBefore === 8, '8 x "move: done" from programming.ino');
   control('sonar 400');
   r = await backendCall("backend.readDistance('sonar')");
-  check(r.value >= 380 && r.value <= 420, 'sonar via u/U, on ir.ino: ' + JSON.stringify(r));
+  check(r.value >= 380 && r.value <= 420, 'sonar via u/U, on programming.ino: ' + JSON.stringify(r));
   const exported = await page.evaluate(async () => (await buildAllSlotsExport()).lines);
   const logBefore = simLog.length;
   await page.evaluate(async (lines) => { await sendLinesToRobot(lines, document.getElementById('exportAllFeedback')); }, exported);
@@ -215,9 +215,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await waitFor(() => /P,end/.test(simLog.slice(logBefore)), 'p? listing', 10000);
   const listing = simLog.slice(logBefore);
   check(/program: slot 1 = 3 steps/.test(listing) && /P,1,f50,t90,n4\b/.test(listing) && /P,8,f40,t90,n4,f40,t-90,n4\b/.test(listing) && /P,9,t-30,t60,t-30,l15,r30,l15,f15,b15,t360/.test(listing),
-    'Send all nine slots: ir.ino stored and lists them back exactly (repeats as n)');
+    'Send all nine slots: programming.ino stored and lists them back exactly (repeats as n)');
   r = await backendCall("backend.readLight('level', 0)");
-  check(!r.error && typeof r.value === 'number', 'light on ir.ino: bs answers in the same B, layout (light level ' + JSON.stringify(r) + ')');
+  check(!r.error && typeof r.value === 'number', 'light on programming.ino: bs answers in the same B, layout (light level ' + JSON.stringify(r) + ')');
   pwmBefore = (simLog.match(/\[pwm/g) || []).length;
   await page.evaluate(async () => {
     window.testBackend = createRobotBackend(createRunControl());
@@ -225,15 +225,15 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     await new Promise((r) => setTimeout(r, 700));
   });
   control('pwm');
-  await waitFor(() => (simLog.match(/\[pwm/g) || []).length > pwmBefore, 'pwm while ir.ino drives');
+  await waitFor(() => (simLog.match(/\[pwm/g) || []).length > pwmBefore, 'pwm while programming.ino drives');
   const irDrivingPwm = simLog.slice(simLog.lastIndexOf('[pwm'), simLog.lastIndexOf('[pwm') + 30);
   await page.evaluate(async () => { await window.testBackend.stopMoving(); window.testBackend.finish(); });
   await sleep(400);
   pwmBefore = (simLog.match(/\[pwm/g) || []).length;
   control('pwm');
-  await waitFor(() => (simLog.match(/\[pwm/g) || []).length > pwmBefore, 'pwm after ir.ino stop');
+  await waitFor(() => (simLog.match(/\[pwm/g) || []).length > pwmBefore, 'pwm after programming.ino stop');
   const irStoppedPwm = simLog.slice(simLog.lastIndexOf('[pwm'), simLog.lastIndexOf('[pwm') + 30);
-  check(/\[pwm [1-9]/.test(irDrivingPwm) && /\[pwm 0 0 0 0\]/.test(irStoppedPwm), 'keep driving (v0,40,0;) on ir.ino runs the motors, stop halts them: ' + irDrivingPwm.trim() + ' then ' + irStoppedPwm.trim());
+  check(/\[pwm [1-9]/.test(irDrivingPwm) && /\[pwm 0 0 0 0\]/.test(irStoppedPwm), 'keep driving (v0,40,0;) on programming.ino runs the motors, stop halts them: ' + irDrivingPwm.trim() + ' then ' + irStoppedPwm.trim());
 
   // The slots read back as blocks: a round trip
   const readBack = await page.evaluate(async () => {

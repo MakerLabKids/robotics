@@ -6,7 +6,7 @@
 # Pictures: img/blockly-debug-<name>.png and the console lines in
 # scripts/blockly-debug-console.json, both from scripts/blockly-debug-shots.js (the console
 # lines are what the simulator really said). The robot lines on page 2 are written here in the
-# firmware's own formats (programming.ino / ir.ino): keep them in step with the sketches.
+# firmware's own format (programming.ino): keep them in step with the sketch.
 # Run: node scripts/blockly-debug-shots.js, python3 scripts/blockly-debug.py,
 # node scripts/site-nav.js, PDF: node temp/print-debug.js (copy to resources/blockly-debug.pdf)
 import html

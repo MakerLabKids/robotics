@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/mecanum/robot-client.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
-<title>Mecanum Sticks 0.1.20 - Maker Lab Kids</title>
+<title>Mecanum Sticks 0.1.21 - Maker Lab Kids</title>
 <style>
   :root {
     --bg: #15181c;
@@ -191,7 +192,7 @@
 "use strict";
 
 // ---------------------------------------------------------------------------
-// Mecanum Sticks: a two-stick (mode 2) controller for mecanum_holonomic, programming.ino and ir.ino
+// Mecanum Sticks: a two-stick (mode 2) controller for mecanum_holonomic and programming.ino
 // (any sketch with the v command).
 // Every 50 ms the sticks become one body velocity, sent as
 // v<forward>,<right>,<spin>; (-100..100 % of full wheel speed). The robot
@@ -1143,9 +1144,17 @@ fetch(SOCCER_URL, { cache: "no-store" }).then(function (response) { return respo
 setMode(mode);
 setConnectedState();
 
+// In the shell (mecanum/robot.html) with a robot already connected: use that link.
+if (window.mlkShell) {
+  window.mlkShell.adopt({ usb: connectUsb, ble: function () { connectBle(false); } });
+}
+
 // Chrome on Android crashes when a page leaves with a Bluetooth or serial
 // connection open: disconnect before following a link, and on the way out.
 (function () {
+  if (window.mlkShell) {
+    return;     // in the shell: the link belongs to it and stays open from page to page
+  }
   function closeLink() {
     if (link && link.close) {
       try { link.close(); } catch (error) { /* already gone */ }

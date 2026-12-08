@@ -8,14 +8,14 @@
   <note k="sec" t="How the charts work">
     <ul>
       <li>Answer the questions from the top, in order.</li>
-      <li>The arrow down goes to the next question. The arrow sideways is the fix.</li>
-      <li>After a fix, try the robot. Still wrong? Back to the top of that chart.</li>
-      <li>Each question you pass rules something out: you never need to look there again.</li>
+      <li>Down is the next question; sideways is the fix.</li>
+      <li>After a fix, try the robot. Still wrong? Back to the top.</li>
+      <li>Each question you pass rules something out.</li>
     </ul>
   </note>
 </div>
 <table class="tbl">
-  <tr><th>The robot ...</th><th style="width:16%">Page</th></tr>
+  <tr><th>The robot ...</th><th style="width:9%">Page</th></tr>
   <tr><td>does nothing at all; the light is dim or flickers; got slow and weak; restarts by itself</td><td><ref to="trouble-power"></td></tr>
   <tr><td>ignores the remote; only moves while you tap; misses keys; arrows stopped driving</td><td><ref to="trouble-remote"></td></tr>
   <tr><td>has a wheel that does not turn, or turns backward; goes crooked; turns when it should slide; hums</td><td><ref to="trouble-wheels"></td></tr>
@@ -26,6 +26,9 @@
   <tr><td>a wire came loose; something rattles; after a fall</td><td><ref to="trouble-fixes"></td></tr>
   <tr><td>the Arduino will not take a new program</td><td><ref to="upload-errors"></td></tr>
 </table>
+<note k="check" t="Help yourself">
+  <p>While your robot works, or right after you fix it, take a few <b>close-up photos</b>: the analog header, SER1, the motor terminals, the battery plugs. They show how <b>your</b> robot looks when it is right, with your wires in their colors. Next time, compare.</p>
+</note>
 <div class="cols">
   <note k="tip" t="Took it apart or dropped it?">
     <p>Do the <b>wheel test</b> (<ref to="build-test">) and the <b>hand test</b> for the distance sensor (<ref to="addon-sonar">). Together they check every motor wire and the sonar in one minute.</p>
@@ -38,15 +41,15 @@
 
 <page id="trouble-power" title="Power" sub="Always first. Robot on the floor, no USB cable plugged in." toc="Chart: power">
 <flow>
-<q go="yes">Is the robot's power switch on?<yes>Next question.</yes><no>Switch it on, and try again.</no></q>
-<q go="yes">Are both cells in the right way round (flat end against the spring), and pushed all the way down?<yes>Next.</yes><no>Switch off. Take them out and put them back as the holder shows (<ref to="meet-power">). Never switch on with a cell backward.</no></q>
+<q go="yes">Is the switch on? It is under the robot, on the left end of the battery box.<yes>Next question.</yes><no>Switch it on, and try again.</no></q>
+<q go="yes">Both cells the right way round (flat end to the spring), pushed all the way down?<yes>Next.</yes><no>Switch off. Take them out and put them back as the holder shows (<ref to="meet-power">). Never switch on with a cell backward.</no></q>
 <q go="yes">Were the cells charged until the charger light turned <b>green</b>?<yes>Next.</yes><no>Charge them. The charger is slow: a flat pair takes hours.</no></q>
-<q go="yes">Are the battery wires tight in the shield's EXT_PWR terminal, red to +M? Tug them gently.<yes>Next.</yes><no>Switch off, loosen the screw, bare wire all the way in, tighten (<ref to="trouble-fixes">).</no></q>
-<q go="yes">With <b>no USB cable</b> plugged in, is the light on the motor shield on and bright?<yes>Next.</yes><no>Dim or flickering: charge the cells. Dark with good cells: is the PWR jumper on the shield? Then ask a grown-up to measure: two full cells read about 8.4 V.</no></q>
-<q go="none" down="no">Does it restart by itself? It wiggles out of nowhere, a program stops halfway, Bluetooth says Disconnected.<yes>The cells sag when the motors start. Charge them. Still restarting with green-light cells: a cell that rocks in its holder, or an old cell.</yes><no>Power is good. Go to the chart for what you see (<ref to="trouble-start">).</no></q>
+<q go="yes">Both battery plugs in? Bare wires tight in EXT_PWR (tug gently), round plug in the Arduino's jack.<yes>Next.</yes><no>Switch off. Push the round plug in. Loose wire: loosen the screw, bare wire all the way in, tighten (<ref to="trouble-fixes">).</no></q>
+<q go="yes">With <b>no USB cable</b> plugged in, is the light on the motor shield on and bright?<yes>Next.</yes><no>Dim or flickering: charge the cells. Dark with good cells: check both plugs again. Then ask a grown-up to measure: two full cells read about 8.4 V.</no></q>
+<q go="none" down="no">Does it restart by itself? A wiggle out of nowhere, a program stops halfway, Bluetooth drops.<yes>The cells sag when the motors start. Charge them. Still restarting with green-light cells: a cell that rocks in its holder, or an old cell.</yes><no>Power is good. Go to the chart for what you see (<ref to="trouble-start">).</no></q>
 </flow>
 <note k="warn" t="Why no USB cable">
-  <p>A USB cable powers the Arduino from the computer even when the cells are flat. The robot answers, Bluetooth may even connect, and no wheel turns: it looks like a wiring problem when it is the batteries.</p>
+  <p>USB powers the Arduino even with flat cells: the robot answers, and no wheel turns. It looks like wiring, but it is the batteries.</p>
 </note>
 </page>
 
@@ -109,7 +112,7 @@
 <flow>
 <q go="yes">Is it an Android phone or tablet with Chrome, a Chromebook, or a computer with Chrome or Edge?<yes>Next.</yes><no>iPhones and iPads cannot connect, nor can Firefox or Safari (<ref to="device-which">).</no></q>
 <q go="yes">Is the light on the Bluetooth module blinking fast?<yes>Next.</yes><no>Dark: check its VCC and GND wires (<ref to="addon-bt">). On but steady: someone else is connected. One phone per robot.</no></q>
-<q go="yes">Press Bluetooth, phone next to the robot. Is there an HC-06 with strong signal bars?<yes>Pick the one with the most bars, then Pair. Next.</yes><no>Cancel, then Show every Bluetooth device. Still missing: pair it in the phone's Settings (PIN 1234 or 0000), then press <b>Serial</b> instead.</no></q>
+<q go="yes">Press Bluetooth, phone next to the robot. Is your robot's name in the list?<yes>Pick it, then Pair. Next.</yes><no>Cancel, then Show every Bluetooth device. Still missing: pair it in the phone's Settings (PIN 1234 or 0000), then press <b>Serial</b> instead.</no></q>
 <q go="yes">Push a stick a little. Does <b>your</b> robot move?<yes>Next.</yes><no>Someone else's moved: Disconnect and pick again. None moved: left stick at the bottom is stop; battery switch on? Then TXD and RXD are swapped: TXD to A0, RXD to A1.</no></q>
 <q go="none" down="no">Does it stop and say Disconnected?<yes>Too far away, or low cells, or the robot restarted (<ref to="trouble-power">). Come closer and connect again.</yes><no>Bluetooth works. More cases: <ref to="bt-trouble">.</no></q>
 </flow>

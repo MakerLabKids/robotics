@@ -29,12 +29,12 @@
 <g opacity="0.35"><rect x="139.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="164" cy="130" r="13" fill="#0d8a5f" stroke="#fff" stroke-width="2"/></g>
 <g opacity="0.35"><rect x="139.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="164" cy="190" r="13" fill="#0d8a5f" stroke="#fff" stroke-width="2"/></g>
 <g opacity="0.35"><rect x="201.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="226" cy="190" r="13" fill="#0d8a5f" stroke="#fff" stroke-width="2"/></g>
-<g opacity="0.35"><rect x="263.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="70" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
-<g opacity="0.35"><rect x="263.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="130" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
-<g opacity="0.35"><rect x="263.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="190" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
-<g opacity="0.35"><rect x="325.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="70" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
-<g opacity="0.35"><rect x="325.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="130" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
-<g opacity="0.35"><rect x="325.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="190" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
+<g opacity="0.35"><rect x="263.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="70" r="13" fill="#966800" stroke="#fff" stroke-width="2"/></g>
+<g opacity="0.35"><rect x="263.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="130" r="13" fill="#966800" stroke="#fff" stroke-width="2"/></g>
+<g opacity="0.35"><rect x="263.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="190" r="13" fill="#966800" stroke="#fff" stroke-width="2"/></g>
+<g opacity="0.35"><rect x="325.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="70" r="13" fill="#8e44ad" stroke="#fff" stroke-width="2"/></g>
+<g opacity="0.35"><rect x="325.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="130" r="13" fill="#8e44ad" stroke="#fff" stroke-width="2"/></g>
+<g opacity="0.35"><rect x="325.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="190" r="13" fill="#8e44ad" stroke="#fff" stroke-width="2"/></g>
 <path d="M10 40 H70 V160 H132 V220 H10 Z" fill="none" stroke="#d24a00" stroke-width="4" stroke-linejoin="round"/>
 <text x="388.0" y="78.0" font-size="23" text-anchor="start" font-weight="700" fill="#ffffff" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">+5V</text>
 <text x="388.0" y="138.0" font-size="23" text-anchor="start" font-weight="700" fill="#ffffff" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">Gnd</text>

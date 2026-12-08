@@ -1,9 +1,9 @@
-// End-to-end: programming.ino (ir.ino without the built-in demos and the # # #
-// calibration; the class's Bluetooth programming sketch) in simavr, driven by
-// a script of remote keys, light readings and commands over USB and over the
-// Bluetooth pin. It starts on ir.ino, saves a motion number and a program,
-// then "uploads" programming.ino over it (EEPROM carried over, as a real
-// upload leaves it) to show that a calibrated robot keeps its numbers.
+// End-to-end: programming.ino (the class's IR remote and Bluetooth programming
+// sketch) in simavr, driven by a script of remote keys, light readings and
+// commands over USB and over the Bluetooth pin. It saves a motion number and a
+// program, then "uploads" programming.ino again (EEPROM carried over, as a
+// real upload leaves it) to show that a calibrated robot keeps its numbers and
+// its slots. The remote grammar in depth: remote-e2e.js.
 // No browser: the test reads what the sketch prints on USB and the motor PWM.
 // Run: node scripts/mecanum-sim/programming-e2e.js
 const { spawnSync, execSync } = require('child_process');
@@ -15,7 +15,7 @@ const root = path.resolve(__dirname, '..', '..');
 const build = path.join(root, 'temp', 'mecanum-sim', 'programming-e2e');
 const simBinary = path.join(build, 'uno-sim');
 
-// A sketch built with USE_LIGHT_BACK 0 (the sonar on A2/A3, two light sensors), as ir-e2e's main run
+// A sketch built with USE_LIGHT_BACK 0 (the sonar on A2/A3, two light sensors), as remote-e2e's main run
 function buildSketch(name) {
   const copy = path.join(build, name, name);
   fs.mkdirSync(copy, { recursive: true });
@@ -28,7 +28,6 @@ function buildSketch(name) {
 
 fs.mkdirSync(build, { recursive: true });
 execSync(`gcc -O2 -o "${simBinary}" "${path.join(__dirname, 'uno-sim.c')}" -lsimavr -lelf -lm`, { stdio: 'inherit' });
-const irElf = buildSketch('ir');
 const programmingElf = buildSketch('programming');
 
 const failures = [];
@@ -46,11 +45,11 @@ const mark = () => '[script: --- ' + (++markers) + ' ---]';
 const fullSlot = 'p3=' + new Array(17).join('t-180 ').trim() + ';';   // 16 steps, 100 bytes
 
 const script = [
-  'irpin B 2', 'wait 2600',          // ir.ino boots
-  mark(),                            // 1 on ir.ino: a motion number saved on the robot, a program in slot 2
+  'irpin B 2', 'wait 2600',          // programming.ino boots
+  mark(),                            // 1 a motion number saved on the robot, a program in slot 2, then the upload
   'send km0=77;\\n', 'wait 300', 'send kw;\\n', 'wait 600', 'send p2=f10 t90;\\n', 'wait 600',
   'flash ' + programmingElf, 'irpin B 2', 'wait 2600',
-  mark(),                            // 2 programming.ino uploaded over it: its banner, the saved numbers, the slots
+  mark(),                            // 2 programming.ino uploaded again: its banner, the saved numbers, the slots
   'send ?\\n', 'wait 200', 'send k?;\\n', 'wait 1500', 'send p?;\\n', 'wait 1800',
   mark(),                            // 3 the remote: hold UP; an empty slot is empty; # # # is not a calibration
   press('U', 400), 'pwm', 'wait 400', 'pwm',
@@ -78,7 +77,7 @@ const script = [
   '',
 ].join('\n');
 fs.writeFileSync(path.join(build, 'script.txt'), script);
-const result = spawnSync(simBinary, [irElf], { input: script, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+const result = spawnSync(simBinary, [programmingElf], { input: script, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 const output = result.stdout || '';
 fs.writeFileSync(path.join(build, 'output.txt'), output + (result.stderr || ''));
 const sections = output.split(/\[script: --- \d+ ---\]/);
@@ -87,18 +86,18 @@ const moving = (line) => /[1-9]/.test((line || '').replace('pwm', ''));
 // what each run did: the steps it drove and the "again" lines, in order
 const runsOf = (text) => text.split(/run: (?:the new program|slot \d+)/).slice(1).map((part) => (part.match(/^(step \d+|again: \d+ more|run: (?:done|stopped))/gm) || []).join(' | '));
 
-// 0-1 ir.ino
-check(/^ir v0\.10\.\d+/m.test(sections[0]), 'starts on ir.ino');
+// 0-1 before the upload
+check(/^programming v0\.10\.\d+/m.test(sections[0]), 'boots as programming');
 let s = sections[1];
-check(/config: saved/.test(s) && /program: slot 2 = 2 steps/.test(s), 'ir.ino: motion number 0 saved on the robot, a program stored in slot 2');
-check(/^programming v0\.10\.\d+/m.test(s) && /ir: receiver on pin 10/.test(s), 'the upload boots as programming');
+check(/config: saved/.test(s) && /program: slot 2 = 2 steps/.test(s), 'motion number 0 saved on the robot, a program stored in slot 2');
+check(/^programming v0\.10\.\d+/m.test(s) && /ir: receiver on pin 10/.test(s), 'the upload boots as programming again');
 
 // 2 after the upload
 s = sections[2];
 check(/^ready/m.test(s) && /p<n>=<steps>;/.test(s) && /v<f>,<r>,<s>;/.test(s), 'help lists the program and drive commands');
 check(/^K,fw,0\.10\.\d+\r?$/m.test(s) && /^K,role,programming\r?$/m.test(s), 'k? says the firmware version and the role programming');
-check(/^K,cal,77\.000,.*,e\r?$/m.test(s), 'the motion numbers saved on the robot are read and used (number 0 is the 77 saved under ir.ino, source e)');
-check(/^P,2,f10,t90\r?$/m.test(s) && /P,end/.test(s), 'the program saved under ir.ino is still in slot 2');
+check(/^K,cal,77\.000,.*,e\r?$/m.test(s), 'the motion numbers saved on the robot are read and used (number 0 is the 77 saved before the upload, source e)');
+check(/^P,2,f10,t90\r?$/m.test(s) && /P,end/.test(s), 'the program saved before the upload is still in slot 2');
 check(/^P,1\r?$/m.test(s) && /^P,9\r?$/m.test(s) && !/builtin/.test(s), 'the other slots are empty: no built-in demos');
 
 // 3 the remote

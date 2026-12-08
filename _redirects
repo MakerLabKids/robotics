@@ -37,3 +37,6 @@
 /mecanum/lessons/10-trade-offs.html /mecanum/lessons/trade-offs 301
 # Parts links printed in the user guide (section 11): the guide's parts page until each gets its store link
 /parts/* /guide/#ref-parts 302
+
+# The remote-only sketch retired to /archive/ir/ (2026-12-08)
+/ir/* /archive/ir/:splat 301

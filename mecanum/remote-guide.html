@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>Remote Guide 0.1.28 - Maker Lab Kids</title>
+<title>Remote Guide 0.1.29 - Maker Lab Kids</title>
 <style>
   :root {
     --ink: #1c1f24;
@@ -233,7 +233,7 @@
       <div class="box" style="margin-top:10px">
         <h2>Run a program</h2>
         <p class="rule"><span class="key star">*</span> slot number. Any key stops it.</p>
-        <p class="dim"><span class="key star">*</span><span class="key">0</span> is always a circle 1 m across, facing in. A slot nobody has saved to is empty: a slow head shake. (ir.ino only: empty slots run built-in demos.)</p>
+        <p class="dim"><span class="key star">*</span><span class="key">0</span> is always a circle 1 m across, facing in. A slot nobody has saved to is empty: a slow head shake.</p>
       </div>
       <div class="box" style="margin-top:10px">
         <h2>Light bot: moth and cockroach</h2>
@@ -291,17 +291,8 @@
         </div>
       </div>
       <div class="box" style="margin-top:10px">
-        <h2 id="calibrate">Fix the distances: calibrate from the remote</h2>
-        <p class="dim">Every motor is a little different, and so is every floor (carpet, tile, wood). Calibrating makes the moves predictable.</p>
-        <table class="prog">
-          <tr><td class="keys"><span class="key pound">#</span><span class="key pound">#</span><span class="key pound">#</span></td><td class="what"><span class="say">wiggle</span>, then a short forward push <span class="dim">= calibrating</span></td></tr>
-          <tr><td class="keys"><b>1</b> &nbsp;<span class="key arrow">&#9650;</span> <span class="key arrow">&#9660;</span> ... <span class="key ok">OK</span></td><td class="what"><b>Get the bot to move.</b> Push <span class="key arrow">&#9650;</span> once. Do all four wheels drive, equally? If not, push <span class="key arrow">&#9650;</span> again until they do. Then push <span class="key arrow">&#9660;</span> until it struggles, then <span class="key arrow">&#9650;</span> until it moves reliably. <span class="key ok">OK</span> <span class="dim">&rarr;</span> <span class="say">nod</span></td></tr>
-          <tr><td class="keys"><b>2</b> &nbsp;<span class="key ok">OK</span> <span class="key">9</span><span class="key">4</span> <span class="key ok">OK</span></td><td class="what"><b>One meter.</b> Robot on a mark. <span class="key ok">OK</span> drives forward 1 m. Measure it, type the cm it really went (here 94), <span class="key ok">OK</span> <span class="dim">&rarr;</span> <span class="say">nod</span></td></tr>
-          <tr><td class="keys">&nbsp; &nbsp; <span class="key arrow">&#9664;</span> or <span class="key arrow">&#9654;</span> <span class="key">3</span> <span class="key ok">OK</span></td><td class="what"><b>Drift.</b> Did it end left or right of a straight line? That arrow, the cm off (here 3), <span class="key ok">OK</span>. Straight? <span class="key ok">OK</span> alone.</td></tr>
-          <tr><td class="keys"><b>3</b> &nbsp;<span class="key ok">OK</span> <span class="key arrow">&#9654;</span> <span class="key">1</span><span class="key">0</span> <span class="key ok">OK</span></td><td class="what"><b>Four turns.</b> Mark where it faces. <span class="key ok">OK</span> turns right 90 four times. Past the mark? <span class="key arrow">&#9654;</span> and the degrees (here 10). Short? <span class="key arrow">&#9664;</span> and the degrees. Spot on? <span class="key ok">OK</span> alone.</td></tr>
-          <tr><td class="keys"><span class="say">nod + wiggle</span></td><td class="what"><b>Saved on the robot.</b> Run <span class="key pound">#</span><span class="key pound">#</span><span class="key pound">#</span> again to get closer; each round builds on the last.</td></tr>
-        </table>
-        <p class="dim" style="margin-top:6px"><span class="key star">*</span> runs the step's test again and forgets digits typed so far. <span class="key pound">#</span> cancels and puts the saved numbers back.</p>
+        <h2 id="calibrate">Fix the distances: calibrate</h2>
+        <p class="dim">Every motor is a little different, and so is every floor (carpet, tile, wood). Calibrating makes the moves predictable. It is done from a phone over Bluetooth, on the <a href="/mecanum/tune">Calibration</a> page: four turns, one meter, a slide. The numbers are saved on the robot.</p>
       </div>
       <div class="foot" style="margin-top:10px">
         <span>Pressed <span class="key star">*</span> by mistake? Wait 5 seconds, it forgets. <span class="key pound">#</span> always gets you out.</span>

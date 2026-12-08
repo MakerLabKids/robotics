@@ -2,10 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<script src="/mecanum/robot-client.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
-<title>Programming Guide 0.1.33 - Maker Lab Kids</title>
+<title>Programming Guide 0.1.34 - Maker Lab Kids</title>
 <style>
   :root {
     --bg: #15181c;
@@ -302,7 +303,6 @@
     <p><b>Any key stops it.</b> An empty slot gets a slow <span class="answer">head shake</span>.</p>
     <p>Up to 16 steps in a program, 9 slots. Programs stay on the robot when it is switched off.</p>
     <p class="seq"><span class="key star">*</span><span class="key">0</span> <span class="then">is always program 0: a circle 1 m across, facing in.</span></p>
-    <p><b>programming.ino</b> (the class program): a slot nobody saved to is empty. <b>ir.ino</b> only: out of the box its slots hold nine demos (1 square, 2 crab box, 3 out and back, 4 triangle, 5 stairs, 6 spiral, 7 look around, 8 figure 8, 9 dance); saving your own program in a slot replaces its demo.</p>
   </div>
 
   <h2>4. The light bot: moth and cockroach</h2>
@@ -341,7 +341,7 @@
       <span class="key star">*</span><span class="key star">*</span><span class="key star">*</span>
       <span class="key">1</span><span class="key star">*</span><span class="key star">*</span></p>
     <p class="lead">Forward 30 cm and turn right, four times, saved in slot 1. Run it with <span class="key star">*</span><span class="key">1</span>.
-    Does it end where it started? If not, the robot needs calibrating from the remote: <a href="remote-guide.html#calibrate">how</a>.</p>
+    Does it end where it started? If not, the robot needs calibrating: <a href="tune.html">Calibration</a>.</p>
     <div class="example">
       <div class="example-title">Or try this shortcut to also make a square</div>
       <div class="line"><span class="keys"><span class="key star">*</span><span class="key star">*</span><span class="key star">*</span></span><span class="what"><span class="answer">wiggle</span> = listening</span></div>
@@ -359,7 +359,7 @@
     <h2>Instructor</h2>
     <div class="card">
       <h3 style="margin-top:0">Set up a robot</h3>
-      <p>Flash <a href="../ir/ir.ino" download><b>ir.ino</b></a> (Arduino IDE, Uno). It drives on the same motion numbers as mecanum_holonomic.ino, including a set saved by the <a href="calibration.html">Calibrate / Tune</a> page.</p>
+      <p>Flash <a href="../programming/programming.ino" download><b>programming.ino</b></a> (Arduino IDE, Uno). It drives on the motion numbers saved on the robot (calibrate it from a phone on the <a href="tune.html">Calibration</a> page). Uploading it again keeps those numbers and the saved programs.</p>
       <p><b>IR receiver</b> (3 pins: OUT, VCC, GND): OUT to <b>D10</b>, the signal pin of the shield's <b>SER1</b> servo header, 5 V and GND beside it. No soldering. Any other pin works too: change <code>IR_RECEIVER_PIN</code> at the top of the sketch (the robot says which pin it uses when it boots).</p>
       <p><b>Light sensors</b> (for # # 1 / # # 2): two LDRs, each with a fixed resistor (4.7k): 5V - resistor - pin - LDR - GND (0.10.83 or newer; older sketches expect the LDR on the 5V side). Left front corner to <b>A4</b>, right front corner to <b>A5</b>, each looking 45 degrees out. Unplug a gyro from A4/A5 first if there is one. Diagram and how to pick the resistor: <a href="wiring.html">Wiring</a>. Check them with <b>Watch the light sensors</b> below (or a single <code>b</code>): cover one and its number drops. If it rises instead, that LDR and its resistor are swapped. <b>A4 and A5 are also the I2C pins</b> (SDA/SCL), so an IMU left plugged into the shield's I2C header fights the two dividers: unplug it.</p>
       <p><b>Sonar</b> (HC-SR04): <b>on</b> since 0.10.87 (it was off from 0.10.79, when A3 was kept for a back LDR): Echo <b>A2</b>, Trig <b>A3</b>, plus +5V and Gnd down the A2 column, an L next to the Bluetooth one (<a href="/mecanum/sonar-build">How to plug in the distance sensor</a>). Under 25 cm ahead = stop; <code>SONAR_STOP_MM</code> sets the distance, <code>SONAR_STOPS_EVERYTHING</code> makes it stop every move. Blockly reads it with <code>u</code> for its "sonar sees something closer than" block. <code>USE_LIGHT_BACK 1</code> trades it for a back LDR on A3.</p>
@@ -367,23 +367,8 @@
     </div>
 
     <div class="card">
-      <h3 style="margin-top:0">Calibrate from the remote: <span class="key pound">#</span><span class="key pound">#</span><span class="key pound">#</span></h3>
-      <p class="lead">Three quick steps to get programmed moves in the ballpark. A test only runs when you press <span class="key ok">OK</span>, so put the robot on a mark first; <span class="key star">*</span> runs the current test again whenever you want to re-measure. You type what you measured. The numbers are saved on the robot (the same place the <a href="calibration.html">Calibrate / Tune</a> page saves), on top of the code's numbers. Strafing is left alone. You need a tape measure and a meter of floor.</p>
-      <table>
-        <tr><th>Step</th><th>What happens</th><th>You press</th></tr>
-        <tr><td>Start</td><td><span class="answer">wiggle</span>, then a short forward pulse at the start power</td><td class="seq"><span class="key pound">#</span><span class="key pound">#</span><span class="key pound">#</span></td></tr>
-        <tr><td>1 Start power</td><td>Each press pulses again. Go down until it stops moving, then up until it just moves.</td><td class="seq"><span class="key arrow">&#9660;</span> less, <span class="key arrow">&#9650;</span> more, <span class="key ok">OK</span> keeps it (<span class="answer">nod</span>)</td></tr>
-        <tr><td>2 One meter</td><td>Put it on a mark. <span class="key ok">OK</span> drives forward 1 m. Measure how far it really went.</td><td class="seq"><span class="key ok">OK</span> to drive, then the cm, e.g. <span class="key">9</span><span class="key">4</span>, then <span class="key ok">OK</span></td></tr>
-        <tr><td>2 Drift</td><td>Did it end left or right of a straight line?</td><td class="seq"><span class="key arrow">&#9664;</span> or <span class="key arrow">&#9654;</span>, the cm, <span class="key ok">OK</span> (<span class="key ok">OK</span> alone = straight)</td></tr>
-        <tr><td>3 Four turns</td><td>Mark where it faces. <span class="key ok">OK</span> turns right 90 four times. Is it facing the way it started?</td><td class="seq"><span class="key ok">OK</span> to turn, then <span class="key arrow">&#9654;</span> degrees past, or <span class="key arrow">&#9664;</span> degrees short, <span class="key ok">OK</span></td></tr>
-        <tr><td>Saved</td><td><span class="answer">nod + wiggle</span>: the numbers are on the robot. Run <span class="key pound">#</span><span class="key pound">#</span><span class="key pound">#</span> again to refine; each round builds on the last.</td><td></td></tr>
-      </table>
-      <p class="lead"><span class="key star">*</span> runs the current step's test again (the pulse, the meter, the four turns) and drops any digits typed so far. <span class="key pound">#</span> cancels and puts the saved numbers back. To go back to the code's numbers, send <code>kd;</code> from the command box below.</p>
-    </div>
-
-    <div class="card">
       <h3 style="margin-top:0">Watch and drive from here</h3>
-      <p class="lead">Connect to a robot running ir.ino. Every key it hears shows up here, and the remote drawing above becomes a remote: tap its keys.</p>
+      <p class="lead">Connect to a robot running programming.ino. Every key it hears shows up here, and the remote drawing above becomes a remote: tap its keys.</p>
       <div id="connectButtons">
         <button class="big blue" id="connectBleButton">Bluetooth</button>
         <button class="big quiet" id="connectUsbButton">USB cable / paired Bluetooth (Serial)</button>
@@ -431,11 +416,11 @@
     <div class="card">
       <h3 style="margin-top:0">If it does not work</h3>
       <table>
-        <tr><td>Nothing happens on any key</td><td>Is programming.ino (or ir.ino) on the robot (connect: the status names it)? Is the receiver's OUT on the pin the robot names at boot? Try the keys from this page: if those work, it is the receiver or the remote's battery.</td></tr>
+        <tr><td>Nothing happens on any key</td><td>Is programming.ino on the robot (connect: the status names it)? Is the receiver's OUT on the pin the robot names at boot? Try the keys from this page: if those work, it is the receiver or the remote's battery.</td></tr>
         <tr><td>Some keys are missed</td><td>Point straight at the eye; sunlight and some LED lights blind receivers. Press keys one at a time and wait for the nod.</td></tr>
         <tr><td>Holding a key only nudges it (one press works, holding does not)</td><td>A weak battery in the remote: it has enough for one press but fades while you hold a key. Change the remote's battery, or try another remote. (Test with a remote you know is good: a second weak one fooled us.)</td></tr>
         <tr><td>It will not go forward</td><td>Something is within 25 cm of the sonar, or the sonar is unplugged and reads 0. Check with <b>Sonar reading</b>.</td></tr>
-        <tr><td>Distances or turns are off</td><td>It drives on the calibration numbers: <a href="calibration.html">Calibrate / Tune</a>, then try the square again.</td></tr>
+        <tr><td>Distances or turns are off</td><td>It drives on the calibration numbers: <a href="tune.html">Calibration</a>, then try the square again.</td></tr>
         <tr><td>Too wobbly when it nods / wiggles</td><td><code>GESTURE_PWM_OVER_START</code> and <code>GESTURE_TWITCH_MS</code> in the sketch.</td></tr>
       </table>
     </div>
@@ -659,7 +644,7 @@ function connectBle() {
 }
 
 // ---------------------------------------------------------------------------
-// The robot: ir.ino says "ir: <key>", "drive: ...", "program: ...", "step n: ...",
+// The robot: programming.ino says "ir: <key>", "drive: ...", "program: ...", "step n: ...",
 // "run: ...", "stop: something ahead", "gesture: ...", "P,<slot>,..." and "U,<mm>".
 // ---------------------------------------------------------------------------
 
@@ -667,6 +652,11 @@ function freshRobot() {
   return { role: null, fw: null, pin: null, state: "", slots: {} };
 }
 var robot = freshRobot();
+// The sketch this console drives: programming.ino ("ir" is a robot still on the
+// retired ir.ino, which says the same lines)
+function remoteRole(role) {
+  return role === "programming" || role === "ir";
+}
 var heard = document.getElementById("heard");
 var KEY_GLYPH = { up: "▲", down: "▼", left: "◀", right: "▶", ok: "OK" };
 
@@ -702,7 +692,7 @@ function lightWatchTick() {
     return;
   }
   ask("b\n", /^B,/, 1500, true).catch(function () {
-    robot.state = "The robot did not answer b (is it ir.ino, and is it still connected?)";
+    robot.state = "The robot did not answer b (is it programming.ino, and is it still connected?)";
     render();
   }).then(function () {
     if (lightWatch.on) {
@@ -740,7 +730,7 @@ function handleRobotLine(line) {
     return false;
   });
   var match;
-  if ((match = /^(ir|rename|calibration|mecanum_holonomic) v(\S+)/.exec(line))) {
+  if ((match = /^(programming|ir|rename|calibration|mecanum_holonomic) v(\S+)/.exec(line))) {
     robot.role = match[1];
     robot.fw = match[2];
   } else if ((match = /^ir: receiver on pin (\d+)/.exec(line))) {
@@ -776,11 +766,11 @@ function linked(waitMs) {
   }).then(function () {
     document.getElementById("connectWorking").textContent = "";
     setConnectedState();
-    if (robot.role === "ir") {
+    if (remoteRole(robot.role)) {
       sendCommand("p?;\n");
     }
   }).catch(function (error) {
-    document.getElementById("connectWorking").textContent = "Connected, but " + error.message + ". Is ir.ino on it?";
+    document.getElementById("connectWorking").textContent = "Connected, but " + error.message + ". Is programming.ino on it?";
     setConnectedState();
   });
 }
@@ -790,13 +780,13 @@ function render() {
   if (connected) {
     statusText.textContent = link.label + (robot.role ? " - " + robot.role + " " + (robot.fw || "") : "");
   }
-  var isIr = connected && robot.role === "ir";
+  var isIr = connected && remoteRole(robot.role);
   var box = document.getElementById("connectResult");
   box.hidden = !(connected && robot.role);
-  box.className = "result " + (robot.role === "ir" ? "done" : "bad");
-  box.innerHTML = robot.role === "ir" ? '<div class="headline">Connected ✓</div><div>ir ' + escapeHtml(robot.fw || "") +
+  box.className = "result " + (remoteRole(robot.role) ? "done" : "bad");
+  box.innerHTML = remoteRole(robot.role) ? '<div class="headline">Connected ✓</div><div>' + escapeHtml(robot.role) + " " + escapeHtml(robot.fw || "") +
     (robot.pin ? " - the receiver is read on pin D" + escapeHtml(robot.pin) : "") + ". Keys the robot hears show below; tap the remote drawing to press keys from here.</div>" :
-    '<div class="headline">Not ir.ino</div><div>This robot runs ' + escapeHtml(robot.role || "?") + ". Flash ir.ino and connect again.</div>";
+    '<div class="headline">Not programming.ino</div><div>This robot runs ' + escapeHtml(robot.role || "?") + ". Flash programming.ino and connect again.</div>";
   document.getElementById("robotState").textContent = robot.state;
   ["stopButton", "sonarButton", "slotsButton", "sendButton", "lightWatchButton"].forEach(function (id) { document.getElementById(id).disabled = !isIr; });
   if (lightWatch.on && !isIr) {
@@ -825,7 +815,7 @@ function describeStep(code) {
 }
 
 function pressKey(key) {
-  if (!link || robot.role !== "ir") {
+  if (!link || !remoteRole(robot.role)) {
     return;
   }
   sendCommand("i" + key + ";\n");
@@ -866,9 +856,17 @@ if (!navigator.bluetooth && !navigator.serial) {
 }
 setConnectedState();
 
+// In the shell (mecanum/robot.html) with a robot already connected: use that link.
+if (window.mlkShell) {
+  window.mlkShell.adopt({ usb: connectUsb, ble: function () { connectBle(); } });
+}
+
 // Chrome on Android crashes when a page leaves with a Bluetooth or serial
 // connection open: disconnect before following a link, and on the way out.
 (function () {
+  if (window.mlkShell) {
+    return;     // in the shell: the link belongs to it and stays open from page to page
+  }
   function closeLink() {
     if (link && link.close) {
       try { link.close(); } catch (error) { /* already gone */ }

@@ -12,7 +12,7 @@ redirect).
 | 4WD mecanum | `/mecanum/` |
 | 4WD mecanum, two-stick controller | `/mecanum/sticks.html` |
 | 4WD mecanum lesson plans (10, noindex) | `/mecanum/lessons/` |
-| 4WD mecanum from the IR remote alone (ir.ino): instructions + instructor console | `/mecanum/ir.html` |
+| 4WD mecanum from the IR remote (programming.ino): instructions + instructor console | `/mecanum/ir.html` |
 | 4WD mecanum Blocks editor (tabs, subroutines, simulator, slot export; Blockly 13.2.1 and JS-Interpreter in `vendor/`: programs run in an interpreter, no eval, because the site's CSP forbids it; `node scripts/check-mecanum-blocks.js` tests it under that CSP) | `/mecanum/blocks.html` |
 
 `index.html` is self-contained (no build, no dependencies). It talks to

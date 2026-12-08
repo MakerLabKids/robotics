@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>Robot Wiring 0.1.22 - Maker Lab Kids</title>
+<title>Robot Wiring 0.1.23 - Maker Lab Kids</title>
 <style>
   :root {
     --ink: #1c1f24;
@@ -151,8 +151,8 @@
     <tr><td><b>Motors</b></td><td>2 wires each</td><td>Front left <b>M4</b>, front right <b>M3</b>, rear left <b>M1</b>, rear right <b>M2</b>. If a wheel spins backward, swap that motor's two wires.</td></tr>
     <tr><td><b>Battery</b></td><td>+ and -</td><td>The shield's EXT_PWR screw terminal (+ to +).</td></tr>
     <tr><td><b>Bluetooth</b> (HC-06)</td><td>VCC GND TXD RXD</td><td>VCC to 5V, GND to GND, <b>TXD to A0</b>, <b>RXD to A1</b>: an L on A0 / A1 (<a href="/mecanum/bluetooth-build">step by step</a>).</td></tr>
-    <tr><td><b>Sonar</b> (HC-SR04)</td><td>VCC Trig Echo GND</td><td>VCC to 5V, GND to GND, <b>Echo to A2</b>, <b>Trig to A3</b>: an L next to the Bluetooth one (<a href="/mecanum/sonar-build">step by step</a>). On in ir.ino and programming.ino since 0.10.87 (use 0.10.88 or newer: some sonars answer too slowly for 0.10.87): the robot stops for anything nearer than 25 cm ahead, and Blockly reads it (<code>u</code>).</td></tr>
-    <tr><td><b>IR receiver</b></td><td>OUT GND VCC (check the labels)</td><td>VCC to 5V, GND to GND, OUT to <b>D2</b> for mecanum_holonomic.ino, or <b>D10</b> (the SER1 servo header) for ir.ino.</td></tr>
+    <tr><td><b>Sonar</b> (HC-SR04)</td><td>VCC Trig Echo GND</td><td>VCC to 5V, GND to GND, <b>Echo to A2</b>, <b>Trig to A3</b>: an L next to the Bluetooth one (<a href="/mecanum/sonar-build">step by step</a>). On in programming.ino since 0.10.87 (use 0.10.88 or newer: some sonars answer too slowly for 0.10.87): the robot stops for anything nearer than 25 cm ahead, and Blockly reads it (<code>u</code>).</td></tr>
+    <tr><td><b>IR receiver</b></td><td>OUT GND VCC (check the labels)</td><td>VCC to 5V, GND to GND, OUT to <b>D2</b> for mecanum_holonomic.ino, or <b>D10</b> (the SER1 servo header) for programming.ino.</td></tr>
     <tr><td><b>Light sensors</b> (2 LDRs)</td><td>2 legs each, + a resistor each</td><td>Left front corner to <b>A4</b>, right front corner to <b>A5</b>. See below.</td></tr>
     <tr><td><b>Gyro</b> (MPU-6050, optional)</td><td>VCC GND SCL SDA</td><td>VCC to 5V, GND to GND, <b>SDA to A4</b>, <b>SCL to A5</b>. Found by itself at power-on. Shares A4/A5 with the LDRs: one or the other. (I2C is always A4/A5 on the Uno, so any I2C part needs the LDRs unplugged.)</td></tr>
   </table>
@@ -164,7 +164,7 @@
     <b>Before you start:</b>
     <ul>
       <li>The LDRs go on <b>A4 (left) and A5 (right)</b>. If a gyro is plugged into A4/A5, unplug its SDA and SCL wires.</li>
-      <li>With <b>ir.ino</b> (version 0.10.78 or newer) the remote does it all: <b># # 1</b> follows the light, <b># # 2</b> runs from it. Flashing the flashlight left, right, left, right also starts following.</li>
+      <li>With <b>programming.ino</b> the remote does it all: <b># # 1</b> follows the light, <b># # 2</b> runs from it. Flashing the flashlight left, right, left, right also starts following.</li>
     </ul>
   </div>
 
@@ -211,7 +211,7 @@
         <li>The other end of the <b>left</b> resistor to <b>A4</b>. The other end of the <b>right</b> resistor to <b>A5</b>.</li>
         <li>The <b>left</b> LDR from <b>A4 to GND</b>, the <b>right</b> LDR from <b>A5 to GND</b>.</li>
       </ol>
-      <p>Wired this way, brighter light pulls the pin's voltage <b>down</b>. The robot (ir.ino 0.10.83 or newer) knows that and flips it, so the numbers it shows still <b>go up in brighter light</b> (0 to 1000). Older pages showed the LDR on the 5V side: that works only with older sketches.</p>
+      <p>Wired this way, brighter light pulls the pin's voltage <b>down</b>. The robot (programming.ino) knows that and flips it, so the numbers it shows still <b>go up in brighter light</b> (0 to 1000). Older pages showed the LDR on the 5V side: that works only with older sketches.</p>
       <p><b>On the shield</b>, the analog header is <b>three rows</b>, labeled on the board: <b>+5V</b>, <b>Gnd</b> and <b>A0-5</b>. Only the A0-5 row is an input. Each LDR uses all three rows of its column: resistor from +5V to the A pin, and LDR from the A pin to Gnd. A0 is the end nearest the Uno's power pins, so A4 and A5 are the two columns at the corner. On some shields the A0-5 row is bare holes: solder pins or wires there.</p>
       <p><b>The class build</b> is a servo extension cable with one end cut off. The rows are <b>+5V, Gnd, A</b> from the top, which is not servo order (servos put the hot wire in the middle), so the plug goes on with its <b>signal wire on the A row</b> at the board's edge; then its <b>black</b> wire lands on +5V and its <b>red</b> wire on Gnd. Solder the <b>resistor to the black wire</b>, the <b>LDR to the red wire</b>, and the <b>signal wire where the resistor meets the LDR</b>. Heat shrink over the resistor side, right up to the LDR, so the only bare lead is the ground one. The header pins are spaced apart on this shield: bend them together so the plug fits.</p>
       <p class="dim">Plugged into just the +5V and Gnd rows, the robot cannot see the LDRs at all. It nods for # # 1 and then never moves.</p>
@@ -258,14 +258,14 @@
     </div>
   </div>
 
-  <h3>With the remote (ir.ino)</h3>
+  <h3>With the remote (programming.ino)</h3>
   <ol>
-    <li>Flash <a href="../ir/ir.ino" download>ir.ino</a> 0.10.78 or newer. The calibration is kept, because it is stored in the robot's memory.</li>
+    <li>Flash <a href="../programming/programming.ino" download>programming.ino</a>. The calibration is kept, because it is stored in the robot's memory.</li>
     <li><b>Check</b> (optional, with the <a href="ir.html#instructor">Programming page</a> or a USB cable): type <code>b</code>. It answers <code>B,&lt;direction&gt;,&lt;brightest&gt;,&lt;left&gt;,&lt;right&gt;</code>. Cover the left LDR and the third number should drop. Shine a flashlight on it and the number should jump.</li>
-    <li><b># # 1</b>: <b>moth mode</b>, follow the light. The robot wiggles and learns the flashlight (0.10.81 or newer): shine on one LDR, nothing (light away or off), the other. A twitch for each shine it counts, a slow "no" if an LDR barely changes, a nod when done; OK skips it. Then shine a phone flashlight at its nose and walk away: it turns toward the brighter side and comes after you. It stops when the light goes. The sonar stops it about 25 cm short of you.</li>
+    <li><b># # 1</b>: <b>moth mode</b>, follow the light. The robot wiggles and learns the flashlight: shine on one LDR, nothing (light away or off), the other. A twitch for each shine it counts, a slow "no" if an LDR barely changes, a nod when done; OK skips it. Then shine a phone flashlight at its nose and walk away: it turns toward the brighter side and comes after you. It stops when the light goes. The sonar stops it about 25 cm short of you.</li>
     <li><b># # 2</b>: <b>cockroach mode</b>, run from the light. Shine the flashlight at it and it backs away, turning to keep watching the flashlight.</li>
     <li><b>Any key</b> stops it.</li>
-    <li><b>No remote?</b> With the robot sitting idle, flash the flashlight on the left LDR, then the right, the left, the right, all within 5 seconds (a moment on each), and it goes into moth mode, the same as # # 1. Version 0.10.78 or newer.</li>
+    <li><b>No remote?</b> With the robot sitting idle, flash the flashlight on the left LDR, then the right, the left, the right, all within 5 seconds (a moment on each), and it goes into moth mode, the same as # # 1.</li>
   </ol>
   <p class="dim">The robot measures the room's own light when it starts and keeps learning it while it sees no flashlight (and slowly even while it does, so a brighter floor stops counting as the flashlight). So start it with the flashlight off. The teaching at the start gives each LDR its own gain, so two LDRs that read differently, even very differently, drive straight.</p>
 

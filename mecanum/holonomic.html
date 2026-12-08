@@ -27,14 +27,14 @@
   <p class="eyebrow">Set aside for now</p>
   <h1>mecanum_holonomic.ino</h1>
   <p class="subtitle">The sketch behind the <a href="./">Workshop app</a>, <a href="sticks.html">Sticks</a>
-  and the sensor boards. The class runs <a href="../ir/ir.ino" download>ir.ino</a> for now; this
+  and the sensor boards. The class runs <a href="../programming/programming.ino" download>programming.ino</a> for now; this
   one comes back later. <a href="../mecanum_holonomic/mecanum_holonomic.ino" download>Download mecanum_holonomic.ino</a>
   (0.10.80).</p>
 
   <section class="card">
     <h2>wiring at a glance</h2>
-    <p>This is the pin plan for mecanum_holonomic.ino and its sensor boards. ir.ino
-    uses a simpler one (IR receiver on D10, light sensors on A3 / A4 / A5): see
+    <p>This is the pin plan for mecanum_holonomic.ino and its sensor boards. programming.ino
+    uses a simpler one (IR receiver on D10, sonar on A2 / A3, light sensors on A4 / A5): see
     <a href="wiring.html">Wiring</a>.</p>
     <p>The L293D motor shield sits on the Uno and owns pins 3, 4, 5, 6, 7, 8, 11
     and 12. Everything else plugs in here. The robot finds the optional parts by
@@ -69,7 +69,7 @@
 
   <section class="card">
     <h2>the IR remote</h2>
-    <p>The remote keys on the app sketch. ir.ino has its own, with programs and
+    <p>The remote keys on the app sketch. programming.ino has its own, with programs and
     light modes: see the <a href="remote-guide.html">Remote guide</a>.</p>
     <div class="table-scroll">
     <table class="pins">

@@ -5,10 +5,12 @@
 #   node scripts/guide-check.js [--pdf]     page fit, pictures, PDF (resources/robotics-guide.pdf)
 #
 # Book rules (NOTES.md, "User guide"): the cover is a front page and its back is empty;
-# then the book's contents on a front page; every section starts on a front page with its
-# own contents page; when a section ends on a front page its back is left empty. Front
-# pages have the wide margin on the left, back pages on the right (css/guide.css).
-# Page numbers are section-page: 7-3 is page 3 of section 7.
+# then the book's one detailed contents (every section and every page) on the front and
+# back of the next sheet; every section starts on a front page with its cover (number,
+# name, one line), and its first page of content is on the back of that cover; when a
+# section ends on a front page its back is left empty. Front pages have the wide margin
+# on the left, back pages on the right (css/guide.css).
+# Page numbers are section-page: 7-3 is page 3 of section 7 (7-1 is its cover).
 #
 # Source format (scripts/guide-src/NN-name.html):
 #   <section-meta n="7" name="Blockly" blurb="One line for the contents pages">
@@ -73,7 +75,7 @@ for name in sorted(os.listdir(SRC)):
 cover = [s for s in sections if s["kind"] == "cover"]
 body_sections = [s for s in sections if s["kind"] == "section"]
 
-# section-page numbers: page 1 of every section is its contents page
+# section-page numbers: page 1 of every section is its cover
 number = {}
 for s in body_sections:
     number["section-%s" % s["n"]] = (s["n"], 1, s["name"])
@@ -197,31 +199,39 @@ def page_html(sec, p, i):
                head(sec, p["title"], p["sub"]), expand(p["body"], p["id"]), foot("%s-%d" % (sec["n"], i))))
 
 
-def section_contents(sec):
-    rows = "".join('<li><a href="#%s"><span class="toc-name">%s%s</span></a><span class="toc-p">%s-%d</span></li>'
-                   % (p["id"], p["title"], "<small>%s</small>" % p["toc"] if p["toc"] else "", sec["n"], i)
-                   for i, p in enumerate(sec["pages"], 2))
+def section_cover(sec):
     sid = "section-%s" % sec["n"]
-    return ('<section class="page s%s toc toc-sec-page" id="%s" aria-label="Section %s: %s">%s<h2>In this section</h2><ol class="toc-list">%s</ol>%s</section>'
-            % (sec["n"], sid, sec["n"], sec["name"], head(sec, sec["name"], sec["blurb"]), rows, foot("%s-1" % sec["n"])))
+    return ('<section class="page s%s divider" id="%s" aria-label="Section %s: %s">%s'
+            '<div class="divider-body"><p class="divider-n" aria-hidden="true">%s</p><p class="divider-name">%s</p><p class="divider-blurb">%s</p></div>%s</section>'
+            % (sec["n"], sid, sec["n"], sec["name"], head(sec, sec["name"], ""), sec["n"], sec["name"], sec["blurb"], foot("%s-1" % sec["n"])))
 
 
 def book_contents():
-    # two pages (front and back of the sheet after the cover) once the book has more than 8 sections
-    def rows(secs):
-        return "".join('<li class="s%s"><span class="toc-n">%s</span><a href="#section-%s"><span class="toc-name">%s<small>%s</small></span></a><span class="toc-p">%s-1</span></li>'
-                       % (s["n"], s["n"], s["n"], s["name"], s["blurb"], s["n"]) for s in secs)
-    sub = "Every section starts with its own list of pages. Page numbers are section-page: 9-2 is page 2 of section 9."
-    if len(body_sections) <= 8:
-        parts = [body_sections]
-    else:
-        half = (len(body_sections) + 1) // 2
-        parts = [body_sections[:half], body_sections[half:]]
+    """The one contents of the book: every section and every page, on the front and back
+    of the sheet after the cover (split between sections, as evenly as the rows allow)."""
+    def block(s):
+        rows = ['<li class="toc-sec s%s"><span class="toc-n">%s</span><a href="#section-%s"><span class="toc-name">%s</span></a><span class="toc-p">%s-1</span></li>'
+                % (s["n"], s["n"], s["n"], s["name"], s["n"])]
+        for i, p in enumerate(s["pages"], 2):
+            rows.append('<li class="toc-pg s%s"><a href="#%s"><span class="toc-name">%s%s</span></a><span class="toc-p">%s-%d</span></li>'
+                        % (s["n"], p["id"], p["title"], " <small>%s</small>" % p["toc"] if p["toc"] else "", s["n"], i))
+        return rows
+    blocks = [block(s) for s in body_sections]
+    total = sum(len(b) for b in blocks)
+    split, run = len(blocks), 0
+    for i, b in enumerate(blocks):
+        if run + len(b) / 2 > total / 2:
+            split = i
+            break
+        run += len(b)
+    parts = [blocks[:split], blocks[split:]]
+    sub = "Page numbers are section-page: 9-2 is page 2 of section 9. Every section starts on a front page."
     out = []
-    for i, secs in enumerate(parts):
+    for i, bl in enumerate(parts):
         title = "Contents" if i == 0 else "Contents, continued"
         out.append('<section class="page toc toc-book" id="%s" aria-label="%s">%s<ol class="toc-list">%s</ol>%s</section>'
-                   % ("contents" if i == 0 else "contents-2", title, head(None, title, sub if i == 0 else "", plain=True), rows(secs), foot()))
+                   % ("contents" if i == 0 else "contents-2", title, head(None, title, sub if i == 0 else "", plain=True),
+                      "".join(r for b in bl for r in b), foot()))
     return out
 
 
@@ -236,7 +246,7 @@ pages.extend(book_contents())
 for s in body_sections:
     if len(pages) % 2:                  # the next page would be a back page
         pages.append(BLANK)
-    pages.append(section_contents(s))
+    pages.append(section_cover(s))
     for i, p in enumerate(s["pages"], 2):
         pages.append(page_html(s, p, i))
 if len(pages) % 2:

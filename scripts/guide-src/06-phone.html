@@ -32,25 +32,27 @@
 <div class="steps c2">
   <figure class="step"><h3><span class="num">1</span> Switch the robot on</h3><p class="cap">The light on the Bluetooth module <b>blinks fast</b>: it is waiting for a phone. Steady means someone is already connected; dark means no power to the module (<ref to="addon-bt">).</p></figure>
   <figure class="step"><h3><span class="num">2</span> Open the page in Chrome</h3><p class="cap">Scan the code on <ref to="device-which"> or type the address. The first time, the phone may ask to turn on Bluetooth or Location: say yes.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Press Bluetooth, pick your robot</h3><p class="cap">A list pops up. <b>Every robot is called HC-06.</b> Hold the phone right next to your robot and pick the one with the <b>most signal bars</b>, then Pair.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Press Bluetooth, pick your robot</h3><p class="cap">A list pops up. Every class robot <b>already has its own name</b>: pick <b>your robot's name</b>, then Pair. Not sure? Hold the phone right next to your robot: yours has the <b>most signal bars</b>.</p></figure>
   <figure class="step"><h3><span class="num">4</span> Check it is yours</h3><p class="cap">The red dot turns green. Push a stick a tiny bit. Your robot moved? Go. Someone else's moved? Press Disconnect and pick again.</p></figure>
 </div>
 <div class="cols">
-  <fig src="bt-list.svg" alt="The phone's Bluetooth list with three robots, all called HC-06. The one with the most signal bars, held right next to the phone, is yours. Then press Pair." h="2.3in">
+  <fig src="bt-list.svg" alt="The phone's Bluetooth list with three robots: Comet, Pixel and one called HC-06 (a new module nobody has named yet). Pick your robot's name, here Pixel, the one with the most signal bars when the phone is right next to it. Then press Pair." h="2.3in">
   <note k="help" t="Not in the list?">
     <ol>
-      <li>Press Cancel, then <b>Show every Bluetooth device</b> under the buttons, and look for HC-06 again.</li>
-      <li>Still missing: open the phone's <b>Settings, Bluetooth</b>, tap HC-06 (or HC-05) and pair. PIN <b>1234</b>, or 0000. Then go back and press <b>Serial</b> instead of Bluetooth.</li>
+      <li>Press Cancel, then <b>Show every Bluetooth device</b> under the buttons, and look for your robot's name again.</li>
+      <li>Still missing: open the phone's <b>Settings, Bluetooth</b>, tap your robot's name and pair. PIN <b>1234</b>, or 0000. Then go back and press <b>Serial</b> instead of Bluetooth.</li>
     </ol>
   </note>
 </div>
 <div class="cols">
+  <note k="check" t="Connect once">
+    <p>Sticks, Blockly and Calibration share one connection: go from one to the next with the menu and your robot stays connected.</p>
+  </note>
   <note k="tip" t="Done? Disconnect">
-    <p>One phone drives one robot. Nobody else can connect to your robot until you press <b>Disconnect</b> or walk away with the phone.</p>
-    <p>A connected robot leaves everybody's list, so in class, connect one at a time.</p>
+    <p>One phone drives one robot. Nobody else can connect until you press <b>Disconnect</b>. A connected robot leaves everybody's list.</p>
   </note>
 <note k="adult" t="Many robots in one room">
-  <p>The modules all call themselves HC-06, even after a robot has been given its own name. Do not rely on names: have each kid hold the phone against their own robot, pick the strongest signal, and check with a small push of a stick.</p>
+  <p>Every class robot is already named, so kids pick their robot's name. A module that shows as <b>HC-06</b> (its factory name) is new and not named yet: name it on the Rename page before class. Two robots with the same name: pick the strongest signal and check with a small push of a stick.</p>
 </note>
 </div>
 </page>
@@ -90,8 +92,8 @@
   <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
   <tr><td>The Bluetooth and Serial buttons are gray</td><td>This browser cannot do it. Chrome on Android, a Chromebook, or Chrome or Edge on a computer. Not an iPhone.</td></tr>
   <tr><td>The robot is not in the list</td><td>Is the module's light blinking? Dark: check its four wires. On but not blinking: someone else is connected. Blinking: Cancel, then <b>Show every Bluetooth device</b>; still missing, pair in Settings and use Serial.</td></tr>
-  <tr><td>The list is full of HC-06</td><td>Hold the phone right next to your robot and pick the most bars. Or switch the other robots off.</td></tr>
-  <tr><td>Somebody else's robot moves</td><td>You picked their HC-06. Disconnect and pick again, next to your robot.</td></tr>
+  <tr><td>Your robot's name is not there, only HC-06</td><td>A new module that has not been named yet: ask your teacher. Hold the phone next to your robot and pick the most bars.</td></tr>
+  <tr><td>Somebody else's robot moves</td><td>You picked their name. Disconnect and pick again.</td></tr>
   <tr><td>Connected, but the robot does not move</td><td>Is the left stick all the way down? That is stop. Battery switch on? Then: <b>TXD and RXD swapped</b> (TXD goes to A0, RXD to A1).</td></tr>
   <tr><td>Everything works but forward</td><td>Something is closer than 25 cm in front. The distance sensor is doing its job.</td></tr>
   <tr><td>It stops and says Disconnected</td><td>Too far away, or low batteries. Come closer and press the button again.</td></tr>

@@ -106,27 +106,14 @@ it). Simulator suites: `npm run test:mecanum` (sensors, program, sticks; USB and
 a time; `MECANUM_JOBS=n` changes that; failures rerun alone once and a pass on
 the rerun is reported as flaky).
 
-## Remote-only robot (ir.ino)
+## ir.ino: retired (2026-12-08)
 
-`ir/ir.ino` is the standalone sketch for running the mecanum robot from the kit's
-17-key IR remote with no phone: hold arrows / 1 3 to drive and turn, `* * *` enters
-program mode (wiggle), `* <direction> <digits>` per step (nod; 7 9 diagonals, 5 pause s,
-8 repeat times: after its steps, or before them since 0.10.85; 2 run the program in that slot, then carry on, since 0.10.86), `* * *` ends, slot digit + `* *` saves, `* <digit>` runs, `* * * * <digit>`
-adds to a saved slot, `#` cancels, OK after `* * *` tries the draft. Slot text letters: f b l r q e t p n g (g = run that slot). `# # #` is a
-3-step calibration from the remote (start power by pulses, 1 m distance + drift, four 90s;
-saved to the shared EEPROM motion set, no strafe). HC-SR04
-(A2/A3 as shipped) stops forward motion under 250 mm. Over USB/Bluetooth it takes m moves,
-v keep-driving, u sonar, p slot lines, i remote keys and the k motion commands, so the Blocks page
-and Sticks drive it (no IMU, line or light). Receiver on any pin
-(`IR_RECEIVER_PIN`, default D10 = the shield's SER1 servo header): the decoder samples the
-pin from a Timer1 tick because SoftwareSerial owns the pin-change interrupts. Bluetooth
-output is buffered and sent only while the IR line is quiet (SoftwareSerial TX blocks
-interrupts and would lose keys). It shares the motor/motion code with the other two
-sketches: `node scripts/check-mecanum-shared.js` compares all four. Test without
-hardware: `node scripts/mecanum-sim/ir-e2e.js` (script-mode simavr, in run-all). Page:
-`mecanum/ir.html` (kid instructions + instructor console, version in its title).
-Simulator note: simavr forces a pulled-up INPUT high on every PORT write, so the IR pin is
-a plain INPUT (the receiver drives its line).
+`ir.ino`, the remote-only sketch (programming.ino plus nine built-in demo programs in
+empty slots and a `# # #` calibration from the remote), was retired by the user's
+decision on 2026-12-08: it is in `archive/ir/` (a row on /archive/; `_redirects` sends
+/ir/* there). programming.ino is the one IR + Bluetooth sketch; calibration is the Tune
+page. Do not offer ir.ino on a page; mecanum/ir.html (the Programming with IR Remote
+page) is about programming.ino.
 
 ## Distance sensor sheet (mecanum/sonar-build.html)
 
@@ -136,25 +123,40 @@ wires make an L at A2 (+5V, Gnd, A2 = Echo down the A2 column, A3 = Trig beside 
 to the Bluetooth L at A0/A1; the LDRs stay on A4/A5. Shield pictures and step 6's robot:
 `python3 scripts/sonar-figs.py`. Blockly screenshot: `node temp/shot-sonar.js`
 (img/blocks-if-light.png); PDF: `node temp/print-sonar.js`, copy temp/sonar-build.pdf to
-resources/sonar-sheet.pdf; keep it one page. The sonar is ON in ir.ino and programming.ino
+resources/sonar-sheet.pdf; keep it one page. The sonar is ON in programming.ino
 since 0.10.87 (`USE_LIGHT_BACK 0`; the back LDR on A3 is gone from the pages). I2C is A4/A5
 on the Uno, the LDRs' pins: an I2C part and the LDRs cannot both be plugged in.
 
 ## Remote + Bluetooth programming robot (programming.ino)
 
-`programming/programming.ino` (2026-11-04) is ir.ino for a class whose robots are already
-calibrated: no built-in demo programs (an empty slot is empty) and no `# # #` calibration;
-remote driving and programming, the light modes and every USB/Bluetooth command are the
-same code. It reads the motion numbers saved on the robot, so uploading it keeps the
-calibration and the saved slots. Bluetooth is how the class programs it: the Sticks page
-drives it from a phone (`v`), the Blocks page runs a program live (`m` moves) or stores it
-in a slot (`p<n>=<steps>;`, repeats written as `n`, a "run program <tab>" block as `g<slot>`). The HC-05/06 on SoftwareSerial is
-half-duplex: one command at a time, and stop is sent three times.
-`node scripts/check-mecanum-shared.js` also compares ir.ino with programming.ino: every
-function and constant both have must be identical (four functions differ on purpose), so a
-fix to one goes into the other in the same commit. Test: `node
-scripts/mecanum-sim/programming-e2e.js` (in run-all; starts on ir.ino and "uploads"
-programming.ino over it). Status and next steps: NOTES.md, "programming.ino".
+`programming/programming.ino` (2026-11-04) is the class's sketch: the mecanum robot driven
+and programmed from the kit's 17-key IR remote and over Bluetooth. Remote: hold arrows /
+1 3 to drive and turn, `* * *` enters program mode (wiggle), `* <direction> <digits>` per
+step (nod; 7 9 diagonals, 5 pause s, 8 repeat times: after its steps, or before them since
+0.10.85; 2 run the program in that slot, then carry on, since 0.10.86), `* * *` ends, slot
+digit + `* *` saves, `* <digit>` runs (an empty slot is empty: a "no"), `* 0` the 1 m
+circle, `* * * * <digit>` adds to a saved slot, `#` cancels, OK after `* * *` tries the
+draft, `# # 1` / `# # 2` the light modes. Slot text letters: f b l r q e t p n g (g = run
+that slot). HC-SR04 (A2/A3 as shipped) stops forward motion under 250 mm. Over
+USB/Bluetooth it takes m moves, v keep-driving, u sonar, b light, p slot lines, i remote
+keys and the k motion commands. It reads the motion numbers saved on the robot (set by the
+Tune page), so uploading it keeps the calibration and the saved slots. Bluetooth is how
+the class programs it: the Sticks page drives it from a phone (`v`), the Blocks page runs a
+program live (`m` moves) or stores it in a slot (`p<n>=<steps>;`, repeats written as `n`, a
+"run program <tab>" block as `g<slot>`). The HC-05/06 on SoftwareSerial is half-duplex: one
+command at a time, and stop is sent three times. Receiver on any pin (`IR_RECEIVER_PIN`,
+default D10 = the shield's SER1 servo header): the decoder samples the pin from a Timer1
+tick because SoftwareSerial owns the pin-change interrupts. Bluetooth output is buffered
+and sent only while the IR line is quiet (SoftwareSerial TX blocks interrupts and would
+lose keys). It shares the motor/motion code with mecanum_holonomic.ino and calibration.ino:
+`node scripts/check-mecanum-shared.js` compares the three. Tests without hardware
+(script-mode simavr, in run-all): `node scripts/mecanum-sim/remote-e2e.js` (the remote
+grammar, sonar, light modes, Bluetooth; was ir-e2e.js) and `node
+scripts/mecanum-sim/programming-e2e.js` (Bluetooth programming; saves a motion number and
+a slot, then "uploads" programming.ino again to show both survive). Page: `mecanum/ir.html`
+(kid instructions + instructor console, version in its title). Simulator note: simavr
+forces a pulled-up INPUT high on every PORT write, so the IR pin is a plain INPUT (the
+receiver drives its line). Status and next steps: NOTES.md, "programming.ino".
 
 ## Blockly simulator maps and the subroutine toolbox (2026-11-10)
 
@@ -176,16 +178,43 @@ the room number); tests pin it with `mapTestDraws`, never Math.random. Test: lin
 
 ## Tune the robot (mecanum/tune.html)
 
-`mecanum/tune.html` (2026-11-05) calibrates a robot running ir.ino or programming.ino from
+`mecanum/tune.html` (2026-11-05) calibrates a robot running programming.ino from
 a phone over Bluetooth, with NO firmware of its own: it runs test moves (`m`), changes a
 motion number (`km<i>=<v>;`) and saves it (`kw;`). Three cards: turn (four right 90s, the
-kid turns a picture to match, spin efficiency x (360 + error) / 360), distance (1 m, cm
-typed with +/- buttons, every speed x cm / 100, and the turn and strafe efficiencies / the
-same factor so turns and slides keep the same motor power and time), slide (the diagonal
-bias: more power to the FL+RR "orange" pair or the FR+RL "blue" pair). The number indexes
+kid turns a picture to match, spin efficiency x (360 + error) / 360), 1 meter (since
+2026-12-08 ONE run with two answers and one Fix: how far forward, cm with +/- buttons,
+every speed x cm / 100 and the turn and strafe efficiencies / the same factor so turns and
+slides keep the same motor power and time; and how far it drifted left or right, the wheel
+gains km10-13 one side up and the other down by f/2, f = 2 x track x drift / distance^2
+with the distance it really went), slide (the diagonal bias: more power to the FL+RR
+"orange" pair or the FR+RL "blue" pair; the user finds it weak: a to-do in NOTES.md). The number indexes
 in the page (I_SPIN 6, I_DIAG 21, ...) are the sketches' M_ enum order: keep them in step.
 Its two robot pictures come from `python3 scripts/tune-figs.py` (the shared bot_top
-drawing). Test: `node scripts/mecanum-sim/tune-e2e.js [bt] [ir]` (in run-all).
+drawing). Test: `node scripts/mecanum-sim/tune-e2e.js [bt]` (in run-all).
+
+## Robot shell: one connection for every robot page (2026-12-08)
+
+Web Bluetooth and Web Serial connections belong to the page that made them and die when
+it navigates, so going from Sticks to Blockly used to mean connecting again. Now
+`mecanum/robot.html` (the shell, /mecanum/robot#<page address>) shows the robot pages in a
+full-screen frame and keeps the one link: `mecanum/robot-host.js` owns the serial port (one
+reader, one writer, bytes handed to the page in the frame) or the Bluetooth LE device.
+`mecanum/robot-client.js` is the FIRST script on every page that connects (sticks.html,
+blocks.html, tune.html, ir.html): in the shell it replaces navigator.serial and
+navigator.bluetooth with stand-ins that lead to the shell's objects (and takes the page's
+listeners off them on pagehide), sets window.mlkShell, and each page calls
+`mlkShell.adopt({ usb: <its connect>, ble: <its connect> })` at start so it picks up the
+shell's link with no list and no Uno reset. In the shell the pages skip their own "close
+the link before following a link" code; the shell closes the link only when the whole
+window leaves the site. A link page opened on its own (QR, bookmark, the nav from a page
+outside the shell) moves itself into the shell (location.replace), except with ?shell=0 or
+in a test browser (navigator.webdriver): every other e2e suite sees the pages as before.
+A new page that connects to the robot needs the client script and the adopt call. The set-aside
+pages (rename, calibration, Workshop app) do not use it. Test: `node
+scripts/mecanum-sim/shell-e2e.js` (in run-all; a fake port and a fake Bluetooth device in
+the shell's window bridged to programming.ino in simavr; counts requests, opens, closes
+and listeners across five pages; Chrome launched with AutomationControlled off so the
+move into the shell is tested too). Not yet seen on a real Android phone.
 
 ## Writing Style
 

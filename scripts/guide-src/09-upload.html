@@ -1,27 +1,19 @@
 <section-meta n="9" name="Load the program" blurb="Put the robot's program on its Arduino with the free Arduino IDE, and talk to it over USB.">
 
-<page id="upload-which" title="Which program?" sub="The robot's Arduino runs one program (a sketch) at a time. There are two to pick from." toc="programming.ino or ir.ino, and where to get them">
+<page id="upload-which" title="The program" sub="The robot's Arduino runs one program (a sketch): programming.ino." toc="programming.ino, what it does, and where to get it">
 <table class="tbl">
-  <tr><th>What</th><th><b>programming.ino</b> (use this one)</th><th>ir.ino</th></tr>
-  <tr><td>Remote driving and programs, light bot</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>Sticks, Blockly, Calibration page</td><td>Yes</td><td>Yes</td></tr>
-  <tr><td>An empty slot (<k>*</k> <k>4</k>)</td><td>Says "no": nothing saved there</td><td>Runs a built-in demo (square, dance, ...)</td></tr>
-  <tr><td><k>#</k> <k>#</k> <k>#</k></td><td>Nothing special</td><td>Calibrates with the remote alone, no phone</td></tr>
-  <tr><td>Room left on the Arduino</td><td>About 20%</td><td>About 7%</td></tr>
+  <tr><th style="width:38%">programming.ino does</th><th>How</th></tr>
+  <tr><td>Remote driving and remote programs</td><td>The IR remote: section 4</td></tr>
+  <tr><td>Light bot</td><td><k>#</k> <k>#</k> <k>1</k> and <k>#</k> <k>#</k> <k>2</k>: section 5</td></tr>
+  <tr><td>Sticks, Blockly, Calibration</td><td>Over Bluetooth or USB: sections 6 to 8</td></tr>
+  <tr><td>Stops before it bumps into things</td><td>The distance sensor, always on</td></tr>
+  <tr><td>Empty slots stay empty</td><td><k>*</k> and a slot you never saved: a slow "no"</td></tr>
 </table>
-<div class="cols">
-  <note k="check" t="Why programming.ino">
-    <p>It does everything this guide shows. With ir.ino a slot you never saved still "runs something", which is confusing ("I did not save that!"), and a third <k>#</k> pressed by mistake starts a calibration. The Calibration page does that job better.</p>
-  </note>
-  <note k="tip" t="Switching is safe">
-    <p>Both keep their saved programs, the calibration and the robot's name in the same place. Load either one and nothing is lost.</p>
-  </note>
-</div>
+<note k="tip" t="Loading it again is safe">
+  <p>Saved programs, the calibration and the robot's name are kept on the robot, apart from the program. Load a new copy of programming.ino and nothing is lost.</p>
+</note>
 <h2>Get the code</h2>
-<div class="cols">
-  <div class="linkrow"><qr url="https://robotics.makerlabkids.com/programming/programming.ino"><p class="small"><b>programming.ino</b><br><span class="url">robotics.makerlabkids.com/<wbr>programming/<wbr>programming.ino</span></p></div>
-  <div class="linkrow"><qr url="https://robotics.makerlabkids.com/ir/ir.ino"><p class="small"><b>ir.ino</b><br><span class="url">robotics.makerlabkids.com/<wbr>ir/ir.ino</span></p></div>
-</div>
+<div class="linkrow"><qr url="https://robotics.makerlabkids.com/programming/programming.ino"><p class="small"><b>programming.ino</b><br><span class="url">robotics.makerlabkids.com/<wbr>programming/<wbr>programming.ino</span></p></div>
 <p>Save the file. The Arduino IDE wants each sketch in a folder of the same name (programming.ino in a folder called <b>programming</b>); it offers to make the folder when you open the file: say yes.</p>
 <note k="adult" t="Which version is on my robot?">
   <p>Open the Serial Monitor (<ref to="serial-monitor">): the robot prints its name and version when it starts, like <code>programming v0.10.88</code>. The Blockly page shows it too, once connected.</p>
@@ -103,6 +95,6 @@ ready</pre>
 </table>
 <div class="cols wide-right">
   <photo h="1.5in">The Serial Monitor at 9600 baud, showing the robot's hello and a few remote keys</photo>
-  <p>The same console is at the bottom right of the Blockly page, over Bluetooth or USB, and it takes the same commands. Every command: <ref to="gu-commands">.</p>
+  <p>The same console is at the bottom right of the Blockly page, over Bluetooth or USB, and it takes the same commands. Every command: <ref to="ref-commands">.</p>
 </div>
 </page>
