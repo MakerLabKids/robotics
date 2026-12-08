@@ -78,6 +78,7 @@ const PAGES = {
   "mecanum/blockly-debug.html": { active: "/mecanum/blocks" },
   "mecanum/blockly-subroutines.html": { active: "/mecanum/blocks" },
   "mecanum/square-if.html": { active: "/mecanum/blocks" },
+  "guide/index.html": { active: "/guide/" },
   "mecanum/index.html": { setAside: "/mecanum/" },
   "mecanum/calibration.html": { setAside: "/mecanum/calibration", tool: true },
   "mecanum/rename.html": { setAside: "/mecanum/rename" },

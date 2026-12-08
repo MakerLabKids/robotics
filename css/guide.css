@@ -1,0 +1,199 @@
+/* ==========================================================================
+   The robotics user guide (guide/index.html, built by scripts/guide-build.py).
+   Printed two-sided on US letter and kept in a binder; white for print, dark
+   on screens that ask for it. Rules (NOTES.md, "User guide"):
+   - colored BORDERS, never filled backgrounds; nothing that must print is a
+     CSS background (browsers print with background graphics off);
+   - front pages: 1 in margin left, back pages: 1 in margin right, 0.5 in elsewhere;
+   - every page is composed to fit one sheet (scripts/guide-check.js checks).
+   ========================================================================== */
+
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 400; font-display: swap; src: url(/vendor/fonts/atkinson-hyperlegible-next-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 600; font-display: swap; src: url(/vendor/fonts/atkinson-hyperlegible-next-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-weight: 700; font-display: swap; src: url(/vendor/fonts/atkinson-hyperlegible-next-latin-700-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 400; font-display: swap; src: url(/vendor/fonts/lexend-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 500; font-display: swap; src: url(/vendor/fonts/lexend-latin-500-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 600; font-display: swap; src: url(/vendor/fonts/lexend-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Lexend"; font-weight: 700; font-display: swap; src: url(/vendor/fonts/lexend-latin-700-normal.woff2) format("woff2"); }
+
+/* ---- colors ---------------------------------------------------------------
+   Text colors pass 4.5:1 on their paper; border colors 3:1. */
+.guide {
+  --desk: #d9dde1; --paper: #fff; --ink: #1c1f24; --dim: #4f5963; --rule: #b9c1c9;
+  --accent: #d24a00; --accent-text: #a93800;
+  --blue: #0b62a3; --green: #1d7a46; --red: #c0262d; --purple: #6b3fa0; --teal: #0a6e74;
+  --gold: #8a6100; --magenta: #a3246e; --slate: #475569;
+  --link: #0b62a3;
+  --body: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --head: "Lexend", system-ui, sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --sec: var(--slate);
+}
+@media screen and (prefers-color-scheme: dark) {
+  .guide {
+    --desk: #0e1013; --paper: #181b20; --ink: #e8ecef; --dim: #aab4be; --rule: #48515c;
+    --accent: #ff8a3d; --accent-text: #ff9f5e;
+    --blue: #5cb8ff; --green: #4fd18b; --red: #ff6b6b; --purple: #c9a0ff; --teal: #4fd1d9;
+    --gold: #e8b84a; --magenta: #ff7ac0; --slate: #a5b4c8; --link: #7cc6ff;
+  }
+  /* drawings keep their print colors on a light plate (screen only) */
+  .guide .plate, .guide .shot, .guide .qr { background: #eef1f4; color: #1c1f24; border-radius: 6px; }
+  .guide .lockup { background: #fff; border-radius: 6px; padding: 3px 6px; }
+}
+
+/* section colors: the title box outline, the section number, the page number */
+.s1 { --sec: var(--blue); }   .s2 { --sec: var(--gold); }   .s3 { --sec: var(--purple); }
+.s4 { --sec: var(--accent); } .s5 { --sec: var(--teal); }   .s6 { --sec: var(--blue); }
+.s7 { --sec: var(--green); }  .s8 { --sec: var(--magenta); } .s9 { --sec: var(--slate); }
+.s10 { --sec: var(--red); }   .s11 { --sec: var(--purple); } .s12 { --sec: var(--slate); }
+
+/* ---- page frame ------------------------------------------------------------ */
+.guide * { box-sizing: border-box; }
+.guide { margin: 0; background: var(--desk); color: var(--ink); font-family: var(--body); font-size: 15px; line-height: 1.42; -webkit-text-size-adjust: 100%; }
+.guide main { padding: 20px 12px 48px; }
+.guide h1, .guide h2, .guide h3, .guide h4 { font-family: var(--head); line-height: 1.2; margin: 0; font-weight: 600; }
+.guide h1 { font-size: 1.7em; }
+.guide h2 { font-size: 1.08em; }
+.guide h3 { font-size: 1em; }
+.guide p { margin: 0; }
+.guide p + p { margin-top: 5px; }
+.guide ul, .guide ol { margin: 3px 0 0; padding-left: 1.25em; }
+.guide li + li { margin-top: 2px; }
+.guide b, .guide strong { font-weight: 700; }
+.guide a { color: var(--link); }
+.guide code, .guide .mono { font-family: var(--mono); font-size: 0.92em; }
+.guide small { font-size: 0.85em; }
+
+.page { background: var(--paper); max-width: 8.5in; min-height: 11in; margin: 0 auto 28px; padding: 0.5in 0.5in 0.5in 1in; position: relative; display: flex; flex-direction: column; gap: 10px; overflow: hidden; box-shadow: 0 2px 14px rgba(0,0,0,0.15); }
+.page.verso { padding: 0.5in 1in 0.5in 0.5in; }
+.side-label { max-width: 8.5in; margin: 0 auto 4px; font-size: 0.85em; color: var(--dim); }
+
+.page-head { display: flex; gap: 14px; align-items: center; border: 3px solid var(--sec); border-radius: 14px; padding: 8px 0 8px 14px; }
+.page-head .lockup { width: 118px; height: auto; flex: none; }
+.page-head .titles { flex: 1; padding-right: 10px; }
+.kicker { color: var(--sec); font-family: var(--head); font-weight: 500; font-size: 0.82em; }
+.sub { color: var(--dim); margin-top: 1px; }
+.secno { display: grid; place-items: center; align-self: stretch; min-width: 0.6in; margin: -8px 0; border-left: 3px solid var(--sec); color: var(--sec); font-family: var(--head); font-weight: 600; font-size: 2em; }
+.page-head.plain { border-color: var(--ink); }
+.page-foot { margin-top: auto; display: flex; justify-content: space-between; gap: 12px; color: var(--dim); font-size: 0.82em; padding-top: 6px; border-top: 1px solid var(--rule); }
+.page-foot .pno { font-family: var(--head); font-weight: 600; color: var(--sec); font-size: 1.1em; }
+
+/* ---- layout helpers -------------------------------------------------------- */
+.cols { display: grid; gap: 10px; grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr)); align-items: start; }
+.cols.c3 { --n: 3; } .cols.c4 { --n: 4; } .cols.wide-left { grid-template-columns: 1.5fr 1fr; } .cols.wide-right { grid-template-columns: 1fr 1.5fr; }
+.cols.stretch { align-items: stretch; }
+.center { text-align: center; }
+.dim { color: var(--dim); }
+.lead { font-size: 1.05em; }
+
+/* ---- boxes: round colored outlines, the label set into the border ----------- */
+.note { border: 2px solid var(--c, var(--blue)); border-radius: 14px; padding: 1px 13px 9px; margin: 0; min-width: 0; }
+.note > legend { padding: 0 6px; margin-left: -3px; color: var(--c, var(--blue)); font-family: var(--head); font-weight: 600; font-size: 0.98em; line-height: 1.3; }
+.note.need { --c: var(--ink); } .note.part { --c: var(--purple); } .note.check { --c: var(--green); }
+.note.help { --c: var(--accent); } .note.warn { --c: var(--red); } .note.tip { --c: var(--teal); }
+.note.adult { --c: var(--slate); } .note.sec { --c: var(--sec); }
+/* labels are a fieldset's legend: the border breaks around them by itself, with no
+   background behind the text, so it prints the same with background graphics off */
+.box { border: 2px solid var(--rule); border-radius: 12px; padding: 8px 11px; }
+.box.c { border-color: var(--c); }
+
+/* numbered step boxes */
+.steps { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 9px; }
+.steps.c2 { --n: 2; } .steps.c4 { --n: 4; }
+.step { margin: 0; border: 2px solid var(--sec); border-radius: 14px; padding: 7px 9px 8px; display: flex; flex-direction: column; gap: 5px; break-inside: avoid; }
+.step h3 { display: flex; align-items: center; gap: 7px; font-size: 0.98em; }
+.step figcaption, .step .cap { font-size: 0.92em; }
+.num { display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; border: 2.5px solid var(--ink); font-family: var(--head); font-weight: 600; flex: none; font-size: 0.95em; }
+.plate { display: block; }
+.plate img, .plate svg { display: block; width: 100%; height: auto; max-height: var(--h, 1.35in); object-fit: contain; }
+.shot { display: block; max-width: 100%; height: auto; border: 1.5px solid var(--rule); border-radius: 6px; }
+.photo { border: 2px dashed var(--rule); border-radius: 10px; padding: 8px; color: var(--dim); font-size: 0.85em; display: grid; place-items: center; text-align: center; min-height: var(--h, 1.1in); }
+.photo b { color: var(--ink); }
+.qr { width: 0.95in; height: 0.95in; display: block; flex: none; }
+.linkrow { display: flex; gap: 10px; align-items: center; }
+.url { overflow-wrap: normal; font-family: var(--head); font-size: 0.92em; }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* keys of the remote */
+.key { display: inline-block; min-width: 1.45em; text-align: center; border: 1.5px solid var(--ink); border-radius: 5px; padding: 0 4px; font-weight: 700; line-height: 1.28; font-family: var(--head); font-size: 0.92em; }
+.key.star { border-color: var(--red); color: var(--red); } .key.pound { border-color: var(--red); color: var(--red); }
+.key.ok { border-color: var(--green); color: var(--green); border-radius: 50%; }
+.key.arrow { border-color: var(--blue); color: var(--blue); }
+.seq { white-space: nowrap; }
+.say { font-weight: 700; color: var(--accent-text); }
+
+/* tables */
+.tbl { width: 100%; border-collapse: separate; border-spacing: 0; border: 2px solid var(--c, var(--rule)); border-radius: 12px; overflow: hidden; font-size: 0.93em; }
+.tbl th, .tbl td { text-align: left; vertical-align: top; padding: 5px 9px; border-bottom: 1px solid var(--rule); }
+.tbl tr:last-child td { border-bottom: none; }
+.tbl th { font-family: var(--head); font-weight: 600; border-bottom: 2px solid var(--c, var(--rule)); }
+.tbl td + td, .tbl th + th { border-left: 1px solid var(--rule); }
+
+/* ---- troubleshooting flowcharts ------------------------------------------------
+   Questions down the left. The answer that ends the search goes right with an arrow;
+   the one that goes on runs down from the bottom of the question box to the top of the
+   next, ending in an arrowhead. Every line is a border: borders always print. */
+.flow { display: flex; flex-direction: column; }
+.fstep { display: grid; grid-template-columns: 1.1fr 50px 1fr; grid-template-rows: auto 1fr; --x: calc(11px + 0.82em + 1px); }
+.fq { grid-area: 1 / 1; border: 2.5px solid var(--ink); border-radius: 14px; padding: 8px 11px; display: flex; gap: 9px; align-items: flex-start; font-weight: 600; }
+.fq .num { font-size: 0.9em; }
+.farrow { grid-area: 1 / 2; align-self: center; position: relative; height: 0; border-top: 2.5px solid var(--c); }
+.farrow::after { content: ""; position: absolute; right: -2px; top: -8.25px; border: 7px solid transparent; border-left: 10px solid var(--c); border-right: none; }
+.farrow span { position: absolute; top: -1.45em; left: 6px; color: var(--c); font-weight: 700; font-family: var(--head); font-size: 0.88em; }
+.fno, .farrow.no, .fdown.no, .fside.no { --c: var(--red); }
+.fyes, .farrow.yes, .fdown.yes, .fside.yes { --c: var(--green); }
+.fside { grid-area: 1 / 3 / 3 / 4; align-self: start; border: 2.5px solid var(--c); border-radius: 14px; padding: 7px 10px; margin-bottom: 6px; font-size: 0.93em; }
+.fdown { grid-area: 2 / 1; position: relative; padding: 3px 0 15px calc(var(--x) + 15px); font-size: 0.92em; }
+.fdown::before { content: ""; position: absolute; left: var(--x); top: 0; bottom: 9px; width: 0; border-left: 2.5px solid var(--c); transform: translateX(-50%); }
+.fdown::after { content: ""; position: absolute; left: var(--x); bottom: 0; transform: translateX(-50%); border: 7px solid transparent; border-top: 10px solid var(--c); border-bottom: none; }
+.fdown .tag, .fend .tag { color: var(--c); font-weight: 700; font-family: var(--head); }
+.fdown.end { padding: 22px 0 0; }
+.fdown.end::before { bottom: auto; height: 13px; }
+.fdown.end::after { bottom: auto; top: 12px; }
+.fdown.end .body { border: 2.5px solid var(--c); border-radius: 14px; padding: 7px 10px; }
+
+/* ---- contents pages ----------------------------------------------------------- */
+.toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.toc-list li { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border: 2px solid var(--sec); border-radius: 14px; padding: 8px 13px; margin: 0; }
+.toc-sec-page .toc-list li { grid-template-columns: 1fr auto; border-color: var(--rule); padding: 7px 13px; }
+.toc-n { display: grid; place-items: center; width: 1.9em; height: 1.9em; border: 3px solid var(--sec); border-radius: 8px; color: var(--sec); font-family: var(--head); font-weight: 600; font-size: 1.15em; }
+.toc-name { font-family: var(--head); font-weight: 600; font-size: 1.05em; }
+.toc-name small { display: block; font-family: var(--body); font-weight: 400; font-size: 0.86em; color: var(--dim); }
+.toc-p { font-family: var(--head); font-weight: 600; color: var(--sec); white-space: nowrap; }
+.toc-list a { color: inherit; text-decoration: none; }
+
+/* cover */
+.cover { justify-content: space-between; }
+.cover .lockup { width: 3.2in; height: auto; }
+.cover h1 { font-size: 3.4em; }
+.cover .sub { font-size: 1.3em; }
+.cover .hero { max-height: 4.2in; margin: 0 auto; display: block; }
+
+/* screen-only bar above the pages */
+.guide-bar { max-width: 8.5in; margin: 0 auto 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.guide-bar a { color: var(--link); }
+
+/* phones: one column, no fixed page height */
+@media screen and (max-width: 760px) {
+  .page, .page.verso { padding: 18px 14px; min-height: 0; }
+  .cols, .steps, .cols.wide-left, .cols.wide-right { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fstep { grid-template-columns: 1fr; grid-template-rows: auto; }
+  .fq, .farrow, .fside, .fdown { grid-area: auto; }
+  .farrow { display: none; }
+  .fside { margin: 6px 0 0 calc(var(--x) + 15px); }
+  .fside::before { content: attr(data-tag); display: block; font-weight: 700; color: var(--c); font-family: var(--head); }
+}
+
+/* ---- print -------------------------------------------------------------------- */
+@page recto { size: letter; margin: 0.5in 0.5in 0.5in 1in; }
+@page verso { size: letter; margin: 0.5in 1in 0.5in 0.5in; }
+@media print {
+  .guide { background: none; }
+  .guide main { padding: 0; }
+  .guide-bar, .side-label, .mlk-nav, .mlk-subnav, .mlk-foot { display: none !important; }
+  .page, .page.verso { margin: 0; padding: 0; height: 10in; min-height: 0; box-shadow: none; break-after: page; }
+  .page.recto { page: recto; }
+  .page.verso { page: verso; }
+}
