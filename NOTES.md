@@ -152,7 +152,14 @@ Decisions (the user, 2026-12-07):
   The lessons go in the instructor appendix.
 - Drawings far outnumber photos; photos only where they show what a drawing hides
   (Claude lists those, the user takes them).
-- One big PDF, printed in color: the end-of-class book each kid keeps.
+- One big PDF, printed in color, US letter: the end-of-class book each kid keeps.
+- Power: two 18650 cells; every kid takes home a 4-bay 1 A charger (slow; they can charge
+  on their own and add more cells). Every kid gets every add-on: IR receiver, Bluetooth,
+  distance sensor, both light sensors.
+- Sensors in the guide: only those. No gyro/IMU, laser, line follower, back LDR (a line
+  follower would need analog pins, and all six are taken: A0/A1 Bluetooth, A2/A3 sonar,
+  A4/A5 light sensors).
+- Help contact in the guide: robotics@makerlabkids.com.
 - Parts links: a QR code and short link on our site (a redirect we can fix) AND the
   printed destination URL, so a reader can still type it if our site is down.
 - Include: Meet your robot, parts list and tools (the user supplies Amazon links),
