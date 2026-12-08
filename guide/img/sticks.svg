@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -10 940 400" role="img" aria-label="The phone sideways with two sticks. Left thumb: up is faster, down is slower and all the way down stops, left and right turn. Right thumb: up is forward, down is back, left and right slide sideways.">
+<title>The phone sideways with two sticks. Left thumb: up is faster, down is slower and all the way down stops, left and right turn. Right thumb: up is forward, down is back, left and right slide sideways.</title>
+<rect x="0.0" y="0.0" width="900.0" height="380.0" rx="40" fill="#ffffff" stroke="#4a5058" stroke-width="3"/>
+<circle cx="225" cy="200" r="100" fill="none" stroke="#9aa3ad" stroke-width="3"/>
+<circle cx="225" cy="200" r="34" fill="#c9ced6" stroke="#6b7480" stroke-width="2"/>
+<path d="M225.0 160.0 L225.0 112.0 M232.7 126.0 L225.0 112.0 L217.3 126.0" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M225.0 240.0 L225.0 288.0 M217.3 274.0 L225.0 288.0 L232.7 274.0" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M185.0 200.0 L137.0 200.0 M151.0 192.3 L137.0 200.0 L151.0 207.7" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M265.0 200.0 L313.0 200.0 M299.0 207.7 L313.0 200.0 L299.0 192.3" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="225.0" y="88.0" font-size="24" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">faster</text>
+<text x="225.0" y="332.0" font-size="24" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">slower (bottom: stop)</text>
+<text x="117.0" y="208.0" font-size="22" text-anchor="end" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">turn left</text>
+<text x="333.0" y="208.0" font-size="22" text-anchor="start" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">turn right</text>
+<circle cx="675" cy="200" r="100" fill="none" stroke="#9aa3ad" stroke-width="3"/>
+<circle cx="675" cy="200" r="34" fill="#c9ced6" stroke="#6b7480" stroke-width="2"/>
+<path d="M675.0 160.0 L675.0 112.0 M682.7 126.0 L675.0 112.0 L667.3 126.0" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M675.0 240.0 L675.0 288.0 M667.3 274.0 L675.0 288.0 L682.7 274.0" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M635.0 200.0 L587.0 200.0 M601.0 192.3 L587.0 200.0 L601.0 207.7" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M715.0 200.0 L763.0 200.0 M749.0 207.7 L763.0 200.0 L749.0 192.3" fill="none" stroke="#d24a00" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="675.0" y="88.0" font-size="24" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">forward</text>
+<text x="675.0" y="332.0" font-size="24" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">back</text>
+<text x="567.0" y="208.0" font-size="22" text-anchor="end" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">slide left</text>
+<text x="783.0" y="208.0" font-size="22" text-anchor="start" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">slide right</text>
+<text x="225.0" y="34.0" font-size="20" text-anchor="middle" font-weight="700" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">LEFT THUMB</text>
+<text x="675.0" y="34.0" font-size="20" text-anchor="middle" font-weight="700" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">RIGHT THUMB</text>
+<path d="M450 20 V360" stroke="#c9ced6" stroke-width="2"/>
+</svg>

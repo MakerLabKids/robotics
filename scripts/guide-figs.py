@@ -455,6 +455,80 @@ def remotes():
            "The remote's step keys in a program: arrows move a number of centimeters, 1 and 3 turn a number of degrees, 7 and 9 go diagonally, 5 pauses, 8 repeats, 2 runs another program, 0 drives a circle.", legend=True)
 
 
+# ---- 5. light bot: teaching the flashlight ------------------------------------------
+def light_figs():
+    from robot_svg import bot_top
+    panels = [("left", "shine on one", "tick"), (None, "light away", ""), ("right", "shine on the other", "tick"), (None, "light away", "nod: ready")]
+    g = []
+    for i, (side, lab, ans) in enumerate(panels):
+        cx = 110 + i * 230
+        g.append(R(cx - 105, 10, 210, 300, "#ffffff", "#c9ced6", 2, 14))
+        g.append(bot_top(cx, 212, 0, 0.6, True, "lt%d" % i))
+        if side:
+            sx = cx + (-46 if side == "left" else 46) * 0.6
+            sy = 212 - 104 * 0.6
+            fx, fy = sx + (-22 if side == "left" else 22), sy - 52
+            g.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="#ffd54a" opacity="0.55"/>' % (fx - 14, fy, fx + 14, fy, sx, sy))
+            g.append('<path d="M%.1f %.1f L%.1f %.1f L%.1f %.1f Z" fill="none" stroke="#c99a00" stroke-width="2"/>' % (fx - 14, fy, fx + 14, fy, sx, sy))
+            g.append(R(fx - 12, fy - 40, 24, 40, "#4a5058", "#222", 1.5, 5))
+        else:
+            g.append(text(cx, 80, "(nothing)", 20, "middle", "600", DIM))
+        g.append(text(cx, 300 - 4, lab, 21, "middle", "700"))
+        if ans:
+            g.append(text(cx + 10, 36, ans, 21, "middle", "700", ORANGE))
+        g.append(text(cx - 92, 36, str(i + 1), 22, "start", "700", DIM))
+    svg("light-teach.svg", "0 0 920 320", "\n".join(g),
+        "Teaching the flashlight in four steps: 1 shine on one light sensor, the robot ticks; 2 take the light away; 3 shine on the other sensor, a tick; 4 take the light away, the robot nods and is ready.")
+
+
+# ---- 6. Sticks: what each thumb does -------------------------------------------------
+def sticks_fig():
+    g = [R(0, 0, 900, 380, "#ffffff", "#4a5058", 3, 40)]
+    def arrow(x1, y1, x2, y2):
+        import math as m
+        a = m.atan2(y2 - y1, x2 - x1)
+        hx1, hy1 = x2 - 16 * m.cos(a - 0.5), y2 - 16 * m.sin(a - 0.5)
+        hx2, hy2 = x2 - 16 * m.cos(a + 0.5), y2 - 16 * m.sin(a + 0.5)
+        return ('<path d="M%.1f %.1f L%.1f %.1f M%.1f %.1f L%.1f %.1f L%.1f %.1f" fill="none" stroke="%s" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+                % (x1, y1, x2, y2, hx1, hy1, x2, y2, hx2, hy2, ORANGE))
+    for cx, labels in ((225, ("faster", "slower (bottom: stop)", "turn left", "turn right")),
+                       (675, ("forward", "back", "slide left", "slide right"))):
+        cy = 200
+        g.append('<circle cx="%d" cy="%d" r="100" fill="none" stroke="#9aa3ad" stroke-width="3"/>' % (cx, cy))
+        g.append('<circle cx="%d" cy="%d" r="34" fill="#c9ced6" stroke="#6b7480" stroke-width="2"/>' % (cx, cy))
+        g.append(arrow(cx, cy - 40, cx, cy - 88) + arrow(cx, cy + 40, cx, cy + 88) + arrow(cx - 40, cy, cx - 88, cy) + arrow(cx + 40, cy, cx + 88, cy))
+        up, down, left, right = labels
+        g.append(text(cx, cy - 112, up, 24, "middle", "700"))
+        g.append(text(cx, cy + 132, down, 24, "middle", "700"))
+        g.append(text(cx - 108, cy + 8, left, 22, "end", "700"))
+        g.append(text(cx + 108, cy + 8, right, 22, "start", "700"))
+    g.append(text(225, 34, "LEFT THUMB", 20, "middle", "700", DIM))
+    g.append(text(675, 34, "RIGHT THUMB", 20, "middle", "700", DIM))
+    g.append('<path d="M450 20 V360" stroke="#c9ced6" stroke-width="2"/>')
+    svg("sticks.svg", "-20 -10 940 400", "\n".join(g),
+        "The phone sideways with two sticks. Left thumb: up is faster, down is slower and all the way down stops, left and right turn. Right thumb: up is forward, down is back, left and right slide sideways.")
+
+
+def bt_list_fig():
+    g = [R(0, 0, 420, 330, "#ffffff", "#4a5058", 2.5, 16)]
+    g.append(text(24, 44, "robotics.makerlabkids.com wants to pair", 19, "start", "700"))
+    rows = [("HC-06", 1), ("HC-06", 4), ("HC-06", 2)]
+    for i, (name, bars) in enumerate(rows):
+        y = 70 + i * 62
+        pick = bars == 4
+        g.append(R(16, y, 388, 52, "#ffffff", ORANGE if pick else "#c9ced6", 4 if pick else 1.5, 8))
+        g.append(text(36, y + 34, name, 22, "start", "700" if pick else "600"))
+        for b in range(4):
+            h = 8 + b * 7
+            g.append(R(330 + b * 14, y + 40 - h, 9, h, "#1c1f24" if b < bars else "#e1e5ea", "none", 0, 1))
+        if pick:
+            g.append(text(130, y + 34, "yours: most bars", 19, "start", "700", ORANGE))
+    g.append(R(220, 270, 84, 40, "#ffffff", "#9aa3ad", 1.5, 8) + text(262, 297, "Cancel", 18, "middle", "600"))
+    g.append(R(316, 270, 84, 40, "#1f62c4", "#1f62c4", 1.5, 8) + text(358, 297, "Pair", 18, "middle", "700", "#ffffff"))
+    svg("bt-list.svg", "-4 -4 428 338", "\n".join(g),
+        "The phone's Bluetooth list with three robots, all called HC-06. The one with the most signal bars, held right next to the phone, is yours. Then press Pair.")
+
+
 meet_robot()
 battery_holder()
 assembly()
@@ -463,3 +537,6 @@ terminals()
 wheel_test()
 wiring_figs()
 remotes()
+light_figs()
+sticks_fig()
+bt_list_fig()

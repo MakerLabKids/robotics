@@ -1,0 +1,68 @@
+<section-meta n="5" name="Light bot" blurb="Chase a flashlight like a moth, or run from it like a cockroach.">
+
+<page id="light-use" title="Follow the light, run from it" sub="Two light sensors at the front corners let the robot see a flashlight. Everything starts from the remote." toc="Moth mode, cockroach mode, teaching the flashlight">
+<div class="cols">
+  <note k="sec" t="Moth: follow the light">
+    <p class="big"><k>#</k> <k>#</k> <k>1</k></p>
+    <p>A tick after the second <k>#</k>, then a wiggle: teach it your flashlight (below). Then shine the light at its nose and walk away. It turns toward the brighter side and comes after you. Take the light away and it stops.</p>
+    <p class="dim">The distance sensor stops it about 25 cm before it reaches you. It keeps turning to face the light.</p>
+  </note>
+  <note k="sec" t="Cockroach: run from the light">
+    <p class="big"><k>#</k> <k>#</k> <k>2</k></p>
+    <p>Teach it the same way. Then shine the flashlight at it: it backs away, turning so it keeps watching the light. Take the light away and it stops.</p>
+    <p class="dim">Backing up, it cannot see behind itself. Mind the stairs.</p>
+  </note>
+</div>
+<h2>Teach it your flashlight (every time a light mode starts)</h2>
+<fig src="light-teach.svg" alt="Teaching the flashlight in four steps: 1 shine on one light sensor, the robot ticks; 2 take the light away; 3 shine on the other sensor, a tick; 4 take the light away, the robot nods and is ready." h="1.8in">
+<div class="cols">
+  <div>
+    <ol>
+      <li>Shine on <b>one</b> sensor, close and straight down its tube. Either side first. A <b>tick</b>.</li>
+      <li>Take the light <b>away</b>: point it at the ceiling, or switch it off.</li>
+      <li>Shine on the <b>other</b> sensor. A <b>tick</b>.</li>
+      <li>Light away. A <b>nod</b>: it is ready.</li>
+    </ol>
+  </div>
+  <div>
+    <note k="tip" t="Why it asks every time">
+      <p>No two sensors are exactly alike. The teaching makes them match, so the robot drives straight at the light. It also learns what "no flashlight" looks like from the floor under it, so <b>start on the lightest floor</b> it will drive on.</p>
+    </note>
+    <p><k>OK</k> during the teaching skips it and uses what it learned last time.</p>
+  </div>
+</div>
+<div class="cols">
+  <note k="check" t="Stop">
+    <p><b>Any key</b> on the remote stops a light mode.</p>
+  </note>
+  <note k="tip" t="No remote?">
+    <p>With the robot sitting still, flash the light on the left sensor, the right, the left, the right, all within 5 seconds. It nods and starts following.</p>
+  </note>
+</div>
+</page>
+
+<page id="light-trouble" title="When the light bot misbehaves" sub="Most problems are the flashlight, the floor, or a plug on the wrong way." toc="What it does, and what to try">
+<table class="tbl">
+  <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
+  <tr><td>Wiggles, then never ticks</td><td>It counts a shine only after "nothing". Take the light away between shines, and shine on the sensors in turn: the same one twice counts once.</td></tr>
+  <tr><td>Shakes "no" during the teaching</td><td>One sensor barely saw the light. Shine on that one again, closer and straight down its tube. If it is still weak the robot goes anyway: tell a grown-up which side.</td></tr>
+  <tr><td>Keeps driving after the light is gone</td><td>It learned "no flashlight" on a darker floor, so the lighter floor looks like light. Start again on the lightest floor.</td></tr>
+  <tr><td>Goes the wrong way, away from the light</td><td>Left and right are swapped. The <b>left</b> sensor goes on <b>A4</b>, the right on A5 (<ref to="addon-ldr">).</td></tr>
+  <tr><td>Nods, then ignores the flashlight</td><td>Check the sensors with <b>b</b> (below).</td></tr>
+  <tr><td>Needs a brighter and brighter flashlight</td><td>Flashlights dim as their batteries run down, and a room full of flashlights looks like daylight. Turn the others away, or start the mode again.</td></tr>
+  <tr><td>Reacts to the room, not the flashlight</td><td>Put the tubes on the sensors, or use a brighter flashlight. Sunlight from a window is very bright to it.</td></tr>
+  <tr><td>Never moves, nods for <k>#</k><k>#</k><k>1</k></td><td>The plugs are not on the A row: the light-colored wire goes at the board edge.</td></tr>
+</table>
+<div class="cols wide-right">
+  <note k="adult" t="Check the sensors: b">
+    <p>Connect from the Blockly page (Bluetooth or USB) and type <b>b</b> in its console. The robot answers <code>B,direction,<wbr>brightest,<wbr>left,<wbr>right</code>.</p>
+  </note>
+  <table class="tbl">
+    <tr><th>You see</th><th>It means</th></tr>
+    <tr><td>Left and right both 300 to 700 in room light, and they jump 100 or more with a flashlight</td><td>Good</td></tr>
+    <tr><td><code>B,0,0,0,0</code></td><td>The sensor has no ground: a plug is off the Gnd row</td></tr>
+    <tr><td>One number stuck at 0</td><td>That plug is on upside down</td></tr>
+    <tr><td>The number goes <b>down</b> with the flashlight</td><td>An old sensor, wired the other way round: ask your teacher</td></tr>
+  </table>
+</div>
+</page>

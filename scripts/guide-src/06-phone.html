@@ -1,0 +1,102 @@
+<section-meta n="6" name="Phone and computer" blurb="Connect over Bluetooth, and drive with two thumbs on a phone.">
+
+<page id="device-which" title="Which phone or computer?" sub="The robot talks to web pages in Chrome. Nothing to install." toc="Which devices work, and for what">
+<table class="tbl">
+  <tr><th>Device</th><th>Drive (Sticks)</th><th>Blockly: try on screen</th><th>Blockly: run on the robot</th><th>Calibrate (Tune)</th></tr>
+  <tr><td><b>Android phone or tablet</b>, Chrome</td><td>Yes, Bluetooth</td><td>Yes</td><td>Yes, Bluetooth</td><td>Yes</td></tr>
+  <tr><td><b>Chromebook</b></td><td>Yes</td><td>Yes</td><td>Yes, Bluetooth or USB cable</td><td>Yes</td></tr>
+  <tr><td><b>Windows or Mac computer</b>, Chrome or Edge</td><td>Yes</td><td>Yes</td><td>Yes, Bluetooth or USB cable</td><td>Yes</td></tr>
+  <tr><td><b>iPhone or iPad</b></td><td><b>No</b></td><td>Yes</td><td><b>No</b></td><td><b>No</b></td></tr>
+  <tr><td>Firefox or Safari on any computer</td><td>No</td><td>Yes</td><td>No</td><td>No</td></tr>
+</table>
+<div class="cols">
+  <note k="warn" t="Why not an iPhone?">
+    <p>Apple does not let web pages talk to Bluetooth or USB devices, in any browser on an iPhone or iPad. An iPhone can still show this guide, the Blockly simulator and the remote, which needs no phone at all.</p>
+  </note>
+  <note k="tip" t="A computer is best for Blockly">
+    <p>Blocks are small on a phone. A phone is great for Sticks; a computer, Chromebook or tablet is better for building programs.</p>
+  </note>
+</div>
+<h2>The pages</h2>
+<div class="cols c3">
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/sticks"><p class="small"><b>Sticks</b>: drive from a phone<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/sticks</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/blocks"><p class="small"><b>Blockly</b>: build programs<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/blocks</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/tune"><p class="small"><b>Calibration</b>: tune turns and distance<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/tune</span></p></div>
+</div>
+<note k="sec" t="Bluetooth or a USB cable">
+  <p><b>Bluetooth</b> needs the module plugged in (<ref to="addon-bt">) and works across the room. A <b>USB cable</b> from a computer to the Arduino works without the module, but the robot has to stay next to the computer: good for checking things on a table, not for driving.</p>
+</note>
+</page>
+
+<page id="bt-connect" title="Connect over Bluetooth" sub="The same two buttons on the Sticks, Blockly and Calibration pages." toc="Connecting, and finding your robot in a full room">
+<div class="steps c2">
+  <figure class="step"><h3><span class="num">1</span> Switch the robot on</h3><p class="cap">The light on the Bluetooth module <b>blinks fast</b>: it is waiting for a phone. Steady means someone is already connected; dark means no power to the module (<ref to="addon-bt">).</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Open the page in Chrome</h3><p class="cap">Scan the code on <ref to="device-which"> or type the address. The first time, the phone may ask to turn on Bluetooth or Location: say yes.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Press Bluetooth, pick your robot</h3><p class="cap">A list pops up. <b>Every robot is called HC-06.</b> Hold the phone right next to your robot and pick the one with the <b>most signal bars</b>, then Pair.</p></figure>
+  <figure class="step"><h3><span class="num">4</span> Check it is yours</h3><p class="cap">The red dot turns green. Push a stick a tiny bit. Your robot moved? Go. Someone else's moved? Press Disconnect and pick again.</p></figure>
+</div>
+<div class="cols">
+  <fig src="bt-list.svg" alt="The phone's Bluetooth list with three robots, all called HC-06. The one with the most signal bars, held right next to the phone, is yours. Then press Pair." h="2.3in">
+  <note k="help" t="Not in the list?">
+    <ol>
+      <li>Press Cancel, then <b>Show every Bluetooth device</b> under the buttons, and look for HC-06 again.</li>
+      <li>Still missing: open the phone's <b>Settings, Bluetooth</b>, tap HC-06 (or HC-05) and pair. PIN <b>1234</b>, or 0000. Then go back and press <b>Serial</b> instead of Bluetooth.</li>
+    </ol>
+  </note>
+</div>
+<div class="cols">
+  <note k="tip" t="Done? Disconnect">
+    <p>One phone drives one robot. Nobody else can connect to your robot until you press <b>Disconnect</b> or walk away with the phone.</p>
+    <p>A connected robot leaves everybody's list, so in class, connect one at a time.</p>
+  </note>
+<note k="adult" t="Many robots in one room">
+  <p>The modules all call themselves HC-06, even after a robot has been given its own name. Do not rely on names: have each kid hold the phone against their own robot, pick the strongest signal, and check with a small push of a stick.</p>
+</note>
+</div>
+</page>
+
+<page id="bt-drive" title="Drive with Sticks" sub="Turn the phone sideways and press Full screen. Two thumbs, any direction." toc="The two sticks, Digital mode, STOP">
+<fig src="sticks.svg" alt="The phone sideways with two sticks. Left thumb: up is faster, down is slower and all the way down stops, left and right turn. Right thumb: up is forward, down is back, left and right slide sideways." h="2.8in">
+<div class="cols">
+  <div>
+    <ul>
+      <li><b>Right thumb</b>: which way to go. In between the arrows goes diagonally.</li>
+      <li><b>Left thumb</b>: left and right turn; up is faster, down is slower, the very bottom is stop.</li>
+      <li><b>Both thumbs at once</b>: slide and turn at the same time. Only a mecanum robot can do that.</li>
+      <li><b>Lift your thumbs</b> and the robot stops. Where your thumb lands becomes the middle of the stick.</li>
+      <li><b>STOP</b> at the top right stops it right now.</li>
+    </ul>
+  </div>
+  <div>
+    <img class="shot" src="/img/sticks-light.png" alt="The Sticks page: Full screen, the connection dot, Analog and Digital, Bluetooth, Serial and STOP along the top, and two large round sticks.">
+    <p class="small dim">Digital at the top turns the sticks into buttons: six slanted directions on the right, forward, back and turn on the left, and four speeds in its corners. Analog brings the smooth sticks back.</p>
+  </div>
+</div>
+<div class="cols">
+  <note k="check" t="It looks after itself">
+    <p>It will not drive forward into a wall: the distance sensor stops it about 25 cm away. If the phone goes quiet or out of range, the robot stops within half a second.</p>
+  </note>
+  <note k="tip" t="The remote still works">
+    <p>The remote keeps working the whole time you drive with Sticks.</p>
+  </note>
+</div>
+</page>
+
+<page id="bt-trouble" title="When Bluetooth will not work" sub="Check the batteries first: low cells look like a Bluetooth problem." toc="What it does, and what to try">
+<note k="warn" t="Batteries first">
+  <p>Bluetooth drops out, the robot resets or connects and then does nothing: these are often <b>low batteries</b>, not Bluetooth. Charge the cells, then try again (<ref to="meet-power">).</p>
+</note>
+<table class="tbl">
+  <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
+  <tr><td>The Bluetooth and Serial buttons are gray</td><td>This browser cannot do it. Chrome on Android, a Chromebook, or Chrome or Edge on a computer. Not an iPhone.</td></tr>
+  <tr><td>The robot is not in the list</td><td>Is the module's light blinking? Dark: check its four wires. On but not blinking: someone else is connected. Blinking: Cancel, then <b>Show every Bluetooth device</b>; still missing, pair in Settings and use Serial.</td></tr>
+  <tr><td>The list is full of HC-06</td><td>Hold the phone right next to your robot and pick the most bars. Or switch the other robots off.</td></tr>
+  <tr><td>Somebody else's robot moves</td><td>You picked their HC-06. Disconnect and pick again, next to your robot.</td></tr>
+  <tr><td>Connected, but the robot does not move</td><td>Is the left stick all the way down? That is stop. Battery switch on? Then: <b>TXD and RXD swapped</b> (TXD goes to A0, RXD to A1).</td></tr>
+  <tr><td>Everything works but forward</td><td>Something is closer than 25 cm in front. The distance sensor is doing its job.</td></tr>
+  <tr><td>It stops and says Disconnected</td><td>Too far away, or low batteries. Come closer and press the button again.</td></tr>
+  <tr><td>Worked before, now missing from the list</td><td>If the phone paired with the robot in Settings since then, use Serial, or make the phone forget the robot in Settings.</td></tr>
+  <tr><td>The robot resets when the motors start</td><td>Low batteries. Charge them.</td></tr>
+</table>
+<p>More, step by step: <ref to="trouble-bt" t>.</p>
+</page>
