@@ -178,7 +178,15 @@ To do:
 6. Rebuild the Blockly screen tour in the new style (old bar, says "Examples"; now "Code
    Samples" and Challenges).
 7. Subroutines sheet prints on 3 pages; Square IF on 2 (PDFs made 2026-12-07 as drafts).
-8. AFTER the guide is done: remake every PDF in resources/ (several are behind their
+8. Drawing labels: the existing sheet drawings label at about 6 pt once printed (SVG text
+   scaled down); the guide's drawings need labels of 8 pt or more. In dark mode drawings
+   sit on a light plate with dark text (`.dark .plate`), or their currentColor labels vanish.
+9. Style samples (2026-12-07, local only): `python3 -I temp/guide-styles/make.py`, then
+   http://127.0.0.1:8220/temp/guide-styles/a.html (b, c, -dark). Fonts from @fontsource
+   (OFL) in temp/guide-styles/fonts/; the chosen ones go in vendor/ for the guide.
+   Lighthouse: `node temp/guide-styles/lh.js <out dir>` (lighthouse in temp/fontpkgs).
+   Lighthouse only checks the screen: also print to PDF and count pages.
+10. AFTER the guide is done: remake every PDF in resources/ (several are behind their
    pages: Blockly guide, tips, distance sensor, plus every sheet restyled).
 
 ## programming.ino (started 2026-11-04)
