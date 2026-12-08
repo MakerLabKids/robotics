@@ -202,6 +202,13 @@ To do:
    lays the pages out as print (7 x 10 in content box) and fails on any overflow, and flags
    more than 12% blank above the footer. Fix overflow by trimming text and drawing
    heights, never by shrinking body text. Run it with Lighthouse on every page.
+   **Two-sided, in a binder (the user, 2026-12-07):** front pages (recto) have the 1 in
+   margin on the left, back pages (verso) on the right (`@page recto` / `@page verso`,
+   named pages set per page by the build). The cover is a front page and its back is
+   left completely empty (bleed-through). Every section starts on a front page: when a
+   section ends on a front page the build adds a back page that says only "This page is
+   blank on purpose." Blank pages are counted in by the build, never left to the browser.
+   Sample: http://127.0.0.1:8220/temp/guide-styles/book.html, temp/guide-styles/style-book.pdf.
 10. AFTER the guide is done: remake every PDF in resources/ (several are behind their
    pages: Blockly guide, tips, distance sensor, plus every sheet restyled).
 
