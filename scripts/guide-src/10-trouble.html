@@ -93,12 +93,15 @@
 <q go="none" down="no">Does it still bump into things?<yes>Soft or thin things are hard for it to see: curtains, chair legs, a cat. It looks only straight ahead, and stops only forward moves, not slides or turns.</yes><no>The sonar works.</no></q>
 </flow>
 <div class="cols">
+  <fig src="hdr-sonar.svg" alt="The analog header: the distance sensor L. VCC on +5V and GND on Gnd in the A2 column, Echo on A2 and Trig on A3 along the board edge." h="1.9in">
+  <div class="stack">
   <note k="warn" t="Unplugged looks like empty">
     <p>A sonar with a loose wire usually says "nothing there", so the robot drives straight into walls and nothing seems wrong. Do the hand test after any repair.</p>
   </note>
   <note k="tip" t="In Blockly">
     <p><b>sonar distance</b> gives -1 when it sees nothing, and -1 is "less than 300". Use <b>sonar sees something closer than</b>, which knows that.</p>
   </note>
+  </div>
 </div>
 </page>
 
@@ -110,9 +113,12 @@
 <q go="yes">Push a stick a little. Does <b>your</b> robot move?<yes>Next.</yes><no>Someone else's moved: Disconnect and pick again. None moved: left stick at the bottom is stop; battery switch on? Then TXD and RXD are swapped: TXD to A0, RXD to A1.</no></q>
 <q go="none" down="no">Does it stop and say Disconnected?<yes>Too far away, or low cells, or the robot restarted (<ref to="trouble-power">). Come closer and connect again.</yes><no>Bluetooth works. More cases: <ref to="bt-trouble">.</no></q>
 </flow>
-<note k="tip" t="Worked yesterday, missing today">
-  <p>If the phone was paired with the robot in Settings since then, the robot hides from the Bluetooth list. Use <b>Serial</b>, or make the phone forget it in Settings.</p>
-</note>
+<div class="cols">
+  <fig src="hdr-bt.svg" alt="The analog header: the Bluetooth L. VCC on +5V and GND on Gnd in the A0 column, TXD on A0 and RXD on A1 along the board edge." h="1.7in">
+  <note k="tip" t="Worked yesterday, missing today">
+    <p>If the phone was paired with the robot in Settings since then, the robot hides from the Bluetooth list. Use <b>Serial</b>, or make the phone forget it in Settings.</p>
+  </note>
+</div>
 </page>
 
 <page id="trouble-light" title="Light bot" sub="Power chart done. Light sensors on A4 (left) and A5 (right)." toc="Chart: the light bot">
@@ -123,12 +129,15 @@
 <q go="none" down="no">In moth mode, does it turn <b>away</b> from the flashlight?<yes>Left and right are swapped: left sensor on A4, right on A5.</yes><no>The sensors work. Odd behavior: <ref to="light-trouble">.</no></q>
 </flow>
 <div class="cols">
+  <fig src="hdr-ldr.svg" alt="The analog header: the two light sensor plugs, the left one on the A4 column and the right one on A5, each covering all three rows." h="1.9in">
+  <div class="stack">
   <note k="tip" t="It started driving by itself">
     <p>Flashing a light on left, right, left, right within 5 seconds starts moth mode with no remote. Testing the sensors with a flashlight can do it. Any key stops it.</p>
   </note>
   <note k="tip" t="Keeps going after the light is gone">
     <p>It learned "no flashlight" on a darker floor. Start it again on the lightest floor it will drive on.</p>
   </note>
+  </div>
 </div>
 </page>
 
@@ -185,8 +194,8 @@
   </note>
 </div>
 <div class="cols">
-  <photo h="1.5in">A loose jumper plug next to one pushed fully down, so the difference shows</photo>
-  <photo h="1.5in">A screw terminal with a wire held by its insulation (wrong) and one by bare copper (right)</photo>
+  <photo h="2.2in">A loose jumper plug next to one pushed fully down, so the difference shows</photo>
+  <photo h="2.2in">A screw terminal with a wire held by its insulation (wrong) and one by bare copper (right)</photo>
 </div>
 <note k="help" t="After any fix">
   <p>Do the wheel test (<ref to="build-test">) and the hand test (<ref to="addon-sonar">). Nothing helps? Email <b>robotics@makerlabkids.com</b> with what it does, the last chart question, and a photo.</p>

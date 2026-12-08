@@ -272,7 +272,7 @@ def document(build_no):
 </main>
 </body>
 </html>
-""" % (build_no, build_no, "\n".join(out))
+""" % (build_no, build_no, "\n".join(out).replace("{{BUILD}}", str(build_no)))
 
 
 def strip(doc):
