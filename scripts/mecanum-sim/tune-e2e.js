@@ -154,6 +154,21 @@ const near = (a, b, tolerance) => Math.abs(a - b) <= (tolerance || 0.002);
   check(moving(turnDutiesBefore) && turnDutiesAfter && turnDutiesBefore.every((d, i) => Math.abs(d - turnDutiesAfter[i]) <= 1),
     'distance: a turn uses the same motor power as before the fix: ' + JSON.stringify(turnDutiesBefore) + ' -> ' + JSON.stringify(turnDutiesAfter));
 
+  // ---- 2b Drift: ended up 5 cm right of the line, Fix the drift ----
+  check(!(await hidden('driftAnswer')) && await text('driftText') === 'straight', 'drift: asks whether it drifted, starting at straight');
+  await press('[data-drift="5"]');
+  check(await text('driftText') === '5 cm right', 'drift: 5 -> = 5 cm right');
+  await press('#driftFixButton');
+  await idle('the drift fix', 25000);
+  n = robotSays();
+  check(near(n[10], 0.9935, 0.001) && near(n[12], 0.9935, 0.001) && near(n[11], 1.0065, 0.001) && near(n[13], 1.0065, 0.001) && near(n[5], 759, 0.1),
+    'drift right: left wheels weaker, right wheels stronger by the same share, speeds kept: ' + [n[10], n[11], n[12], n[13]].join(', '));
+  check(await hidden('driftAnswer') && /Fixed/.test(await text('driftSay')) && /0\.99[34], 1\.00[67]/.test(await text('gainNumbers')), 'drift: fixed, and the grown-up table shows the wheel strengths');
+  await press('#driftUndoButton');
+  await idle('undo the drift', 25000);
+  n = robotSays();
+  check([10, 11, 12, 13].every((i) => near(n[i], 1)) && await page.evaluate(() => document.getElementById('driftUndoButton').disabled), 'undo the drift fix: every wheel strength 1 again');
+
   // ---- 3 Slide: the pair shares ----
   check(/orange pair 66 %\s+blue pair 134 %/.test(await text('splitText')), 'slide: shows the shares: ' + await text('splitText'));
   await press('#slideRightButton');

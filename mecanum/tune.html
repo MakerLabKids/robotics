@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
-<title>Tune the Robot 0.1.7 - Maker Lab Kids</title>
+<title>Tune the Robot 0.1.8 - Maker Lab Kids</title>
 <meta name="description" content="Tune the mecanum robot over Bluetooth: square 90 degree turns, a true meter, and a straight sideways slide.">
 <link rel="stylesheet" href="../css/site.css">
 <style>
@@ -59,8 +59,8 @@
 <main class="page">
   <h1>Tune the robot</h1>
   <p class="eyebrow">ir.ino or programming.ino on the robot</p>
-  <p class="subtitle">Three quick fixes from a phone: square turns, a true meter, and a
-  straight sideways slide. Each fix is saved on the robot, so it stays after you switch
+  <p class="subtitle">Quick fixes from a phone: square turns, a true and straight meter,
+  and a straight sideways slide. Each fix is saved on the robot, so it stays after you switch
   it off.</p>
 
   <section class="card">
@@ -120,7 +120,8 @@
       <li>Mark a start line on the floor, and another line 1 meter (100 cm) away.</li>
       <li>Put the robot's front on the start line. It needs clear floor ahead: it stops
       by itself when something is close in front.</li>
-      <li>Press the orange button, then measure how far the front went.</li>
+      <li>Press the orange button, then measure how far the front went, and whether it
+      drifted to one side.</li>
     </ol>
     <div class="tool-row">
       <button class="t go needs-robot" id="distanceTestButton">Drive 1 meter</button>
@@ -140,6 +141,22 @@
       </div>
     </div>
     <div class="tool-row"><button class="t quiet needs-robot" id="distanceUndoButton">Undo my distance fixes</button></div>
+    <div class="answer" id="driftAnswer" hidden>
+      <p><b>Did it drift to one side?</b> How far is the middle of its front from
+      the straight line ahead of where it started?</p>
+      <div class="tool-row cm-row" style="justify-content:center">
+        <button class="t needs-robot" data-drift="-5">&larr; 5</button>
+        <button class="t needs-robot" data-drift="-1">&larr; 1</button>
+        <span class="big-number" id="driftText">straight</span>
+        <button class="t needs-robot" data-drift="1">1 &rarr;</button>
+        <button class="t needs-robot" data-drift="5">5 &rarr;</button>
+      </div>
+      <div class="tool-row" style="justify-content:center">
+        <button class="t fix needs-robot" id="driftFixButton">Fix the drift</button>
+      </div>
+    </div>
+    <p class="say" id="driftSay"></p>
+    <div class="tool-row"><button class="t quiet needs-robot" id="driftUndoButton">Undo my drift fixes</button></div>
   </section>
 
   <section class="card">
@@ -197,9 +214,12 @@
       <tr><td>Speeds: start, half, three quarters, full (mm/s)</td><td id="speedNumbers">-</td></tr>
       <tr><td>Slide number (strafe efficiency)</td><td id="strafeNumber">-</td></tr>
       <tr><td>Slide pair share (diagonal bias)</td><td id="diagNumber">-</td></tr>
+      <tr><td>Wheel strength: front left, front right, back left, back right (wheel gains)</td><td id="gainNumbers">-</td></tr>
     </table>
     <p>A distance fix changes the speeds and, by the same amount, the turn and slide
-    numbers, so turns and slides stay exactly as they were.</p>
+    numbers, so turns and slides stay exactly as they were. A drift fix makes one side's
+    wheels a little stronger and the other side's weaker by the same amount: the robot
+    keeps its speed and only stops curving.</p>
     <div class="tool-row"><button class="t quiet needs-robot" id="resetButton">Back to the class numbers (forgets every fix)</button></div>
     <details>
       <summary>What the robot says</summary>
@@ -243,7 +263,9 @@ var BLE_CHUNK_SIZE = 20;
 
 // Where each number sits in the robot's list (the M_ order in the sketches)
 var NUMBER_COUNT = 23;
-var I_LOW_SPEED = 2, I_HALF = 3, I_192 = 4, I_MAX = 5, I_SPIN = 6, I_STRAFE = 7, I_STRAFE_START = 18, I_DIAG = 21;
+var I_LOW_SPEED = 2, I_HALF = 3, I_192 = 4, I_MAX = 5, I_SPIN = 6, I_STRAFE = 7, I_GAIN0 = 10, I_STRAFE_START = 18, I_DIAG = 21;
+// Wheel order FL FR RL RR (the sketches' wheel index): left wheels 0 and 2, right 1 and 3
+var TRACK_MM = 130, DRIFT_LIMIT_CM = 40, GAIN_LOW = 0.6, GAIN_HIGH = 1.4;
 var SPEED_INDEXES = [I_LOW_SPEED, I_HALF, I_192, I_MAX, I_STRAFE_START];
 var TURN_STEP_DEG = 5, TURN_LIMIT_DEG = 90;
 var DIAG_STEP = 0.05, DIAG_LIMIT = 0.45;
@@ -431,6 +453,7 @@ var lineWaiters = [];      // { pattern, resolve }
 var turnFactor = 1, distanceFactor = 1, diagAtConnect = null;
 var turnTested = false, turnError = 0;
 var distanceTested = false, distanceCm = 100;
+var driftTested = false, driftCm = 0, gainsAtConnect = null;   // driftCm: + = ended up right
 var lastSlide = "";        // "right" / "left": the slide just watched
 
 function forgetRobot() {
@@ -440,6 +463,8 @@ function forgetRobot() {
   diagAtConnect = null;
   turnTested = false;
   distanceTested = false;
+  driftTested = false;
+  gainsAtConnect = null;
   lastSlide = "";
   busy = "";
   lineWaiters.splice(0).forEach(function (waiter) { waiter.resolve(null); });
@@ -529,6 +554,9 @@ async function readNumbers() {
     if (end && calSeen) {
       if (diagAtConnect === null) {
         diagAtConnect = robot.numbers[I_DIAG];
+      }
+      if (gainsAtConnect === null) {
+        gainsAtConnect = robot.numbers.slice(I_GAIN0, I_GAIN0 + 4);
       }
       return true;
     }
@@ -677,10 +705,14 @@ async function undoTurn() {
 
 async function runMeter() {
   distanceTested = false;
+  driftTested = false;
+  say("driftSay", "");
   say("distanceSay", "Driving 1 meter...");
   if (await runMove("m0,1000,0;", 15000)) {
     distanceTested = true;
     distanceCm = 100;
+    driftTested = true;
+    driftCm = 0;
     say("distanceSay", "Done. Measure from the start line to the robot's front.");
   } else {
     say("distanceSay", whyStopped());
@@ -718,6 +750,45 @@ async function undoDistance() {
     distanceTested = false;
     say("distanceSay", "Back to how far it drove when you connected.");
   }
+}
+
+// Drift: over a 1 m run a robot whose left wheels go a fraction f faster than its
+// right ones curves right, ending about f x L x L / (2 x track) to the side. So the
+// left wheels get f/2 less strength and the right ones f/2 more: same speed, no curve.
+function driftChanges(cm) {
+  var f = 2 * TRACK_MM * (cm * 10) / (1000 * 1000);
+  var n = robot.numbers;
+  return [0, 1, 2, 3].map(function (wheel) {
+    var left = wheel === 0 || wheel === 2;
+    return [I_GAIN0 + wheel, clamp(n[I_GAIN0 + wheel] * (left ? 1 - f / 2 : 1 + f / 2), GAIN_LOW, GAIN_HIGH)];
+  });
+}
+
+async function fixDrift() {
+  if (driftCm === 0) {
+    driftTested = false;
+    say("driftSay", "Straight: nothing to fix.");
+    return;
+  }
+  if (await applyNumbers(driftChanges(driftCm))) {
+    driftTested = false;
+    say("driftSay", "Fixed and saved on the robot. Drive 1 meter again to check.");
+  } else {
+    say("driftSay", "The robot did not take the fix. Try again.");
+  }
+}
+
+async function undoDrift() {
+  if (gainsAtConnect && await applyNumbers(gainsAtConnect.map(function (gain, wheel) { return [I_GAIN0 + wheel, gain]; }))) {
+    driftTested = false;
+    say("driftSay", "Back to how it drove when you connected.");
+  }
+}
+
+function gainsChanged() {
+  return robot.numbers !== null && gainsAtConnect !== null && gainsAtConnect.some(function (gain, wheel) {
+    return Math.abs(robot.numbers[I_GAIN0 + wheel] - gain) > 0.0005;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -803,6 +874,9 @@ function render() {
   byId("distanceAnswer").hidden = !distanceTested;
   byId("distanceCm").textContent = distanceCm;
   byId("distanceUndoButton").disabled = waiting || Math.abs(distanceFactor - 1) < 0.0005;
+  byId("driftAnswer").hidden = !driftTested;
+  byId("driftText").textContent = driftCm === 0 ? "straight" : Math.abs(driftCm) + " cm " + (driftCm < 0 ? "left" : "right");
+  byId("driftUndoButton").disabled = waiting || !gainsChanged();
 
   // 3 Slide
   var bias = ready ? robot.numbers[I_DIAG] : 0;
@@ -822,6 +896,7 @@ function render() {
   byId("speedNumbers").textContent = ready ? [n[I_LOW_SPEED], n[I_HALF], n[I_192], n[I_MAX]].map(Math.round).join(", ") : "-";
   byId("strafeNumber").textContent = ready ? n[I_STRAFE].toFixed(3) : "-";
   byId("diagNumber").textContent = ready ? n[I_DIAG].toFixed(2) : "-";
+  byId("gainNumbers").textContent = ready ? n.slice(I_GAIN0, I_GAIN0 + 4).map(function (g) { return g.toFixed(3); }).join(", ") : "-";
 }
 
 byId("connectUsbButton").addEventListener("click", function () {
@@ -864,6 +939,15 @@ for (var cmIndex = 0; cmIndex < cmButtons.length; cmIndex++) {
 }
 byId("distanceFixButton").addEventListener("click", function () { task("Saving...", fixDistance); });
 byId("distanceUndoButton").addEventListener("click", function () { task("Saving...", undoDistance); });
+var driftButtons = document.querySelectorAll("[data-drift]");
+for (var driftIndex = 0; driftIndex < driftButtons.length; driftIndex++) {
+  driftButtons[driftIndex].addEventListener("click", function () {
+    driftCm = clamp(driftCm + Number(this.getAttribute("data-drift")), -DRIFT_LIMIT_CM, DRIFT_LIMIT_CM);
+    render();
+  });
+}
+byId("driftFixButton").addEventListener("click", function () { task("Saving...", fixDrift); });
+byId("driftUndoButton").addEventListener("click", function () { task("Saving...", undoDrift); });
 
 byId("slideRightButton").addEventListener("click", function () { task("Sliding...", function () { return runSlide("right"); }); });
 byId("slideLeftButton").addEventListener("click", function () { task("Sliding...", function () { return runSlide("left"); }); });
@@ -894,6 +978,8 @@ byId("resetButton").addEventListener("click", function () {
     diagAtConnect = null;
     turnTested = false;
     distanceTested = false;
+    driftTested = false;
+    gainsAtConnect = null;
     lastSlide = "";
     say("connectSay", (await readNumbers()) ? "Back to the class numbers." : "The robot did not answer. Try again.");
   });
