@@ -84,6 +84,7 @@
 .cols.stretch { align-items: stretch; }
 .center { text-align: center; }
 .dim { color: var(--dim); }
+.guide pre { border: 1.5px solid var(--rule); border-radius: 6px; padding: 6px 8px; margin: 4px 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 p.big { font-size: 1.35em; margin: 2px 0 4px; }
 p.big .key { font-size: 1em; }
 .lead { font-size: 1.05em; }
