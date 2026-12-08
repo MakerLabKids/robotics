@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
-<title>Programming Guide 0.1.32 - Maker Lab Kids</title>
+<title>Programming Guide 0.1.33 - Maker Lab Kids</title>
 <style>
   :root {
     --bg: #15181c;
@@ -302,15 +302,14 @@
     <p><b>Any key stops it.</b> An empty slot gets a slow <span class="answer">head shake</span>.</p>
     <p>Up to 16 steps in a program, 9 slots. Programs stay on the robot when it is switched off.</p>
     <p class="seq"><span class="key star">*</span><span class="key">0</span> <span class="then">is always program 0: a circle 1 m across, facing in.</span></p>
-    <p><b>Out of the box the slots hold nine demos:</b> 1 square, 2 crab box (slides only), 3 out and back, 4 triangle, 5 stairs, 6 spiral, 7 look around, 8 figure 8, 9 dance. Saving your own program in a slot replaces its demo.</p>
+    <p><b>programming.ino</b> (the class program): a slot nobody saved to is empty. <b>ir.ino</b> only: out of the box its slots hold nine demos (1 square, 2 crab box, 3 out and back, 4 triangle, 5 stairs, 6 spiral, 7 look around, 8 figure 8, 9 dance); saving your own program in a slot replaces its demo.</p>
   </div>
 
   <h2>4. The light bot: moth and cockroach</h2>
   <div class="card">
     <p class="seq"><span class="key pound">#</span><span class="key pound">#</span><span class="key">1</span> <span class="then">moth mode: shine a flashlight at its nose and walk away. It turns toward the bright side and comes after you.</span></p>
     <p class="seq"><span class="key pound">#</span><span class="key pound">#</span><span class="key">2</span> <span class="then">cockroach mode: run from the light. Shine the flashlight at it and it backs away, still watching the flashlight.</span></p>
-    <p>With a third light sensor on its back, a light <b>behind</b> it works too: # # 1 backs straight toward it, # # 2 runs forward away from it. Aim the flashlight so a little light also reaches one front sensor and it turns as it goes.</p>
-    <p><b>No remote? Use the flashlight:</b> flash it on the left sensor, the right, the left, the right, all within 5 seconds, then both, nothing, both. The robot <span class="answer">nods</span> and goes into moth mode, just like # # 1.</p>
+    <p><b>No remote? Use the flashlight:</b> flash it on the left sensor, the right, the left, the right, all within 5 seconds. The robot <span class="answer">nods</span> and goes into moth mode, just like # # 1.</p>
     <p>It <span class="answer">wiggles</span> when it starts: teach it the flashlight. One sensor, nothing, the other (a <span class="answer">twitch</span> for each). It <span class="answer">nods</span> and goes. With no flashlight it just waits. <b>Any key stops it.</b> Needs the two light sensors. More on the <a href="light.html">Light bot</a> page.</p>
   </div>
 
@@ -432,7 +431,7 @@
     <div class="card">
       <h3 style="margin-top:0">If it does not work</h3>
       <table>
-        <tr><td>Nothing happens on any key</td><td>Is ir.ino on the robot (connect: the status says <b>ir</b>)? Is the receiver's OUT on the pin the robot names at boot? Try the keys from this page: if those work, it is the receiver or the remote's battery.</td></tr>
+        <tr><td>Nothing happens on any key</td><td>Is programming.ino (or ir.ino) on the robot (connect: the status names it)? Is the receiver's OUT on the pin the robot names at boot? Try the keys from this page: if those work, it is the receiver or the remote's battery.</td></tr>
         <tr><td>Some keys are missed</td><td>Point straight at the eye; sunlight and some LED lights blind receivers. Press keys one at a time and wait for the nod.</td></tr>
         <tr><td>Holding a key only nudges it (one press works, holding does not)</td><td>A weak battery in the remote: it has enough for one press but fades while you hold a key. Change the remote's battery, or try another remote. (Test with a remote you know is good: a second weak one fooled us.)</td></tr>
         <tr><td>It will not go forward</td><td>Something is within 25 cm of the sonar, or the sonar is unplugged and reads 0. Check with <b>Sonar reading</b>.</td></tr>

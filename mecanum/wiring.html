@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#ffffff">
-<title>Robot Wiring 0.1.21 - Maker Lab Kids</title>
+<title>Robot Wiring 0.1.22 - Maker Lab Kids</title>
 <style>
   :root {
     --ink: #1c1f24;
@@ -148,7 +148,7 @@
 
   <table>
     <tr><th>Part</th><th>Its pins</th><th>Goes to</th></tr>
-    <tr><td><b>Motors</b></td><td>2 wires each</td><td>Front left <b>M4</b>, front right <b>M3</b>, rear left <b>M1</b>, rear right <b>M2</b>. If a wheel spins backward, swap that motor's two wires (or fix it in the app).</td></tr>
+    <tr><td><b>Motors</b></td><td>2 wires each</td><td>Front left <b>M4</b>, front right <b>M3</b>, rear left <b>M1</b>, rear right <b>M2</b>. If a wheel spins backward, swap that motor's two wires.</td></tr>
     <tr><td><b>Battery</b></td><td>+ and -</td><td>The shield's EXT_PWR screw terminal (+ to +).</td></tr>
     <tr><td><b>Bluetooth</b> (HC-06)</td><td>VCC GND TXD RXD</td><td>VCC to 5V, GND to GND, <b>TXD to A0</b>, <b>RXD to A1</b>: an L on A0 / A1 (<a href="/mecanum/bluetooth-build">step by step</a>).</td></tr>
     <tr><td><b>Sonar</b> (HC-SR04)</td><td>VCC Trig Echo GND</td><td>VCC to 5V, GND to GND, <b>Echo to A2</b>, <b>Trig to A3</b>: an L next to the Bluetooth one (<a href="/mecanum/sonar-build">step by step</a>). On in ir.ino and programming.ino since 0.10.87 (use 0.10.88 or newer: some sonars answer too slowly for 0.10.87): the robot stops for anything nearer than 25 cm ahead, and Blockly reads it (<code>u</code>).</td></tr>
@@ -262,10 +262,10 @@
   <ol>
     <li>Flash <a href="../ir/ir.ino" download>ir.ino</a> 0.10.78 or newer. The calibration is kept, because it is stored in the robot's memory.</li>
     <li><b>Check</b> (optional, with the <a href="ir.html#instructor">Programming page</a> or a USB cable): type <code>b</code>. It answers <code>B,&lt;direction&gt;,&lt;brightest&gt;,&lt;left&gt;,&lt;right&gt;</code>. Cover the left LDR and the third number should drop. Shine a flashlight on it and the number should jump.</li>
-    <li><b># # 1</b>: <b>moth mode</b>, follow the light. The robot wiggles and learns the flashlight (0.10.81 or newer): shine on one LDR, nothing (light away or off), the other, nothing, and again; then on both, nothing, both. A twitch for each shine it counts, a slow "no" if an LDR barely changes, a nod when done; OK skips it. Then shine a phone flashlight at its nose and walk away: it turns toward the brighter side and comes after you. It stops when the light goes. The sonar stops it about 25 cm short of you.</li>
+    <li><b># # 1</b>: <b>moth mode</b>, follow the light. The robot wiggles and learns the flashlight (0.10.81 or newer): shine on one LDR, nothing (light away or off), the other. A twitch for each shine it counts, a slow "no" if an LDR barely changes, a nod when done; OK skips it. Then shine a phone flashlight at its nose and walk away: it turns toward the brighter side and comes after you. It stops when the light goes. The sonar stops it about 25 cm short of you.</li>
     <li><b># # 2</b>: <b>cockroach mode</b>, run from the light. Shine the flashlight at it and it backs away, turning to keep watching the flashlight.</li>
     <li><b>Any key</b> stops it.</li>
-    <li><b>No remote?</b> With the robot sitting idle, flash the flashlight on the left LDR, then the right, the left, the right, all within 5 seconds (a moment on each). Then both, nothing, both, and it goes into moth mode, the same as # # 1. Version 0.10.78 or newer.</li>
+    <li><b>No remote?</b> With the robot sitting idle, flash the flashlight on the left LDR, then the right, the left, the right, all within 5 seconds (a moment on each), and it goes into moth mode, the same as # # 1. Version 0.10.78 or newer.</li>
   </ol>
   <p class="dim">The robot measures the room's own light when it starts and keeps learning it while it sees no flashlight (and slowly even while it does, so a brighter floor stops counting as the flashlight). So start it with the flashlight off. The teaching at the start gives each LDR its own gain, so two LDRs that read differently, even very differently, drive straight.</p>
 
