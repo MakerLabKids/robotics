@@ -213,6 +213,28 @@
 </note>
 </page>
 
+<page id="upload-errors" title="When the upload fails" sub="Read the orange text at the bottom of the IDE: the first lines say what went wrong." toc="Upload errors and what they mean">
+<table class="tbl">
+  <tr><th style="width:36%">You see</th><th>Try this</th></tr>
+  <tr><td>No port in Tools, Port, or it is gray</td><td>Try another USB cable: many are for charging only. Try another USB socket. On Windows and Mac, many kit Arduinos need the <b>CH340</b> driver: search "CH340 driver", install it, unplug and plug in again.</td></tr>
+  <tr><td><code>programmer is not responding</code>, <code>not in sync</code>, <code>timeout</code></td><td>Wrong port: pick the other one. Wrong board: Arduino Uno. Something else using the port: close the Serial Monitor and disconnect web pages. Then unplug, plug in, upload again.</td></tr>
+  <tr><td><code>Access denied</code>, <code>port busy</code>, <code>Permission denied</code></td><td>Something else has the port open (a web page, a second IDE window). On Linux, add yourself to the <b>dialout</b> group and log in again.</td></tr>
+  <tr><td><code>Sketch too big</code></td><td>The board is not set to Arduino Uno, or the code was changed: load a fresh copy.</td></tr>
+  <tr><td>Red errors while compiling, before any upload</td><td>The file was changed or cut short. Download it again. Its folder must have the same name as the file.</td></tr>
+  <tr><td>Uploaded fine, but the robot does nothing</td><td>Batteries in and switched on? The remote's coin cell? Check with the Serial Monitor: the robot should say <code>ready</code>.</td></tr>
+  <tr><td>Uploaded fine, but it is the wrong sketch</td><td>The window you uploaded from is the one that counts. Check the name in its tab.</td></tr>
+</table>
+<div class="cols">
+  <note k="tip" t="Chromebook">
+    <p>The Arduino IDE runs on a Chromebook with Linux turned on (Settings, Advanced, Developers). Then allow the Arduino to connect to Linux when you plug it in.</p>
+  </note>
+  <note k="help" t="Still stuck">
+    <p>Write to <b>robotics@makerlabkids.com</b> with a photo of the error and what kind of computer it is.</p>
+  </note>
+</div>
+<photo h="1.7in">The Arduino IDE after a failed upload: the orange error text at the bottom, with the first line marked</photo>
+</page>
+
 <page id="trouble-fixes" title="Fixing loose wires" sub="Switch off first. One wire at a time." toc="Screw terminals, plugs, the shield, wheels">
 <div class="cols">
   <note k="sec" t="Screw terminals (motors, batteries)">

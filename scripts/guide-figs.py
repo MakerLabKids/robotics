@@ -586,14 +586,34 @@ def cal_figs():
     svg("cal-meter.svg", "-70 0 610 540", "\n".join(g),
         "One meter test: the robot starts with its front on the start line. Measure how far its front went, and how far the middle of its front ended up to the side of the straight line ahead.")
 
-    # a square that does not close
-    g = ['<path d="M60 300 H260 V100 H60 Z" fill="none" stroke="#9aa3ad" stroke-width="4" stroke-dasharray="12 9"/>']
-    g.append('<path d="M60 300 L262 306 L282 108 L84 84 L52 270" fill="none" stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % ORANGE)
-    g.append('<circle cx="60" cy="300" r="9" fill="#1c1f24"/><circle cx="52" cy="270" r="9" fill="none" stroke="%s" stroke-width="4"/>' % ORANGE)
-    g.append(text(78, 336, "start", 24, "start", "700") + text(40, 262, "end", 24, "end", "700", ORANGE))
+    # a square that does not close: ONLY the turn is off (15 degrees too far at every
+    # corner), the sides are the right length and straight, so the error adds up: 15, 30,
+    # 45, and the robot ends pointing 60 degrees off (the user, 2026-12-08)
+    side, err = 200, 15
+    pts, heading = [(60.0, 300.0)], 0.0             # heading: degrees clockwise from up
+    for k in range(4):
+        x, y = pts[-1]
+        pts.append((x + side * math.sin(math.radians(heading)), y - side * math.cos(math.radians(heading))))
+        heading += 90 + err
+    g = ['<path d="M60 300 V100 H260 V300 Z" fill="none" stroke="#9aa3ad" stroke-width="4" stroke-dasharray="12 9"/>']
+    g.append('<path d="M%s" fill="none" stroke="%s" stroke-width="5" stroke-linejoin="round"/>' % (" L".join("%.1f %.1f" % q for q in pts), ORANGE))
+    # where it points at the end: 60 degrees past where it started
+    ex, ey = pts[-1]
+    hx, hy = ex + 46 * math.sin(math.radians(heading)), ey - 46 * math.cos(math.radians(heading))
+    g.append('<path d="M%.1f %.1f L%.1f %.1f" stroke="%s" stroke-width="4"/>' % (ex, ey, hx, hy, ORANGE))
+    g.append('<path d="M%.1f %.1f V%.1f" stroke="#6b7480" stroke-width="2.5" stroke-dasharray="6 5"/>' % (ex, ey, ey - 46))
+    a2 = math.radians(heading)
+    g.append('<path d="M%.1f %.1f l%.1f %.1f M%.1f %.1f l%.1f %.1f" stroke="%s" stroke-width="4" stroke-linecap="round"/>' % (
+        hx, hy, -12 * math.sin(a2 - 0.5), 12 * math.cos(a2 - 0.5), hx, hy, -12 * math.sin(a2 + 0.5), 12 * math.cos(a2 + 0.5), ORANGE))
+    g.append('<circle cx="60" cy="300" r="9" fill="#1c1f24"/><circle cx="%.1f" cy="%.1f" r="8" fill="none" stroke="%s" stroke-width="4"/>' % (ex, ey, ORANGE))
+    g.append(text(60, 336, "start", 24, "middle", "700"))
+    # how far off it points after each corner
+    for (x, y), lab, dx, dy, anc in ((pts[1], "15&#176; off", -14, -10, "end"), (pts[2], "30&#176; off", 14, -8, "start"),
+                                     (pts[3], "45&#176; off", 10, 30, "start"), (pts[4], "60&#176; off", -14, 30, "end")):
+        g.append(text(x + dx, y + dy, lab, 24, anc, "700", ORANGE))
     g.append(text(160, 60, "what it should do", 22, "middle", "700", DIM))
-    svg("cal-square.svg", "-30 30 360 320", "\n".join(g),
-        "A square program before tuning: the dashed square is what it should drive, the orange path turns a little too far at every corner and ends short of where it started.")
+    svg("cal-square.svg", "-115 30 490 340", "\n".join(g),
+        "A square program with only its turn off: every right turn goes 15 degrees too far. The sides are the right length, but the error adds up corner by corner: 15, 30, 45 degrees off, and it ends pointing 60 degrees off, away from where it started.")
 
     # slide pairs: the two diagonal pairs
     g = []
