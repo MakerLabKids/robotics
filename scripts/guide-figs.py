@@ -68,6 +68,34 @@ def meet_robot():
 
 
 
+
+# ---- 1b. the photo of a class robot, its parts named (img/robot-parts-photo.jpg, a crop
+# of the user's photo made by temp/crop.js). The photo is inside the SVG as data: an SVG
+# shown with <img> loads nothing from outside. Points are the crop's pixels (1400 x 1067).
+def meet_photo():
+    import base64
+    jpg = base64.b64encode(open(os.path.join(ROOT, "img", "robot-parts-photo.jpg"), "rb").read()).decode()
+    out = ['<image href="data:image/jpeg;base64,%s" x="0" y="0" width="1400" height="1067"/>' % jpg]
+    L, R, size = -30, 1430, 46
+    marks = [
+        ((481, 364), L, 330, "Motor shield", "end"),
+        ((376, 471), L, 520, "Arduino Uno, under it", "end"),
+        ((333, 835), L, 900, "Mecanum wheel", "end"),
+        ((724, 252), R, 150, "Bluetooth, behind", "start"),
+        ((665, 421), R, 420, "Distance sensor", "start"),
+        ((1007, 775), R, 720, "Motor", "start"),
+        ((590, 795), R, 900, "Light sensor", "start"),
+    ]
+    for (x, y), lx, ly, lab, anc in marks:
+        edge = lx + 12 if anc == "end" else lx - 12
+        line = "M%d %d L%d %d" % (x, y, edge, ly - 14)
+        out.append('<path d="%s" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/>' % line)
+        out.append('<path d="%s" stroke="%s" stroke-width="4" fill="none" stroke-linecap="round"/>' % (line, INK))
+        out.append('<circle cx="%d" cy="%d" r="11" fill="%s" stroke="#fff" stroke-width="4"/>' % (x, y, INK))
+        out.append(text(lx, ly, lab, size, anc, "700"))
+    svg("meet-photo.svg", "-560 0 2560 1067", "\n".join(out),
+        "Photo of a class robot from the front, its parts named: the motor shield on top with the Arduino Uno under it, the Bluetooth module standing behind the distance sensor, the distance sensor's two round eyes at the front, a light sensor on the front corner, a yellow motor, and a mecanum wheel. The battery box is underneath, out of sight.")
+
 # ---- 2. the battery holder ------------------------------------------------------
 def cell(x, y, w, h, plus_right):
     """An 18650 cell lying down: wrapper, the bumped + cap at one end, flat - at the other."""
@@ -629,6 +657,7 @@ def cal_figs():
 
 
 meet_robot()
+meet_photo()
 battery_holder()
 assembly()
 closeups()
