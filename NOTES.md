@@ -121,6 +121,27 @@ in resources/).
 
 ## User guide (started 2026-12-07)
 
+**Status (2026-12-07, end of the overnight build): done, all 12 sections, guide 0.1.38,
+78 pages, PDF resources/robotics-guide.pdf.** Live at /guide/. Build:
+`python3 -I scripts/guide-build.py` (sources scripts/guide-src/NN-*.html, drawings
+`python3 scripts/guide-figs.py` into guide/img/), check every page:
+`node scripts/guide-check.js [--shots DIR] [--pdf]` (fit, blank share, labels >= 7.5 pt,
+refs, pictures; --pdf writes the PDF with background graphics off). Lighthouse
+accessibility 100 light/dark, desktop/mobile: `node temp/lh-guide.js <out dir>` (step
+titles are h2 for heading order; the text orange is #c94700 for contrast).
+Waiting on the user:
+- Amazon links for the parts page (11-4): the short links /parts/<name> (cells, charger,
+  coin-cell, jumpers, ir, bluetooth, sonar) all redirect to /guide/#ref-parts in
+  `_redirects` until then; give each its own line and put the amazon.com/dp URL in the
+  page's "(to come)" spots.
+- Photos: every `<photo>` spot in scripts/guide-src (grep '<photo') says what to shoot.
+- Questions: batteries to EXT_PWR (assumed) or the barrel jack; where the holder's switch
+  is; SER1 pin order on the kit's shield (S, +, - assumed, S toward the board edge?); does
+  the IR receiver board have a blink LED; the PWR jumper (Tree A).
+- The drift fix (Tune 0.1.9, wheel gains km10-13, f = 2 x 130 mm x drift / 1 m) is untested
+  on a real robot: one run with a known drift, then check the second run is straight.
+- temp/guide-text/troubleshooting.md section 5: the "not seen in class" list to test.
+
 The user wants one printed guide for the robot: assembly, assembly troubleshooting,
 control modes (IR remote, light, Bluetooth / Sticks, Blockly), programming from a computer
 and a phone, debugging, uploading with the Arduino IDE, links to the code.
@@ -221,8 +242,9 @@ To do:
    vanished on the user's printout while the border-drawn arrowheads printed). Test PDFs
    are made with printBackground: false.
    Sample: http://127.0.0.1:8220/temp/guide-styles/book.html, temp/guide-styles/style-book.pdf.
-10. AFTER the guide is done: remake every PDF in resources/ (several are behind their
-   pages: Blockly guide, tips, distance sensor, plus every sheet restyled).
+10. Done 2026-12-07: every page-made PDF in resources/ remade from its page
+   (`node temp/print-all.js` prints them to temp/pdf-new/ with page counts; copy over).
+   robot-assembly-instructions.pdf and robot-wiring-guide.pdf are the kit's own.
 
 ## programming.ino (started 2026-11-04)
 
