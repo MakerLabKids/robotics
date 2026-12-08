@@ -183,7 +183,7 @@ p.big .key { font-size: 1em; }
 .toc-list li.toc-sec { grid-template-columns: auto 1fr auto; align-items: center; border: 2px solid var(--sec); border-radius: 10px; padding: 0 10px; margin-top: 3px; }
 .toc-list li.toc-sec:first-child { margin-top: 0; }
 .toc-list li.toc-pg { padding: 0 12px 0 2.9em; border-bottom: 1px dotted var(--rule); }
-.toc-n { display: grid; place-items: center; width: 1.5em; height: 1.5em; border: 3px solid var(--sec); border-radius: 8px; color: var(--sec); font-family: var(--head); font-weight: 600; font-size: 1.05em; }
+.toc-n { min-width: 1.1em; text-align: center; color: var(--sec); font-family: var(--head); font-weight: 700; font-size: 1.15em; }
 .toc-name { font-family: var(--head); font-weight: 600; }
 .toc-sec .toc-name { font-size: 1.12em; }
 .toc-pg .toc-name { font-family: var(--body); font-weight: 600; font-size: 0.9em; }
