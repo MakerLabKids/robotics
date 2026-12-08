@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 0 540 275" role="img" aria-label="The analog header from above, board edge at the bottom: six columns A0 to A5, rows +5V, Gnd and A. Bluetooth makes an L at A0 and A1, the distance sensor an L at A2 and A3, and the two light sensors fill the A4 and A5 columns.">
+<title>The analog header from above, board edge at the bottom: six columns A0 to A5, rows +5V, Gnd and A. Bluetooth makes an L at A0 and A1, the distance sensor an L at A2 and A3, and the two light sensors fill the A4 and A5 columns.</title>
+<rect x="0" y="10" width="440" height="222" rx="8" fill="#2c7be5" stroke="#1a4f9c" stroke-width="2"/>
+<path d="M0 232 H440" stroke="#0c2f5c" stroke-width="4"/>
+<rect x="10.0" y="40.0" width="370.0" height="180.0" rx="3" fill="#f2d33c" stroke="#a88d12" stroke-width="1.5"/>
+<rect x="33.0" y="63.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="95.0" y="63.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="157.0" y="63.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="219.0" y="63.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="281.0" y="63.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="343.0" y="63.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="33.0" y="123.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="95.0" y="123.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="157.0" y="123.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="219.0" y="123.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="281.0" y="123.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="343.0" y="123.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="33.0" y="183.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="95.0" y="183.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="157.0" y="183.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="219.0" y="183.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="281.0" y="183.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<rect x="343.0" y="183.0" width="14.0" height="14.0" rx="1" fill="#6b5a12" stroke="#4a3d0a" stroke-width="1"/>
+<g><rect x="15.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="40" cy="70" r="13" fill="#1f62c4" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="15.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="40" cy="130" r="13" fill="#1f62c4" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="15.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="40" cy="190" r="13" fill="#1f62c4" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="77.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="102" cy="190" r="13" fill="#1f62c4" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="139.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="164" cy="70" r="13" fill="#0d8a5f" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="139.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="164" cy="130" r="13" fill="#0d8a5f" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="139.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="164" cy="190" r="13" fill="#0d8a5f" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="201.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="226" cy="190" r="13" fill="#0d8a5f" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="263.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="70" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="263.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="130" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="263.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="288" cy="190" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="325.0" y="45.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="70" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="325.0" y="105.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="130" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
+<g><rect x="325.0" y="165.0" width="50.0" height="50.0" rx="4" fill="#202326" stroke="#4a5058" stroke-width="1.5"/><circle cx="350" cy="190" r="13" fill="#b8860b" stroke="#fff" stroke-width="2"/></g>
+<text x="388.0" y="78.0" font-size="23" text-anchor="start" font-weight="700" fill="#ffffff" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">+5V</text>
+<text x="388.0" y="138.0" font-size="23" text-anchor="start" font-weight="700" fill="#ffffff" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">Gnd</text>
+<text x="388.0" y="198.0" font-size="23" text-anchor="start" font-weight="700" fill="#ffffff" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">A</text>
+<text x="40.0" y="264.0" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">A0</text>
+<text x="102.0" y="264.0" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">A1</text>
+<text x="164.0" y="264.0" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">A2</text>
+<text x="226.0" y="264.0" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">A3</text>
+<text x="288.0" y="264.0" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">A4</text>
+<text x="350.0" y="264.0" font-size="23" text-anchor="middle" font-weight="700" fill="#1c1f24" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">A5</text>
+</svg>

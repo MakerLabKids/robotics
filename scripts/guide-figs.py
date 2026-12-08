@@ -304,9 +304,162 @@ def wheel_test():
 
 
 
+# ---- 3. wiring: the analog header, the servo header, the light sensor plug ----------
+PART_COLORS = {"bt": "#1f62c4", "sonar": "#0d8a5f", "ldr": "#b8860b"}
+PART_NAMES = {"bt": "Bluetooth", "sonar": "distance", "ldr": "light"}
+# (column, row) -> part; rows 0 +5V, 1 Gnd, 2 A pin
+PLUGS = {(0, 0): "bt", (0, 1): "bt", (0, 2): "bt", (1, 2): "bt",
+         (2, 0): "sonar", (2, 1): "sonar", (2, 2): "sonar", (3, 2): "sonar",
+         (4, 0): "ldr", (4, 1): "ldr", (4, 2): "ldr", (5, 0): "ldr", (5, 1): "ldr", (5, 2): "ldr"}
+PIN_NAMES = {(0, 0): "VCC", (0, 1): "GND", (0, 2): "TXD", (1, 2): "RXD",
+             (2, 0): "VCC", (2, 1): "GND", (2, 2): "Echo", (3, 2): "Trig"}
+
+
+def header(name, show, focus=None, alt=""):
+    """The analog header from above, board edge at the bottom. show: parts plugged in;
+    focus: the one part drawn strong (others faded), its pins named."""
+    xs = [40 + i * 62 for i in range(6)]
+    ys = [70, 130, 190]
+    g = ['<rect x="0" y="10" width="440" height="222" rx="8" fill="#2c7be5" stroke="#1a4f9c" stroke-width="2"/>',
+         '<path d="M0 232 H440" stroke="#0c2f5c" stroke-width="4"/>',
+         R(xs[0] - 30, ys[0] - 30, xs[5] - xs[0] + 60, ys[2] - ys[0] + 60, "#f2d33c", "#a88d12", 1.5, 3)]
+    for y in ys:
+        for x in xs:
+            g.append(R(x - 7, y - 7, 14, 14, "#6b5a12", "#4a3d0a", 1, 1))
+    for (col, row), part in PLUGS.items():
+        if part not in show:
+            continue
+        faded = focus and part != focus
+        op = ' opacity="0.35"' if faded else ""
+        g.append('<g%s>%s<circle cx="%d" cy="%d" r="13" fill="%s" stroke="#fff" stroke-width="2"/></g>' % (
+            op, R(xs[col] - 25, ys[row] - 25, 50, 50, "#202326", "#4a5058", 1.5, 4), xs[col], ys[row], PART_COLORS[part]))
+        if focus == part and (col, row) in PIN_NAMES:
+            pass
+    if focus in ("bt", "sonar"):
+        c = 0 if focus == "bt" else 2
+        g.append('<path d="M%d %d H%d V%d H%d V%d H%d Z" fill="none" stroke="%s" stroke-width="4" stroke-linejoin="round"/>' % (
+            xs[c] - 30, ys[0] - 30, xs[c] + 30, ys[2] - 30, xs[c + 1] + 30, ys[2] + 30, xs[c] - 30, ORANGE))
+    for label, y in (("+5V", ys[0]), ("Gnd", ys[1]), ("A", ys[2])):
+        g.append(text(xs[5] + 38, y + 8, label, 23, "start", "700", "#ffffff"))
+    for i, x in enumerate(xs):
+        g.append(text(x, 264, "A%d" % i, 23, "middle", "700"))
+    if focus in ("bt", "sonar"):
+        c = 0 if focus == "bt" else 2
+        for (col, row), pin in PIN_NAMES.items():
+            if PLUGS[(col, row)] != focus:
+                continue
+            if row == 2:
+                g.append(text(xs[col], 294, pin, 21, "middle", "700", ORANGE))
+
+    view = "-30 0 540 %d" % (305 if focus in ("bt", "sonar") else 275)
+    svg(name, view, "\n".join(g), alt)
+
+
+def wiring_figs():
+    header("hdr-all.svg", {"bt", "sonar", "ldr"}, None,
+           "The analog header from above, board edge at the bottom: six columns A0 to A5, rows +5V, Gnd and A. "
+           "Bluetooth makes an L at A0 and A1, the distance sensor an L at A2 and A3, and the two light sensors fill the A4 and A5 columns.")
+    header("hdr-bt.svg", {"bt", "sonar", "ldr"}, "bt",
+           "The analog header: the Bluetooth L. VCC on +5V and GND on Gnd in the A0 column, TXD on A0 and RXD on A1 along the board edge.")
+    header("hdr-sonar.svg", {"bt", "sonar", "ldr"}, "sonar",
+           "The analog header: the distance sensor L. VCC on +5V and GND on Gnd in the A2 column, Echo on A2 and Trig on A3 along the board edge.")
+    header("hdr-ldr.svg", {"bt", "sonar", "ldr"}, "ldr",
+           "The analog header: the two light sensor plugs, the left one on the A4 column and the right one on A5, each covering all three rows.")
+
+    # the IR receiver on the SER1 servo header
+    g = []
+    g.append(R(0, 20, 220, 210, "#2c7be5", "#1a4f9c", 2, 8))
+    g.append(text(110, 56, "motor shield", 18, "middle", "700", "#ffffff"))
+    for i, (pin, lab) in enumerate((("S", "S"), ("+", "+"), ("-", "-"))):
+        y = 90 + i * 42
+        g.append(R(150, y - 14, 28, 28, "#202326", "#000", 1, 3) + R(158, y - 6, 12, 12, "#c9a227", "#7a5c00", 1, 1))
+        g.append(text(136, y + 7, lab, 22, "end", "700", "#ffffff"))
+    g.append(text(164, 222, "SER1", 20, "middle", "700", "#ffffff"))
+    # receiver module
+    g.append(R(420, 60, 70, 130, "#1d5fa8", "#0c2f5c", 1.5, 4))
+    g.append('<path d="M490 95 h30 a22 22 0 0 1 0 60 h-30 z" fill="#16191e"/>')     # the dark bulb
+    for i, lab in enumerate(("S", "+", "-")):
+        y = 90 + i * 42
+        g.append(R(392, y - 4, 28, 8, "#c9ced6", "#6b7480", 1, 1))
+        g.append(text(432, y + 7, lab, 20, "start", "700", "#ffffff"))
+        g.append('<path d="M178 %d C 280 %d 300 %d 392 %d" fill="none" stroke="%s" stroke-width="5" stroke-linecap="round"/>' % (y, y, y, y, ["#7a3fb8", "#c0392b", "#222"][i]))
+    g.append(text(455, 222, "IR receiver", 18, "middle", "700"))
+    g.append(text(530, 80, "bulb", 18, "start", "600", DIM))
+    svg("ir-ser1.svg", "-10 10 600 230", "\n".join(g),
+        "Three wires from the motor shield's SER1 header to the IR receiver: S to S, + to +, minus to minus. The receiver's dark bulb faces out.")
+
+    # the light sensor plug and how it sits on its column (side view of the header)
+    g = []
+    g.append(R(40, 30, 36, 120, "#202326", "#000", 1.5, 4))
+    for i, (row, col) in enumerate((("+5V", "#222"), ("Gnd", "#c0392b"), ("A", "#e9e2c9"))):
+        y = 50 + i * 40
+        g.append('<path d="M76 %d C 150 %d 170 %d 250 %d" fill="none" stroke="%s" stroke-width="7" stroke-linecap="round"/>' % (y, y, 90, 90, col))
+        g.append('<path d="M76 %d C 150 %d 170 %d 250 %d" fill="none" stroke="#555" stroke-width="1" stroke-linecap="round"/>' % (y, y, 90, 90))
+        g.append(text(30, y + 7, row, 19, "end", "700"))
+    g.append(R(250, 74, 110, 32, "#2a6fd0", "#173f78", 1.5, 10))
+    g.append(text(305, 128, "heat shrink", 16, "middle", "600", DIM))
+    g.append('<path d="M360 82 h22 M360 98 h22" stroke="#9aa3ad" stroke-width="3"/>')
+    g.append('<circle cx="396" cy="90" r="15" fill="#e8c86a" stroke="#8a6d1c" stroke-width="2"/><path d="M387 84 q9 -5 18 0 M387 90 q9 -5 18 0 M387 96 q9 -5 18 0" stroke="#b0412e" stroke-width="2" fill="none"/>')
+    g.append(text(396, 60, "light sensor", 18, "middle", "700"))
+    g.append(text(40, 176, "board edge", 16, "start", "600", DIM))
+    g.append('<path d="M40 160 H76" stroke="#0c2f5c" stroke-width="4"/>')
+    svg("ldr-plug.svg", "-30 20 500 170", "\n".join(g),
+        "The light sensor's three-wire plug from the side: its top wire on +5V, the middle one on Gnd, the light-colored wire on the A row at the board edge. The wires run into heat shrink and end at the light sensor.")
+
+
+# ---- 4. the remote ------------------------------------------------------------------
+def remote(name, marks, alt, legend=False):
+    """The kit's 17-key remote. marks: key -> label text beside it (left column keys get
+    their label on the left, others on the right)."""
+    g = [R(0, 0, 200, 420, "#f4f6f8", "#4a5058", 2.5, 26)]
+    keys = {}
+    keys["up"] = (100, 52); keys["left"] = (52, 100); keys["ok"] = (100, 100); keys["right"] = (148, 100); keys["down"] = (100, 148)
+    grid = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "*", "0", "#"]
+    for i, k in enumerate(grid):
+        keys[k] = (46 + (i % 3) * 54, 206 + (i // 3) * 52)
+    sym = {"up": "&#9650;", "down": "&#9660;", "left": "&#9664;", "right": "&#9654;", "ok": "OK"}
+    for k, (x, y) in keys.items():
+        on = k in marks
+        stroke = ORANGE if on else "#6b7480"
+        g.append('<circle cx="%d" cy="%d" r="21" fill="#ffffff" stroke="%s" stroke-width="%s"/>' % (x, y, stroke, 4 if on else 1.6))
+        g.append(text(x, y + 8, sym.get(k, k), 20, "middle", "700"))
+    out = ['<g>%s</g>' % "".join(g)]
+    if legend:
+        for i, (k, lab) in enumerate(marks.items()):
+            y = 22 + i * 34
+            out.append('<circle cx="252" cy="%d" r="16" fill="#fff" stroke="%s" stroke-width="3"/>' % (y, ORANGE))
+            out.append(text(252, y + 7, sym.get(k, k), 18, "middle", "700"))
+            out.append(text(278, y + 8, lab, 23, "start", "600"))
+        svg(name, "-10 -10 510 440", "\n".join(out), alt)
+        return
+    for k, lab in marks.items():
+        x, y = keys[k]
+        left = x < 80 if k not in ("left",) else True
+        if lab:
+            if left:
+                out.append(text(-14, y + 7, lab, 19, "end", "700"))
+                out.append('<path d="M-8 %d H%d" stroke="%s" stroke-width="1.5"/>' % (y, x - 23, "#9aa3ad"))
+            else:
+                out.append(text(214, y + 7, lab, 19, "start", "700"))
+                out.append('<path d="M%d %d H208" stroke="%s" stroke-width="1.5"/>' % (x + 23, y, "#9aa3ad"))
+    svg(name, "-200 -10 600 440", "\n".join(out), alt)
+
+
+def remotes():
+    remote("remote-drive.svg", {"up": "forward", "down": "back", "left": "slide left", "right": "slide right",
+                                "ok": "", "1": "turn left", "3": "turn right", "7": "diagonal left", "9": "diagonal right", "0": "stop"},
+           "The remote: hold the up arrow to drive forward, down for back, left and right arrows to slide sideways, 1 and 3 to turn left and right, 7 and 9 to drive diagonally, 0 or OK to stop.")
+    remote("remote-steps.svg", {"up": "forward (cm)", "down": "back (cm)", "left": "slide left (cm)", "right": "slide right (cm)",
+                                "1": "turn left (degrees)", "3": "turn right (degrees)", "7": "diagonal left (cm)", "9": "diagonal right (cm)",
+                                "5": "pause (seconds)", "8": "repeat (times)", "2": "run program (slot)", "0": "circle (cm across)"},
+           "The remote's step keys in a program: arrows move a number of centimeters, 1 and 3 turn a number of degrees, 7 and 9 go diagonally, 5 pauses, 8 repeats, 2 runs another program, 0 drives a circle.", legend=True)
+
+
 meet_robot()
 battery_holder()
 assembly()
 closeups()
 terminals()
 wheel_test()
+wiring_figs()
+remotes()

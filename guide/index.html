@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The robotics guide: build, drive, program and fix the Maker Lab Kids mecanum robot. Printable, two-sided, US letter.">
-<title>Robotics Guide 0.1.7 - Maker Lab Kids</title>
+<title>Robotics Guide 0.1.13 - Maker Lab Kids</title>
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/css/guide.css">
 <link rel="stylesheet" href="/css/nav.css">
@@ -14,7 +14,7 @@
 <nav class="mlk-nav" aria-label="Robotics pages"><a class="mlk-nav-logo" href="https://makerlabkids.com/"><img src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"></a><a href="/">Home</a><a href="/mecanum/remote-guide">IR Remote</a><a href="/mecanum/light">Light bot</a><a href="/mecanum/bluetooth">Sticks</a><a href="/mecanum/tune">Calibration</a><a href="/mecanum/wiring">Wiring</a><a href="/mecanum/blocks" class="mlk-nav-featured">Blockly</a><a href="/mecanum/lessons/">Lessons</a></nav>
 <!-- /mlk-nav -->
 <main>
-<div class="guide-bar"><span><b>Robotics guide 0.1.7</b></span><a href="/resources/robotics-guide.pdf">PDF to print</a><span class="dim">Print two-sided (flip on the long edge), US letter, at 100%.</span></div>
+<div class="guide-bar"><span><b>Robotics guide 0.1.13</b></span><a href="/resources/robotics-guide.pdf">PDF to print</a><span class="dim">Print two-sided (flip on the long edge), US letter, at 100%.</span></div>
 <p class="side-label" aria-hidden="true">Sheet 1, front</p>
 <section class="page recto cover" id="cover" aria-label="Cover">
 <img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99">
@@ -35,7 +35,7 @@
 <p class="side-label" aria-hidden="true">Sheet 1, back</p>
 <section class="page verso blank" aria-label="Blank page"></section>
 <p class="side-label" aria-hidden="true">Sheet 2, front</p>
-<section class="page recto toc toc-book" id="contents" aria-label="Contents"><header class="page-head plain"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Robotics guide</p><h1>Contents</h1><p class="sub">Every section starts with its own list of pages. Page numbers are section-page: 9-2 is page 2 of section 9.</p></div></header><ol class="toc-list"><li class="s1"><span class="toc-n">1</span><a href="#section-1"><span class="toc-name">Meet your robot<small>Its parts, the four ways to drive it, its batteries, and staying safe.</small></span></a><span class="toc-p">1-1</span></li><li class="s2"><span class="toc-n">2</span><a href="#section-2"><span class="toc-name">Build the robot<small>From a bag of parts to a robot that drives: about two hours.</small></span></a><span class="toc-p">2-1</span></li></ol><footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno"></span></footer></section>
+<section class="page recto toc toc-book" id="contents" aria-label="Contents"><header class="page-head plain"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Robotics guide</p><h1>Contents</h1><p class="sub">Every section starts with its own list of pages. Page numbers are section-page: 9-2 is page 2 of section 9.</p></div></header><ol class="toc-list"><li class="s1"><span class="toc-n">1</span><a href="#section-1"><span class="toc-name">Meet your robot<small>Its parts, the four ways to drive it, its batteries, and staying safe.</small></span></a><span class="toc-p">1-1</span></li><li class="s2"><span class="toc-n">2</span><a href="#section-2"><span class="toc-name">Build the robot<small>From a bag of parts to a robot that drives: about two hours.</small></span></a><span class="toc-p">2-1</span></li><li class="s3"><span class="toc-n">3</span><a href="#section-3"><span class="toc-name">Plug in the sensors<small>The IR receiver, Bluetooth, the distance sensor and the two light sensors: where each wire goes.</small></span></a><span class="toc-p">3-1</span></li><li class="s4"><span class="toc-n">4</span><a href="#section-4"><span class="toc-name">The remote<small>Drive with the remote, and teach the robot programs with nothing but the remote.</small></span></a><span class="toc-p">4-1</span></li></ol><footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno"></span></footer></section>
 <p class="side-label" aria-hidden="true">Sheet 2, back</p>
 <section class="page verso blank" aria-label="Blank page"></section>
 <p class="side-label" aria-hidden="true">Sheet 3, front</p>
@@ -60,7 +60,7 @@
 <h2>Four ways to drive it</h2>
 <table class="tbl">
   <tr><th>With</th><th>You can</th><th>Needs</th><th>Section</th></tr>
-  <tr><td><b>The remote</b></td><td>Drive, and save up to 9 programs on the robot</td><td>Nothing else</td><td><a class="ref todo" href="#remote-drive">?-?</a></td></tr>
+  <tr><td><b>The remote</b></td><td>Drive, and save up to 9 programs on the robot</td><td>Nothing else</td><td><a class="ref" href="#remote-drive">4-2</a></td></tr>
   <tr><td><b>A flashlight</b></td><td>Make it follow the light, or run from it</td><td>The remote to start it</td><td><a class="ref todo" href="#light-use">?-?</a></td></tr>
   <tr><td><b>A phone</b></td><td>Drive with two sticks on the screen, tune the robot</td><td>Android phone with Chrome</td><td><a class="ref todo" href="#bt-connect">?-?</a></td></tr>
   <tr><td><b>A computer</b></td><td>Program with blocks, then run it or save it on the robot</td><td>Chrome or Edge</td><td><a class="ref todo" href="#blockly-start">?-?</a></td></tr>
@@ -235,7 +235,7 @@
       <li>The robot must have its program on it. A new kit's Arduino may not: see <a class="ref todo" href="#upload-steps">?-?</a>.</li>
       <li>Put the two cells in (<a class="ref" href="#meet-power">1-3</a>), and put the robot on the floor or on a box, wheels off the ground.</li>
       <li>Switch on. The light on the motor shield comes on.</li>
-      <li>Plug in the IR receiver (<a class="ref todo" href="#addon-ir">?-?</a>), point the remote at the robot and <b>hold</b> <span class="key arrow">&#9650;</span>.</li>
+      <li>Plug in the IR receiver (<a class="ref" href="#addon-ir">3-3</a>), point the remote at the robot and <b>hold</b> <span class="key arrow">&#9650;</span>.</li>
       <li>Watch each wheel: the top of every wheel must roll <b>toward the front</b>.</li>
     </ol>
   </div>
@@ -249,10 +249,295 @@
 </table>
 <fieldset class="note check"><legend>All four roll forward?</legend>
   <p>Then try <span class="key arrow">&#9664;</span> and <span class="key arrow">&#9654;</span>: the robot slides sideways. If it drives forward fine but will not slide, check the X of the wheels on <a class="ref" href="#build-motors-wheels">2-5</a>.</p>
-  <p>Next: plug in Bluetooth, the distance sensor and the light sensors, in <a class="ref todo" href="#section-3">?-?</a>.</p>
+  <p>Next: plug in Bluetooth, the distance sensor and the light sensors, in <a class="ref" href="#section-3">3-1 Plug in the sensors</a>.</p>
 </fieldset>
 <footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">2-7</span></footer></section>
 <p class="side-label" aria-hidden="true">Sheet 8, back</p>
+<section class="page verso blank" aria-label="Blank page"></section>
+<p class="side-label" aria-hidden="true">Sheet 9, front</p>
+<section class="page recto s3 toc toc-sec-page" id="section-3" aria-label="Section 3: Plug in the sensors"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 3 &middot; Plug in the sensors</p><h1>Plug in the sensors</h1><p class="sub">The IR receiver, Bluetooth, the distance sensor and the two light sensors: where each wire goes.</p></div><p class="secno" aria-hidden="true">3</p></header><h2>In this section</h2><ol class="toc-list"><li><a href="#wire-map"><span class="toc-name">Where everything plugs in<small>The analog header: one picture of every plug</small></span></a><span class="toc-p">3-2</span></li><li><a href="#addon-ir"><span class="toc-name">IR receiver<small>IR receiver on SER1</small></span></a><span class="toc-p">3-3</span></li><li><a href="#addon-bt"><span class="toc-name">Bluetooth<small>Bluetooth: an L at A0 and A1</small></span></a><span class="toc-p">3-4</span></li><li><a href="#addon-sonar"><span class="toc-name">Distance sensor<small>Distance sensor: an L at A2 and A3</small></span></a><span class="toc-p">3-5</span></li><li><a href="#addon-ldr"><span class="toc-name">Light sensors<small>Light sensors on A4 and A5</small></span></a><span class="toc-p">3-6</span></li></ol><footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">3-1</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 9, back</p>
+<section class="page verso s3" id="wire-map" aria-label="Where everything plugs in"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 3 &middot; Plug in the sensors</p><h1>Where everything plugs in</h1><p class="sub">Four parts, all on the motor shield. Switch the robot off before you plug or unplug anything.</p></div><p class="secno" aria-hidden="true">3</p></header>
+<div class="cols wide-left">
+  <div class="plate" style="--h:2.2in"><img src="/guide/img/hdr-all.svg" alt="The analog header from above, board edge at the bottom: six columns A0 to A5, rows +5V, Gnd and A. Bluetooth makes an L at A0 and A1, the distance sensor an L at A2 and A3, and the two light sensors fill the A4 and A5 columns."></div>
+  <div>
+    <p>Three of the four parts plug into the <b>analog header</b>: three rows of pins at the edge of the motor shield.</p>
+    <ul>
+      <li>Top row: all <b>+5V</b> (power)</li>
+      <li>Middle row: all <b>Gnd</b> (ground)</li>
+      <li>Bottom row, at the board edge: <b>A0 to A5</b></li>
+    </ul>
+    <p>The IR receiver plugs into a different header, <b>SER1</b>.</p>
+  </div>
+</div>
+<table class="tbl">
+  <tr><th>Part</th><th>Its pins</th><th>Where they go</th><th>Page</th></tr>
+  <tr><td><b>IR receiver</b></td><td>S, +, -</td><td>SER1 header: S to S, + to +, - to -</td><td><a class="ref" href="#addon-ir">3-3</a></td></tr>
+  <tr><td><b>Bluetooth</b> (HC-06)</td><td>VCC, GND, TXD, RXD</td><td>An L at A0: VCC to +5V, GND to Gnd, TXD to A0, RXD to A1</td><td><a class="ref" href="#addon-bt">3-4</a></td></tr>
+  <tr><td><b>Distance sensor</b> (sonar)</td><td>VCC, Trig, Echo, GND</td><td>An L at A2: VCC to +5V, GND to Gnd, Echo to A2, Trig to A3</td><td><a class="ref" href="#addon-sonar">3-5</a></td></tr>
+  <tr><td><b>Light sensors</b> (2)</td><td>a 3-wire plug each</td><td>Left one on the A4 column, right one on A5</td><td><a class="ref" href="#addon-ldr">3-6</a></td></tr>
+  <tr><td><b>Motors</b> (4)</td><td>2 wires each</td><td>The screw terminals: M1 back left, M2 back right, M3 front right, M4 front left</td><td><a class="ref" href="#build-wires">2-6</a></td></tr>
+  <tr><td><b>Batteries</b></td><td>+ and -</td><td>The EXT_PWR screw terminal</td><td><a class="ref" href="#build-wires">2-6</a></td></tr>
+</table>
+<div class="cols">
+  <fieldset class="note tip"><legend>Wire colors do not matter</legend>
+    <p>Your jumper wires can be any colors. What matters is where each end goes. Follow one wire at a time from the part to the shield with your finger.</p>
+  </fieldset>
+  <fieldset class="note warn"><legend>Off first</legend>
+    <p>Switch the robot off before you plug or unplug anything. A wire that touches the wrong pin while the power is on can reset the robot, or worse.</p>
+  </fieldset>
+</div>
+<div class="photo" style="--h:1.4in"><span><b>Photo:</b> The finished robot from the back right: every plug on the analog header and SER1 visible</span></div>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">3-2</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 10, front</p>
+<section class="page recto s3" id="addon-ir" aria-label="IR receiver"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 3 &middot; Plug in the sensors</p><h1>IR receiver</h1><p class="sub">The part that hears the remote. Three wires to the SER1 header.</p></div><p class="secno" aria-hidden="true">3</p></header>
+<div class="plate" style="--h:1.8in"><img src="/guide/img/ir-ser1.svg" alt="Three wires from the motor shield's SER1 header to the IR receiver: S to S, + to +, minus to minus. The receiver's dark bulb faces out."></div>
+<div class="steps c3">
+  <figure class="step"><h3><span class="num">1</span> Find SER1</h3><p class="cap">Two small 3-pin headers on the motor shield are labeled <b>SER1</b> and <b>SERVO_2</b>. The receiver uses <b>SER1</b>. Its middle pin is always <b>+</b>.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Three wires</h3><p class="cap">Read the labels on the receiver. <b>S</b> (or OUT) goes to S, <b>+</b> (or VCC) to the middle pin, <b>-</b> (or GND) to the last pin.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Let it see</h3><p class="cap">The <b>dark bulb</b> is the eye. Tape the receiver where nothing covers it, bulb pointing up and back, toward where you stand.</p></figure>
+</div>
+<div class="cols">
+  <div class="photo" style="--h:1.6in"><span><b>Photo:</b> SER1 and SERVO_2 on the shield, up close, with the labels readable</span></div>
+  <div class="photo" style="--h:1.6in"><span><b>Photo:</b> The receiver taped on the robot, bulb up, wires to SER1</span></div>
+</div>
+<div class="cols">
+  <fieldset class="note check"><legend>Try it</legend>
+    <p>Switch on, point the remote at the robot and <b>hold</b> <span class="key arrow">&#9650;</span>. It drives forward until you let go. Many receivers have a tiny light that blinks with each key press.</p>
+  </fieldset>
+  <fieldset class="note help"><legend>Nothing happens?</legend>
+    <ul>
+      <li>Is the remote's coin cell in, and its plastic tab pulled out? (<a class="ref" href="#remote-drive">4-2</a>)</li>
+      <li>S, + and - each on the matching pin? + is the middle one.</li>
+      <li>On SER1, not SERVO_2?</li>
+      <li>Still nothing: <a class="ref todo" href="#trouble-remote">?-?</a>.</li>
+    </ul>
+  </fieldset>
+</div>
+<p class="dim">Any remote works with any robot. In a room full of robots, stand close to yours and point at it.</p>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">3-3</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 10, back</p>
+<section class="page verso s3" id="addon-bt" aria-label="Bluetooth"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 3 &middot; Plug in the sensors</p><h1>Bluetooth</h1><p class="sub">For driving from a phone (Sticks) and programming from a computer (Blockly).</p></div><p class="secno" aria-hidden="true">3</p></header>
+<div class="cols wide-left">
+  <div class="plate" style="--h:2.1in"><img src="/guide/img/hdr-bt.svg" alt="The analog header: the Bluetooth L. VCC on +5V and GND on Gnd in the A0 column, TXD on A0 and RXD on A1 along the board edge."></div>
+  <table class="tbl">
+    <tr><th>Module pin</th><th>Shield</th></tr>
+    <tr><td><b>VCC</b></td><td>+5V, A0 column</td></tr>
+    <tr><td><b>GND</b></td><td>Gnd, A0 column</td></tr>
+    <tr><td><b>TXD</b></td><td>A0</td></tr>
+    <tr><td><b>RXD</b></td><td>A1</td></tr>
+  </table>
+</div>
+<div class="steps c3">
+  <figure class="step"><h3><span class="num">1</span> Wires through</h3><p class="cap">The module sits under the robot, in the hole between the sonar bracket and the Arduino. Push the four plugs up through the hole from below, about halfway. A quarter turn of each plug helps them fit.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Make the L</h3><p class="cap">On the shield the four wires make an <b>L</b>: +5V, Gnd and A0 down the A0 column, then A1 beside A0.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Match the names</h3><p class="cap">Follow each wire to the module and read the names printed on it. VCC, GND, TXD and RXD each go on their own wire, as in the table.</p></figure>
+</div>
+<div class="cols">
+  <div class="photo" style="--h:1.5in"><span><b>Photo:</b> The Bluetooth module in its hole, seen from the side</span></div>
+  <fieldset class="note check"><legend>Its light tells you</legend>
+    <ul>
+      <li><b>Blinking fast:</b> it has power and is waiting for a phone or computer.</li>
+      <li><b>On steady:</b> connected.</li>
+      <li><b>Off:</b> no power. Check VCC and GND.</li>
+    </ul>
+    <p>Next: connect and drive, <a class="ref todo" href="#bt-connect">?-?</a>.</p>
+  </fieldset>
+</div>
+<fieldset class="note warn"><legend>TXD and RXD swapped</legend>
+  <p>The light blinks and the phone connects, but the robot does nothing. TXD goes to <b>A0</b> and RXD to <b>A1</b>. Swap them and try again: nothing breaks.</p>
+</fieldset>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">3-4</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 11, front</p>
+<section class="page recto s3" id="addon-sonar" aria-label="Distance sensor"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 3 &middot; Plug in the sensors</p><h1>Distance sensor</h1><p class="sub">The two round eyes at the front. The robot stops before it bumps into things.</p></div><p class="secno" aria-hidden="true">3</p></header>
+<div class="cols wide-left">
+  <div class="plate" style="--h:2.1in"><img src="/guide/img/hdr-sonar.svg" alt="The analog header: the distance sensor L. VCC on +5V and GND on Gnd in the A2 column, Echo on A2 and Trig on A3 along the board edge."></div>
+  <table class="tbl">
+    <tr><th>Sonar pin</th><th>Shield</th></tr>
+    <tr><td><b>VCC</b></td><td>+5V, A2 column</td></tr>
+    <tr><td><b>GND</b></td><td>Gnd, A2 column</td></tr>
+    <tr><td><b>Echo</b></td><td>A2</td></tr>
+    <tr><td><b>Trig</b></td><td>A3</td></tr>
+  </table>
+</div>
+<div class="steps c3">
+  <figure class="step"><h3><span class="num">1</span> Follow the wires</h3><p class="cap">The four wires start just behind the sonar, run back over the plate and under the Arduino, and come up to the shield.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Make the L</h3><p class="cap">An <b>L</b> right next to the Bluetooth one: +5V, Gnd and A2 down the A2 column, then A3 beside A2.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Check the names</h3><p class="cap">The sonar's pins are labeled VCC, Trig, Echo, GND. <b>Echo</b> goes to A2, <b>Trig</b> to A3.</p></figure>
+</div>
+<div class="cols">
+  <fieldset class="note check"><legend>Try it</legend>
+    <p>Hold <span class="key arrow">&#9650;</span> on the remote and put your hand in front of the robot. It stops about <b>25 cm</b> (10 inches) away, and will not drive forward until your hand moves. Backing up and turning still work.</p>
+  </fieldset>
+  <fieldset class="note sec"><legend>How it sees</legend>
+    <p>Trig sends a click of sound too high to hear. Echo listens for it to bounce back: the longer the wait, the farther away. Soft or thin things (a sock, a chair leg) are hard for it to see.</p>
+  </fieldset>
+</div>
+<fieldset class="note warn"><legend>An unplugged sonar looks like an empty room</legend>
+  <p>If a wire is off, the robot does not complain: it just never stops. Do the hand test whenever the robot has been taken apart or carried around.</p>
+</fieldset>
+<div class="photo" style="--h:1.3in"><span><b>Photo:</b> The sonar wires from the side: from the sonar, under the Arduino, up to the shield</span></div>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">3-5</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 11, back</p>
+<section class="page verso s3" id="addon-ldr" aria-label="Light sensors"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 3 &middot; Plug in the sensors</p><h1>Light sensors</h1><p class="sub">Two small eyes for light, one at each front corner. They make the light bot work.</p></div><p class="secno" aria-hidden="true">3</p></header>
+<div class="cols wide-right">
+  <div class="plate" style="--h:1.9in"><img src="/guide/img/hdr-ldr.svg" alt="The analog header: the two light sensor plugs, the left one on the A4 column and the right one on A5, each covering all three rows."></div>
+  <div class="plate" style="--h:1.7in"><img src="/guide/img/ldr-plug.svg" alt="The light sensor's three-wire plug from the side: its top wire on +5V, the middle one on Gnd, the light-colored wire on the A row at the board edge."></div>
+</div>
+<div class="steps c3">
+  <figure class="step"><h3><span class="num">1</span> Left on A4, right on A5</h3><p class="cap">Each sensor has a 3-wire plug. The <b>left</b> sensor goes on the <b>A4</b> column, the <b>right</b> one on <b>A5</b>, covering all three rows.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Which way round</h3><p class="cap">The plug's <b>light-colored wire</b> (white, yellow or orange) goes on the bottom row, at the <b>board edge</b>. The other two then land on +5V and Gnd.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Aim them</h3><p class="cap">Tape each sensor at its front corner, pointing <b>down at the floor</b> about an inch in front of the wheel. A short tube (a piece of straw, or rolled black tape) helps each one see only its own side.</p></figure>
+</div>
+<div class="cols">
+  <div class="photo" style="--h:1.5in"><span><b>Photo:</b> The two light sensor plugs on A4 and A5, light-colored wire at the edge</span></div>
+  <div class="photo" style="--h:1.5in"><span><b>Photo:</b> A light sensor taped at the front corner, in its tube, aimed at the floor</span></div>
+</div>
+<div class="cols">
+  <fieldset class="note tip"><legend>Plug will not go on?</legend>
+    <p>The pins on this header are spaced a little apart. Gently bend the three pins of the column toward each other until the plug slides on.</p>
+  </fieldset>
+  <fieldset class="note check"><legend>Try it</legend>
+    <p>Press <span class="key pound">#</span> <span class="key pound">#</span> <span class="key ">1</span> and teach it your flashlight (<a class="ref todo" href="#light-use">?-?</a>). If it turns away from the light, the plugs are on the wrong columns: left is A4.</p>
+  </fieldset>
+</div>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">3-6</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 12, front</p>
+<section class="page recto s4 toc toc-sec-page" id="section-4" aria-label="Section 4: The remote"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 4 &middot; The remote</p><h1>The remote</h1><p class="sub">Drive with the remote, and teach the robot programs with nothing but the remote.</p></div><p class="secno" aria-hidden="true">4</p></header><h2>In this section</h2><ol class="toc-list"><li><a href="#remote-drive"><span class="toc-name">Drive with the remote<small>Driving, the coin cell, what each key does</small></span></a><span class="toc-p">4-2</span></li><li><a href="#remote-program"><span class="toc-name">Teach it a program<small>Program mode, steps, trying and saving</small></span></a><span class="toc-p">4-3</span></li><li><a href="#remote-more"><span class="toc-name">More keys, and what its moves mean<small>Repeat, run a program, add to a slot, the robot's gestures</small></span></a><span class="toc-p">4-4</span></li><li><a href="#remote-ideas"><span class="toc-name">Programs to try<small>Example programs and challenges</small></span></a><span class="toc-p">4-5</span></li></ol><footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">4-1</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 12, back</p>
+<section class="page verso s4" id="remote-drive" aria-label="Drive with the remote"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 4 &middot; The remote</p><h1>Drive with the remote</h1><p class="sub">Hold a key to drive. Let go to stop.</p></div><p class="secno" aria-hidden="true">4</p></header>
+<div class="cols wide-left">
+  <div class="plate" style="--h:3in"><img src="/guide/img/remote-drive.svg" alt="The remote: hold the up arrow to drive forward, down for back, left and right arrows to slide sideways, 1 and 3 to turn left and right, 7 and 9 to drive diagonally, 0 or OK to stop."></div>
+  <div>
+    <ul>
+      <li><b>Hold</b> a key and the robot drives. <b>Let go</b> and it stops.</li>
+      <li>A quick tap moves it a little, about a hand's width.</li>
+      <li>The arrows <b>slide</b>: left and right go sideways without turning. To <b>turn</b>, use <span class="key ">1</span> and <span class="key ">3</span>.</li>
+      <li>Point the remote at the IR receiver. Within a few steps of the robot works best.</li>
+    </ul>
+  </div>
+</div>
+<div class="cols">
+  <fieldset class="note check"><legend>The distance sensor stops it</legend>
+    <p>Driving forward, the robot stops on its own about <b>25 cm</b> from a wall or a foot. It will back up, slide and turn, but not go forward until the way is clear.</p>
+  </fieldset>
+  <fieldset class="note tip"><legend>Many robots, many remotes</legend>
+    <p>Every remote talks to every robot that can see it. Stand close to your own robot and point at it. If someone else's robot moves too, that is why.</p>
+  </fieldset>
+</div>
+<div class="cols wide-left">
+  <fieldset class="note part"><legend>The remote's coin cell</legend>
+    <ul>
+      <li>It takes one <b>CR2032</b> coin cell. The slightly thinner CR2025 works too.</li>
+      <li>A new remote has a clear plastic tab sticking out of the bottom: pull it out.</li>
+      <li>To change the cell, slide out the little tray at the bottom edge. The cell goes in with its <b>+</b> side the way the tray shows.</li>
+      <li>A remote that works only from very close needs a new cell.</li>
+    </ul>
+  </fieldset>
+  <div class="photo" style="--h:1.7in"><span><b>Photo:</b> The back of the remote with the cell tray pulled out, + side visible</span></div>
+</div>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">4-2</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 13, front</p>
+<section class="page recto s4" id="remote-program" aria-label="Teach it a program"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 4 &middot; The remote</p><h1>Teach it a program</h1><p class="sub">A program is a list of steps the robot remembers, even when it is switched off.</p></div><p class="secno" aria-hidden="true">4</p></header>
+<div class="cols wide-left">
+  <div class="plate" style="--h:2.6in"><img src="/guide/img/remote-steps.svg" alt="The remote's step keys in a program: arrows move a number of centimeters, 1 and 3 turn a number of degrees, 7 and 9 go diagonally, 5 pauses, 8 repeats, 2 runs another program, 0 drives a circle."></div>
+  <div>
+    <h2>Every step: <span class="key star">*</span> then a step key then a number</h2>
+    <p><span class="key star">*</span> <span class="key arrow">&#9650;</span> <span class="key ">5</span> <span class="key ">0</span> is "forward 50 cm". The next <span class="key star">*</span> ends the step, and the robot <b>nods</b>: got it.</p>
+    <p>Leave the number out and it uses a standard one: 25 cm, 90 degrees, 1 second, 2 times, slot 1, a circle 1 m across.</p>
+  </div>
+</div>
+<div class="steps c2">
+  <figure class="step"><h3><span class="num">1</span> Start: <span class="key star">*</span> <span class="key star">*</span> <span class="key star">*</span></h3><p class="cap">Three stars. The robot <b>wiggles</b>: it is listening. It will not drive while it listens.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Add steps</h3><p class="cap"><span class="key star">*</span> step key, number. Again for each step: <span class="key star">*</span> <span class="key arrow">&#9650;</span> <span class="key ">5</span> <span class="key ">0</span> &nbsp; <span class="key star">*</span> <span class="key ">3</span> &nbsp; ... A nod for each one. Up to 16 steps.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Finish: <span class="key star">*</span> <span class="key star">*</span> <span class="key star">*</span></h3><p class="cap">Three stars again. The robot <b>wiggles</b>: now it asks where to keep it. Press <span class="key ok">OK</span> to <b>try</b> it first, as many times as you like.</p></figure>
+  <figure class="step"><h3><span class="num">4</span> Save: a slot, then <span class="key star">*</span> <span class="key star">*</span></h3><p class="cap">A digit <span class="key ">1</span> to <span class="key ">9</span> picks the slot, then <span class="key star">*</span> <span class="key star">*</span> saves. The robot <b>nods</b>. Saving replaces what was in that slot.</p></figure>
+</div>
+<div class="cols">
+  <fieldset class="note check"><legend>Run it</legend>
+    <p><span class="key star">*</span> then the slot digit: <span class="key star">*</span> <span class="key ">4</span> runs slot 4. <b>Any key</b> stops it.</p>
+    <p>An empty slot gets a slow "no" shake of the head.</p>
+  </fieldset>
+  <fieldset class="note help"><legend>Made a mistake?</legend>
+    <p><span class="key pound">#</span> throws the program away: a slow "no" shake, and you start over. Nothing is saved until <span class="key star">*</span> <span class="key star">*</span> after a slot digit.</p>
+  </fieldset>
+</div>
+<fieldset class="note sec"><legend>Example: a square, with keys</legend>
+  <p><span class="key star">*</span><span class="key star">*</span><span class="key star">*</span> &nbsp; <span class="key star">*</span><span class="key arrow">&#9650;</span><span class="key ">5</span><span class="key ">0</span> &nbsp; <span class="key star">*</span><span class="key ">3</span> &nbsp; <span class="key star">*</span><span class="key ">8</span><span class="key ">4</span> &nbsp; <span class="key star">*</span><span class="key star">*</span><span class="key star">*</span> &nbsp; <span class="key ok">OK</span> (try it) &nbsp; <span class="key ">1</span> <span class="key star">*</span><span class="key star">*</span> (save in slot 1)</p>
+  <p class="dim">Forward 50, turn right 90, then repeat those two 4 times in all.</p>
+</fieldset>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">4-3</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 13, back</p>
+<section class="page verso s4" id="remote-more" aria-label="More keys, and what its moves mean"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 4 &middot; The remote</p><h1>More keys, and what its moves mean</h1><p class="sub">Repeats, programs in programs, and the robot's little moves.</p></div><p class="secno" aria-hidden="true">4</p></header>
+<div class="cols">
+  <fieldset class="note sec"><legend>Repeat: 8</legend>
+    <p><b>After</b> steps: <span class="key star">*</span><span class="key ">8</span><span class="key ">4</span> runs the steps before it <b>4 times in all</b>.</p>
+    <p><b>Before</b> steps: as the first step, <span class="key star">*</span><span class="key ">8</span><span class="key ">3</span> repeats the steps that <b>follow</b> it, up to the next 8 or the end.</p>
+    <p class="dim">No number means 2. Repeats do not go inside other repeats.</p>
+  </fieldset>
+  <fieldset class="note sec"><legend>Run another program: 2</legend>
+    <p><span class="key star">*</span><span class="key ">2</span><span class="key ">5</span> as a step runs the whole program in slot 5, then carries on with the next step. Build a dance from smaller programs.</p>
+    <p class="dim">An empty slot is skipped.</p>
+  </fieldset>
+</div>
+<div class="cols">
+  <fieldset class="note sec"><legend>Add to a saved program</legend>
+    <p><span class="key star">*</span><span class="key star">*</span><span class="key star">*</span><span class="key star">*</span> and the slot digit, <b>quickly</b> (within 2 seconds): a wiggle and a nod, and the program is loaded. Add steps, finish, and save with the same digit.</p>
+  </fieldset>
+  <fieldset class="note sec"><legend>The circle: 0</legend>
+    <p><span class="key star">*</span><span class="key ">0</span> drives a circle 1 m across, always. As a step, <span class="key star">*</span><span class="key ">0</span><span class="key ">6</span><span class="key ">0</span> drives a circle 60 cm across.</p>
+  </fieldset>
+</div>
+<h2>What its moves mean</h2>
+<table class="tbl">
+  <tr><th>Move</th><th>Looks like</th><th>Means</th><th>You see it when</th></tr>
+  <tr><td><b>Wiggle</b></td><td>quick left-right, left-right</td><td>"I am listening"</td><td>Program mode starts, a finished program waits for a slot, light teaching starts</td></tr>
+  <tr><td><b>Nod</b></td><td>a quick bump forward and back</td><td>"Got it"</td><td>Each step, a saved program, light teaching done</td></tr>
+  <tr><td><b>Tick</b></td><td>one quick twitch</td><td>"Counted that"</td><td><span class="key pound">#</span><span class="key pound">#</span> heard, each flashlight shine while teaching</td></tr>
+  <tr><td><b>No</b></td><td>one slow shake of the head</td><td>"No"</td><td>Empty slot, program full, canceled, a weak light sensor</td></tr>
+</table>
+<fieldset class="note help"><legend>It did not do what I typed</legend>
+  <ul>
+    <li>No nod after a step? The robot did not hear it. Point closer and press it again.</li>
+    <li>Drove instead of listening? It was not in program mode: start with <span class="key star">*</span><span class="key star">*</span><span class="key star">*</span> and wait for the wiggle.</li>
+    <li>Forgot the <span class="key star">*</span> before an arrow step? The arrow starts a new step anyway. An extra <span class="key star">*</span> is forgiven. A lone star is forgotten after 5 seconds.</li>
+    <li>More: <a class="ref todo" href="#trouble-remote">?-?</a>.</li>
+  </ul>
+</fieldset>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">4-4</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 14, front</p>
+<section class="page recto s4 loose" id="remote-ideas" aria-label="Programs to try"><header class="page-head"><img class="lockup" src="/img/lockup.png" alt="Maker Lab Kids" width="300" height="99"><div class="titles"><p class="kicker">Section 4 &middot; The remote</p><h1>Programs to try</h1><p class="sub">Type them in, try them with OK, change the numbers.</p></div><p class="secno" aria-hidden="true">4</p></header>
+<table class="tbl">
+  <tr><th>Program</th><th>Steps</th><th>Keys (after <span class="key star">*</span><span class="key star">*</span><span class="key star">*</span>)</th></tr>
+  <tr><td><b>Square</b></td><td>forward 50, turn right, 4 times</td><td><span class="key star">*</span><span class="key arrow">&#9650;</span><span class="key ">5</span><span class="key ">0</span> <span class="key star">*</span><span class="key ">3</span> <span class="key star">*</span><span class="key ">8</span><span class="key ">4</span></td></tr>
+  <tr><td><b>Crab box</b></td><td>slide right 40, forward 40, slide left 40, back 40</td><td><span class="key star">*</span><span class="key arrow">&#9654;</span><span class="key ">4</span><span class="key ">0</span> <span class="key star">*</span><span class="key arrow">&#9650;</span><span class="key ">4</span><span class="key ">0</span> <span class="key star">*</span><span class="key arrow">&#9664;</span><span class="key ">4</span><span class="key ">0</span> <span class="key star">*</span><span class="key arrow">&#9660;</span><span class="key ">4</span><span class="key ">0</span></td></tr>
+  <tr><td><b>Out and back</b></td><td>forward 60, turn around, twice</td><td><span class="key star">*</span><span class="key arrow">&#9650;</span><span class="key ">6</span><span class="key ">0</span> <span class="key star">*</span><span class="key ">3</span><span class="key ">1</span><span class="key ">8</span><span class="key ">0</span> <span class="key star">*</span><span class="key ">8</span></td></tr>
+  <tr><td><b>Triangle</b></td><td>forward 50, turn right 120, 3 times</td><td><span class="key star">*</span><span class="key arrow">&#9650;</span><span class="key ">5</span><span class="key ">0</span> <span class="key star">*</span><span class="key ">3</span><span class="key ">1</span><span class="key ">2</span><span class="key ">0</span> <span class="key star">*</span><span class="key ">8</span><span class="key ">3</span></td></tr>
+  <tr><td><b>Stairs</b></td><td>forward 15, slide right 15, 4 times</td><td><span class="key star">*</span><span class="key arrow">&#9650;</span><span class="key ">1</span><span class="key ">5</span> <span class="key star">*</span><span class="key arrow">&#9654;</span><span class="key ">1</span><span class="key ">5</span> <span class="key star">*</span><span class="key ">8</span><span class="key ">4</span></td></tr>
+  <tr><td><b>Look around</b></td><td>turn left 90, right 180, left 90</td><td><span class="key star">*</span><span class="key ">1</span> <span class="key star">*</span><span class="key ">3</span><span class="key ">1</span><span class="key ">8</span><span class="key ">0</span> <span class="key star">*</span><span class="key ">1</span></td></tr>
+  <tr><td><b>Dance</b></td><td>a square, a spin, the crab box (saved in slots 1 and 2)</td><td><span class="key star">*</span><span class="key ">2</span><span class="key ">1</span> <span class="key star">*</span><span class="key ">3</span><span class="key ">3</span><span class="key ">6</span><span class="key ">0</span> <span class="key star">*</span><span class="key ">2</span><span class="key ">2</span></td></tr>
+</table>
+<p>Then finish with <span class="key star">*</span><span class="key star">*</span><span class="key star">*</span>, try with <span class="key ok">OK</span>, save with a digit and <span class="key star">*</span><span class="key star">*</span>.</p>
+<div class="cols">
+  <fieldset class="note sec"><legend>Challenges</legend>
+    <ul>
+      <li>Drive a square <b>without turning</b>: the robot always faces the same way.</li>
+      <li>Park in a box made of books, from the door of the room.</li>
+      <li>A figure 8 around two cups.</li>
+      <li>Go around a chair and come back to the start.</li>
+      <li>Write the first letter of your name on the floor.</li>
+    </ul>
+  </fieldset>
+  <fieldset class="note tip"><legend>When it is a little off</legend>
+    <p>A square that does not close, or a 1 m line that ends up 90 cm long, is normal for a robot that has not been tuned for your floor. <a class="ref todo" href="#cal-why">?-?</a> fixes it with a phone in a few minutes.</p>
+    <p>Carpet and smooth floors are different: tune it where it drives most.</p>
+  </fieldset>
+</div>
+<fieldset class="note sec"><legend>Program it from a phone or computer instead</legend>
+  <p>Every program the remote can make, the Blockly page can make too, with blocks you can see, and it can store them in the same slots for the remote to run: <a class="ref todo" href="#blockly-start">?-?</a>.</p>
+</fieldset>
+<footer class="page-foot"><span>Robotics guide &middot; robotics.makerlabkids.com/guide</span><span class="pno">4-5</span></footer></section>
+<p class="side-label" aria-hidden="true">Sheet 14, back</p>
 <section class="page verso blank" aria-label="Blank page"></section>
 </main>
 <!-- mlk-foot -->
