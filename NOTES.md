@@ -186,6 +186,12 @@ To do:
    (OFL) in temp/guide-styles/fonts/; the chosen ones go in vendor/ for the guide.
    Lighthouse: `node temp/guide-styles/lh.js <out dir>` (lighthouse in temp/fontpkgs).
    Lighthouse only checks the screen: also print to PDF and count pages.
+   **Chosen (the user, 2026-12-07): C, "Field guide"** (Lexend headings, Atkinson
+   Hyperlegible Next text, round colored outlines, labels set into the border, flowchart
+   trees) **plus B's section color band at the top and the numbered edge tab.** Flowchart
+   rule: every connector touches the box it leaves and the box it enters and ends in an
+   arrowhead, down lines as well as side ones; question boxes sit at the top of their
+   row, never centered against a taller answer box.
 10. AFTER the guide is done: remake every PDF in resources/ (several are behind their
    pages: Blockly guide, tips, distance sensor, plus every sheet restyled).
 
