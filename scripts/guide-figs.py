@@ -51,19 +51,20 @@ def meet_robot():
     body = bot3q["robot"](True)
     L, R = 42, 362
     marks = [
-        (P(0, 112, 62), L, 104, "Distance sensor", "end"),
+        (P(15, 91, 78), L, 62, "IR receiver", "end"),
+        (P(0, 112, 62), L, 108, "Distance sensor", "end"),
         (P(50, 112, 42), L, 160, "Light sensor", "end"),
-        (P(-95, 64, 32), L, 238, "Mecanum wheel", "end"),
-        (P(20, -50, 124), R, 58, "Bluetooth", "start"),
-        (P(-6, -14, 104), R, 150, "Motor shield", "start"),
-        (P(-27, -42, 88), R, 196, "Arduino Uno", "start"),
-        (P(44, 40, 60), R, 244, "Brass pillar", "start"),
+        (P(-93, 60, 8), L, 244, "Mecanum wheel", "end"),
+        (P(-38, 71, 64), R, 214, "Bluetooth", "start"),
+        (P(-6, -14, 104), R, 58, "Motor shield", "start"),
+        (P(-27, -10, 86), R, 108, "Arduino Uno", "start"),
+        (P(-44, -40, 70), R, 160, "Brass pillar", "start"),
     ]
     out = [body]
     for pt, lx, ly, lab, anc in marks:
         out.append(callout(pt, lx, ly, lab, anc))
     svg("meet-robot.svg", "-120 36 625 250", "\n".join(out),
-        "Our robot from the front left, with its parts named: distance sensor at the front, a light sensor on each front corner, four mecanum wheels each with its own motor, the Arduino Uno with the motor shield on top, the Bluetooth module and the brass pillars between the decks. The battery box is underneath, out of sight.")
+        "Our robot from the front left, with its parts named: distance sensor at the front with the IR receiver on its back, a light sensor on each front corner, four mecanum wheels each with its own motor, the Bluetooth module behind the distance sensor, the Arduino Uno with the motor shield on top (wires from it to the distance sensor and the Bluetooth module, and red and black motor wires down through the deck) and the brass pillars between the decks. The battery box is underneath, out of sight.")
 
 
 

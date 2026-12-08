@@ -225,7 +225,8 @@ def book_contents():
             break
         run += len(b)
     parts = [blocks[:split], blocks[split:]]
-    sub = "Page numbers are section-page: 9-2 is page 2 of section 9. Every section starts on a front page."
+    sub = ("Page numbers are section-page: 9-2 is page 2 of section 9. This copy: guide 0.1.{{BUILD}}, "
+           "December 2026, for programming.ino 0.10.88.")
     out = []
     for i, bl in enumerate(parts):
         title = "Contents" if i == 0 else "Contents, continued"
