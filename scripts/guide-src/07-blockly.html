@@ -91,13 +91,13 @@
 </div>
 </page>
 
-<page id="blockly-sensors" title="Sensors, if and repeat until" sub="A program that looks before it moves works on any floor." toc="The sonar, the light sensors, if ... else">
+<page id="blockly-sensors" title="Sensors, if and repeat until" sub="A program that looks before it moves works on any floor." toc="The sonar, the light sensors, if and not">
 <div class="cols wide-left">
-  <img class="shot" src="/img/blockly-guide-ifelse.png" alt="Repeat 10 times: if sonar sees something closer than 300 mm, turn right 90, else drive forward 200 mm.">
+  <img class="shot" style="max-height:2.3in" src="/img/blockly-guide-ifnot.png" alt="Repeat 4 times: if not sonar sees something closer than 1000 mm, drive forward 1000 mm; then, every time, turn right 90 degrees.">
   <div>
-    <h2>If ... else</h2>
-    <p>Look, then decide. If the way is blocked, turn; else, go forward. Ten times round.</p>
-    <p class="dim">In Sensors: <b>sonar sees something closer than</b>. Put it in the <b>if</b> from Logic. The gear on <b>if</b> adds <b>else</b>.</p>
+    <h2>Look before you drive</h2>
+    <p>Four times round: if nothing is in the way for a meter, drive a meter. Then turn right, <b>every time</b>, blocked or not. A clear room makes a square; a wall just skips that side.</p>
+    <p class="dim">In Sensors: <b>sonar sees something closer than</b>. In Logic: <b>if</b>, and <b>not</b> to flip the answer. The turn sits <b>under</b> the if, not inside it, so it always runs. The gear on <b>if</b> adds <b>else</b>.</p>
   </div>
 </div>
 <div class="cols">
@@ -122,10 +122,10 @@
 <page id="blockly-debug" title="Variables, subroutines, bugs" sub="A bug is the difference between what you think the program does and what it really does." toc="Variables, your own blocks, debugging tips">
 <div class="cols">
   <figure class="step"><h3>Variables</h3>
-    <img class="shot sm" style="--h:1.8in" src="/img/blockly-guide-variable.png" alt="A variable side starts at 100; in a repeat, drive forward side, turn right, change side by 100: a spiral.">
+    <img class="shot sm" style="--h:2.5in" src="/img/blockly-guide-variable.png" alt="A variable side starts at 100; in a repeat, drive forward side, turn right, change side by 100: a spiral.">
     <figcaption>A variable is a box with a number in it. <b>change side by 100</b> makes each side longer: a spiral.</figcaption></figure>
   <figure class="step"><h3>Subroutines: your own blocks</h3>
-    <img class="shot sm" style="--h:1.8in" src="/img/blockly-guide-subroutine.png" alt="A subroutine named square with an input size, and a call to it.">
+    <img class="shot sm" style="--h:3.3in" src="/img/blockly-guide-subroutine.png" alt="A subroutine named square with an input size, and a call to it.">
     <figcaption>Give a job a name. The gear adds an input like <b>size</b>. The main program reads like a list.</figcaption></figure>
 </div>
 <h2>When it does not do what you meant</h2>

@@ -218,15 +218,13 @@ def book_contents():
         return rows
     blocks = [block(s) for s in body_sections]
     total = sum(len(b) for b in blocks)
-    split, run = len(blocks), 0
-    for i, b in enumerate(blocks):
-        if run + len(b) / 2 > total / 2:
-            split = i
-            break
-        run += len(b)
+    # split at the section boundary that leaves the longer of the two pages shortest
+    def longer(i):
+        first = sum(len(b) for b in blocks[:i])
+        return max(first, total - first)
+    split = min(range(1, len(blocks)), key=longer)
     parts = [blocks[:split], blocks[split:]]
-    sub = ("Page numbers are section-page: 9-2 is page 2 of section 9. This copy: guide 0.1.{{BUILD}}, "
-           "December 2026, for programming.ino 0.10.88.")
+    sub = "Page 9-2 is page 2 of section 9. This copy: guide 0.1.{{BUILD}}, December 2026."
     out = []
     for i, bl in enumerate(parts):
         title = "Contents" if i == 0 else "Contents, continued"

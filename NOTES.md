@@ -160,6 +160,13 @@ Review round 2026-12-08 (the user's notes, all done):
 - Robots are already named: pick your robot's name; HC-06 is a new module not named yet.
 - The program page (9-2) is programming.ino only; ir.ino is retired (archive/ir/).
 - 10-2 "Help yourself": take close-up photos of your robot while it works.
+Second round (the user, 2026-12-08): the motors are NOT wired to the nearest terminal;
+  wired that way the robot acts as if turned 90 degrees (forward goes sideways) and every
+  page seems broken: 2-6 says so in red bold (`.danger`). The light bot and Bluetooth
+  "what it does, what to try" pages live in section 10 next to their charts. Screenshots
+  are never stretched (guide-check fails on a raster image drawn at another shape). 7-5's
+  program is the user's: repeat 4, if not sonar closer than 1000 drive 1000, then turn
+  right 90 every time (img/blockly-guide-ifnot.png, `node temp/shot-guide-blocks.js ifnot`).
 Waiting on the user:
 - Amazon links for the parts page (11-5): the short links /parts/<name> (cells, charger,
   coin-cell, jumpers, ir, bluetooth, sonar) all redirect to /guide/#ref-parts in

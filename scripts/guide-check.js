@@ -40,8 +40,13 @@ const shotDir = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
       const wide = [...pg.querySelectorAll("*")].some((el) => el.getBoundingClientRect().right > pg.getBoundingClientRect().right + 1);
       const todo = pg.querySelectorAll(".ref.todo").length;
       const broken = [...pg.querySelectorAll("img")].filter((im) => !im.complete || im.naturalWidth === 0).map((im) => im.getAttribute("src"));
+      // a photo or screenshot drawn at another shape than its own is stretched (an SVG keeps its shape inside its box)
+      const stretched = [...pg.querySelectorAll("img")].filter((im) => im.naturalWidth && !/\.svg$/.test(im.getAttribute("src")) && getComputedStyle(im).objectFit !== "contain").filter((im) => {
+        const r = im.getBoundingClientRect();
+        return r.height > 0 && Math.abs((r.width / r.height) / (im.naturalWidth / im.naturalHeight) - 1) > 0.02;
+      }).map((im) => im.getAttribute("src"));
       return { i, id: pg.id || (pg.classList.contains("blank") ? "(blank)" : "?"), kind: pg.classList.contains("blank") ? "blank" : pg.classList.contains("cover") ? "cover" : pg.classList.contains("toc") ? "toc" : "page",
-        pno: foot ? foot.querySelector(".pno").textContent : "", needed, box: pg.clientHeight, wide, broken, todo, loose: pg.classList.contains("loose") };
+        pno: foot ? foot.querySelector(".pno").textContent : "", needed, box: pg.clientHeight, wide, broken, stretched, todo, loose: pg.classList.contains("loose") };
     }));
     // the smallest label in each drawing, at the size it is printed (1 CSS px = 0.75 pt)
     const small = await page.evaluate(async () => {
@@ -73,6 +78,7 @@ const shotDir = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
       else if (r.kind === "page" && !r.loose && blank > MAX_BLANK) verdict = "too much blank: " + Math.round(blank * 100) + "% (warning)";
       if (r.wide) { verdict += ", SOMETHING STICKS OUT SIDEWAYS"; failures++; }
       if (r.todo) { verdict += ", " + r.todo + " UNRESOLVED REF(S)"; failures++; }
+      if (r.stretched.length) { verdict += ", STRETCHED PICTURES: " + r.stretched.join(" "); failures++; }
       if (r.broken.length) { verdict += ", MISSING PICTURES: " + r.broken.join(" "); failures++; }
       console.log(String(r.i + 1).padStart(3) + "  " + (r.pno || "").padEnd(5) + " " + r.id.padEnd(28) + " " + verdict);
     }

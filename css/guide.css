@@ -180,7 +180,7 @@ p.big .key { font-size: 1em; }
 /* ---- the book's contents: every section (a colored row) and its pages under it ---- */
 .toc-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .toc-list li { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: baseline; margin: 0; line-height: 1.16; }
-.toc-list li.toc-sec { grid-template-columns: auto 1fr auto; align-items: center; border: 2px solid var(--sec); border-radius: 10px; padding: 2px 10px; margin-top: 6px; }
+.toc-list li.toc-sec { grid-template-columns: auto 1fr auto; align-items: center; border: 2px solid var(--sec); border-radius: 10px; padding: 0 10px; margin-top: 3px; }
 .toc-list li.toc-sec:first-child { margin-top: 0; }
 .toc-list li.toc-pg { padding: 0 12px 0 2.9em; border-bottom: 1px dotted var(--rule); }
 .toc-n { display: grid; place-items: center; width: 1.5em; height: 1.5em; border: 3px solid var(--sec); border-radius: 8px; color: var(--sec); font-family: var(--head); font-weight: 600; font-size: 1.05em; }
@@ -243,6 +243,8 @@ p.big .key { font-size: 1em; }
 .pinlist li b.n { display: inline-block; width: 20px; height: 20px; margin-right: 8px; text-indent: 0; border: 2px solid #d24a00; border-radius: 50%; text-align: center; font: 700 11px/16px Lexend, sans-serif; }
 .stack { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
 .shot.sm { max-height: var(--h, 2in); width: auto; max-width: 100%; }
+/* never stretch a screenshot: a flex column would widen it to the box (align-items: stretch) */
+img.shot { object-fit: contain; align-self: flex-start; }
 
 /* glossary and the parts table */
 .gloss { columns: 2; column-gap: 22px; margin: 0; font-size: 0.95em; }
@@ -259,3 +261,6 @@ p.big .key { font-size: 1em; }
 @media screen {
   .toc-list li.toc-pg a { display: block; min-height: 24px; padding: 3px 0; }
 }
+
+/* a warning that must not be missed: red, bold, in a red border (borders print; fills may not) */
+.danger { color: var(--red); font-weight: 700; border: 2.5px solid var(--red); border-radius: 10px; padding: 6px 10px; }

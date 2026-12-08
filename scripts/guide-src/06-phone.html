@@ -83,22 +83,3 @@
   </note>
 </div>
 </page>
-
-<page id="bt-trouble" title="When Bluetooth will not work" sub="Check the batteries first: low cells look like a Bluetooth problem." toc="What it does, and what to try">
-<note k="warn" t="Batteries first">
-  <p>Bluetooth drops out, the robot resets or connects and then does nothing: these are often <b>low batteries</b>, not Bluetooth. Charge the cells, then try again (<ref to="meet-power">).</p>
-</note>
-<table class="tbl">
-  <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
-  <tr><td>The Bluetooth and Serial buttons are gray</td><td>This browser cannot do it. Chrome on Android, a Chromebook, or Chrome or Edge on a computer. Not an iPhone.</td></tr>
-  <tr><td>The robot is not in the list</td><td>Is the module's light blinking? Dark: check its four wires. On but not blinking: someone else is connected. Blinking: Cancel, then <b>Show every Bluetooth device</b>; still missing, pair in Settings and use Serial.</td></tr>
-  <tr><td>Your robot's name is not there, only HC-06</td><td>A new module that has not been named yet: ask your teacher. Hold the phone next to your robot and pick the most bars.</td></tr>
-  <tr><td>Somebody else's robot moves</td><td>You picked their name. Disconnect and pick again.</td></tr>
-  <tr><td>Connected, but the robot does not move</td><td>Is the left stick all the way down? That is stop. Battery switch on? Then: <b>TXD and RXD swapped</b> (TXD goes to A0, RXD to A1).</td></tr>
-  <tr><td>Everything works but forward</td><td>Something is closer than 25 cm in front. The distance sensor is doing its job.</td></tr>
-  <tr><td>It stops and says Disconnected</td><td>Too far away, or low batteries. Come closer and press the button again.</td></tr>
-  <tr><td>Worked before, now missing from the list</td><td>If the phone paired with the robot in Settings since then, use Serial, or make the phone forget the robot in Settings.</td></tr>
-  <tr><td>The robot resets when the motors start</td><td>Low batteries. Charge them.</td></tr>
-</table>
-<p>More, step by step: <ref to="trouble-bt" t>.</p>
-</page>

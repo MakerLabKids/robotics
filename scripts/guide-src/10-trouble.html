@@ -124,6 +124,25 @@
 </div>
 </page>
 
+<page id="bt-trouble" title="When Bluetooth will not work" sub="Check the batteries first: low cells look like a Bluetooth problem." toc="What it does, and what to try">
+<note k="warn" t="Batteries first">
+  <p>Bluetooth drops out, the robot resets or connects and then does nothing: these are often <b>low batteries</b>, not Bluetooth. Charge the cells, then try again (<ref to="meet-power">).</p>
+</note>
+<table class="tbl">
+  <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
+  <tr><td>The Bluetooth and Serial buttons are gray</td><td>This browser cannot do it. Chrome on Android, a Chromebook, or Chrome or Edge on a computer. Not an iPhone.</td></tr>
+  <tr><td>The robot is not in the list</td><td>Is the module's light blinking? Dark: check its four wires. On but not blinking: someone else is connected. Blinking: Cancel, then <b>Show every Bluetooth device</b>; still missing, pair in Settings and use Serial.</td></tr>
+  <tr><td>Your robot's name is not there, only HC-06</td><td>A new module that has not been named yet: ask your teacher. Hold the phone next to your robot and pick the most bars.</td></tr>
+  <tr><td>Somebody else's robot moves</td><td>You picked their name. Disconnect and pick again.</td></tr>
+  <tr><td>Connected, but the robot does not move</td><td>Is the left stick all the way down? That is stop. Battery switch on? Then: <b>TXD and RXD swapped</b> (TXD goes to A0, RXD to A1).</td></tr>
+  <tr><td>Everything works but forward</td><td>Something is closer than 25 cm in front. The distance sensor is doing its job.</td></tr>
+  <tr><td>It stops and says Disconnected</td><td>Too far away, or low batteries. Come closer and press the button again.</td></tr>
+  <tr><td>Worked before, now missing from the list</td><td>If the phone paired with the robot in Settings since then, use Serial, or make the phone forget the robot in Settings.</td></tr>
+  <tr><td>The robot resets when the motors start</td><td>Low batteries. Charge them.</td></tr>
+</table>
+<p>More, step by step: <ref to="trouble-bt" t>.</p>
+</page>
+
 <page id="trouble-light" title="Light bot" sub="Power chart done. Light sensors on A4 (left) and A5 (right)." toc="Chart: the light bot">
 <flow>
 <q go="yes">After <k>#</k><k>#</k>, did it <b>tick</b>?<yes>Next.</yes><no>A <k>#</k> was missed. Point at the receiver and press them again.</no></q>
@@ -141,6 +160,32 @@
     <p>It learned "no flashlight" on a darker floor. Start it again on the lightest floor it will drive on.</p>
   </note>
   </div>
+</div>
+</page>
+
+<page id="light-trouble" title="When the light bot misbehaves" sub="Most problems are the flashlight, the floor, or a plug on the wrong way." toc="What it does, and what to try">
+<table class="tbl">
+  <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
+  <tr><td>Wiggles, then never ticks</td><td>It counts a shine only after "nothing". Take the light away between shines, and shine on the sensors in turn: the same one twice counts once.</td></tr>
+  <tr><td>Shakes "no" during the teaching</td><td>One sensor barely saw the light. Shine on that one again, closer and straight down its tube. If it is still weak the robot goes anyway: tell a grown-up which side.</td></tr>
+  <tr><td>Keeps driving after the light is gone</td><td>It learned "no flashlight" on a darker floor, so the lighter floor looks like light. Start again on the lightest floor.</td></tr>
+  <tr><td>Goes the wrong way, away from the light</td><td>Left and right are swapped. The <b>left</b> sensor goes on <b>A4</b>, the right on A5 (<ref to="addon-ldr">).</td></tr>
+  <tr><td>Nods, then ignores the flashlight</td><td>Check the sensors with <b>b</b> (below).</td></tr>
+  <tr><td>Needs a brighter and brighter flashlight</td><td>Flashlights dim as their batteries run down, and a room full of flashlights looks like daylight. Turn the others away, or start the mode again.</td></tr>
+  <tr><td>Reacts to the room, not the flashlight</td><td>Put the tubes on the sensors, or use a brighter flashlight. Sunlight from a window is very bright to it.</td></tr>
+  <tr><td>Never moves, nods for <k>#</k><k>#</k><k>1</k></td><td>The plugs are not on the A row: the light-colored wire goes at the board edge.</td></tr>
+</table>
+<div class="cols wide-right">
+  <note k="adult" t="Check the sensors: b">
+    <p>Connect from the Blockly page (Bluetooth or USB) and type <b>b</b> in its console. The robot answers <code>B,direction,<wbr>brightest,<wbr>left,<wbr>right</code>.</p>
+  </note>
+  <table class="tbl">
+    <tr><th>You see</th><th>It means</th></tr>
+    <tr><td>Left and right both 300 to 700 in room light, and they jump 100 or more with a flashlight</td><td>Good</td></tr>
+    <tr><td><code>B,0,0,0,0</code></td><td>The sensor has no ground: a plug is off the Gnd row</td></tr>
+    <tr><td>One number stuck at 0</td><td>That plug is on upside down</td></tr>
+    <tr><td>The number goes <b>down</b> with the flashlight</td><td>An old sensor, wired the other way round: ask your teacher</td></tr>
+  </table>
 </div>
 </page>
 
