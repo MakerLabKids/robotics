@@ -149,6 +149,12 @@ Decisions (the user, 2026-12-07):
   Tune page does not use them, so it can be a Tune page card with no firmware change.
   programming.ino has room anyway (81% flash, 906 bytes RAM free, 2026-12-07).
 - Leave out the set-aside pages (Workshop app, old Calibrate, Rename, Holonomic notes).
+  The lessons go in the instructor appendix.
+- Drawings far outnumber photos; photos only where they show what a drawing hides
+  (Claude lists those, the user takes them).
+- One big PDF, printed in color: the end-of-class book each kid keeps.
+- Parts links: a QR code and short link on our site (a redirect we can fix) AND the
+  printed destination URL, so a reader can still type it if our site is down.
 - Include: Meet your robot, parts list and tools (the user supplies Amazon links),
   batteries / charging / safety, which device does what (no iPhone for Bluetooth), quick
   reference cards, glossary, QR link table, instructor appendix (classroom flashing, serial
