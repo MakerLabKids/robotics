@@ -89,7 +89,7 @@ in resources/).
 ## Where things stand
 
 - Firmware line 0.10.x. ir.ino, programming.ino, mecanum_holonomic.ino and calibration.ino
-  are all 0.10.86 and share one motion engine (`npm run check:shared`, which checks
+  are all 0.10.88 (2026-12-07; `grep FIRMWARE_VERSION ir/ir.ino` is the truth) and share one motion engine (`npm run check:shared`, which checks
   FIRMWARE_VERSION too: bump all four together). ir.ino is what the class runs today;
   **programming.ino (2026-11-04) is the next one: ir.ino for calibrated robots, with
   remote AND Bluetooth programming** (see "programming.ino" below). **0.10.83 reads the LDR divider
@@ -101,10 +101,8 @@ in resources/).
   program line over Bluetooth arrives whole** (log entry 8). **0.10.86: a step that runs
   another saved program** (`* 2 <slot>` on the remote, `g<slot>` in a program line; see
   "programming.ino", "Programs that run programs").
-- Pages: Programming Guide (mecanum/ir.html) 0.1.25, Remote Guide 0.1.21, Light bot 0.1.19,
-  Light sensor build 0.1.11, Wiring 0.1.12, Blocks 0.1.12, Connect with Bluetooth 0.1.3,
-  Sticks 0.1.12 (Full screen / Exit), Tune the robot 0.1.0, Workshop app 0.6.39. Versions live in the page
-  titles. A nav change (scripts/site-nav.js) rewrites every page, so every versioned page
+- Pages: every page's version lives in its title (`grep -o '<title>[^<]*' mecanum/*.html`);
+  this file no longer copies them, because the copies went stale. A nav change (scripts/site-nav.js) rewrites every page, so every versioned page
   needs its build number raised in the same commit (title, plus APP_VERSION / EDITOR_VERSION
   where a page has one, the title in scripts/square-figs.py, then
   `node scripts/snapshot-mecanum-app.js --list` for the Workshop app). `scripts/check-version-bump.js` (pre-commit hook, `npm run test:site`,
@@ -120,6 +118,55 @@ in resources/).
   Cloudflare dashboard, Workers, the robotics worker, Settings, Build.
   Note when checking: /index.html 307s to /, so diff against `curl -sL .../` or curl
   saves an empty redirect body and the page looks like it does not match.
+
+## User guide (started 2026-12-07)
+
+The user wants one printed guide for the robot: assembly, assembly troubleshooting,
+control modes (IR remote, light, Bluetooth / Sticks, Blockly), programming from a computer
+and a phone, debugging, uploading with the Arduino IDE, links to the code.
+
+Decisions (the user, 2026-12-07):
+- Readers: adults helping kids, written so a kid can do it alone. Plain, not condescending,
+  not marketing. American spelling.
+- Kids take the robots home. A loose wire must not end the robot: troubleshooting is
+  decision trees that check the things that fake other faults FIRST (batteries before
+  Bluetooth), and every detail check still says what to rule out. Every problem in the
+  "Robot troubleshooting log" and the kids' draft below goes in, plus any others we can
+  think of.
+- Not bound: no gutter margin. Page numbers are section-page (3-7) so an edit does not
+  renumber the whole guide.
+- White by default (print and print review), a dark mode for screens afterward. Colored
+  borders, not solid colored backgrounds. Accessible: check colors, fonts, sizes with
+  Lighthouse early.
+- Show the user a few style options before building; then one shared style for the guide
+  and the site's sheets.
+- Covers programming.ino first. Mention ir.ino exists (more remote-only extras, loses
+  Bluetooth programming and Blockly) but recommend against it.
+- Assembly: photos AND our drawings side by side; never photos alone. Make new drawings in
+  the latest style where there are none.
+- Calibration: the simple one (Tune page, `# # #`) only. Add a "drifts right over 1 m
+  straight" fix: the per-wheel gains (M_GAIN0+wheel, `km<i>=<v>;`) already exist and the
+  Tune page does not use them, so it can be a Tune page card with no firmware change.
+  programming.ino has room anyway (81% flash, 906 bytes RAM free, 2026-12-07).
+- Leave out the set-aside pages (Workshop app, old Calibrate, Rename, Holonomic notes).
+- Include: Meet your robot, parts list and tools (the user supplies Amazon links),
+  batteries / charging / safety, which device does what (no iPhone for Bluetooth), quick
+  reference cards, glossary, QR link table, instructor appendix (classroom flashing, serial
+  commands, firmware versions, roster template, lessons), version + date and a QR code to
+  the live copy on the cover.
+
+To do:
+1. Style options for the user to pick from (white + dark mode, colored borders, Lighthouse).
+2. IR receiver step sheet (missing; the other add-ons have one).
+3. Drift card on the Tune page.
+4. Troubleshooting decision trees.
+5. Arduino IDE upload chapter (driver, board, port, which sketch, upload keeps calibration
+   and slots, Serial Monitor 9600, common errors).
+6. Rebuild the Blockly screen tour in the new style (old bar, says "Examples"; now "Code
+   Samples" and Challenges).
+7. Subroutines sheet prints on 3 pages; Square IF on 2 (PDFs made 2026-12-07 as drafts).
+8. AFTER the guide is done: remake every PDF in resources/ (several are behind their
+   pages: Blockly guide, tips, distance sensor, plus every sheet restyled).
 
 ## programming.ino (started 2026-11-04)
 
@@ -641,8 +688,8 @@ Robots and firmware:
    and a tick plus "light: # # - press 1 to follow, 2 to run away" when `# #` is armed,
    so a dropped `#` is not mistaken for the 5 s window running out. Ask what the readings
    showed before changing any light code.
-2. Troubleshooting guide page: wanted, not written. Collect entries in the log below as
-   problems come up; build the page when the user asks.
+2. Troubleshooting guide: asked for 2026-12-07, as part of the user guide (see "User
+   guide"). Keep collecting entries in the log below.
 3. Crab walking (strafe) is very poor; the user wants it fixed, ideally inside the remote
    calibration `# # #` of ir.ino.
 4. mecanum_holonomic.ino is nearly out of flash (about 32.1 of 32.26 KB). It ships with

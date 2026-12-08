@@ -1,0 +1,526 @@
+{
+ "subs-twice": [
+  [
+   "app",
+   "RUN \"subs-twice\" on the simulator."
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 180°   m0,0,180;"
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 300 mm   m0,300,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "app",
+   "Program finished."
+  ]
+ ],
+ "subs-numbers": [
+  [
+   "app",
+   "RUN \"subs-numbers\" on the simulator."
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 500 mm   m0,500,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 500 mm   m0,500,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 500 mm   m0,500,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "simulator",
+   "sim: forward 500 mm   m0,500,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "app",
+   "Program finished."
+  ]
+ ],
+ "subs-return": [
+  [
+   "app",
+   "RUN \"subs-return\" on the simulator."
+  ],
+  [
+   "say",
+   "says: the wall is 1585"
+  ],
+  [
+   "simulator",
+   "sim: keep driving   v45,0,0;"
+  ],
+  [
+   "simulator",
+   "sim: keep driving   v15,0,0;"
+  ],
+  [
+   "simulator",
+   "sim: stop   x"
+  ],
+  [
+   "say",
+   "says: now it is 149"
+  ],
+  [
+   "app",
+   "Program finished."
+  ],
+  [
+   "say",
+   "says: ★ Made it! Stop at the wall in 9.0 s, no bumps."
+  ]
+ ],
+ "subs-wall": [
+  [
+   "app",
+   "RUN \"subs-wall\" on the simulator."
+  ],
+  [
+   "simulator",
+   "sim: keep driving   v45,0,0;"
+  ],
+  [
+   "simulator",
+   "sim: keep driving   v15,0,0;"
+  ],
+  [
+   "simulator",
+   "sim: stop   x"
+  ],
+  [
+   "app",
+   "Program finished."
+  ],
+  [
+   "say",
+   "says: ★ Made it! Stop at the wall in 8.9 s, no bumps."
+  ]
+ ],
+ "subs-gap": [
+  [
+   "app",
+   "RUN \"subs-gap\" on the simulator."
+  ],
+  [
+   "simulator",
+   "sim: turn left 67°   m0,0,-67;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 5°   m0,0,5;"
+  ],
+  [
+   "say",
+   "says: an opening about this wide: 511"
+  ],
+  [
+   "simulator",
+   "sim: turn left 15°   m0,0,-15;"
+  ],
+  [
+   "say",
+   "says: facing the middle of the gap"
+  ],
+  [
+   "simulator",
+   "sim: forward 1200 mm   m0,1200,0;"
+  ],
+  [
+   "app",
+   "Program finished."
+  ]
+ ],
+ "subs-light": [
+  [
+   "app",
+   "RUN \"subs-light\" on the simulator."
+  ],
+  [
+   "simulator",
+   "sim: turn left 45°   m0,0,-45;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "say",
+   "says: ★ Made it! Find the light in 4.0 s."
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn left 180°   m0,0,-180;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn left 180°   m0,0,-180;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn left 180°   m0,0,-180;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 180°   m0,0,180;"
+  ],
+  [
+   "simulator",
+   "sim: forward 150 mm   m0,150,0;"
+  ],
+  [
+   "app",
+   "Program finished."
+  ]
+ ],
+ "sqif-corner": [
+  [
+   "app",
+   "RUN \"sqif-corner\" on the simulator."
+  ],
+  [
+   "say",
+   "says: blocked: no forward"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "say",
+   "says: blocked: no forward"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "say",
+   "says: clear: forward"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "say",
+   "says: clear: forward"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "app",
+   "Program finished."
+  ]
+ ],
+ "sqif-open": [
+  [
+   "app",
+   "RUN \"sqif-open\" on the simulator."
+  ],
+  [
+   "say",
+   "says: clear: forward"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "say",
+   "says: clear: forward"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "say",
+   "says: clear: forward"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "say",
+   "says: clear: forward"
+  ],
+  [
+   "simulator",
+   "sim: forward 200 mm   m0,200,0;"
+  ],
+  [
+   "simulator",
+   "sim: turn right 90°   m0,0,90;"
+  ],
+  [
+   "app",
+   "Program finished."
+  ]
+ ]
+}
