@@ -20,7 +20,7 @@
    Text colors pass 4.5:1 on their paper; border colors 3:1. */
 .guide {
   --desk: #d9dde1; --paper: #fff; --ink: #1c1f24; --dim: #4f5963; --rule: #b9c1c9;
-  --accent: #d24a00; --accent-text: #a93800;
+  --accent: #c94700; --accent-text: #a93800;
   --blue: #0b62a3; --green: #1d7a46; --red: #c0262d; --purple: #6b3fa0; --teal: #0a6e74;
   --gold: #8a6100; --magenta: #a3246e; --slate: #475569;
   --link: #0b62a3;
@@ -104,13 +104,13 @@ p.big .key { font-size: 1em; }
 .steps { display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); gap: 9px; }
 .steps.c1 { --n: 1; } .steps.c2 { --n: 2; } .steps.c4 { --n: 4; }
 .step { margin: 0; border: 2px solid var(--sec); border-radius: 14px; padding: 7px 9px 8px; display: flex; flex-direction: column; gap: 5px; break-inside: avoid; }
-.step h3 { display: flex; align-items: center; gap: 7px; font-size: 0.98em; }
+.step h3, .step h2 { display: flex; align-items: center; gap: 7px; font-size: 0.98em; }
 .step figcaption, .step .cap { font-size: 0.92em; }
 /* one step per row: the picture left, the words right */
 .steps.rows { grid-template-columns: 1fr; }
 .steps.rows .step { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 14px; row-gap: 5px; align-items: start; }
 .steps.rows.big .step { grid-template-columns: 1.9fr 1fr; }
-.steps.rows .step > h3 { grid-column: 1 / -1; }
+.steps.rows .step > h3, .steps.rows .step > h2 { grid-column: 1 / -1; }
 .steps.rows .step > .plate { grid-column: 1; grid-row: 2 / span 3; }
 .steps.rows .step > figcaption, .steps.rows .step > .cap, .steps.rows .step > .photo, .steps.rows .step > .side { grid-column: 2; }
 .num { display: inline-grid; place-items: center; width: 1.65em; height: 1.65em; border-radius: 50%; border: 2.5px solid var(--ink); font-family: var(--head); font-weight: 600; flex: none; font-size: 0.95em; }

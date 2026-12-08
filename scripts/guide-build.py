@@ -142,6 +142,8 @@ def expand(body, page_id):
         label = "%s-%d" % (n, i) + (" " + title if a.get("t") else "")
         return '<a class="ref" href="#%s">%s</a>' % (to, label)
     body = re.sub(r"<ref(\s[^>]*)>", ref, body)
+    # step titles are h2: a page's steps sit right under its h1 title (heading order)
+    body = re.sub(r'(<figure class="step">\s*)<h3>(.*?)</h3>', r"\1<h2>\2</h2>", body, flags=re.S)
 
     def fig(m):
         a = _attrs(m.group(1))
