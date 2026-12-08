@@ -192,6 +192,16 @@ To do:
    rule: every connector touches the box it leaves and the box it enters and ends in an
    arrowhead, down lines as well as side ones; question boxes sit at the top of their
    row, never centered against a taller answer box.
+   **Print geometry (the user printed the samples):** US letter, margins 0.5 in top,
+   right and bottom, **1 in on the left**; nothing at the paper's edge (home printers clip
+   it), so B's top band and edge tab are out. The section color is the title box's
+   outline, and the section number sits in a box at the right end of the title box; the
+   page number (section-page) is in the section color. The phone layout is
+   `@media screen` only, or it takes over the 7 in print width.
+   **Every page is composed to fit one sheet:** `node temp/guide-styles/fit.js <sample>`
+   lays the pages out as print (7 x 10 in content box) and fails on any overflow, and flags
+   more than 12% blank above the footer. Fix overflow by trimming text and drawing
+   heights, never by shrinking body text. Run it with Lighthouse on every page.
 10. AFTER the guide is done: remake every PDF in resources/ (several are behind their
    pages: Blockly guide, tips, distance sensor, plus every sheet restyled).
 
