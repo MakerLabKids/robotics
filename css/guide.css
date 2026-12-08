@@ -204,6 +204,7 @@ p.big .key { font-size: 1em; }
 .cover h1 { font-size: 3.4em; }
 .cover .sub { font-size: 1.3em; }
 .cover .hero { max-height: 4.2in; margin: 0 auto; display: block; }
+.cover .photo-hero { width: auto; max-width: 100%; height: auto; max-height: 4.6in; border-radius: 10px; object-fit: contain; }
 
 /* screen-only bar above the pages */
 .guide-bar { max-width: 8.5in; margin: 0 auto 14px; display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
