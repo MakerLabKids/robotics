@@ -213,11 +213,12 @@
 </note>
 </page>
 
-<page id="upload-errors" title="When the upload fails" sub="The orange text at the bottom of the IDE says what went wrong, and its first lines matter most." toc="This page lists upload errors and what they mean.">
+<page id="upload-errors" title="When the upload fails" sub="The red or orange text at the bottom of the IDE says what went wrong, and its first lines matter most." toc="This page lists upload errors and what they mean.">
 <table class="tbl">
   <tr><th style="width:36%">What you see</th><th>What to try</th></tr>
   <tr><td>There is no port in Tools, Port, or it is gray.</td><td>Many USB cables are for charging only, so try another cable and another USB socket. On Windows and Mac, many kit Arduinos need the <b>CH340</b> driver: search for "CH340 driver", install it, then unplug and plug in again.</td></tr>
   <tr><td><code>programmer is not responding</code>, <code>not in sync</code>, <code>timeout</code></td><td>The port may be wrong, so pick the other one, and the board must be Arduino Uno. Something else may be using the port, so close the Serial Monitor and disconnect web pages. Then unplug, plug in, and upload again.</td></tr>
+  <tr><td><code>OS error</code> or <code>Protocol error</code>, and <b>[not connected]</b> after the port at the bottom right</td><td>The cable came out, or the Arduino got a new port. You plug it in, pick the port again and upload.</td></tr>
   <tr><td><code>Access denied</code>, <code>port busy</code>, <code>Permission denied</code></td><td>Something else has the port open, such as a web page or a second IDE window. On Linux, you add yourself to the <b>dialout</b> group and log in again.</td></tr>
   <tr><td><code>Sketch too big</code></td><td>The board is not set to Arduino Uno, or the code was changed, so load a fresh copy.</td></tr>
   <tr><td>Red errors appear while compiling, before any upload.</td><td>The file was changed or cut short, so download it again. Its folder must have the same name as the file.</td></tr>
@@ -232,7 +233,8 @@
     <p>You can write to <b>robotics@makerlabkids.com</b> with a photo of the error and the kind of computer you use.</p>
   </note>
 </div>
-<photo h="1.7in">The Arduino IDE after a failed upload: the orange error text at the bottom, with the first line marked</photo>
+<img class="shot" src="/img/guide-photo-ide-failed.jpg" width="1634" height="172" alt="The IDE's Output after a failed upload: the sketch's size lines in white, then OS error: ioctl TIOCMSET: Protocol error in red, the first error line boxed in yellow.">
+<p class="small">Here the USB cable came out. The first red line (boxed) is the one that matters.</p>
 </page>
 
 <page id="trouble-fixes" title="Fixing loose wires" sub="Switch the robot off first, and fix one wire at a time." toc="This page covers screw terminals, plugs, the shield and the wheels.">
