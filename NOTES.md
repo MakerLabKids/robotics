@@ -273,11 +273,14 @@ To do:
    heights, never by shrinking body text. Run it with Lighthouse on every page.
    **Two-sided, in a binder (the user, 2026-12-07):** front pages (recto) have the 1 in
    margin on the left, back pages (verso) on the right (`@page recto` / `@page verso`,
-   named pages set per page by the build). The cover is a front page and its back is
-   left completely empty (bleed-through). Every section starts on a front page: when a
-   section ends on a front page the build adds a back page that is EMPTY: no "this page
-   is blank" text (the user: "it was a lie"). Blank pages are counted in by the build,
-   never left to the browser.
+   named pages set per page by the build). **Since 2026-12-09 (the user: "reduce page
+   count without reducing content"):** no section cover pages and no blanks to start a
+   section on a front page; the contents is on the back of the cover and sections follow
+   on, so n-1 is a section's first content page (74 -> 56 pages). The only blank left is
+   an empty last page when the count is odd (no "this page is blank" text: the user, "it
+   was a lie"). The section blurbs stay in the source but are not printed.
+   **Tone (reviewer, 2026-12-09):** full sentences with a subject and verb, few bare
+   commands, no clipped taglines (the whole guide was rewritten for it in 0.1.70).
    **Nothing that must print is a background fill:** browsers print with "background
    graphics" off by default, so lines are borders, never filled boxes (the flowchart lines
    vanished on the user's printout while the border-drawn arrowheads printed). Test PDFs

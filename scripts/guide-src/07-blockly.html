@@ -148,3 +148,40 @@
   <p>The Blockly pages on the website have more: tips and tricks, the whole debugging list, and subroutines step by step. You find them with the <b>Help</b> button in Blockly.</p>
 </note>
 </page>
+
+<page id="blockly-debug-sensors" title="Debugging programs with sensors" sub="These tips show what a program sees and what it decides." toc="This page covers say, console commands and the Serial Monitor.">
+<div class="cols">
+  <div>
+    <h2>A good order to look in</h2>
+    <ol>
+      <li><b>The simulator comes first.</b> Its maps have walls, a dark tile and a lamp. If the program goes wrong there, the bug is in the program, not in the robot.</li>
+      <li><b>Next, say blocks show the real numbers.</b> The program runs live on the robot, and the console lists what the sensors read.</li>
+      <li><b>Then you ask the sensor yourself</b> with a command in the console box, with no program running.</li>
+      <li><b>The Serial Monitor comes last,</b> for things the robot does on its own.</li>
+    </ol>
+  </div>
+  <figure class="step"><h3>Say what it sees</h3>
+    <img class="shot sm" style="--h:1.95in" src="/img/blockly-guide-saylabel.png" alt="Repeat 10 times: say create text with sonar mm: and the sonar distance; say create text with light dir: and the light direction; wait 0.5 seconds.">
+    <figcaption>Each say has a label, so the console shows <code>sonar mm: 412</code>, not a bare 412. <b>create text with</b> is in Text.</figcaption></figure>
+</div>
+<table class="tbl cmds">
+  <tr><th style="width:24%">Typed in the console</th><th>What it shows, and what to look for</th></tr>
+  <tr><td><code>u</code> (the sonar)</td><td><code>U,412</code> is the distance in mm. The number should shrink as your hand comes closer, and <code>-1</code> means nothing within about 4 m or no sonar (<ref to="trouble-sonar">).</td></tr>
+  <tr><td><code>b</code> (the light)</td><td><code>B,dir,max,left,right</code>. The left or right number rises when a flashlight shines on that side. Here they run from 0 to 1000; the blocks show the same reading from 0 to 100.</td></tr>
+</table>
+<p class="small">The console box works only while a robot is connected. <ref to="ref-commands" t> lists every command.</p>
+<div class="cols">
+  <note k="tip" t="Tips that save time">
+    <ul>
+      <li>A sensor read <b>once into a variable</b> can be said and then used in the <b>if</b>, so the number you see is the one the program decided on.</li>
+      <li>A half-second <b>wait</b> in a loop of says keeps the console readable.</li>
+      <li>Light numbers change with the room's lights, so testing works best in the room where the robot runs.</li>
+      <li>The robot will not drive forward when something is closer than 250 mm. That is a safety stop, not a bug.</li>
+    </ul>
+  </note>
+  <note k="sec" t="The Serial Monitor">
+    <p>With the USB cable in, the Serial Monitor (<ref to="serial-monitor">) shows what the robot prints on its own, like <code>stop: something ahead</code>. Start lines in the middle of a run mean it restarted, and the cells need charging.</p>
+    <p>Only one program can use the USB port, so the Serial Monitor stays closed while Blockly uses <b>Serial</b>.</p>
+  </note>
+</div>
+</page>
