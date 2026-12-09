@@ -192,7 +192,9 @@ Waiting on the user:
   QR to the catalog (https://makerlabkids.com/catalog/flipbook). Source
   scripts/guide-src/12-back.html (kind "back": always the last page, on a back; a blank goes
   before it only if needed). Photos in img/guide-back/ (480 px webp thumbs); refresh with
-  scripts/guide-back-fetch.py and scripts/guide-back-make.py. guide-check lets only .mtile
+  scripts/guide-back-fetch.py and scripts/guide-back-make.py (its CHANGES keep the user's edits:
+  "Charity Tournament Golf Ball Launcher"; Birthday Parties, the liquid nitrogen Cheetos photo,
+  in place of Events & Booths). guide-check lets only .mtile
   photos crop (object-fit: cover).
 - The "not seen in class" checks (temp/guide-text/troubleshooting.md section 5) are confirmed by the user (2026-12-09): they stay in section 10 as ordinary checks, no longer marked.
 
