@@ -187,7 +187,7 @@ Waiting on the user:
   kit = MECANUM, then 18650, CHARGER, CR2032, DUPONT, IRKIT, HC06, HC-SR04), store
   address under each. The short links are the user's to re-point; the codes never change.
 - In chat, every URL is a full https:// link (CLAUDE.md, Working Style).
-- temp/guide-text/troubleshooting.md section 5: the "not seen in class" list to test.
+- The "not seen in class" checks (temp/guide-text/troubleshooting.md section 5) are confirmed by the user (2026-12-09): they stay in section 10 as ordinary checks, no longer marked.
 
 The user wants one printed guide for the robot: assembly, assembly troubleshooting,
 control modes (IR remote, light, Bluetooth / Sticks, Blockly), programming from a computer
