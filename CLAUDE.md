@@ -229,6 +229,9 @@ move into the shell is tested too). Not yet seen on a real Android phone.
 - Apply changes across all affected files (all 6 launcher pages share patterns).
 - Large multi-feature commits are fine for this project.
 - No co-author bylines in commits.
+- **Every URL in a chat reply is a full, clickable link with its scheme**: https://robotics.makerlabkids.com/guide,
+  never a bare robotics.makerlabkids.com/guide (the user, 2026-12-09: a link without https:// is "totally
+  worthless"). Local links too: http://127.0.0.1:8220/... Printed guide text may keep short forms.
 
 ## Bash Style: Be Boring
 
