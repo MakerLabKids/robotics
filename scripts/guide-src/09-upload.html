@@ -30,7 +30,8 @@
   <figure class="step"><h3><span class="num">6</span> Upload</h3><p class="cap">The <b>arrow</b> button at the top left compiles the sketch (a minute the first time), then uploads it. When <b>Done uploading</b> shows at the bottom, it is finished.</p></figure>
 </div>
 <div class="cols">
-  <photo h="1.6in">The Arduino IDE window with Arduino Uno and the port picked, the Upload arrow marked</photo>
+  <div><photo h="1.6in" src="/img/guide-photo-ide-upload.jpg">The top of the Arduino IDE: Arduino UNO is picked in the box, and the Upload arrow is ringed in yellow.</photo>
+  <p class="small">The <b>arrow</b> (ringed) uploads, and the box beside it shows the board that is picked.</p></div>
   <note k="check" t="Check it">
     <p>After you unplug and switch the robot on, holding <k>&#9650;</k> on the remote should drive it. The Serial Monitor also shows the robot saying hello (<ref to="serial-monitor">).</p>
     <p>The saved programs and the calibration are still there.</p>
@@ -47,7 +48,7 @@
     <ol>
       <li>The USB cable is plugged in and the right port is picked.</li>
       <li>You open <b>Tools, Serial Monitor</b> (or click the magnifier at the top right).</li>
-      <li>You set it to <b>9600 baud</b>, with <b>Newline</b> as the line ending.</li>
+      <li>You set it to <b>9600 baud</b>, with <b>New Line</b> as the line ending.</li>
       <li>You press the Arduino's reset button, or switch the robot off and on.</li>
     </ol>
     <p>About two seconds later it says hello:</p>
@@ -71,8 +72,6 @@ ready</pre>
   <tr><td><code>k?;</code></td><td>version, name and the motion numbers</td><td>checks the version and calibration</td></tr>
   <tr><td><code>x</code></td><td><code>stop</code></td><td>stops anything</td></tr>
 </table>
-<div class="cols wide-right">
-  <photo h="1.5in">The Serial Monitor at 9600 baud, showing the robot's hello and a few remote keys</photo>
-  <p>The same console is at the bottom right of the Blockly page, over Bluetooth or USB, and it takes the same commands. <ref to="ref-commands"> lists every command.</p>
-</div>
+<img class="shot" src="/img/guide-photo-ide-serial.jpg" width="1634" height="245" alt="The Serial Monitor set to New Line and 9600 baud, showing the robot's hello: a bt module line, programming v0.10.88, the receiver and sonar line, the command list and ready.">
+<p>The robot's hello in the Serial Monitor, at <b>New Line</b> and <b>9600 baud</b>. A first line about the Bluetooth module can show too. The same console is at the bottom right of the Blockly page, over Bluetooth or USB, and it takes the same commands. <ref to="ref-commands"> lists every command.</p>
 </page>
