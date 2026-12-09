@@ -221,6 +221,30 @@ p.big .key { font-size: 1em; }
   .farrow { display: none; }
   .fside { margin: 6px 0 0 calc(var(--x) + 15px); }
   .fside::before { content: attr(data-tag); display: block; font-weight: 700; color: var(--c); font-family: var(--head); }
+  /* phones (2026-12-09): a small logo and section number so the title gets the width */
+  .page-head { gap: 8px; padding-left: 8px; }
+  .page-head .lockup { width: 64px; }
+  .page-head .titles { padding-right: 4px; min-width: 0; }
+  .secno { min-width: 38px; font-size: 1.4em; }
+  /* step rows stack: the drawing, the photo, then the words, each full width */
+  .steps.rows .step, .steps.rows.big .step, .steps.rows.ph .step { grid-template-columns: minmax(0, 1fr); }
+  .steps.rows .step > *, .steps.rows.ph .step > * { grid-column: 1 !important; grid-row: auto !important; }
+  .steps.rows.ph .step > .plate img { height: auto; width: 100%; max-height: var(--h, 1.6in); }
+  .steps.rows.ph .step > .photo { width: 100%; }
+  /* tables: smaller text, long words and addresses wrap instead of running off the side */
+  .tbl { font-size: 0.8em; }
+  .tbl th { hyphens: manual; }
+  .tbl th, .tbl td { padding: 4px 6px; overflow-wrap: break-word; hyphens: auto; }
+  /* the parts table: each part a block, its code left, the words and links beside it */
+  .tbl.parts, .tbl.parts tbody { display: block; }
+  .tbl.parts tr { display: grid; grid-template-columns: 0.95in minmax(0, 1fr); border-bottom: 1px solid var(--rule); }
+  .tbl.parts tr:last-child { border-bottom: none; }
+  .tbl.parts tr:first-child { display: none; }
+  .tbl.parts td, .tbl.parts th { border: none !important; }
+  .tbl.parts td:first-child { grid-row: span 2; }
+  .tbl.parts td:nth-child(3) { padding-top: 0; }
+  .tbl.parts th[colspan] { grid-column: 1 / -1; }
+  .tbl.parts .qr { width: 0.8in; height: 0.8in; }
 }
 
 /* ---- print -------------------------------------------------------------------- */
