@@ -12,4 +12,5 @@
 <text x="163.2" y="355.0" font-size="24" text-anchor="start" font-weight="700" fill="#d24a00" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">45&#176; off</text>
 <text x="-2.2" y="213.5" font-size="24" text-anchor="end" font-weight="700" fill="#d24a00" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">60&#176; off</text>
 <text x="160.0" y="60.0" font-size="22" text-anchor="middle" font-weight="700" fill="#4f5963" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">what it should do</text>
+<text x="44.0" y="262.0" font-size="22" text-anchor="end" font-weight="700" fill="#d24a00" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">what it</text><text x="44.0" y="288.0" font-size="22" text-anchor="end" font-weight="700" fill="#d24a00" font-family="Atkinson Hyperlegible Next, Arial, sans-serif">actually does</text>
 </svg>

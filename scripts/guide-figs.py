@@ -640,6 +640,7 @@ def cal_figs():
                                      (pts[3], "45&#176; off", 10, 30, "start"), (pts[4], "60&#176; off", -14, 30, "end")):
         g.append(text(x + dx, y + dy, lab, 24, anc, "700", ORANGE))
     g.append(text(160, 60, "what it should do", 22, "middle", "700", DIM))
+    g.append(text(44, 262, "what it", 22, "end", "700", ORANGE) + text(44, 288, "actually does", 22, "end", "700", ORANGE))
     svg("cal-square.svg", "-115 30 490 340", "\n".join(g),
         "A square program with only its turn off: every right turn goes 15 degrees too far. The sides are the right length, but the error adds up corner by corner: 15, 30, 45 degrees off, and it ends pointing 60 degrees off, away from where it started.")
 
