@@ -277,7 +277,7 @@ def document(build_no):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="The robotics guide: build, drive, program and fix the Maker Lab Kids mecanum robot. Printable, two-sided, US letter.">
+<meta name="description" content="The companion guide for students who built and programmed a mecanum robot in a Maker Lab Kids class: build, drive, program and fix it. Printable, two-sided, US letter.">
 <title>Robotics Guide 0.1.%d - Maker Lab Kids</title>
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/css/guide.css">
