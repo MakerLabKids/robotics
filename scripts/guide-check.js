@@ -41,7 +41,7 @@ const shotDir = shotsAt > 0 ? process.argv[shotsAt + 1] : null;
       const todo = pg.querySelectorAll(".ref.todo").length;
       const broken = [...pg.querySelectorAll("img")].filter((im) => !im.complete || im.naturalWidth === 0).map((im) => im.getAttribute("src"));
       // a photo or screenshot drawn at another shape than its own is stretched (an SVG keeps its shape inside its box)
-      const stretched = [...pg.querySelectorAll("img")].filter((im) => im.naturalWidth && !/\.svg$/.test(im.getAttribute("src")) && getComputedStyle(im).objectFit !== "contain").filter((im) => {
+      const stretched = [...pg.querySelectorAll("img")].filter((im) => im.naturalWidth && !/\.svg$/.test(im.getAttribute("src")) && getComputedStyle(im).objectFit !== "contain" && !im.closest(".mtile")).filter((im) => {
         const r = im.getBoundingClientRect();
         return r.height > 0 && Math.abs((r.width / r.height) / (im.naturalWidth / im.naturalHeight) - 1) > 0.02;
       }).map((im) => im.getAttribute("src"));

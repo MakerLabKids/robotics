@@ -255,6 +255,12 @@ pages.extend(book_contents())          # on the back of the cover; sections foll
 for s in body_sections:
     for i, p in enumerate(s["pages"], 1):
         pages.append(page_html(s, p, i))
+back = [s for s in sections if s["kind"] == "back"]
+if back:                               # the back cover (2026-12-09): always the last page, on a back
+    if len(pages) % 2 == 0:
+        pages.append(BLANK)
+    for p in back[0]["pages"]:
+        pages.append('<section class="page back-cover" id="%s" aria-label="Back cover">%s</section>' % (p["id"], expand(p["body"], p["id"])))
 if len(pages) % 2:
     pages.append(BLANK)
 

@@ -187,6 +187,13 @@ Waiting on the user:
   kit = MECANUM, then 18650, CHARGER, CR2032, DUPONT, IRKIT, HC06, HC-SR04), store
   address under each. The short links are the user's to re-point; the codes never change.
 - In chat, every URL is a full https:// link (CLAUDE.md, Working Style).
+- Back cover (the user, 2026-12-09): a marketing page of our other programs, the 25 tiles of
+  https://makerlabkids.com/showandtell/ (photo + title, never the item / sub-section counts),
+  QR to the catalog (https://makerlabkids.com/catalog/flipbook). Source
+  scripts/guide-src/12-back.html (kind "back": always the last page, on a back; a blank goes
+  before it only if needed). Photos in img/guide-back/ (480 px webp thumbs); refresh with
+  scripts/guide-back-fetch.py and scripts/guide-back-make.py. guide-check lets only .mtile
+  photos crop (object-fit: cover).
 - The "not seen in class" checks (temp/guide-text/troubleshooting.md section 5) are confirmed by the user (2026-12-09): they stay in section 10 as ordinary checks, no longer marked.
 
 The user wants one printed guide for the robot: assembly, assembly troubleshooting,
