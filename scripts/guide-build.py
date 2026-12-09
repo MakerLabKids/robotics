@@ -23,6 +23,7 @@
 #   <fig src="name.svg" alt="..." h="1.3in">     a drawing from guide/img/ (or src="/img/..." for site images)
 #   <qr url="https://...">                         a QR code (SVG)
 #   <photo h="1.2in">What the photo shows</photo>  a place for a photo the user takes
+#   <photo h="1.2in" src="/img/guide-photo-x.jpg">alt text</photo>   the photo itself (4:3)
 #   <k>*</k>                                       a remote key
 #   <seq slot="1">*▲50 *3 *84</seq>                the whole remote sequence, each part boxed in its own
 #       color: start *** / each step / finish *** / try OK / save: slot digit ** / run: * slot digit
@@ -166,6 +167,9 @@ def expand(body, page_id):
     def photo(m):
         a = _attrs(m.group(1))
         style = ' style="--h:%s"' % a["h"] if a.get("h") else ""
+        if a.get("src"):     # a real photo: img/guide-photo-*.jpg, cropped 4:3 by temp/photo-crops.js
+            return '<img class="photo real"%s src="%s" width="1200" height="900" alt="%s">' % (
+                style, a["src"], htmlmod.escape(m.group(2).strip(), quote=True))
         return '<div class="photo"%s><span><b>Photo:</b> %s</span></div>' % (style, m.group(2).strip())
     body = re.sub(r"<photo(\s[^>]*)?>(.*?)</photo>", photo, body, flags=re.S)
 
