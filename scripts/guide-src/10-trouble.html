@@ -1,266 +1,266 @@
-<section-meta n="10" name="When something is wrong" blurb="Flowcharts from what you see to the fix. Power first, every time.">
+<section-meta n="10" name="When something is wrong" blurb="This troubleshooting guide includes flowcharts to help you identify and resolve issues. But first - always check the power!">
 
-<page id="trouble-start" title="Start here" sub="Find what the robot does, then follow that page's chart from the top." toc="How the charts work, and which one to use">
+<page id="trouble-start" title="Start here" sub="The table below shows which chart fits what the robot does." toc="This page explains how the charts work and which one to use.">
 <div class="cols">
-  <note k="warn" t="Power first, every time">
-    <p>Low or loose batteries look like almost every other problem: Bluetooth drops, wheels that hum, a robot that restarts halfway through a program. <b>Do the power chart (<ref to="trouble-power">) first</b>, whatever the problem looks like. It takes two minutes.</p>
+  <note k="warn" t="Check the power first">
+    <p>Low or loose batteries can look like almost any other problem: Bluetooth drops, wheels hum, or the robot restarts halfway through a program. That is why the power chart (<ref to="trouble-power">) comes first, whatever the problem looks like. It takes two minutes.</p>
   </note>
   <note k="sec" t="How the charts work">
     <ul>
-      <li>Answer the questions from the top, in order.</li>
-      <li>Down is the next question; sideways is the fix.</li>
-      <li>After a fix, try the robot. Still wrong? Back to the top.</li>
+      <li>You answer the questions from the top, in order.</li>
+      <li>Going down leads to the next question, and going sideways leads to a fix.</li>
+      <li>After a fix, you try the robot. If it is still wrong, you start again at the top.</li>
       <li>Each question you pass rules something out.</li>
     </ul>
   </note>
 </div>
 <table class="tbl">
-  <tr><th>The robot ...</th><th style="width:9%">Page</th></tr>
-  <tr><td>does nothing at all; the light is dim or flickers; got slow and weak; restarts by itself</td><td><ref to="trouble-power"></td></tr>
-  <tr><td>ignores the remote; only moves while you tap; misses keys; arrows stopped driving</td><td><ref to="trouble-remote"></td></tr>
-  <tr><td>has a wheel that does not turn, or turns backward; goes crooked; turns when it should slide; hums</td><td><ref to="trouble-wheels"></td></tr>
-  <tr><td>will not go forward but does everything else; crashes into walls</td><td><ref to="trouble-sonar"></td></tr>
-  <tr><td>Bluetooth: not in the list, connected but nothing moves, drops out</td><td><ref to="trouble-bt"></td></tr>
-  <tr><td>light bot: ignores the flashlight, turns away from it, shakes "no"</td><td><ref to="trouble-light"></td></tr>
-  <tr><td>a program: shakes "no", is shorter than typed, stops halfway; Blockly works only in the simulator</td><td><ref to="trouble-programs"></td></tr>
-  <tr><td>a wire came loose; something rattles; after a fall</td><td><ref to="trouble-fixes"></td></tr>
-  <tr><td>the Arduino will not take a new program</td><td><ref to="upload-errors"></td></tr>
+  <tr><th>What the robot does</th><th style="width:9%">Page</th></tr>
+  <tr><td>It does nothing at all, its light is dim or flickers, it got slow and weak, or it restarts by itself.</td><td><ref to="trouble-power"></td></tr>
+  <tr><td>It ignores the remote, only moves while you tap, misses keys, or the arrows stopped driving.</td><td><ref to="trouble-remote"></td></tr>
+  <tr><td>A wheel does not turn or turns backward, it goes crooked, it turns when it should slide, or it hums.</td><td><ref to="trouble-wheels"></td></tr>
+  <tr><td>It will not go forward but does everything else, or it crashes into walls.</td><td><ref to="trouble-sonar"></td></tr>
+  <tr><td>Bluetooth does not show it in the list, nothing moves after connecting, or it drops out.</td><td><ref to="trouble-bt"></td></tr>
+  <tr><td>The light bot ignores the flashlight, turns away from it, or shakes "no".</td><td><ref to="trouble-light"></td></tr>
+  <tr><td>A program shakes "no", is shorter than typed, or stops halfway, or Blockly works only in the simulator.</td><td><ref to="trouble-programs"></td></tr>
+  <tr><td>A wire came loose, something rattles, or the robot had a fall.</td><td><ref to="trouble-fixes"></td></tr>
+  <tr><td>The Arduino will not take a new program.</td><td><ref to="upload-errors"></td></tr>
 </table>
-<note k="check" t="Help yourself">
-  <p>While your robot works, or right after you fix it, take a few <b>close-up photos</b>: the analog header, SER1, the motor terminals, the battery plugs. They show how <b>your</b> robot looks when it is right, with your wires in their colors. Next time, compare.</p>
+<note k="check" t="Photos help later">
+  <p>While your robot works, or right after you fix it, it helps to take a few <b>close-up photos</b> of the analog header, SER1, the motor terminals and the battery plugs. They show how <b>your</b> robot looks when it is right, with your wires in their colors, so you can compare next time.</p>
 </note>
 <div class="cols">
-  <note k="tip" t="Took it apart or dropped it?">
-    <p>Do the <b>wheel test</b> (<ref to="build-test">) and the <b>hand test</b> for the distance sensor (<ref to="addon-sonar">). Together they check every motor wire and the sonar in one minute.</p>
+  <note k="tip" t="Did you take it apart or drop it?">
+    <p>The <b>wheel test</b> (<ref to="build-test">) and the <b>hand test</b> for the distance sensor (<ref to="addon-sonar">) check every motor wire and the sonar in one minute.</p>
   </note>
-  <note k="help" t="Stuck at the end of a chart?">
-    <p>Write down what the robot does and the last question you answered, and email <b>robotics@makerlabkids.com</b>. A photo of the wiring helps.</p>
+  <note k="help" t="Are you stuck at the end of a chart?">
+    <p>You can email <b>robotics@makerlabkids.com</b> with what the robot does and the last question you answered. A photo of the wiring helps.</p>
   </note>
 </div>
 </page>
 
-<page id="trouble-power" title="Power" sub="Always first. Robot on the floor, no USB cable plugged in." toc="Chart: power">
+<page id="trouble-power" title="Power" sub="Power comes first. The robot is on the floor, with no USB cable." toc="This chart checks the power.">
 <flow>
-<q go="yes">Is the switch on? It is under the robot, on the left end of the battery box.<yes>Next question.</yes><no>Switch it on, and try again.</no></q>
-<q go="yes">Both cells the right way round (flat end to the spring), pushed all the way down?<yes>Next.</yes><no>Switch off. Take them out and put them back as the holder shows (<ref to="meet-power">). Never switch on with a cell backward.</no></q>
-<q go="yes">Were the cells charged until the charger light turned <b>green</b>?<yes>Next.</yes><no>Charge them. The charger is slow: a flat pair takes hours.</no></q>
-<q go="yes">Both battery plugs in? Bare wires tight in EXT_PWR (tug gently), round plug in the Arduino's jack.<yes>Next.</yes><no>Switch off. Push the round plug in. Loose wire: loosen the screw, bare wire all the way in, tighten (<ref to="trouble-fixes">).</no></q>
-<q go="yes">With <b>no USB cable</b> plugged in, is the light on the motor shield on and bright?<yes>Next.</yes><no>Dim or flickering: charge the cells. Dark with good cells: check both plugs again. Then ask a grown-up to measure: two full cells read about 8.4 V.</no></q>
-<q go="none" down="no">Does it restart by itself? A wiggle out of nowhere, a program stops halfway, Bluetooth drops.<yes>The cells sag when the motors start. Charge them. Still restarting with green-light cells: a cell that rocks in its holder, or an old cell.</yes><no>Power is good. Go to the chart for what you see (<ref to="trouble-start">).</no></q>
+<q go="yes">Is the switch on? It is under the robot, on the left end of the battery box.<yes>That is fine. The next question is below.</yes><no>The switch needs to be on. Switch it on and try again.</no></q>
+<q go="yes">Are both cells the right way round (flat end to the spring) and all the way down?<yes>That is fine.</yes><no>Switch off and put the cells back as the holder shows (<ref to="meet-power">). A backward cell must never be switched on.</no></q>
+<q go="yes">Were the cells charged until the charger light turned <b>green</b>?<yes>That is fine.</yes><no>The cells need charging. The charger is slow, so a flat pair takes hours.</no></q>
+<q go="yes">Are the bare wires tight in EXT_PWR (tug gently), and is the round plug in the Arduino's jack?<yes>That is fine.</yes><no>Switch off and push the round plug in. For a loose wire, loosen the screw, push the bare wire all the way in, and tighten it (<ref to="trouble-fixes">).</no></q>
+<q go="yes">With <b>no USB cable</b> plugged in, is the light on the motor shield on and bright?<yes>That is fine.</yes><no>A dim or flickering light means low cells. If it is dark with good cells, check both plugs again. Two full cells read about 8.4 V on a grown-up's meter.</no></q>
+<q go="none" down="no">Does it restart by itself, with a sudden wiggle, a program that stops halfway, or Bluetooth that drops?<yes>The cells sag when the motors start, so they need charging. If it still happens with green-light cells, a cell is loose or old.</yes><no>The power is good. The chart for what the robot does is listed on <ref to="trouble-start">.</no></q>
 </flow>
-<note k="warn" t="Why no USB cable">
-  <p>USB powers the Arduino even with flat cells: the robot answers, and no wheel turns. It looks like wiring, but it is the batteries.</p>
+<note k="warn" t="Why the USB cable stays out">
+  <p>USB powers the Arduino even when the cells are flat, so the robot answers but no wheel turns. That looks like a wiring problem, but the batteries are the cause.</p>
 </note>
 </page>
 
-<page id="trouble-remote" title="The remote" sub="Power chart done. Point at the receiver from about a meter." toc="Chart: the remote, and odd remote behavior">
+<page id="trouble-remote" title="The remote" sub="The remote points at the receiver from about a meter away." toc="This chart covers the remote and odd remote behavior.">
 <flow>
-<q go="yes">Is there a coin cell in the remote, the way the tray shows, with no plastic tab sticking out?<yes>Next.</yes><no>Put in a CR2032 (or CR2025), or pull the tab (<ref to="remote-drive">).</no></q>
-<q go="yes">Is the IR receiver on <b>SER1</b>: S to S, + to the middle pin, - to -?<yes>Next.</yes><no>Fix its three wires (<ref to="addon-ir">).</no></q>
-<q go="yes">Tap <k>&#9650;</k> three times. Does the robot move a little each time?<yes>Next.</yes><no>Try a remote you know works. Out of bright sunlight, closer. Still nothing: check with the Serial Monitor (<ref to="serial-monitor">): no <code>ir:</code> line means the robot does not hear it: receiver wiring.</no></q>
-<q go="yes"><b>Hold</b> <k>&#9650;</k>. Does it keep driving until you let go?<yes>Next.</yes><no>The remote's coin cell is weak: enough for a tap, not for holding. Change it.</no></q>
-<q go="none" down="no">Did the arrows stop driving right after a <b>wiggle</b>?<yes>It is in program mode. Press <k>#</k>: a slow "no", and the arrows drive again.</yes><no>The remote is fine. Something else: the table below.</no></q>
+<q go="yes">Is there a coin cell in the remote, the way the tray shows, with no plastic tab sticking out?<yes>That is fine. The next question is below.</yes><no>The remote needs a CR2032 (or CR2025), and the plastic tab must be pulled out (<ref to="remote-drive">).</no></q>
+<q go="yes">Is the IR receiver on <b>SER1</b>, with S to S, + to the middle pin and - to -?<yes>That is fine.</yes><no>Its three wires need fixing, as <ref to="addon-ir"> shows.</no></q>
+<q go="yes">When you tap <k>&#9650;</k> three times, does the robot move a little each time?<yes>That is fine.</yes><no>Try a remote that works, closer and out of sunlight. If the Serial Monitor (<ref to="serial-monitor">) shows no <code>ir:</code> line, the robot does not hear it, and the receiver wiring is wrong.</no></q>
+<q go="yes">When you <b>hold</b> <k>&#9650;</k>, does it keep driving until you let go?<yes>That is fine.</yes><no>The coin cell is too weak for holding a key and needs changing.</no></q>
+<q go="none" down="no">Did the arrows stop driving right after a <b>wiggle</b>?<yes>It is in program mode. <k>#</k> gives a slow "no", and the arrows drive again.</yes><no>The remote is fine. See the table below.</no></q>
 </flow>
 <table class="tbl">
-  <tr><th style="width:40%">It does this</th><th>Why, and what to do</th></tr>
-  <tr><td>Will not go forward, all else works</td><td>Something within 25 cm in front (<ref to="trouble-sonar">).</td></tr>
-  <tr><td>The first key does nothing, the second works</td><td>It was in a light mode, where any key only stops it.</td></tr>
-  <tr><td>Pressed 1 to turn; it ticked and waited</td><td><k>#</k><k>#</k> just before: it waits for 1 or 2. Any key, wait 5 s.</td></tr>
-  <tr><td>Moves when someone else presses theirs</td><td>Normal: every remote talks to every robot.</td></tr>
-  <tr><td>4 and 6 do nothing</td><td>Normal: they are not moves.</td></tr>
+  <tr><th style="width:40%">What the robot does</th><th>Why it happens, and what to do</th></tr>
+  <tr><td>Everything works but forward.</td><td>Something is within 25 cm in front of it (<ref to="trouble-sonar">).</td></tr>
+  <tr><td>The first key does nothing; the second works.</td><td>It was in a light mode, where any key only stops it.</td></tr>
+  <tr><td>You pressed 1 to turn, and it ticked and waited.</td><td>A <k>#</k><k>#</k> just before makes it wait for 1 or 2. Pressing any key, or waiting 5 s, gets it out.</td></tr>
+  <tr><td>It moves for someone else's remote.</td><td>That is normal, because every remote talks to every robot.</td></tr>
+  <tr><td>The 4 and 6 keys do nothing.</td><td>That is normal, because they are not moves.</td></tr>
 </table>
 </page>
 
-<page id="trouble-wheels" title="Wheels and driving" sub="Power chart done. Put the robot on a box so the wheels spin in the air." toc="Chart: wheels, crooked driving, slides">
+<page id="trouble-wheels" title="Wheels and driving" sub="The robot sits on a box so its wheels spin in the air." toc="This chart covers the wheels, crooked driving and slides.">
 <flow>
-<q go="yes">Hold <k>&#9650;</k>. Do all four wheels turn?<yes>Next.</yes><no>One still: check its two wires in the terminal (<ref to="build-wires">), and that it turns freely by hand. None: batteries (<ref to="trouble-power">), then the shield pushed fully onto the Arduino.</no></q>
-<q go="yes">Does every wheel roll <b>forward</b>, the top moving toward the front?<yes>Next.</yes><no>Switch off and swap that motor's two wires in its terminal.</no></q>
-<q go="yes">Hold <k>&#9654;</k>. Do front left and back right roll forward, the other two backward?<yes>Next.</yes><no>Two motors are on each other's terminals: M1 back left, M2 back right, M3 front right, M4 front left.</no></q>
-<q go="yes">On the floor, slide right. Does it go sideways, not turn?<yes>Next.</yes><no>Two wheels are on the wrong corners. Check the X (<ref to="build-motors-wheels">).</no></q>
-<q go="yes">Does it slide straight, all four wheels working?<yes>Next.</yes><no>Calibration, card 3 (<ref to="cal-slide">).</no></q>
-<q go="none" down="no">Driving forward 1 m, does it curve or drift to one side?<yes>Check for a rubbing or loose wheel first, then the drift fix (<ref to="cal-meter">).</yes><no>The wheels are good.</no></q>
+<q go="yes">When you hold <k>&#9650;</k>, do all four wheels turn?<yes>That is fine. The next question is below.</yes><no>If one wheel is still, check its two wires (<ref to="build-wires">) and that it turns by hand. If none turn, check the batteries (<ref to="trouble-power">) and that the shield is pushed fully on.</no></q>
+<q go="yes">Does every wheel roll <b>forward</b>, with its top moving toward the front?<yes>That is fine.</yes><no>That motor's wires are reversed. Switch off and swap them.</no></q>
+<q go="yes">When you hold <k>&#9654;</k>, do front left and back right roll forward and the other two backward?<yes>That is fine.</yes><no>Two motors are on each other's terminals. M1 is back left, M2 back right, M3 front right and M4 front left.</no></q>
+<q go="yes">On the floor, does it slide right without turning?<yes>That is fine.</yes><no>Two wheels are on the wrong corners. Compare them with the X on <ref to="build-motors-wheels">.</no></q>
+<q go="yes">Does it slide straight, with all four wheels working?<yes>That is fine.</yes><no>Calibration card 3 (<ref to="cal-slide">) fixes this.</no></q>
+<q go="none" down="no">When it drives forward 1 m, does it curve or drift to one side?<yes>Check for a rubbing or loose wheel, then use the drift fix (<ref to="cal-meter">).</yes><no>The wheels are good.</no></q>
 </flow>
 <table class="tbl">
-  <tr><th style="width:40%">It does this</th><th>Why, and what to do</th></tr>
-  <tr><td>Hums or buzzes, does not move</td><td>Low cells first. Then hair or fluff round an axle.</td></tr>
-  <tr><td>The motor turns, the wheel does not</td><td>The wheel is loose on its shaft: push it on, tighten its screw.</td></tr>
-  <tr><td>Only goes backward</td><td>Forward is blocked by the sonar (<ref to="trouble-sonar">).</td></tr>
+  <tr><th style="width:40%">What the robot does</th><th>Why it happens, and what to do</th></tr>
+  <tr><td>It hums or buzzes but does not move.</td><td>The cells may be low, or hair or fluff is wound around an axle.</td></tr>
+  <tr><td>The motor turns, but the wheel does not.</td><td>The wheel is loose on its shaft. Push it back on and tighten its screw.</td></tr>
+  <tr><td>It only goes backward.</td><td>The sonar is blocking forward moves (<ref to="trouble-sonar">).</td></tr>
 </table>
 </page>
 
-<page id="trouble-sonar" title="Distance sensor" sub="Power chart done. The robot will not go forward, or never stops in front of things." toc="Chart: the distance sensor">
+<page id="trouble-sonar" title="Distance sensor" sub="Do the power chart first. This chart is for a robot that will not go forward, or never stops in front of things." toc="This chart checks the distance sensor.">
 <flow>
-<q go="no">Is anything within 25 cm in front: a wall, a box, your hand, a foot, a hanging cable?<yes>That is the robot looking after itself. Back up or slide away: only forward is stopped.</yes><no>Next.</no></q>
-<q go="yes">Does the sonar look straight ahead, level, not tilted at the floor?<yes>Next.</yes><no>Straighten it on its bracket.</no></q>
-<q go="yes">Hand 20 cm in front, type <b>u</b> (Blockly console or Serial Monitor). Does it answer about <code>U,200</code>?<yes>Next.</yes><no><code>U,-1</code> or a number that makes no sense: check its L, VCC on +5V, GND on Gnd, Echo on A2, Trig on A3 (<ref to="addon-sonar">). The robot must run 0.10.88 or newer (<ref to="upload-which">).</no></q>
-<q go="none" down="no">Does it still bump into things?<yes>Soft or thin things are hard for it to see: curtains, chair legs, a cat. It looks only straight ahead, and stops only forward moves, not slides or turns.</yes><no>The sonar works.</no></q>
+<q go="no">Is anything within 25 cm in front of it, such as a wall, a box, your hand, a foot or a hanging cable?<yes>Then the robot is looking after itself. It can still back up or slide away, because only forward is stopped.</yes><no>That is fine. The next question is below.</no></q>
+<q go="yes">Does the sonar look straight ahead and level, not tilted at the floor?<yes>That is fine.</yes><no>The sonar needs straightening on its bracket.</no></q>
+<q go="yes">With a hand 20 cm in front, you type <b>u</b> in the Blockly console or the Serial Monitor. Does it answer about <code>U,200</code>?<yes>That is fine.</yes><no>If it says <code>U,-1</code> or a number that makes no sense, check its L: VCC on +5V, GND on Gnd, Echo on A2 and Trig on A3 (<ref to="addon-sonar">). The robot must also run 0.10.88 or newer (<ref to="upload-which">).</no></q>
+<q go="none" down="no">Does it still bump into things?<yes>Soft or thin things, such as curtains, chair legs or a cat, are hard for it to see. It looks only straight ahead, and it stops only forward moves, not slides or turns.</yes><no>The sonar works.</no></q>
 </flow>
 <div class="cols">
   <fig src="hdr-sonar.svg" alt="The analog header: the distance sensor L. VCC on +5V and GND on Gnd in the A2 column, Echo on A2 and Trig on A3 along the board edge." h="1.9in">
   <div class="stack">
-  <note k="warn" t="Unplugged looks like empty">
-    <p>A sonar with a loose wire usually says "nothing there", so the robot drives straight into walls and nothing seems wrong. Do the hand test after any repair.</p>
+  <note k="warn" t="A loose wire looks like an empty room">
+    <p>A sonar with a loose wire usually says that nothing is there, so the robot drives straight into walls and nothing seems wrong. The hand test is worth doing after any repair.</p>
   </note>
   <note k="tip" t="In Blockly">
-    <p><b>sonar distance</b> gives -1 when it sees nothing, and -1 is "less than 300". Use <b>sonar sees something closer than</b>, which knows that.</p>
+    <p>The <b>sonar distance</b> block gives -1 when it sees nothing, and -1 counts as "less than 300". The <b>sonar sees something closer than</b> block knows about this, so it is the better choice.</p>
   </note>
   </div>
 </div>
 </page>
 
-<page id="trouble-bt" title="Bluetooth" sub="Power chart done: low cells make Bluetooth drop out." toc="Chart: Bluetooth and the phone">
+<page id="trouble-bt" title="Bluetooth" sub="Do the power chart first, because low cells make Bluetooth drop out." toc="This chart covers Bluetooth and the phone.">
 <flow>
-<q go="yes">Is it an Android phone or tablet with Chrome, a Chromebook, or a computer with Chrome or Edge?<yes>Next.</yes><no>iPhones and iPads cannot connect, nor can Firefox or Safari (<ref to="device-which">).</no></q>
-<q go="yes">Is the light on the Bluetooth module blinking fast?<yes>Next.</yes><no>Dark: check its VCC and GND wires (<ref to="addon-bt">). On but steady: someone else is connected. One phone per robot.</no></q>
-<q go="yes">Press Bluetooth, phone next to the robot. Is your robot's name in the list?<yes>Pick it, then Pair. Next.</yes><no>Cancel, then Show every Bluetooth device. Still missing: pair it in the phone's Settings (PIN 1234 or 0000), then press <b>Serial</b> instead.</no></q>
-<q go="yes">Push a stick a little. Does <b>your</b> robot move?<yes>Next.</yes><no>Someone else's moved: Disconnect and pick again. None moved: left stick at the bottom is stop; battery switch on? Then TXD and RXD are swapped: TXD to A0, RXD to A1.</no></q>
-<q go="none" down="no">Does it stop and say Disconnected?<yes>Too far away, or low cells, or the robot restarted (<ref to="trouble-power">). Come closer and connect again.</yes><no>Bluetooth works. More cases: <ref to="bt-trouble">.</no></q>
+<q go="yes">Is it an Android phone or tablet with Chrome, a Chromebook, or a computer with Chrome or Edge?<yes>That is fine. The next question is below.</yes><no>iPhones and iPads cannot connect, and neither can Firefox or Safari (<ref to="device-which">).</no></q>
+<q go="yes">Is the light on the Bluetooth module blinking fast?<yes>That is fine.</yes><no>If it is dark, check its VCC and GND wires (<ref to="addon-bt">). If it is on but steady, someone else is connected. Only one phone can connect to a robot.</no></q>
+<q go="yes">When you press Bluetooth with the phone next to the robot, is your robot's name in the list?<yes>You pick it, then press Pair.</yes><no>Press Cancel, then Show every Bluetooth device. If it is still missing, pair it in the phone's Settings (PIN 1234 or 0000) and press <b>Serial</b> instead.</no></q>
+<q go="yes">When you push a stick a little, does <b>your</b> robot move?<yes>That is fine.</yes><no>If someone else's robot moved, disconnect and pick again. If none moved, check that the left stick is not at the bottom (that is stop) and that the battery switch is on. If both are fine, TXD and RXD are swapped: TXD goes to A0 and RXD to A1.</no></q>
+<q go="none" down="no">Does it stop and say Disconnected?<yes>It was too far away, the cells are low, or the robot restarted (<ref to="trouble-power">). You can come closer and connect again.</yes><no>Bluetooth works. More cases are on <ref to="bt-trouble">.</no></q>
 </flow>
 <div class="cols">
   <fig src="hdr-bt.svg" alt="The analog header: the Bluetooth L. VCC on +5V and GND on Gnd in the A0 column, TXD on A0 and RXD on A1 along the board edge." h="1.7in">
-  <note k="tip" t="Worked yesterday, missing today">
-    <p>If the phone was paired with the robot in Settings since then, the robot hides from the Bluetooth list. Use <b>Serial</b>, or make the phone forget it in Settings.</p>
+  <note k="tip" t="It worked yesterday, but it is missing today">
+    <p>If the phone was paired with the robot in Settings since then, the robot hides from the Bluetooth list. You can use <b>Serial</b> instead, or make the phone forget the robot in Settings.</p>
   </note>
 </div>
 </page>
 
-<page id="bt-trouble" title="When Bluetooth will not work" sub="Check the batteries first: low cells look like a Bluetooth problem." toc="What it does, and what to try">
-<note k="warn" t="Batteries first">
-  <p>Bluetooth drops out, the robot resets or connects and then does nothing: these are often <b>low batteries</b>, not Bluetooth. Charge the cells, then try again (<ref to="meet-power">).</p>
+<page id="bt-trouble" title="When Bluetooth will not work" sub="Low batteries can look like a Bluetooth problem, so check them first." toc="This page lists what the robot does and what to try.">
+<note k="warn" t="Check the batteries first">
+  <p>When Bluetooth drops out, the robot resets, or it connects and then does nothing, the cause is often <b>low batteries</b>, not Bluetooth. Charging the cells and trying again is the first step (<ref to="meet-power">).</p>
 </note>
 <table class="tbl">
-  <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
-  <tr><td>The Bluetooth and Serial buttons are gray</td><td>This browser cannot do it. Chrome on Android, a Chromebook, or Chrome or Edge on a computer. Not an iPhone.</td></tr>
-  <tr><td>The robot is not in the list</td><td>Is the module's light blinking? Dark: check its four wires. On but not blinking: someone else is connected. Blinking: Cancel, then <b>Show every Bluetooth device</b>; still missing, pair in Settings and use Serial.</td></tr>
-  <tr><td>Your robot's name is not there, only HC-06</td><td>A new module that has not been named yet: ask your teacher. Hold the phone next to your robot and pick the most bars.</td></tr>
-  <tr><td>Somebody else's robot moves</td><td>You picked their name. Disconnect and pick again.</td></tr>
-  <tr><td>Connected, but the robot does not move</td><td>Is the left stick all the way down? That is stop. Battery switch on? Then: <b>TXD and RXD swapped</b> (TXD goes to A0, RXD to A1).</td></tr>
-  <tr><td>Everything works but forward</td><td>Something is closer than 25 cm in front. The distance sensor is doing its job.</td></tr>
-  <tr><td>It stops and says Disconnected</td><td>Too far away, or low batteries. Come closer and press the button again.</td></tr>
-  <tr><td>Worked before, now missing from the list</td><td>If the phone paired with the robot in Settings since then, use Serial, or make the phone forget the robot in Settings.</td></tr>
-  <tr><td>The robot resets when the motors start</td><td>Low batteries. Charge them.</td></tr>
+  <tr><th style="width:34%">What the robot does</th><th>What to try</th></tr>
+  <tr><td>The Bluetooth and Serial buttons are gray.</td><td>This browser cannot use Bluetooth. Chrome on Android, a Chromebook, or Chrome or Edge on a computer will work, but an iPhone will not.</td></tr>
+  <tr><td>The robot is not in the list.</td><td>The module's light tells you why. If it is dark, check its four wires. If it is on but not blinking, someone else is connected. If it is blinking, press Cancel and then <b>Show every Bluetooth device</b>. If it is still missing, pair it in Settings and use Serial.</td></tr>
+  <tr><td>Only HC-06 is in the list, not your robot's name.</td><td>That is a new module that has not been named yet, so ask your teacher. Hold the phone next to your robot and pick the one with the most bars.</td></tr>
+  <tr><td>Somebody else's robot moves.</td><td>You picked their name. You can disconnect and pick again.</td></tr>
+  <tr><td>It is connected, but the robot does not move.</td><td>The left stick all the way down means stop, so check that first, and check that the battery switch is on. If both are fine, <b>TXD and RXD are swapped</b>: TXD goes to A0 and RXD to A1.</td></tr>
+  <tr><td>Everything works except forward.</td><td>Something is closer than 25 cm in front. The distance sensor is doing its job.</td></tr>
+  <tr><td>It stops and says Disconnected.</td><td>It was too far away, or the batteries are low. You can come closer and press the button again.</td></tr>
+  <tr><td>It worked before, but now it is missing from the list.</td><td>If the phone paired with the robot in Settings since then, you can use Serial, or make the phone forget the robot in Settings.</td></tr>
+  <tr><td>The robot resets when the motors start.</td><td>The batteries are low and need charging.</td></tr>
 </table>
-<p>More, step by step: <ref to="trouble-bt" t>.</p>
+<p>The chart on <ref to="trouble-bt" t> goes through this step by step.</p>
 </page>
 
-<page id="trouble-light" title="Light bot" sub="Power chart done. Light sensors on A4 (left) and A5 (right)." toc="Chart: the light bot">
+<page id="trouble-light" title="Light bot" sub="Do the power chart first. The light sensors are on A4 (left) and A5 (right)." toc="This chart checks the light bot.">
 <flow>
-<q go="yes">After <k>#</k><k>#</k>, did it <b>tick</b>?<yes>Next.</yes><no>A <k>#</k> was missed. Point at the receiver and press them again.</no></q>
-<q go="yes">After <k>1</k> or <k>2</k>, a wiggle. Teaching it, does it tick for each shine and nod at the end?<yes>Next.</yes><no>Take the light <b>away</b> between shines, and shine on the sensors in turn. A slow "no": shine on that side again, closer, down its tube.</no></q>
-<q go="yes">Type <b>b</b>. In room light, are both numbers 300 to 700, and does each jump 100 or more with the flashlight on it?<yes>Next.</yes><no><code>B,0,0,0,0</code>: a plug off the Gnd row. One number stuck at 0: that plug upside down. Light-colored wire at the board edge (<ref to="addon-ldr">).</no></q>
-<q go="none" down="no">In moth mode, does it turn <b>away</b> from the flashlight?<yes>Left and right are swapped: left sensor on A4, right on A5.</yes><no>The sensors work. Odd behavior: <ref to="light-trouble">.</no></q>
+<q go="yes">After <k>#</k><k>#</k>, did it <b>tick</b>?<yes>That is fine. The next question is below.</yes><no>The robot missed a <k>#</k>. Point the remote at the receiver and press both again.</no></q>
+<q go="yes">After <k>1</k> or <k>2</k> it wiggles. While you teach it, does it tick for each shine and nod at the end?<yes>That is fine.</yes><no>The light has to go <b>away</b> between shines, and the sensors take turns. A slow "no" means that side needs another shine, closer and down its tube.</no></q>
+<q go="yes">When you type <b>b</b>, are both numbers 300 to 700 in room light, and does each jump 100 or more with the flashlight on it?<yes>That is fine.</yes><no><code>B,0,0,0,0</code> means a plug is off the Gnd row. One number stuck at 0 means that plug is upside down. The light-colored wire goes at the board edge (<ref to="addon-ldr">).</no></q>
+<q go="none" down="no">In moth mode, does it turn <b>away</b> from the flashlight?<yes>Left and right are swapped. The left sensor goes on A4 and the right on A5.</yes><no>The sensors work. Other odd behavior is on <ref to="light-trouble">.</no></q>
 </flow>
 <div class="cols">
   <fig src="hdr-ldr.svg" alt="The analog header: the two light sensor plugs, the left one on the A4 column and the right one on A5, each covering all three rows." h="1.9in">
   <div class="stack">
-  <note k="tip" t="It started driving by itself">
-    <p>Flashing a light on left, right, left, right within 5 seconds starts moth mode with no remote. Testing the sensors with a flashlight can do it. Any key stops it.</p>
+  <note k="tip" t="Did it start driving by itself?">
+    <p>Flashing a light on left, right, left, right within 5 seconds starts moth mode with no remote, and testing the sensors with a flashlight can do that by accident. Any key stops it.</p>
   </note>
-  <note k="tip" t="Keeps going after the light is gone">
-    <p>It learned "no flashlight" on a darker floor. Start it again on the lightest floor it will drive on.</p>
+  <note k="tip" t="Does it keep going after the light is gone?">
+    <p>It learned "no flashlight" on a darker floor. Starting it again on the lightest floor it will drive on fixes that.</p>
   </note>
   </div>
 </div>
 </page>
 
-<page id="light-trouble" title="When the light bot misbehaves" sub="Most problems are the flashlight, the floor, or a plug on the wrong way." toc="What it does, and what to try">
+<page id="light-trouble" title="When the light bot misbehaves" sub="Most problems are the flashlight, the floor, or a backward plug." toc="This page lists what the robot does and what to try.">
 <table class="tbl">
-  <tr><th style="width:34%">It does this</th><th>Try this</th></tr>
-  <tr><td>Wiggles, then never ticks</td><td>It counts a shine only after "nothing". Take the light away between shines, and shine on the sensors in turn: the same one twice counts once.</td></tr>
-  <tr><td>Shakes "no" during the teaching</td><td>One sensor barely saw the light. Shine on that one again, closer and straight down its tube. If it is still weak the robot goes anyway: tell a grown-up which side.</td></tr>
-  <tr><td>Keeps driving after the light is gone</td><td>It learned "no flashlight" on a darker floor, so the lighter floor looks like light. Start again on the lightest floor.</td></tr>
-  <tr><td>Goes the wrong way, away from the light</td><td>Left and right are swapped. The <b>left</b> sensor goes on <b>A4</b>, the right on A5 (<ref to="addon-ldr">).</td></tr>
-  <tr><td>Nods, then ignores the flashlight</td><td>Check the sensors with <b>b</b> (below).</td></tr>
-  <tr><td>Needs a brighter and brighter flashlight</td><td>Flashlights dim as their batteries run down, and a room full of flashlights looks like daylight. Turn the others away, or start the mode again.</td></tr>
-  <tr><td>Reacts to the room, not the flashlight</td><td>Put the tubes on the sensors, or use a brighter flashlight. Sunlight from a window is very bright to it.</td></tr>
-  <tr><td>Never moves, nods for <k>#</k><k>#</k><k>1</k></td><td>The plugs are not on the A row: the light-colored wire goes at the board edge.</td></tr>
+  <tr><th style="width:34%">What the robot does</th><th>What to try</th></tr>
+  <tr><td>It wiggles, then never ticks.</td><td>It counts a shine only after no light, and the same sensor twice counts once, so the sensors take turns.</td></tr>
+  <tr><td>It shakes "no" during the teaching.</td><td>One sensor barely saw the light, so it needs another shine, closer and straight down its tube. If it is still weak, the robot goes anyway, and a grown-up should know which side.</td></tr>
+  <tr><td>It keeps driving after the light is gone.</td><td>It learned "no flashlight" on a darker floor, so the lighter floor looks like light. Starting again on the lightest floor fixes it.</td></tr>
+  <tr><td>It goes the wrong way, away from the light.</td><td>Left and right are swapped. The <b>left</b> sensor goes on <b>A4</b> and the right on A5 (<ref to="addon-ldr">).</td></tr>
+  <tr><td>It nods, then ignores the flashlight.</td><td>The <b>b</b> check below shows whether the sensors work.</td></tr>
+  <tr><td>It needs a brighter and brighter flashlight.</td><td>Weak batteries dim a flashlight, and many flashlights look like daylight. You can turn the others away or start again.</td></tr>
+  <tr><td>It reacts to the room, not the flashlight.</td><td>The tubes on the sensors help, and so does a brighter flashlight. Sunlight from a window is very bright to it.</td></tr>
+  <tr><td>It never moves, and it nods for <k>#</k><k>#</k><k>1</k>.</td><td>The plugs are not on the A row. The light-colored wire goes at the board edge.</td></tr>
 </table>
 <div class="cols wide-right">
-  <note k="adult" t="Check the sensors: b">
-    <p>Connect from the Blockly page (Bluetooth or USB) and type <b>b</b> in its console. The robot answers <code>B,direction,<wbr>brightest,<wbr>left,<wbr>right</code>.</p>
+  <note k="adult" t="Checking the sensors with b">
+    <p>On the Blockly page, connected by Bluetooth or USB, you type <b>b</b> in its console. The robot answers <code>B,direction,<wbr>brightest,<wbr>left,<wbr>right</code>.</p>
   </note>
   <table class="tbl">
-    <tr><th>You see</th><th>It means</th></tr>
-    <tr><td>Left and right both 300 to 700 in room light, and they jump 100 or more with a flashlight</td><td>Good</td></tr>
-    <tr><td><code>B,0,0,0,0</code></td><td>The sensor has no ground: a plug is off the Gnd row</td></tr>
-    <tr><td>One number stuck at 0</td><td>That plug is on upside down</td></tr>
-    <tr><td>The number goes <b>down</b> with the flashlight</td><td>An old sensor, wired the other way round: ask your teacher</td></tr>
+    <tr><th>What you see</th><th>What it means</th></tr>
+    <tr><td>Left and right are both 300 to 700 in room light, and they jump 100 or more with a flashlight.</td><td>The sensors are good.</td></tr>
+    <tr><td><code>B,0,0,0,0</code></td><td>The sensor has no ground, because a plug is off the Gnd row.</td></tr>
+    <tr><td>One number is stuck at 0.</td><td>That plug is on upside down.</td></tr>
+    <tr><td>The number goes <b>down</b> with the flashlight.</td><td>It is an old sensor wired the other way round. Ask your teacher.</td></tr>
   </table>
 </div>
 </page>
 
-<page id="trouble-programs" title="Programs and Blockly" sub="Power chart done: a robot that restarts cuts programs short." toc="Remote programs, Blockly on the robot">
+<page id="trouble-programs" title="Programs and Blockly" sub="Do the power chart first, because a robot that restarts cuts programs short." toc="This page covers remote programs and Blockly on the robot.">
 <table class="tbl">
-  <tr><th style="width:38%">It does this</th><th>Why, and what to do</th></tr>
-  <tr><td><k>*</k> and a digit: a slow "no"</td><td>That slot is empty. Nothing was saved there, or it was saved in another slot. <code>p?;</code> lists them all (<ref to="serial-monitor">).</td></tr>
-  <tr><td>The program is shorter than you typed</td><td>No nod for a step means it was not heard: wait for each nod. Programs hold 16 steps; a 17th gets a "no".</td></tr>
-  <tr><td>It stops halfway</td><td>Any key on any remote stops it. A forward step stops at a wall. A restart (<ref to="trouble-power">) ends it too.</td></tr>
-  <tr><td>8 seems to do one too few</td><td>8 4 means 4 times <b>in all</b>, not 4 more.</td></tr>
-  <tr><td><k>*</k><k>2</k> and a slot does nothing</td><td>The slot it runs is empty, and is skipped.</td></tr>
-  <tr><td>The square does not close; 1 m is not 1 m</td><td>Charge the cells, then calibrate on that floor (<ref to="cal-why">).</td></tr>
+  <tr><th style="width:38%">What the robot does</th><th>Why it happens, and what to do</th></tr>
+  <tr><td><k>*</k> and a digit get a slow "no".</td><td>That slot is empty. Nothing was saved there, or it was saved in another slot. The command <code>p?;</code> lists them all (<ref to="serial-monitor">).</td></tr>
+  <tr><td>The program is shorter than you typed.</td><td>A step with no nod was not heard, so it helps to wait for each nod. A program holds 16 steps, and a 17th gets a "no".</td></tr>
+  <tr><td>It stops halfway.</td><td>Any key on any remote stops it. A forward step stops at a wall. A restart (<ref to="trouble-power">) ends it too.</td></tr>
+  <tr><td>Key 8 seems to repeat one time too few.</td><td>8 4 means 4 times <b>in all</b>, not 4 more times.</td></tr>
+  <tr><td><k>*</k><k>2</k> with a slot does nothing.</td><td>The slot it runs is empty, so it is skipped.</td></tr>
+  <tr><td>The square does not close, or 1 m is not 1 m.</td><td>The cells come first: charge them, then calibrate on that floor (<ref to="cal-why">).</td></tr>
 </table>
 <h2>Blockly on the robot</h2>
 <table class="tbl">
-  <tr><th style="width:38%">It does this</th><th>Why, and what to do</th></tr>
-  <tr><td>Wrong in the simulator too</td><td>It is the program: <ref to="blockly-debug">.</td></tr>
-  <tr><td>Right in the simulator, wrong on the robot</td><td>It is the robot: cells, calibration, the sensor it uses. Test the sensor with <b>u</b> or <b>b</b>.</td></tr>
-  <tr><td>RUN does nothing on the robot</td><td>Run on: <b>Robot</b>, and connected? In the console, every &rarr; (sent) should get a &larr; (answer). None: <ref to="trouble-bt">.</td></tr>
-  <tr><td>"LEFT OUT" when sending to a slot</td><td>Slots hold moves only. Run programs with sensors live from the computer (<ref to="blockly-robot">).</td></tr>
-  <tr><td>A light number works on screen, not on the robot</td><td>Light depends on the room. Read <b>b</b> where it drives, with and without the flashlight, and pick a number in between.</td></tr>
+  <tr><th style="width:38%">What the robot does</th><th>Why it happens, and what to do</th></tr>
+  <tr><td>It is wrong in the simulator too.</td><td>The problem is in the program (<ref to="blockly-debug">).</td></tr>
+  <tr><td>It is right in the simulator but wrong on the robot.</td><td>The problem is in the robot: its cells, its calibration, or the sensor it uses. You can test the sensor with <b>u</b> or <b>b</b>.</td></tr>
+  <tr><td>RUN does nothing on the robot.</td><td>Run on should say <b>Robot</b>, and the robot must be connected. In the console, every &rarr; (sent) should get a &larr; (answer). If none come back, see <ref to="trouble-bt">.</td></tr>
+  <tr><td>It says "LEFT OUT" when sending to a slot.</td><td>Slots hold moves only. Programs with sensors run live from the computer (<ref to="blockly-robot">).</td></tr>
+  <tr><td>A light number works on screen but not on the robot.</td><td>Light depends on the room. Reading <b>b</b> where it drives, with and without the flashlight, gives two numbers, and a number in between works.</td></tr>
 </table>
-<note k="tip" t="Explain it">
-  <p>Read the program out loud, block by block or step by step, to someone else. The step that does not do what you say is the bug.</p>
+<note k="tip" t="Explaining it out loud">
+  <p>It helps to read the program out loud to someone else, block by block or step by step. The step that does not do what you say is the bug.</p>
 </note>
 </page>
 
-<page id="upload-errors" title="When the upload fails" sub="Read the orange text at the bottom of the IDE: the first lines say what went wrong." toc="Upload errors and what they mean">
+<page id="upload-errors" title="When the upload fails" sub="The orange text at the bottom of the IDE says what went wrong, and its first lines matter most." toc="This page lists upload errors and what they mean.">
 <table class="tbl">
-  <tr><th style="width:36%">You see</th><th>Try this</th></tr>
-  <tr><td>No port in Tools, Port, or it is gray</td><td>Try another USB cable: many are for charging only. Try another USB socket. On Windows and Mac, many kit Arduinos need the <b>CH340</b> driver: search "CH340 driver", install it, unplug and plug in again.</td></tr>
-  <tr><td><code>programmer is not responding</code>, <code>not in sync</code>, <code>timeout</code></td><td>Wrong port: pick the other one. Wrong board: Arduino Uno. Something else using the port: close the Serial Monitor and disconnect web pages. Then unplug, plug in, upload again.</td></tr>
-  <tr><td><code>Access denied</code>, <code>port busy</code>, <code>Permission denied</code></td><td>Something else has the port open (a web page, a second IDE window). On Linux, add yourself to the <b>dialout</b> group and log in again.</td></tr>
-  <tr><td><code>Sketch too big</code></td><td>The board is not set to Arduino Uno, or the code was changed: load a fresh copy.</td></tr>
-  <tr><td>Red errors while compiling, before any upload</td><td>The file was changed or cut short. Download it again. Its folder must have the same name as the file.</td></tr>
-  <tr><td>Uploaded fine, but the robot does nothing</td><td>Batteries in and switched on? The remote's coin cell? Check with the Serial Monitor: the robot should say <code>ready</code>.</td></tr>
-  <tr><td>Uploaded fine, but it is the wrong sketch</td><td>The window you uploaded from is the one that counts. Check the name in its tab.</td></tr>
+  <tr><th style="width:36%">What you see</th><th>What to try</th></tr>
+  <tr><td>There is no port in Tools, Port, or it is gray.</td><td>Many USB cables are for charging only, so try another cable and another USB socket. On Windows and Mac, many kit Arduinos need the <b>CH340</b> driver: search for "CH340 driver", install it, then unplug and plug in again.</td></tr>
+  <tr><td><code>programmer is not responding</code>, <code>not in sync</code>, <code>timeout</code></td><td>The port may be wrong, so pick the other one, and the board must be Arduino Uno. Something else may be using the port, so close the Serial Monitor and disconnect web pages. Then unplug, plug in, and upload again.</td></tr>
+  <tr><td><code>Access denied</code>, <code>port busy</code>, <code>Permission denied</code></td><td>Something else has the port open, such as a web page or a second IDE window. On Linux, you add yourself to the <b>dialout</b> group and log in again.</td></tr>
+  <tr><td><code>Sketch too big</code></td><td>The board is not set to Arduino Uno, or the code was changed, so load a fresh copy.</td></tr>
+  <tr><td>Red errors appear while compiling, before any upload.</td><td>The file was changed or cut short, so download it again. Its folder must have the same name as the file.</td></tr>
+  <tr><td>It uploaded fine, but the robot does nothing.</td><td>The batteries must be in and switched on, and the remote needs its coin cell. In the Serial Monitor, the robot should say <code>ready</code>.</td></tr>
+  <tr><td>It uploaded fine, but it is the wrong sketch.</td><td>The window you uploaded from is the one that counts, so check the name in its tab.</td></tr>
 </table>
 <div class="cols">
   <note k="tip" t="Chromebook">
-    <p>The Arduino IDE runs on a Chromebook with Linux turned on (Settings, Advanced, Developers). Then allow the Arduino to connect to Linux when you plug it in.</p>
+    <p>The Arduino IDE runs on a Chromebook with Linux turned on (Settings, Advanced, Developers). When you plug the Arduino in, you allow it to connect to Linux.</p>
   </note>
-  <note k="help" t="Still stuck">
-    <p>Write to <b>robotics@makerlabkids.com</b> with a photo of the error and what kind of computer it is.</p>
+  <note k="help" t="Are you still stuck?">
+    <p>You can write to <b>robotics@makerlabkids.com</b> with a photo of the error and the kind of computer you use.</p>
   </note>
 </div>
 <photo h="1.7in">The Arduino IDE after a failed upload: the orange error text at the bottom, with the first line marked</photo>
 </page>
 
-<page id="trouble-fixes" title="Fixing loose wires" sub="Switch off first. One wire at a time." toc="Screw terminals, plugs, the shield, wheels">
+<page id="trouble-fixes" title="Fixing loose wires" sub="Switch the robot off first, and fix one wire at a time." toc="This page covers screw terminals, plugs, the shield and the wheels.">
 <div class="cols">
   <note k="sec" t="Screw terminals (motors, batteries)">
     <ol>
-      <li>Loosen the screw on top a few turns.</li>
-      <li>Push the <b>bare copper</b> all the way in. Short copper? A grown-up strips a little more.</li>
-      <li>Tighten, then <b>tug</b>. It must not move.</li>
-      <li>No copper sticking out where it can touch the next wire.</li>
+      <li>First, loosen the screw on top a few turns.</li>
+      <li>Push the <b>bare copper</b> all the way in. If too little copper shows, a grown-up can strip a little more.</li>
+      <li>Tighten the screw, then <b>tug</b> the wire. It must not move.</li>
+      <li>No copper should stick out where it can touch the next wire.</li>
     </ol>
-    <p class="dim">Where each goes: <ref to="build-wires">.</p>
+    <p class="dim">Page <ref to="build-wires"> shows where each wire goes.</p>
   </note>
   <note k="sec" t="Jumper plugs (sensors, Bluetooth)">
     <ol>
-      <li>Pull one plug off, push it straight back down until the plastic sits on the board and no metal shows.</li>
-      <li>A good one does not wiggle. One that stays loose has a spread sleeve inside: swap that wire.</li>
-      <li>Then the next one.</li>
+      <li>Pull one plug off and push it straight back down, until the plastic sits on the board and no metal shows.</li>
+      <li>A good plug does not wiggle. One that stays loose has a spread sleeve inside, and that wire needs replacing.</li>
+      <li>Then you move on to the next plug.</li>
     </ol>
-    <p class="dim">Where each goes: <ref to="wire-map">.</p>
+    <p class="dim">Page <ref to="wire-map"> shows where each wire goes.</p>
   </note>
 </div>
 <div class="cols">
   <note k="sec" t="The motor shield">
-    <p>Look along the edge where the shield meets the Arduino. Every pin down in a socket, none bent outside or folded under. Press it down evenly. A bent pin: a grown-up straightens it with pliers first.</p>
+    <p>Look along the edge where the shield meets the Arduino. Every pin should be down in a socket, with none bent outside or folded under. Then press the shield down evenly. If a pin is bent, a grown-up straightens it with pliers first.</p>
   </note>
   <note k="sec" t="Wheels">
-    <p>A wheel that wobbles or slips on its shaft: push it back on and tighten its screw. Hair or fluff wound round an axle: switch off and pull it out.</p>
+    <p>If a wheel wobbles or slips on its shaft, push it back on and tighten its screw. If hair or fluff is wound around an axle, switch off and pull it out.</p>
   </note>
 </div>
 <div class="cols">
@@ -268,6 +268,6 @@
   <photo h="2.2in">A screw terminal with a wire held by its insulation (wrong) and one by bare copper (right)</photo>
 </div>
 <note k="help" t="After any fix">
-  <p>Do the wheel test (<ref to="build-test">) and the hand test (<ref to="addon-sonar">). Nothing helps? Email <b>robotics@makerlabkids.com</b> with what it does, the last chart question, and a photo.</p>
+  <p>The wheel test (<ref to="build-test">) and the hand test (<ref to="addon-sonar">) show whether everything works. If nothing helps, you can email <b>robotics@makerlabkids.com</b> with what it does, the last chart question, and a photo.</p>
 </note>
 </page>

@@ -1,26 +1,27 @@
-<section-meta n="2" name="Build the robot" blurb="From a bag of parts to a robot that drives: about two hours.">
+<section-meta n="2" name="Build the robot" blurb="This section goes from a bag of parts to a robot that drives, which takes about two hours.">
 
-<page id="build-parts" title="Parts and tools" sub="Lay everything out before you start, and find the front of the plate." toc="What is in the kit, and the tools you need">
+<page id="build-parts" title="Parts and tools" sub="It helps to lay out the parts and find the plate's front first." toc="This page lists what is in the kit and the tools you need.">
 <div class="cols wide-left">
   <table class="tbl">
-    <tr><th>Part</th><th>How many</th><th>What to look for</th></tr>
-    <tr><td>Chassis plate</td><td>1</td><td>Black, with a wider middle. The <b>front</b> is the end with the holes for the sonar bracket.</td></tr>
-    <tr><td>Battery box</td><td>1</td><td>Holds two 18650 cells; has a switch and a red and black cable</td></tr>
-    <tr><td>Arduino Uno</td><td>1</td><td>The board with the USB plug</td></tr>
-    <tr><td>Motor shield</td><td>1</td><td>Blue board with screw terminals on two sides</td></tr>
-    <tr><td>Brass pillars</td><td>4</td><td>Hold the Arduino above the plate</td></tr>
-    <tr><td>Motors</td><td>4</td><td>Yellow gearbox, silver end, red and black wires</td></tr>
-    <tr><td>Motor brackets</td><td>4</td><td>Small metal pieces that hold a motor under the plate</td></tr>
-    <tr><td>Mecanum wheels</td><td>4</td><td><b>Two marked L, two marked R</b> on the hub. Keep them apart.</td></tr>
-    <tr><td>Distance sensor</td><td>1</td><td>The board with two round eyes, its black bracket, 4 tiny screws, nuts and spacers</td></tr>
-    <tr><td>Bluetooth module</td><td>1</td><td>Small blue board with 4 pins (HC-06)</td></tr>
-    <tr><td>IR receiver and remote</td><td>1 each</td><td>Receiver has 3 pins; the remote has 17 keys</td></tr>
-    <tr><td>Jumper wires</td><td>a bundle</td><td>Female at both ends, about 20 cm</td></tr>
-    <tr><td>Screws and nuts</td><td>bags</td><td>Long ones (30 mm) are for the motors; tiny ones for the sonar</td></tr>
+    <tr><th>Part</th><th>How many</th><th>What it looks like</th></tr>
+    <tr><td>Chassis plate</td><td>1</td><td>It is black, with a wider middle. The <b>front</b> is the end with the holes for the sonar bracket.</td></tr>
+    <tr><td>Battery box</td><td>1</td><td>It holds two 18650 cells and has a switch and a red and black cable.</td></tr>
+    <tr><td>Arduino Uno</td><td>1</td><td>It is the board with the USB plug.</td></tr>
+    <tr><td>Motor shield</td><td>1</td><td>It is a blue board with screw terminals on two sides.</td></tr>
+    <tr><td>Brass pillars</td><td>4</td><td>They hold the Arduino up.</td></tr>
+    <tr><td>Motors</td><td>4</td><td>Each has a yellow gearbox, a silver end, and red and black wires.</td></tr>
+    <tr><td>Motor brackets</td><td>4</td><td>These small metal pieces hold a motor under the plate.</td></tr>
+    <tr><td>Mecanum wheels</td><td>4</td><td><b>Two are marked L and two are marked R</b> on the hub, so keep them apart.</td></tr>
+    <tr><td>Distance sensor</td><td>1</td><td>It has two round eyes and comes with a black bracket, 4 tiny screws, nuts and spacers.</td></tr>
+    <tr><td>Bluetooth module</td><td>1</td><td>It is a small blue board with 4 pins (HC-06).</td></tr>
+    <tr><td>IR receiver and remote</td><td>1 each</td><td>The receiver has 3 pins, and the remote has 17 keys.</td></tr>
+    <tr><td>Jumper wires</td><td>a bundle</td><td>They are female at both ends and about 20 cm long.</td></tr>
+    <tr><td>Screws and nuts</td><td>bags</td><td>The long ones (30 mm) are for the motors, and the tiny ones are for the sonar.</td></tr>
   </table>
   <div style="display:flex;flex-direction:column;gap:10px">
     <photo h="2.2in">All the parts laid out on a table, before building</photo>
     <note k="need" t="Tools">
+      <p>You need these tools:</p>
       <ul>
         <li>Small Phillips screwdriver</li>
         <li>Small flat screwdriver (for the screw terminals)</li>
@@ -29,62 +30,62 @@
       </ul>
     </note>
     <note k="tip" t="Before you start">
-      <p>Build on a table with a light cloth on it, so nothing rolls away. Do not put the batteries in until the last step.</p>
+      <p>It is best to build on a table with a light cloth on it, so nothing rolls away. The batteries go in at the last step, not before.</p>
     </note>
   </div>
 </div>
 </page>
 
-<page id="build-base" title="Battery box, Arduino and shield" sub="Steps 1 to 3: the parts that sit in the middle." toc="Steps 1-3">
+<page id="build-base" title="Battery box, Arduino and shield" sub="Steps 1 to 3 put in the parts that sit in the middle." toc="Steps 1 to 3 add the battery box, the Arduino and the shield.">
 <div class="steps rows ph">
-  <figure class="step"><h3><span class="num">1</span> Battery box under the plate</h3>
+  <figure class="step"><h3><span class="num">1</span> The battery box under the plate</h3>
     <fig src="asm-battery.svg" alt="Upside down, seen from below, the plate drawn green: the battery box across the middle of the plate, the cells lying left to right, its switch and wires toward the robot's left wing." h="1.6in">
-    <figcaption>Turn the plate upside down (the green drawings are the bottom). The battery box goes in the <b>middle, underneath</b>, the cells lying <b>left to right</b>, its <b>switch and wires</b> at the end toward the robot's <b>left</b>. Four screws from below, nuts on top. The screw heads must sit flat so the cells lie on them.</figcaption>
+    <figcaption>Turn the plate upside down (the green drawings show the bottom). The battery box goes in the <b>middle, underneath</b>, with the cells lying <b>left to right</b> and the <b>switch and wires</b> toward the robot's <b>left</b>. Four screws go in from below with nuts on top, and the heads must sit flat under the cells.</figcaption>
     <photo h="1.6in">The battery box from below: the switch and both plugs at its left end</photo></figure>
-  <figure class="step"><h3><span class="num">2</span> Pillars and Arduino</h3>
+  <figure class="step"><h3><span class="num">2</span> The pillars and the Arduino</h3>
     <fig src="asm-arduino.svg" alt="From above: four brass pillars in the middle, the Arduino on top, its USB plug and power jack toward the robot's left." h="1.6in">
-    <figcaption>Four brass pillars in the four middle holes. The Arduino goes on top with its <b>USB plug and power jack toward the left</b>. Only one way round fits all four holes. Four screws from above.</figcaption>
+    <figcaption>The four brass pillars go in the four middle holes. The Arduino sits on top with its <b>USB plug and power jack toward the left</b>, because only that way round fits all four holes. Four screws hold it from above.</figcaption>
     <photo h="1.6in">Arduino on its pillars, USB plug toward the left</photo></figure>
-  <figure class="step"><h3><span class="num">3</span> Shield on the Arduino</h3>
+  <figure class="step"><h3><span class="num">3</span> The shield on the Arduino</h3>
     <fig src="asm-shield.svg" alt="From above: the motor shield on the Arduino, its motor terminals on the left and right edges." h="1.6in">
-    <figcaption>Line up <b>every pin</b> with a socket, then press straight down until the shield sits flat. The most common mistake: the shield shifted by one pin, or one pin folded under. Look along the side to check.</figcaption>
+    <figcaption>Line up <b>every pin</b> with a socket and press the shield straight down until it is flat. The most common mistake is a shift by one pin or a pin folded under, which shows from the side.</figcaption>
     <div class="side"><fig src="shield-pins.svg" alt="Side view: the motor shield above the Arduino, each of its pins right over a socket." h="1.6in"></div></figure>
 </div>
 </page>
 
-<page id="build-sonar-brackets" title="Sonar and motor brackets" sub="Steps 4 to 6." toc="Steps 4-6">
+<page id="build-sonar-brackets" title="Sonar and motor brackets" sub="Steps 4 to 6 add the sonar and the motor brackets." toc="Steps 4 to 6 add the sonar and the motor brackets.">
 <div class="steps rows ph">
-  <figure class="step"><h3><span class="num">4</span> Sonar on its bracket</h3>
+  <figure class="step"><h3><span class="num">4</span> The sonar on its bracket</h3>
     <fig src="sonar-spacers.svg" alt="Side view of the sonar on its bracket: eyes facing out, a spacer between board and bracket at each screw, a tiny nut behind, pins pointing down." h="1.7in">
-    <figcaption>Eyes face <b>out</b>, pins point <b>down</b>. A spacer goes between the board and the bracket at each of the 4 tiny screws, nut behind. Do not overtighten: the board can crack.</figcaption>
+    <figcaption>The eyes face <b>out</b> and the pins point <b>down</b>. A spacer goes between the board and the bracket at each of the 4 tiny screws, with a nut behind. The screws should not be overtightened, because the board can crack.</figcaption>
     <photo h="1.7in">Sonar on its bracket from the side: spacers in place</photo></figure>
-  <figure class="step"><h3><span class="num">5</span> Bracket on the plate</h3>
+  <figure class="step"><h3><span class="num">5</span> The bracket on the plate</h3>
     <fig src="asm-sonar.svg" alt="From above: the sonar on its bracket at the front edge of the plate, eyes looking forward." h="1.7in">
-    <figcaption>The sonar bracket goes at the <b>front</b> edge, eyes looking forward, its foot pointing back toward the Arduino. Two screws.</figcaption>
+    <figcaption>The sonar bracket goes at the <b>front</b> edge, with the eyes looking forward and its foot pointing back toward the Arduino. Two screws hold it.</figcaption>
     <photo h="1.7in">The sonar bracket at the front of the plate</photo></figure>
-  <figure class="step"><h3><span class="num">6</span> Motor brackets</h3>
+  <figure class="step"><h3><span class="num">6</span> The motor brackets</h3>
     <fig src="asm-brackets.svg" alt="Upside down, seen from below: a motor bracket near each corner, flat faces toward the sides." h="1.7in">
-    <figcaption>Turn the robot over. A metal bracket near each corner, under the plate. Their <b>flat faces point to the sides</b>, toward where the wheels will be. Two screws each, from the top.</figcaption>
+    <figcaption>Next, turn the robot over. A metal bracket goes near each corner, under the plate, with its <b>flat face pointing to the side</b>, toward where the wheel will be. Each one is held by two screws from the top.</figcaption>
     <photo h="1.7in">One motor bracket up close: which way it stands</photo></figure>
 </div>
 </page>
 
-<page id="build-motors-wheels" title="Motors and wheels" sub="Steps 7 and 8. The wheels are the step most often done wrong." toc="Steps 7-8, and the L and R wheels">
+<page id="build-motors-wheels" title="Motors and wheels" sub="Steps 7 and 8 add the motors and the wheels. The wheels are the step most often done wrong." toc="Steps 7 and 8 add the motors and the L and R wheels.">
 <div class="steps rows big">
-  <figure class="step"><h3><span class="num">7</span> Motors</h3>
+  <figure class="step"><h3><span class="num">7</span> The motors</h3>
     <fig src="asm-motors.svg" alt="Upside down, seen from below: a motor on the outside of each bracket, gearbox at the corner, silver end toward the middle, shaft sticking out sideways." h="3.45in">
-    <figcaption>Each motor goes on the <b>outside</b> of its bracket, lying along the robot: the <b>yellow gearbox at the corner</b>, the <b>silver end toward the middle</b>, the white shaft sticking out sideways. Two long screws through the motor and the bracket, nuts on the inside. Feed the red and black wires up through the plate.</figcaption>
+    <figcaption>Each motor goes on the <b>outside</b> of its bracket, lying along the robot. The <b>yellow gearbox is at the corner</b>, the <b>silver end points toward the middle</b>, and the white shaft sticks out sideways. Two long screws go through the motor and the bracket, with the nuts on the inside. The red and black wires go up through the plate.</figcaption>
     <photo h="1.1in">One finished corner from below: bracket, motor, screws and nuts</photo></figure>
-  <figure class="step"><h3><span class="num">8</span> Wheels: L and R</h3>
+  <figure class="step"><h3><span class="num">8</span> The L and R wheels</h3>
     <fig src="asm-wheels.svg" alt="From above: wheels marked L go front left and back right, wheels marked R front right and back left. The top rollers make an X." h="3.45in">
-    <figcaption>Each hub has an <b>L</b> or <b>R</b>, and the letter faces out. <b>L</b> wheels: front left and back right. <b>R</b> wheels: front right and back left. Push each one onto its shaft and screw it on.</figcaption>
-    <note k="check" t="Check the X">
-      <p>From above, the rollers on <b>top</b> of each wheel point toward the middle: together they make an <b>X</b>. A diamond means two wheels are swapped. Swapped wheels still drive forward, but the robot will not slide sideways (<ref to="trouble-wheels">).</p>
+    <figcaption>Each hub has an <b>L</b> or an <b>R</b>, and the letter faces out. The <b>L</b> wheels go front left and back right, and the <b>R</b> wheels go front right and back left. Each wheel pushes onto its shaft and is held by a screw.</figcaption>
+    <note k="check" t="Checking the X">
+      <p>From above, the rollers on <b>top</b> of each wheel point toward the middle, so together they make an <b>X</b>. If they make a diamond, two wheels are swapped. Swapped wheels still drive forward, but the robot will not slide sideways (<ref to="trouble-wheels">).</p>
     </note></figure>
 </div>
 </page>
 
-<page id="build-wires" title="Motor and battery wires" sub="Step 9. Every wire into the right screw, held by bare copper." toc="Step 9: which motor goes where">
+<page id="build-wires" title="Motor and battery wires" sub="In step 9, every wire goes into the right screw and is held by its bare copper." toc="Step 9 shows which motor goes where.">
 <div class="cols wide-left">
   <fig src="motor-terminals.svg" alt="The motor shield from above: left terminal block M1 back left on the top two screws, M2 back right on the bottom two; right block M4 front left on top, M3 front right at the bottom; the middle screws stay empty." h="3in">
   <div>
@@ -99,18 +100,18 @@
     <p class="dim">The labels M1 to M4 are printed on the shield next to the screws. The middle screw of each block is not used.</p>
   </div>
 </div>
-<p class="danger">Not the nearest screws! Each motor's wires go to the terminal in the table, which is NOT the one closest to that motor. Wired to the nearest terminal, the robot acts as if it were turned 90 degrees: forward goes sideways, turns and slides go wrong, and the remote, Sticks, Blockly and calibration all seem broken. Check every motor against the table.</p>
+<p class="danger">The nearest screws are the wrong ones! Each motor's wires go to the terminal in the table, which is NOT the one closest to that motor. If they are wired to the nearest terminal, the robot acts as if it were turned 90 degrees: forward goes sideways, turns and slides go wrong, and the remote, Sticks, Blockly and calibration all seem broken. Please check every motor against the table.</p>
 <div class="steps">
-  <figure class="step"><h3><span class="num">a</span> Loosen</h3><p class="cap">Turn the screw on top of the terminal a few turns to the left, until the little window inside opens.</p></figure>
-  <figure class="step"><h3><span class="num">b</span> Bare wire in</h3><p class="cap">Push the <b>bare copper</b> end all the way in. If the copper is short, ask a grown-up to strip a little more insulation.</p></figure>
-  <figure class="step"><h3><span class="num">c</span> Tighten and tug</h3><p class="cap">Tighten, then <b>tug the wire gently</b>. It must not move. A wire held only by its plastic soon falls out.</p></figure>
+  <figure class="step"><h3><span class="num">a</span> Loosen the screw</h3><p class="cap">Turning the screw on top of the terminal a few turns to the left opens the little window inside.</p></figure>
+  <figure class="step"><h3><span class="num">b</span> Put the bare wire in</h3><p class="cap">The <b>bare copper</b> end goes all the way in. If the copper is short, a grown-up can strip a little more insulation.</p></figure>
+  <figure class="step"><h3><span class="num">c</span> Tighten and tug</h3><p class="cap">After tightening the screw, <b>tug the wire gently</b>. It must not move, because a wire held only by its plastic soon falls out.</p></figure>
 </div>
 <div class="cols">
   <note k="sec" t="Battery wires">
-    <p>The battery box has <b>two plugs</b>, both coming out at its left end next to the switch:</p>
+    <p>The battery box has <b>two plugs</b>, and both come out at its left end next to the switch.</p>
     <ul>
-      <li>Two <b>bare wires</b>: into the shield's two-screw <b>EXT_PWR</b> terminal, <b>red</b> to <b>+M</b>, <b>black</b> to <b>GND</b>. They power the motors.</li>
-      <li>A <b>round barrel plug</b>: into the Arduino's <b>power jack</b>, next to its USB plug. It powers the Arduino.</li>
+      <li>The two <b>bare wires</b> go into the shield's two-screw <b>EXT_PWR</b> terminal, <b>red</b> to <b>+M</b> and <b>black</b> to <b>GND</b>. They power the motors.</li>
+      <li>The <b>round barrel plug</b> goes into the Arduino's <b>power jack</b>, next to its USB plug. It powers the Arduino.</li>
     </ul>
   </note>
   <photo h="1.6in">Motor wires in a screw terminal: bare copper under the screw, not insulation</photo>
@@ -118,28 +119,28 @@
 <p>Red and black do not have to be in a particular order on a motor. If a wheel turns backward in the test on the next page, you swap that motor's two wires.</p>
 </page>
 
-<page id="build-test" title="First power on" sub="Step 10: check every wheel before you add anything else." toc="Step 10: the wheel test">
+<page id="build-test" title="First power on" sub="In step 10, you check every wheel before adding anything else." toc="Step 10 is the wheel test.">
 <div class="cols">
-  <div><fig src="wheel-test.svg" alt="The robot from above with an arrow beside each wheel: driving forward, the top of every wheel rolls toward the front." h="3.5in"><p class="center"><b>Hold forward:</b> the top of every wheel rolls toward the front.</p></div>
+  <div><fig src="wheel-test.svg" alt="The robot from above with an arrow beside each wheel: driving forward, the top of every wheel rolls toward the front." h="3.5in"><p class="center">When you <b>hold forward</b>, the top of every wheel rolls toward the front.</p></div>
   <div>
     <ol>
-      <li>The robot must have its program on it. A new kit's Arduino may not: see <ref to="upload-steps" t>.</li>
-      <li>Put the two cells in (<ref to="meet-power">), and put the robot on the floor or on a box, wheels off the ground.</li>
-      <li>Switch on. The light on the motor shield comes on.</li>
-      <li>Plug in the IR receiver (<ref to="addon-ir">), point the remote at the robot and <b>hold</b> <k>&#9650;</k>.</li>
-      <li>Watch each wheel: the top of every wheel must roll <b>toward the front</b>.</li>
+      <li>The robot must have its program on it. A new kit's Arduino may not have it yet, and <ref to="upload-steps" t> shows how to put it on.</li>
+      <li>Next, put the two cells in (<ref to="meet-power">) and set the robot on the floor, or on a box with its wheels off the ground.</li>
+      <li>When you switch on, the light on the motor shield comes on.</li>
+      <li>Then plug in the IR receiver (<ref to="addon-ir">), point the remote at the robot and <b>hold</b> <k>&#9650;</k>.</li>
+      <li>The top of every wheel must roll <b>toward the front</b>.</li>
     </ol>
   </div>
 </div>
 <table class="tbl">
-  <tr><th>You see</th><th>It means</th><th>Do this</th></tr>
-  <tr><td>One wheel rolls backward</td><td>Its two motor wires are the other way round</td><td>Switch off. Swap that motor's two wires in the terminal.</td></tr>
-  <tr><td>One wheel does not turn at all</td><td>A wire is loose, or in the middle (empty) screw</td><td>Switch off. Check both of its wires: bare copper, tight, the right screws.</td></tr>
-  <tr><td>The robot spins or slides instead of going forward</td><td>Two motors are in each other's terminals</td><td>Check the table on <ref to="build-wires">: M1 back left, M2 back right, M3 front right, M4 front left.</td></tr>
-  <tr><td>Nothing at all</td><td>No power, or no program</td><td>Follow <ref to="trouble-power" t>.</td></tr>
+  <tr><th>What you see</th><th>What it means</th><th>What to do</th></tr>
+  <tr><td>One wheel rolls backward</td><td>Its two motor wires are the other way round.</td><td>Switch off and swap that motor's two wires in the terminal.</td></tr>
+  <tr><td>One wheel does not turn at all</td><td>A wire is loose, or it is in the middle (empty) screw.</td><td>Switch off and check both of its wires. Each needs bare copper, held tight in the right screw.</td></tr>
+  <tr><td>The robot spins or slides instead of going forward</td><td>Two motors are in each other's terminals.</td><td>The table on <ref to="build-wires"> shows the right places. M1 is back left, M2 back right, M3 front right and M4 front left.</td></tr>
+  <tr><td>Nothing happens at all</td><td>There is no power, or no program.</td><td>The checks in <ref to="trouble-power" t> find the cause.</td></tr>
 </table>
-<note k="check" t="All four roll forward?">
-  <p>Then try <k>&#9664;</k> and <k>&#9654;</k>: the robot slides sideways. If it drives forward fine but will not slide, check the X of the wheels on <ref to="build-motors-wheels">.</p>
-  <p>Next: plug in Bluetooth, the distance sensor and the light sensors, in <ref to="section-3" t>.</p>
+<note k="check" t="When all four roll forward">
+  <p>Next, try <k>&#9664;</k> and <k>&#9654;</k>, and the robot slides sideways. If it drives forward fine but will not slide, check the X of the wheels on <ref to="build-motors-wheels">.</p>
+  <p>After that, you can plug in Bluetooth, the distance sensor and the light sensors, as <ref to="section-3" t> shows.</p>
 </note>
 </page>

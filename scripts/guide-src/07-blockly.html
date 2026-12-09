@@ -1,6 +1,6 @@
-<section-meta n="7" name="Blockly" blurb="Build programs from blocks: try them on a pretend robot, then run them on yours.">
+<section-meta n="7" name="Blockly" blurb="You build programs from blocks, try them on a pretend robot, and then run them on yours.">
 
-<page id="blockly-start" title="The Blockly screen" sub="robotics.makerlabkids.com/mecanum/blocks, best on a computer or a tablet." toc="What every part of the screen does">
+<page id="blockly-start" title="The Blockly screen" sub="The page is robotics.makerlabkids.com/mecanum/blocks, and it works best on a computer or a tablet." toc="This page shows what every part of the screen does.">
 <figure class="annot">
   <img src="/img/blockly-tour-full.png" alt="The Blockly page: tabs and buttons along the top, block categories on the left, the workspace with a program in the middle, the simulator with its map and controls on the right, the console at the bottom right.">
   <span class="pin" style="left:5.1%;top:12.6%">1</span>
@@ -19,85 +19,85 @@
 </figure>
 <ul class="pinlist">
   <li><b class="n">1</b><b>RUN</b> runs the open program.</li>
-  <li><b class="n">2</b><b>STOP</b> stops the program and the wheels. Always works.</li>
-  <li><b class="n">3</b><b>Simulator</b> or <b>Robot</b>: run on the pretend robot, or on yours.</li>
-  <li><b class="n">4</b><b>Serial</b> (USB cable) and <b>Bluetooth</b>: connect to your robot.</li>
-  <li><b class="n">5</b>Which sketch is on the robot. It picks itself when you connect.</li>
-  <li><b class="n">6</b><b>Remote slots...</b>: send a program to the robot for the remote.</li>
-  <li><b class="n">7</b>Program tabs. Tabs 1 to 9 are the remote's slots 1 to 9.</li>
-  <li><b class="n">8</b>Categories: click one, drag a block out.</li>
-  <li><b class="n">9</b>The workspace. Only blocks under <b>when RUN is pressed</b> run.</li>
-  <li><b class="n">10</b>The simulator: drag the robot to choose where it starts.</li>
-  <li><b class="n">11</b>Map, speed, view, and <b>Back to start</b>.</li>
-  <li><b class="n">12</b>The console: every move, every <b>say</b>, every message from the robot.</li>
-  <li><b class="n">13</b>Type a robot command (like <b>u</b> for the sonar) and Send.</li>
+  <li><b class="n">2</b><b>STOP</b> always stops the program and wheels.</li>
+  <li><b class="n">3</b><b>Simulator</b> or <b>Robot</b> picks where it runs.</li>
+  <li><b class="n">4</b><b>Serial</b> (USB) and <b>Bluetooth</b> connect.</li>
+  <li><b class="n">5</b>The robot's sketch name appears here when you connect.</li>
+  <li><b class="n">6</b><b>Remote slots...</b> fills the remote's slots.</li>
+  <li><b class="n">7</b>Tabs 1 to 9 are the remote's slots 1 to 9.</li>
+  <li><b class="n">8</b>You click a category and drag a block out.</li>
+  <li><b class="n">9</b>Only blocks under <b>when RUN is pressed</b> run.</li>
+  <li><b class="n">10</b>You drag the robot to where it starts.</li>
+  <li><b class="n">11</b>Map, speed, view and <b>Back to start</b> are here.</li>
+  <li><b class="n">12</b>The console shows moves, <b>say</b> and messages.</li>
+  <li><b class="n">13</b>You can type a command here, such as <b>u</b> for the sonar.</li>
 </ul>
-<p class="small">Your tabs stay in this browser by themselves; <b>Share / phone...</b> makes a link, a QR code or a file to keep. Lost your blocks? The round center button brings them back, and <b>Ctrl+Z</b> undoes.</p>
+<p class="small">Your tabs stay in this browser by themselves, and <b>Share / phone...</b> makes a link, a QR code or a file to keep. If your blocks go off the screen, the round center button brings them back, and <b>Ctrl+Z</b> undoes a change.</p>
 </page>
 
-<page id="blockly-first" title="Your first programs" sub="In the simulator first. Mistakes are fine: change one thing and run it again." toc="First move, turn, repeat, maps">
+<page id="blockly-first" title="Your first programs" sub="These start in the simulator. Mistakes are fine, so you change one thing and run it again." toc="The first programs use a move, a turn, a repeat and the maps.">
 <div class="steps rows">
   <figure class="step"><h3><span class="num">1</span> Your first move</h3>
     <img class="shot sm" style="--h:1.1in" src="/img/blockly-guide-first.png" alt="The block when RUN is pressed with a drive forward 200 mm block snapped under it.">
-    <figcaption>Pick <b>Simulator</b>. From <b>Moves</b>, drag <b>drive forward</b> and snap it under <b>when RUN is pressed</b>. Press <b>RUN</b>.</figcaption></figure>
+    <figcaption>You pick <b>Simulator</b>, drag <b>drive forward</b> out of <b>Moves</b>, and snap it under <b>when RUN is pressed</b>. Then you press <b>RUN</b>.</figcaption></figure>
   <figure class="step"><h3><span class="num">2</span> Add a turn</h3>
     <img class="shot sm" style="--h:1.4in" src="/img/blockly-guide-turn.png" alt="Under when RUN is pressed: drive forward, then turn right 90 degrees.">
-    <figcaption>Snap <b>turn right 90°</b> under it. Click a number to change it. Run it again. <b>Back to start</b> puts the robot where it began.</figcaption></figure>
+    <figcaption>Next, <b>turn right 90°</b> snaps under it. Clicking a number changes it. <b>Back to start</b> puts the robot where it began, ready to run again.</figcaption></figure>
   <figure class="step"><h3><span class="num">3</span> Repeat</h3>
     <img class="shot sm" style="--h:1.9in" src="/img/blockly-guide-square.png" alt="A repeat 4 times block, from Loops, around drive forward and turn right 90: a square.">
-    <figcaption>A square is "drive, turn" four times. <b>repeat</b> (in Loops) does it for you.</figcaption></figure>
+    <figcaption>A square is "drive, turn" four times, and <b>repeat</b> (in Loops) does that for you.</figcaption></figure>
 </div>
 <note k="sec" t="Ten maps">
-  <p>Under the simulator, <b>Map</b> picks a floor with a goal: a star to reach. The console says <b>Made it!</b> with your time and bumps. From map 4 on, something changes every run (the wall moves, the door opens and closes, the lamp moves), so only a program that <b>uses its sensors</b> wins every time.</p>
-  <p class="dim">1 square room, 2 star behind the box, 3 the hallway, 4 stop at the wall, 6 find the light, 7 find the gap, 8 the door, 9 red light green light, 10 the maze. (Map 5 needs a line sensor, which this robot does not have.)</p>
+  <p>Under the simulator, <b>Map</b> picks a floor with a star to reach. When the robot gets there, the console says <b>Made it!</b> with your time and bumps. From map 4 on, something changes every run (the wall moves, the door opens and closes, the lamp moves), so only a program that <b>uses its sensors</b> wins every time.</p>
+  <p class="dim">The maps are 1 square room, 2 star behind the box, 3 the hallway, 4 stop at the wall, 6 find the light, 7 find the gap, 8 the door, 9 red light green light, 10 the maze. (Map 5 needs a line sensor, which this robot does not have.)</p>
 </note>
 </page>
 
-<page id="blockly-robot" title="Run it on your robot" sub="Two ways: live from the computer, or saved in a slot for the remote." toc="Live over Bluetooth, or saved to a remote slot">
+<page id="blockly-robot" title="Run it on your robot" sub="A program can run live from the computer, or it can be saved in a slot for the remote." toc="A program runs live over Bluetooth or is saved to a remote slot.">
 <div class="cols">
-  <note k="sec" t="Live: the computer drives">
+  <note k="sec" t="Live, the computer drives">
     <ol>
-      <li>Robot on, on the floor.</li>
-      <li>Press <b>Bluetooth</b> (or <b>Serial</b> with a USB cable) and pick your robot (<ref to="bt-connect">).</li>
-      <li>Switch <b>Simulator</b> to <b>Robot</b>.</li>
-      <li>Press <b>RUN</b>. The block that is running lights up.</li>
+      <li>The robot is switched on and sits on the floor.</li>
+      <li>You press <b>Bluetooth</b> (or <b>Serial</b> with a USB cable) and pick your robot (<ref to="bt-connect">).</li>
+      <li>You switch <b>Simulator</b> to <b>Robot</b>.</li>
+      <li>You press <b>RUN</b>, and the block that is running lights up.</li>
     </ol>
-    <p>Every kind of block works this way, sensors and <b>if</b> included. The computer sends one move at a time, so stay connected until it is done.</p>
+    <p>Every kind of block works this way, sensors and <b>if</b> included. The computer sends one move at a time, so you need to stay connected until it is done.</p>
   </note>
-  <note k="sec" t="Saved: the remote runs it">
+  <note k="sec" t="Saved, the remote runs it">
     <ol>
-      <li>Build it in tab 1 to 9: the tab number is the slot.</li>
-      <li>Connect, then <b>Remote slots...</b> and send it to the robot.</li>
-      <li>Disconnect, pick up the remote: <k>*</k> and the slot digit runs it.</li>
+      <li>You build it in one of tabs 1 to 9. The tab number is the slot.</li>
+      <li>You connect, open <b>Remote slots...</b> and send it to the robot.</li>
+      <li>After you disconnect, <k>*</k> and the slot digit on the remote run it.</li>
     </ol>
-    <p>A slot holds moves only, like a program made with the remote.</p>
+    <p>A slot holds only moves, like a program made with the remote.</p>
   </note>
 </div>
 <div class="cols wide-right">
-  <p><b>run program</b> (in Start) runs the program in another tab. In a slot it becomes "run the program in that slot", like <k>*</k><k>2</k> on the remote.</p>
+  <p>The <b>run program</b> block (in Start) runs the program in another tab. In a slot it becomes "run the program in that slot", like <k>*</k><k>2</k> on the remote.</p>
   <img class="shot" src="/img/blockly-tips-runprogram.png" alt="Two programs: one runs the program called Square and then drives forward 300 mm; the other turns right 180 degrees.">
 </div>
 <table class="tbl">
   <tr><th>Fits in a remote slot</th><th>Runs only live from the computer</th></tr>
-  <tr><td>drive forward, back, left, right and the two forward diagonals, turn, waits in whole seconds, repeat, run program: up to 16 steps</td><td>anything that decides while it runs: sensors, if ... else, repeat until; also keep driving, say, and driving while turning. The page tells you what it left out.</td></tr>
+  <tr><td>A slot takes drive forward, back, left, right and the two forward diagonals, turn, waits in whole seconds, repeat and run program, up to 16 steps.</td><td>Anything that decides while it runs (sensors, if ... else, repeat until) needs the computer, and so do keep driving, say, and driving while turning. The page tells you what it left out.</td></tr>
 </table>
 <div class="cols">
   <note k="tip" t="Programs from the remote show up too">
-    <p><b>Remote slots...</b> can also <b>read</b> the robot's slots: a program you made with the remote comes back as blocks you can change.</p>
+    <p><b>Remote slots...</b> can also <b>read</b> the robot's slots, so a program you made with the remote comes back as blocks you can change.</p>
   </note>
   <note k="help" t="It works in the simulator, not on the robot">
-    <p>Then the program is fine and the robot is not: check the batteries, then the calibration (<ref to="cal-why">), then the sensor it uses. Sensor numbers: <b>u</b> for the sonar, <b>b</b> for light, typed in the command box.</p>
+    <p>In that case the program is fine and the robot is not. The things to check are the batteries, then the calibration (<ref to="cal-why">), then the sensor it uses. Typing <b>u</b> (sonar) or <b>b</b> (light) in the command box shows the sensor numbers.</p>
   </note>
 </div>
 </page>
 
-<page id="blockly-sensors" title="Sensors, if and repeat until" sub="A program that looks before it moves works on any floor." toc="The sonar, the light sensors, if ... else, say">
+<page id="blockly-sensors" title="Sensors, if and repeat until" sub="A program that looks before it moves works on any floor." toc="This page covers the sonar, the light sensors, if ... else and say.">
 <div class="cols wider-left">
   <img class="shot" src="/img/blockly-guide-ifsay.png" alt="Repeat 4 times: if sonar sees something closer than 1000 mm, say Too Close to Drive forward, just turn instead, in the console; else drive forward 1000 mm. Then, every time, turn right 90 degrees.">
   <div>
     <h2>Look before you drive</h2>
-    <p>Four times round: if something is closer than a meter, <b>say</b> so; else drive a meter. Then turn right, <b>every time</b>. A clear room makes a square.</p>
-    <p class="dim">In Sensors: <b>sonar sees something closer than</b>. In Logic: <b>if ... else</b>. The <b>say</b> tells you in the console which way the program went. The turn sits <b>under</b> the if, not inside it, so it always runs.</p>
+    <p>This program goes around four times. If something is closer than a meter, it uses <b>say</b> to tell you; otherwise it drives a meter. Then it turns right <b>every time</b>, so a clear room makes a square.</p>
+    <p class="dim"><b>sonar sees something closer than</b> is in Sensors, and <b>if ... else</b> is in Logic. The <b>say</b> tells you in the console which way the program went. The turn sits <b>under</b> the if, not inside it, so it always runs.</p>
   </div>
 </div>
 <div class="cols">
@@ -106,45 +106,45 @@
     <figcaption><b>say</b> puts a number in the console. Inside a loop, you watch it change as the robot moves.</figcaption></figure>
   <figure class="step"><h3>Follow the light</h3>
     <img class="shot sm" style="--h:1.4in" src="/img/blockly-guide-light.png" alt="Turn right by the light direction: the robot turns toward the brightest light.">
-    <figcaption><b>light direction</b> says which way the light is, in degrees. Turn that much. Try maps 6 and 9.</figcaption></figure>
+    <figcaption><b>light direction</b> says which way the light is, in degrees, and the robot turns that much. Maps 6 and 9 are good for trying it.</figcaption></figure>
 </div>
 <div class="cols">
   <note k="sec" t="Repeat until">
-    <p><b>keep driving forward</b>, then <b>repeat until</b> the sonar sees something close, then <b>stop</b>. The robot stops at the wall wherever the wall is. Map 4.</p>
+    <p>The program uses <b>keep driving forward</b>, then <b>repeat until</b> the sonar sees something close, then <b>stop</b>. The robot stops at the wall wherever the wall is, as in map 4.</p>
   </note>
-  <note k="tip" t="Stuck? The toolbox">
-    <p><b>+ New</b>, then <b>Toolbox: subroutines</b>: ready-made blocks like <b>creep to wall</b>. Copy one into your tab (Ctrl+C, Ctrl+V) and use it.</p>
+  <note k="tip" t="The toolbox helps when you are stuck">
+    <p><b>+ New</b>, then <b>Toolbox: subroutines</b>, opens ready-made blocks like <b>creep to wall</b>. You can copy one into your tab (Ctrl+C, Ctrl+V) and use it.</p>
   </note>
 </div>
-<p class="dim">The Sensors list also shows a gyro, a line sensor and a laser. This robot does not have them: those blocks do nothing on it.</p>
+<p class="dim">The Sensors list also shows a gyro, a line sensor and a laser. This robot does not have them, so those blocks do nothing on it.</p>
 </page>
 
-<page id="blockly-debug" title="Variables, subroutines, bugs" sub="A bug is the difference between what you think the program does and what it really does." toc="Variables, your own blocks, debugging tips">
+<page id="blockly-debug" title="Variables, subroutines and bugs" sub="A bug is the difference between what you think the program does and what it really does." toc="This page covers variables, your own blocks and debugging tips.">
 <div class="cols">
   <figure class="step"><h3>Variables</h3>
     <img class="shot sm" style="--h:2.5in" src="/img/blockly-guide-variable.png" alt="A variable side starts at 100; in a repeat, drive forward side, turn right, change side by 100: a spiral.">
-    <figcaption>A variable is a box with a number in it. <b>change side by 100</b> makes each side longer: a spiral.</figcaption></figure>
+    <figcaption>A variable is a box with a number in it. <b>change side by 100</b> makes each side longer, so the robot drives a spiral.</figcaption></figure>
   <figure class="step"><h3>Subroutines: your own blocks</h3>
-    <img class="shot sm" style="--h:3.3in" src="/img/blockly-guide-subroutine.png" alt="A subroutine named square with an input size, and a call to it.">
-    <figcaption>Give a job a name. The gear adds an input like <b>size</b>. The main program reads like a list.</figcaption></figure>
+    <img class="shot sm" style="--h:3.15in" src="/img/blockly-guide-subroutine.png" alt="A subroutine named square with an input size, and a call to it.">
+    <figcaption>A subroutine gives a job a name, and the gear adds an input like <b>size</b>. The main program then reads like a list.</figcaption></figure>
 </div>
 <h2>When it does not do what you meant</h2>
 <div class="cols">
   <ul>
-    <li><b>Read the console.</b> "says:" is your say block, "sim:" a move. ⚠ is a warning, ✖ an error: the program stopped there.</li>
-    <li><b>Watch it run.</b> The running block lights up. Set Speed to real time.</li>
-    <li><b>Label every say:</b> "wall: " and the number. A bare 412 could be anything.</li>
-    <li><b>"undefined" means never set.</b> Every RUN starts with empty variables. Check the spelling: <b>sides</b> is not <b>side</b>.</li>
+    <li><b>The console helps.</b> "says:" is your say block and "sim:" is a move. ⚠ is a warning, and ✖ is an error where the program stopped.</li>
+    <li><b>You can watch it run.</b> The running block lights up, and setting Speed to real time makes it easier to follow.</li>
+    <li><b>Every say needs a label</b>, like "wall: " and the number. A bare 412 could be anything.</li>
+    <li><b>"undefined" means never set.</b> Every RUN starts with empty variables. The spelling matters, too: <b>sides</b> is not <b>side</b>.</li>
   </ul>
   <ul>
-    <li><b>Simulator first.</b> Wrong there too? It is the program. Right there, wrong on the robot? Look at the robot.</li>
-    <li><b>One change at a time.</b> Better? Keep it. Not? Ctrl+Z.</li>
-    <li><b>Make it smaller.</b> Right-click, <b>Disable Block</b> on half of it. Bug gone? It was in that half.</li>
-    <li><b>Run it three times.</b> Once could be luck.</li>
-    <li><b>Explain it out loud</b>, block by block, to a friend or a toy.</li>
+    <li><b>The simulator comes first.</b> If it is wrong there too, the program has the bug. If it is right there but wrong on the robot, the robot needs a look.</li>
+    <li><b>One change at a time is best.</b> If it gets better, keep it; if not, Ctrl+Z takes it back.</li>
+    <li><b>A smaller program is easier.</b> You can right-click and <b>Disable Block</b> on half of it. If the bug goes away, it was in that half.</li>
+    <li><b>Three runs are better than one</b>, because once could be luck.</li>
+    <li><b>Explaining it out loud</b>, block by block, to a friend or a toy often shows the bug.</li>
   </ul>
 </div>
 <note k="tip" t="More on the website">
-  <p>The Blockly pages on the website have more: tips and tricks, the whole debugging list, and subroutines step by step. Open Blockly and press <b>Help</b>.</p>
+  <p>The Blockly pages on the website have more: tips and tricks, the whole debugging list, and subroutines step by step. You find them with the <b>Help</b> button in Blockly.</p>
 </note>
 </page>

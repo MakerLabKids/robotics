@@ -1,25 +1,25 @@
-<section-meta n="11" name="Quick reference" blurb="The remote on one page, every wire, every command, parts to buy, links and words.">
+<section-meta n="11" name="Quick reference" blurb="This section has the remote on one page, every wire, every command, parts to buy, links, and the words this guide uses.">
 
-<page id="ref-remote" title="The remote on one page" sub="Cut it out, or copy it, and keep it with the remote." toc="Every key and gesture">
+<page id="ref-remote" title="The remote on one page" sub="You can cut this page out, or copy it, and keep it with the remote." toc="This page shows every key and gesture.">
 <div class="cols">
   <fig src="remote-drive.svg" alt="The remote: hold the up arrow to drive forward, down for back, left and right arrows to slide sideways, 1 and 3 to turn left and right, 7 and 9 to drive diagonally, 0 or OK to stop." h="2.6in">
   <table class="tbl">
-    <tr><th>Keys</th><th>Does</th></tr>
-    <tr><td><b>hold</b> an arrow, <k>1</k> <k>3</k> <k>7</k> <k>9</k></td><td>drive while held</td></tr>
-    <tr><td><k>*</k><k>*</k><k>*</k></td><td>start a program (wiggle)</td></tr>
-    <tr><td><k>*</k> key number</td><td>a step (nod)</td></tr>
-    <tr><td><k>*</k><k>*</k><k>*</k></td><td>finish (wiggle)</td></tr>
-    <tr><td><k>OK</k></td><td>try it</td></tr>
-    <tr><td>digit <k>*</k><k>*</k></td><td>save in that slot (nod)</td></tr>
-    <tr><td><k>*</k> digit</td><td>run that slot</td></tr>
-    <tr><td><k>*</k><k>*</k><k>*</k><k>*</k> digit</td><td>add to that slot</td></tr>
-    <tr><td><k>#</k></td><td>cancel (slow "no")</td></tr>
-    <tr><td>any key</td><td>stop a program</td></tr>
+    <tr><th>Keys</th><th>What it does</th></tr>
+    <tr><td><b>hold</b> an arrow, <k>1</k> <k>3</k> <k>7</k> <k>9</k></td><td>Drives while held</td></tr>
+    <tr><td><k>*</k><k>*</k><k>*</k></td><td>Starts a program (wiggle)</td></tr>
+    <tr><td><k>*</k> key number</td><td>Adds a step (nod)</td></tr>
+    <tr><td><k>*</k><k>*</k><k>*</k></td><td>Finishes the program (wiggle)</td></tr>
+    <tr><td><k>OK</k></td><td>Tries the program</td></tr>
+    <tr><td>digit <k>*</k><k>*</k></td><td>Saves it in that slot (nod)</td></tr>
+    <tr><td><k>*</k> digit</td><td>Runs that slot</td></tr>
+    <tr><td><k>*</k><k>*</k><k>*</k><k>*</k> digit</td><td>Adds to that slot</td></tr>
+    <tr><td><k>#</k></td><td>Cancels (slow "no")</td></tr>
+    <tr><td>any key</td><td>Stops a program</td></tr>
   </table>
 </div>
 <div class="cols">
   <table class="tbl">
-    <tr><th>Step key</th><th>Number</th><th>None typed</th></tr>
+    <tr><th>Step key</th><th>The number is</th><th>With no number</th></tr>
     <tr><td>arrows, <k>7</k> <k>9</k></td><td>cm</td><td>25 cm</td></tr>
     <tr><td><k>1</k> <k>3</k> turn</td><td>degrees</td><td>90</td></tr>
     <tr><td><k>5</k> pause</td><td>seconds</td><td>1</td></tr>
@@ -29,22 +29,22 @@
   </table>
   <table class="tbl">
     <tr><th>It does</th><th>It means</th></tr>
-    <tr><td>Wiggle</td><td>listening</td></tr>
-    <tr><td>Nod</td><td>got it</td></tr>
-    <tr><td>Tick</td><td>counted</td></tr>
-    <tr><td>Slow "no"</td><td>no: empty, full, canceled</td></tr>
-    <tr><td><k>#</k><k>#</k><k>1</k></td><td>follow the light</td></tr>
-    <tr><td><k>#</k><k>#</k><k>2</k></td><td>run from the light</td></tr>
+    <tr><td>Wiggle</td><td>It is listening.</td></tr>
+    <tr><td>Nod</td><td>It got it.</td></tr>
+    <tr><td>Tick</td><td>It counted one.</td></tr>
+    <tr><td>Slow "no"</td><td>No: empty, full or canceled.</td></tr>
+    <tr><td><k>#</k><k>#</k><k>1</k></td><td>It follows the light.</td></tr>
+    <tr><td><k>#</k><k>#</k><k>2</k></td><td>It runs from the light.</td></tr>
   </table>
 </div>
-<p class="dim small">16 steps per program, slots 1 to 9, <k>*</k><k>0</k> is always a 1 m circle. Programs stay when the robot is switched off.</p>
+<p class="dim small">A program holds 16 steps, and the slots are 1 to 9. <k>*</k><k>0</k> is always a 1 m circle. Programs stay saved when the robot is switched off.</p>
 </page>
 
-<page id="ref-pins" title="Every wire" sub="What plugs in where on the motor shield." toc="The pin map">
+<page id="ref-pins" title="Every wire" sub="This page shows what plugs in where on the motor shield." toc="The pin map shows every wire.">
 <div class="cols wide-left">
 <fig src="hdr-all.svg" alt="The analog header from above, board edge at the bottom: six columns A0 to A5, rows +5V, Gnd and A. Bluetooth, in blue, makes an L at A0 and A1: TXD on A0, RXD on A1. The distance sensor, in green, an L at A2 and A3: Echo on A2, Trig on A3. The left light sensor, in gold, fills the A4 column, the right one, in purple, the A5 column." h="2.1in">
 <note k="adult" t="Pins the shield uses">
-  <p>The motor shield uses pins 3, 4, 5, 6, 7, 8, 11 and 12. Free: 2, 13 and pin 9 (the SERVO_2 header). A4 and A5 are also the Uno's I2C pins: an I2C part and the light sensors cannot both be plugged in.</p>
+  <p>The motor shield uses pins 3, 4, 5, 6, 7, 8, 11 and 12. Pins 2, 13 and 9 (the SERVO_2 header) are free. A4 and A5 are also the Uno's I2C pins, so an I2C part and the light sensors cannot both be plugged in.</p>
 </note>
 </div>
 <table class="tbl">
@@ -53,8 +53,8 @@
   <tr><td>front right</td><td>M3 terminal</td></tr>
   <tr><td>back left</td><td>M1 terminal</td></tr>
   <tr><td>back right</td><td>M2 terminal</td></tr>
-  <tr><td><b>Batteries</b></td><td>bare wires, round plug</td><td>Bare wires: EXT_PWR, red to +M, black to GND. Round plug: the Arduino's power jack.</td></tr>
-  <tr><td><b>IR receiver</b></td><td>S, +, -</td><td>SER1 header (the Arduino's pin 10): S, middle +, -</td></tr>
+  <tr><td><b>Batteries</b></td><td>bare wires, round plug</td><td>The bare wires go in EXT_PWR, red to +M and black to GND. The round plug goes in the Arduino's power jack.</td></tr>
+  <tr><td><b>IR receiver</b></td><td>S, +, -</td><td>The SER1 header (the Arduino's pin 10): S to S, + to the middle pin, - to -</td></tr>
   <tr><td rowspan="4"><span class="sw" style="--c:#1f62c4"></span><b>Bluetooth</b> HC-06</td><td>VCC</td><td>+5V row, A0 column</td></tr>
   <tr><td>GND</td><td>Gnd row, A0 column</td></tr>
   <tr><td>TXD</td><td>A0</td></tr>
@@ -63,103 +63,103 @@
   <tr><td>GND</td><td>Gnd row, A2 column</td></tr>
   <tr><td>Echo</td><td>A2</td></tr>
   <tr><td>Trig</td><td>A3</td></tr>
-  <tr><td><span class="sw" style="--c:#966800"></span><b>Light sensor</b>, left</td><td>3-wire plug</td><td>A4 column, light-colored wire on the A row</td></tr>
-  <tr><td><span class="sw" style="--c:#8e44ad"></span><b>Light sensor</b>, right</td><td>3-wire plug</td><td>A5 column, light-colored wire on the A row</td></tr>
+  <tr><td><span class="sw" style="--c:#966800"></span><b>Light sensor</b>, left</td><td>3-wire plug</td><td>The A4 column, with the light-colored wire on the A row</td></tr>
+  <tr><td><span class="sw" style="--c:#8e44ad"></span><b>Light sensor</b>, right</td><td>3-wire plug</td><td>The A5 column, with the light-colored wire on the A row</td></tr>
 </table>
 </page>
 
-<page id="ref-commands" title="Every command" sub="Over USB (Serial Monitor, 9600 baud) or Bluetooth (the Blockly console). Commands that end in ; need it." toc="The full serial command list">
+<page id="ref-commands" title="Every command" sub="Commands work over USB (Serial Monitor, 9600 baud) or Bluetooth (the Blockly console). The ; is part of a command." toc="This is the full serial command list.">
 <table class="tbl cmds">
   <tr><th style="width:27%">Command</th><th>What it does</th></tr>
-  <tr><td><code>?</code></td><td>Lists the commands, then <code>ready</code>.</td></tr>
-  <tr><td><code>x</code></td><td>Stop everything. Over Bluetooth send it more than once: a byte sent while the robot is talking is lost.</td></tr>
-  <tr><td><code>i&lt;keys&gt;;</code></td><td>Presses remote keys: <code>U D L R</code> arrows, <code>O</code> OK, <code>* #</code>, <code>0</code>-<code>9</code>. <code>i***;</code> enters program mode.</td></tr>
-  <tr><td><code>p&lt;n&gt;;</code></td><td>Runs slot n (1 to 9; 0 is the circle).</td></tr>
-  <tr><td><code>p?;</code></td><td>Lists every slot as <code>P,&lt;n&gt;,&lt;steps&gt;</code>.</td></tr>
-  <tr><td><code>p&lt;n&gt;=&lt;steps&gt;;</code></td><td>Saves a program in slot n. Steps, with spaces between: <code>f</code> <code>b</code> <code>l</code> <code>r</code> + cm (forward, back, slide left, right), <code>t</code> + degrees (<code>t-90</code> turns left), <code>q</code> <code>e</code> + cm (diagonals), <code>p</code> + seconds (pause), <code>n</code> + times (repeat), <code>g</code> + slot (run that slot). Up to 16 steps. Example: <code>p3=f50 t90 n4;</code></td></tr>
-  <tr><td><code>p&lt;n&gt;=;</code></td><td>Empties slot n.</td></tr>
-  <tr><td><code>u</code></td><td>One distance reading: <code>U,&lt;mm&gt;</code>; <code>-1</code> means nothing seen within about 4 m.</td></tr>
-  <tr><td><code>b</code></td><td>One light reading: <code>B,&lt;direction&gt;,&lt;brightest&gt;,&lt;left&gt;,&lt;right&gt;</code>, 0 to 1000, brighter is higher.</td></tr>
-  <tr><td><code>v&lt;f&gt;,&lt;r&gt;,&lt;s&gt;;</code></td><td>Keep driving: forward, right and clockwise, each -100 to 100 % of full speed. Stops unless repeated within half a second (the Sticks page sends it). No answer.</td></tr>
-  <tr><td><code>m&lt;bearing&gt;,&lt;mm&gt;,&lt;turn&gt;;</code></td><td>One move: travel toward a bearing (0 ahead, 90 right, 180 back, 270 left) for mm while turning so many degrees. <code>m0,500,0;</code> is forward 50 cm.</td></tr>
-  <tr><td><code>k?;</code></td><td>The firmware (<code>K,fw,0.10.88</code>), the program, the name and every motion number.</td></tr>
-  <tr><td><code>km&lt;i&gt;=&lt;v&gt;;</code></td><td>Changes motion number i for now. The Calibration page does this for you.</td></tr>
-  <tr><td><code>kw;</code></td><td>Saves the motion numbers on the robot.</td></tr>
-  <tr><td><code>kd;</code></td><td>Forgets every saved motion number: back to the numbers in the program.</td></tr>
-  <tr><td><code>kN&lt;name&gt;;</code></td><td>Names the robot's Bluetooth module at the next power-on.</td></tr>
+  <tr><td><code>?</code></td><td>It lists the commands, then says <code>ready</code>.</td></tr>
+  <tr><td><code>x</code></td><td>It stops everything. Over Bluetooth it is sent more than once, since a byte sent while the robot talks is lost.</td></tr>
+  <tr><td><code>i&lt;keys&gt;;</code></td><td>It presses remote keys: <code>U D L R</code> arrows, <code>O</code> OK, <code>* #</code>, <code>0</code>-<code>9</code>. <code>i***;</code> enters program mode.</td></tr>
+  <tr><td><code>p&lt;n&gt;;</code></td><td>It runs slot n (1 to 9; 0 is the circle).</td></tr>
+  <tr><td><code>p?;</code></td><td>It lists every slot as <code>P,&lt;n&gt;,&lt;steps&gt;</code>.</td></tr>
+  <tr><td><code>p&lt;n&gt;=&lt;steps&gt;;</code></td><td>It saves a program in slot n. The steps have spaces between them: <code>f</code> <code>b</code> <code>l</code> <code>r</code> + cm (forward, back, slide left, right), <code>t</code> + degrees (<code>t-90</code> turns left), <code>q</code> <code>e</code> + cm (diagonals), <code>p</code> + seconds (pause), <code>n</code> + times (repeat), <code>g</code> + slot (run that slot). A program holds up to 16 steps, for example <code>p3=f50 t90 n4;</code></td></tr>
+  <tr><td><code>p&lt;n&gt;=;</code></td><td>It empties slot n.</td></tr>
+  <tr><td><code>u</code></td><td>It reads the distance as <code>U,&lt;mm&gt;</code>, and <code>-1</code> means nothing within about 4 m.</td></tr>
+  <tr><td><code>b</code></td><td>It takes one light reading, <code>B,&lt;direction&gt;,&lt;brightest&gt;,&lt;left&gt;,&lt;right&gt;</code>, from 0 to 1000. Brighter is higher.</td></tr>
+  <tr><td><code>v&lt;f&gt;,&lt;r&gt;,&lt;s&gt;;</code></td><td>It keeps driving: forward, right and clockwise, each -100 to 100 % of full speed. It stops unless it is repeated within half a second (the Sticks page sends it). There is no answer.</td></tr>
+  <tr><td><code>m&lt;bearing&gt;,&lt;mm&gt;,&lt;turn&gt;;</code></td><td>It makes one move, toward a bearing (0 ahead, 90 right, 180 back, 270 left) for mm while turning so many degrees. <code>m0,500,0;</code> is forward 50 cm.</td></tr>
+  <tr><td><code>k?;</code></td><td>It shows the firmware (<code>K,fw,0.10.88</code>), program, name and every motion number.</td></tr>
+  <tr><td><code>km&lt;i&gt;=&lt;v&gt;;</code></td><td>It changes motion number i for now. The Calibration page does this for you.</td></tr>
+  <tr><td><code>kw;</code></td><td>It saves the motion numbers on the robot.</td></tr>
+  <tr><td><code>kd;</code></td><td>It forgets the saved motion numbers and uses the ones in the program.</td></tr>
+  <tr><td><code>kN&lt;name&gt;;</code></td><td>It names the robot's Bluetooth module at the next power-on.</td></tr>
 </table>
 <div class="cols">
   <note k="sec" t="What the robot says on its own">
-    <p><code>ir: up</code> for every remote key, <code>run: slot 3</code> and each <code>step</code>, <code>stop: something ahead</code>, <code>light: ...</code> in the light modes. The start lines again means it restarted.</p>
+    <p>The robot prints <code>ir: up</code> for each key, <code>run: slot 3</code> and each <code>step</code>, <code>stop: something ahead</code>, and <code>light: ...</code> in the light modes. If the start lines show again, it restarted.</p>
   </note>
   <note k="sec" t="Motion numbers worth knowing">
-    <p>6 spin (turn size), 7 slide, 10 to 13 the wheel strengths (front left, front right, back left, back right; the drift fix), 21 the slide pair share. <code>kd;</code> undoes all of it.</p>
+    <p>Number 6 is the spin (turn size), 7 the slide, 10 to 13 the wheel strengths for the drift fix (front left, front right, back left, back right), and 21 the slide pair share. <code>kd;</code> undoes all of it.</p>
   </note>
 </div>
 </page>
 
-<page id="ref-parts" title="Parts to buy" sub="Spares and replacements. Scan the code, or type the short link; if our site is down, the store address is below it." toc="Batteries, charger, sensors, wires">
+<page id="ref-parts" title="Parts to buy" sub="These are spares and replacements. You can scan the code or type the short link, and if our site is down, the store address is below it." toc="This page lists batteries, the charger, sensors and wires.">
 <table class="tbl parts">
   <tr><th style="width:1.05in">Scan</th><th>Part</th><th>Links</th></tr>
-  <tr><td><qr url="https://robotics.makerlabkids.com/parts/cells"></td><td><b>18650 cells</b>, 2 per robot. Charge them in the charger only.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/cells</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
-  <tr><td><qr url="https://robotics.makerlabkids.com/parts/charger"></td><td><b>4-bay charger</b> for 18650 cells: red while charging, green when full.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/charger</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
-  <tr><td><qr url="https://robotics.makerlabkids.com/parts/coin-cell"></td><td><b>CR2032 coin cell</b> for the remote (a CR2025 fits too).</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/coin-cell</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
-  <tr><td><qr url="https://robotics.makerlabkids.com/parts/jumpers"></td><td><b>Jumper wires</b>, female to female, 20 cm.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/jumpers</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
-  <tr><td><qr url="https://robotics.makerlabkids.com/parts/ir"></td><td><b>IR receiver and remote</b>, 17 keys.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/ir</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
-  <tr><td><qr url="https://robotics.makerlabkids.com/parts/bluetooth"></td><td><b>Bluetooth module</b>, HC-06, 4 pins.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/bluetooth</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
+  <tr><td><qr url="https://robotics.makerlabkids.com/parts/cells"></td><td><b>18650 cells</b>. Each robot uses 2, and they are charged in the charger only.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/cells</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
+  <tr><td><qr url="https://robotics.makerlabkids.com/parts/charger"></td><td><b>4-bay charger</b> for 18650 cells. Its light is red while charging and green when full.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/charger</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
+  <tr><td><qr url="https://robotics.makerlabkids.com/parts/coin-cell"></td><td><b>CR2032 coin cell</b> for the remote. A CR2025 fits too.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/coin-cell</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
+  <tr><td><qr url="https://robotics.makerlabkids.com/parts/jumpers"></td><td><b>Jumper wires</b>, female to female, 20 cm long.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/jumpers</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
+  <tr><td><qr url="https://robotics.makerlabkids.com/parts/ir"></td><td><b>IR receiver and remote</b>, with 17 keys.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/ir</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
+  <tr><td><qr url="https://robotics.makerlabkids.com/parts/bluetooth"></td><td><b>Bluetooth module</b>, HC-06, with 4 pins.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/bluetooth</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
   <tr><td><qr url="https://robotics.makerlabkids.com/parts/sonar"></td><td><b>Distance sensor</b>, HC-SR04.</td><td><span class="url">robotics.makerlabkids.com/<wbr>parts/sonar</span><br><span class="url dim">amazon.com/dp/ (to come)</span></td></tr>
 </table>
-<p class="dim small">Light sensors: ask your teacher for a spare; they are made in class.</p>
+<p class="dim small">Light sensors are made in class, so a spare comes from your teacher.</p>
 </page>
 
-<page id="ref-links" title="Links" sub="Every page this guide uses. Scan with a phone camera." toc="QR codes for the web pages and the code">
+<page id="ref-links" title="Links" sub="These are all the web pages this guide uses. A phone camera can scan the codes." toc="This page has QR codes for the web pages and the code.">
 <div class="cols c3">
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/guide"><p class="small"><b>This guide</b>, newest copy<br><span class="url">robotics.makerlabkids.com/<wbr>guide</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/sticks"><p class="small"><b>Sticks</b>: drive from a phone<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/sticks</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/blocks"><p class="small"><b>Blockly</b>: build programs<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/blocks</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/tune"><p class="small"><b>Calibration</b><br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/tune</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/wiring"><p class="small"><b>Wiring</b>: every wire, in more detail<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/wiring</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/programming/programming.ino"><p class="small"><b>programming.ino</b>: the robot's program<br><span class="url">robotics.makerlabkids.com/<wbr>programming/<wbr>programming.ino</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/remote-guide"><p class="small"><b>Remote guide</b>: driving and programs<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/<wbr>remote-guide</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/light"><p class="small"><b>Light bot</b>: moth and cockroach<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/light</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/guide"><p class="small"><b>This guide</b>, the newest copy<br><span class="url">robotics.makerlabkids.com/<wbr>guide</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/sticks"><p class="small"><b>Sticks</b> drives the robot from a phone<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/sticks</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/blocks"><p class="small"><b>Blockly</b> builds programs<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/blocks</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/tune"><p class="small"><b>Calibration</b> tunes the robot<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/tune</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/wiring"><p class="small"><b>Wiring</b> shows every wire in more detail<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/wiring</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/programming/programming.ino"><p class="small"><b>programming.ino</b> is the robot's program<br><span class="url">robotics.makerlabkids.com/<wbr>programming/<wbr>programming.ino</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/remote-guide"><p class="small"><b>Remote guide</b> covers driving and programs<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/<wbr>remote-guide</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/light"><p class="small"><b>Light bot</b> explains moth and cockroach mode<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/light</span></p></div>
   <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/ir"><p class="small"><b>Programming with the IR remote</b><br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/ir</span></p></div>
 </div>
 <div class="cols">
   <note k="help" t="Help">
-    <p>Email <b>robotics@makerlabkids.com</b>. Say what the robot does, what you tried, and add a photo.</p>
+    <p>You can email <b>robotics@makerlabkids.com</b>. It helps to say what the robot does and what you tried, and to add a photo.</p>
   </note>
   <note k="tip" t="Arduino IDE">
-    <p>Free, from <span class="url">arduino.cc/<wbr>en/software</span>. Pick Arduino IDE 2.</p>
+    <p>The Arduino IDE is free from <span class="url">arduino.cc/<wbr>en/software</span>. The one to pick is Arduino IDE 2.</p>
   </note>
 </div>
 </page>
 
-<page id="ref-words" title="Words" sub="What the words in this guide mean." toc="Glossary">
+<page id="ref-words" title="Words" sub="This page explains what the words in this guide mean." toc="The glossary explains the words.">
 <dl class="gloss">
-  <dt>Arduino</dt><dd>The small computer at the bottom of the tower. It runs the robot's program.</dd>
-  <dt>Motor shield</dt><dd>The blue board plugged on top of the Arduino. It powers the motors, and everything else plugs into it.</dd>
-  <dt>Sketch</dt><dd>A program for an Arduino. The robot's is programming.ino.</dd>
-  <dt>Upload</dt><dd>Copy a sketch from a computer onto the Arduino, with a USB cable and the Arduino IDE.</dd>
-  <dt>Arduino IDE</dt><dd>The free app that uploads sketches and shows what the robot says (the Serial Monitor).</dd>
-  <dt>Mecanum wheel</dt><dd>A wheel with slanted rollers. Four of them let the robot slide sideways.</dd>
-  <dt>Slide (strafe)</dt><dd>Moving sideways without turning.</dd>
-  <dt>18650</dt><dd>The size of the rechargeable cells: 18 mm across, 65 mm long.</dd>
-  <dt>IR</dt><dd>Infrared: light our eyes cannot see. The remote talks to the robot with it.</dd>
-  <dt>Sonar</dt><dd>The distance sensor. It clicks too high to hear and times the echo.</dd>
-  <dt>LDR</dt><dd>Light-dependent resistor: the light sensor. More light, lower resistance.</dd>
-  <dt>Bluetooth</dt><dd>Radio between the robot and a phone or computer, a few meters across.</dd>
-  <dt>HC-06</dt><dd>The robot's Bluetooth module. A new module shows this name on a phone until it is given the robot's own name.</dd>
-  <dt>Header</dt><dd>A row of pins on a board that wires plug onto.</dd>
-  <dt>Jumper wire</dt><dd>A wire with a plug at each end.</dd>
-  <dt>Screw terminal</dt><dd>A block where a bare wire is held under a screw.</dd>
-  <dt>Slot</dt><dd>One of the nine places on the robot where a program is saved.</dd>
-  <dt>Step</dt><dd>One move in a program: forward 50, turn right, pause.</dd>
-  <dt>Calibrate</dt><dd>Measure how the robot really moves and fix its numbers so it moves the way it should.</dd>
-  <dt>Drift</dt><dd>Drifting to one side when it should go straight.</dd>
-  <dt>Simulator</dt><dd>A pretend robot on the Blockly page, to try programs on.</dd>
-  <dt>Bug</dt><dd>The difference between what you think a program does and what it does.</dd>
-  <dt>Variable</dt><dd>A named box with a number in it, in a program.</dd>
-  <dt>Subroutine</dt><dd>A block you make yourself, with a name, from other blocks.</dd>
-  <dt>Console</dt><dd>Where the robot's and the page's messages show up as text.</dd>
+  <dt>Arduino</dt><dd>The Arduino is the small computer at the bottom of the tower. It runs the robot's program.</dd>
+  <dt>Motor shield</dt><dd>The motor shield is the blue board on the Arduino. It powers the motors, and the other parts plug into it.</dd>
+  <dt>Sketch</dt><dd>A sketch is a program for an Arduino. The robot's sketch is programming.ino.</dd>
+  <dt>Upload</dt><dd>Uploading copies a sketch from a computer onto the Arduino, with a USB cable and the Arduino IDE.</dd>
+  <dt>Arduino IDE</dt><dd>It is the free app that uploads sketches and shows what the robot says (the Serial Monitor).</dd>
+  <dt>Mecanum wheel</dt><dd>A mecanum wheel has slanted rollers. Four of them let the robot slide sideways.</dd>
+  <dt>Slide (strafe)</dt><dd>A slide is a move sideways without turning.</dd>
+  <dt>18650</dt><dd>This is the size of the rechargeable cells: 18 mm across and 65 mm long.</dd>
+  <dt>IR</dt><dd>Infrared is light our eyes cannot see. The remote talks to the robot with it.</dd>
+  <dt>Sonar</dt><dd>The sonar is the distance sensor. It clicks too high to hear and times the echo.</dd>
+  <dt>LDR</dt><dd>A light-dependent resistor is the light sensor. The more light it gets, the lower its resistance.</dd>
+  <dt>Bluetooth</dt><dd>Bluetooth is a radio link between the robot and a phone or computer, a few meters across.</dd>
+  <dt>HC-06</dt><dd>The HC-06 is the Bluetooth module. A new one shows this name on a phone until it gets the robot's own name.</dd>
+  <dt>Header</dt><dd>A header is a row of pins that wires plug onto.</dd>
+  <dt>Jumper wire</dt><dd>A jumper wire has a plug at each end.</dd>
+  <dt>Screw terminal</dt><dd>A screw terminal holds a bare wire under a screw.</dd>
+  <dt>Slot</dt><dd>A slot is one of the nine places on the robot where a program is saved.</dd>
+  <dt>Step</dt><dd>A step is one move in a program, such as forward 50, turn right or pause.</dd>
+  <dt>Calibrate</dt><dd>To calibrate is to measure how the robot really moves and fix its numbers to match.</dd>
+  <dt>Drift</dt><dd>A robot drifts when it veers to one side.</dd>
+  <dt>Simulator</dt><dd>The simulator is a pretend robot on the Blockly page to try programs on.</dd>
+  <dt>Bug</dt><dd>A bug is the difference between what you think a program does and what it does.</dd>
+  <dt>Variable</dt><dd>A variable is a named box with a number in it.</dd>
+  <dt>Subroutine</dt><dd>A subroutine is a block you make yourself, with a name, from other blocks.</dd>
+  <dt>Console</dt><dd>The console is where the robot's and the page's messages show up as text.</dd>
 </dl>
 </page>

@@ -10,7 +10,7 @@ const path = require("path");
 const fs = require("fs");
 const puppeteer = require(path.join(__dirname, "node_modules", "puppeteer"));
 const root = path.resolve(__dirname, "..");
-const PORT = 8227;
+const PORT = Number(process.env.GUIDE_PORT) || 8227;
 const IN = 96;
 const MAX_BLANK = 0.15;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));

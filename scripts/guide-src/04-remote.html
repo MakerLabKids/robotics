@@ -1,31 +1,31 @@
-<section-meta n="4" name="The remote" blurb="Drive with the remote, and teach the robot programs with nothing but the remote.">
+<section-meta n="4" name="The remote" blurb="You can drive the robot with the remote and teach it programs with nothing but the remote.">
 
-<page id="remote-drive" title="Drive with the remote" sub="Hold a key to drive. Let go to stop." toc="Driving, the coin cell, what each key does">
+<page id="remote-drive" title="Drive with the remote" sub="The robot drives while you hold a key and stops when you let go." toc="This page explains driving, what each key does and the remote's coin cell.">
 <div class="cols wide-left">
   <fig src="remote-drive.svg" alt="The remote: hold the up arrow to drive forward, down for back, left and right arrows to slide sideways, 1 and 3 to turn left and right, 7 and 9 to drive diagonally, 0 or OK to stop." h="3in">
   <div>
     <ul>
-      <li><b>Hold</b> a key and the robot drives. <b>Let go</b> and it stops.</li>
+      <li>When you <b>hold</b> a key, the robot drives. When you <b>let go</b>, it stops.</li>
       <li>A quick tap moves it a little, about a hand's width.</li>
-      <li>The arrows <b>slide</b>: left and right go sideways without turning. To <b>turn</b>, use <k>1</k> and <k>3</k>.</li>
-      <li>Point the remote at the IR receiver. Within a few steps of the robot works best.</li>
+      <li>The left and right arrows <b>slide</b> the robot sideways without turning it. The <k>1</k> and <k>3</k> keys <b>turn</b> it.</li>
+      <li>The remote should point at the IR receiver, and it works best within a few steps of the robot.</li>
     </ul>
   </div>
 </div>
 <div class="cols">
   <note k="check" t="The distance sensor stops it">
-    <p>Driving forward, the robot stops on its own about <b>25 cm</b> from a wall or a foot. It will back up, slide and turn, but not go forward until the way is clear.</p>
+    <p>When it drives forward, the robot stops on its own about <b>25 cm</b> from a wall or a foot. It will still back up, slide and turn, but it will not go forward until the way is clear.</p>
   </note>
   <note k="tip" t="Many robots, many remotes">
-    <p>Every remote talks to every robot that can see it. Stand close to your own robot and point at it. If someone else's robot moves too, that is why.</p>
+    <p>Every remote talks to every robot that can see it, so it helps to stand close to your own robot and point at it. That is why someone else's robot may move too.</p>
   </note>
 </div>
 <div class="cols wide-left">
   <note k="part" t="The remote's coin cell">
     <ul>
-      <li>It takes one <b>CR2032</b> coin cell. The slightly thinner CR2025 works too.</li>
-      <li>A new remote has a clear plastic tab sticking out of the bottom: pull it out.</li>
-      <li>To change the cell, slide out the little tray at the bottom edge. The cell goes in with its <b>+</b> side the way the tray shows.</li>
+      <li>The remote takes one <b>CR2032</b> coin cell, and the slightly thinner CR2025 works too.</li>
+      <li>A new remote has a clear plastic tab sticking out of the bottom, which needs to be pulled out.</li>
+      <li>To change the cell, you slide out the little tray at the bottom edge. The cell goes in with its <b>+</b> side the way the tray shows.</li>
       <li>A remote that works only from very close needs a new cell.</li>
     </ul>
   </note>
@@ -33,76 +33,76 @@
 </div>
 </page>
 
-<page id="remote-program" title="Teach it a program" sub="A program is a list of steps the robot remembers, even when it is switched off." toc="Program mode, steps, trying and saving">
+<page id="remote-program" title="Teach it a program" sub="A program is a list of steps the robot remembers, even when it is switched off." toc="Program mode lets you add steps, try them and save them.">
 <div class="cols wide-left">
   <fig src="remote-steps.svg" alt="The remote's step keys in a program: arrows move a number of centimeters, 1 and 3 turn a number of degrees, 7 and 9 go diagonally, 5 pauses, 8 repeats, 2 runs another program, 0 drives a circle." h="2.6in">
   <div>
-    <h2>Every step: <k>*</k> then a step key then a number</h2>
-    <p><k>*</k> <k>&#9650;</k> <k>5</k> <k>0</k> is "forward 50 cm". The next <k>*</k> ends the step, and the robot <b>nods</b>: got it.</p>
-    <p>Leave the number out and it uses a standard one: 25 cm, 90 degrees, 1 second, 2 times, slot 1, a circle 1 m across.</p>
+    <h2>Each step is <k>*</k>, a step key and a number</h2>
+    <p>For example, <k>*</k> <k>&#9650;</k> <k>5</k> <k>0</k> means "forward 50 cm". The next <k>*</k> ends the step, and the robot <b>nods</b> to show it got it.</p>
+    <p>If you leave the number out, the robot uses a standard one: 25 cm, 90 degrees, 1 second, 2 times, slot 1, or a circle 1 m across.</p>
   </div>
 </div>
 <div class="steps c2">
-  <figure class="step"><h3><span class="num">1</span> Start: <k>*</k> <k>*</k> <k>*</k></h3><p class="cap">Three stars. The robot <b>wiggles</b>: it is listening. It will not drive while it listens.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Add steps</h3><p class="cap"><k>*</k> step key, number. Again for each step: <k>*</k> <k>&#9650;</k> <k>5</k> <k>0</k> &nbsp; <k>*</k> <k>3</k> &nbsp; ... A nod for each one. Up to 16 steps.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Finish: <k>*</k> <k>*</k> <k>*</k></h3><p class="cap">Three stars again. The robot <b>wiggles</b>: now it asks where to keep it. Press <k>OK</k> to <b>try</b> it first, as many times as you like.</p></figure>
-  <figure class="step"><h3><span class="num">4</span> Save: a slot, then <k>*</k> <k>*</k></h3><p class="cap">A digit <k>1</k> to <k>9</k> picks the slot, then <k>*</k> <k>*</k> saves. The robot <b>nods</b>. Saving replaces what was in that slot.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Start with <k>*</k> <k>*</k> <k>*</k></h3><p class="cap">Three stars start program mode. The robot <b>wiggles</b> to show it is listening, and it will not drive while it listens.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Add steps</h3><p class="cap">Each step is a star, a step key and a number, such as <k>*</k> <k>&#9650;</k> <k>5</k> <k>0</k> &nbsp; <k>*</k> <k>3</k> &nbsp; ... The robot nods for each one, and a program holds up to 16 steps.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Finish with <k>*</k> <k>*</k> <k>*</k></h3><p class="cap">Three more stars end the program. The robot <b>wiggles</b> again because it is asking where to keep it. You can press <k>OK</k> to <b>try</b> it first, as many times as you like.</p></figure>
+  <figure class="step"><h3><span class="num">4</span> Save it in a slot with <k>*</k> <k>*</k></h3><p class="cap">A digit from <k>1</k> to <k>9</k> picks the slot, and then <k>*</k> <k>*</k> saves the program. The robot <b>nods</b>. Saving replaces what was in that slot.</p></figure>
 </div>
 <div class="cols">
-  <note k="check" t="Run it">
-    <p><k>*</k> then the slot digit: <k>*</k> <k>4</k> runs slot 4. <b>Any key</b> stops it.</p>
+  <note k="check" t="Running a program">
+    <p>A star and then the slot digit run a saved program, so <k>*</k> <k>4</k> runs slot 4. <b>Any key</b> stops it.</p>
     <p>An empty slot gets a slow "no" shake of the head.</p>
   </note>
   <note k="help" t="Made a mistake?">
-    <p><k>#</k> throws the program away: a slow "no" shake, and you start over. Nothing is saved until <k>*</k> <k>*</k> after a slot digit.</p>
+    <p>The <k>#</k> key throws the program away. The robot gives a slow "no" shake, and you can start over. Nothing is saved until <k>*</k> <k>*</k> after a slot digit.</p>
   </note>
 </div>
-<note k="sec" t="Example: a square, every key">
+<note k="sec" t="Example: every key for a square">
   <p><seq slot="1">*▲50 *3 *84</seq></p>
-  <p class="dim">Start, forward 50, turn right 90, repeat 4 times in all, finish, try it, save in slot 1, run slot 1. <ref to="remote-ideas" t> has more, with the colors explained.</p>
+  <p class="dim">These keys start program mode, drive forward 50, turn right 90, repeat 4 times in all, finish, try the program, save it in slot 1 and run slot 1. <ref to="remote-ideas" t> has more examples and explains the colors.</p>
 </note>
 </page>
 
-<page id="remote-more" title="More keys, and what its moves mean" sub="Repeats, programs in programs, and the robot's little moves." toc="Repeat, run a program, add to a slot, the robot's gestures">
+<page id="remote-more" title="More keys, and what its moves mean" sub="Repeats make longer programs, and the moves show what it heard." toc="You can repeat steps, run another program, add to a slot and read the robot's moves.">
 <div class="cols">
-  <note k="sec" t="Repeat: 8">
-    <p><b>After</b> steps: <k>*</k><k>8</k><k>4</k> runs the steps before it <b>4 times in all</b>.</p>
-    <p><b>Before</b> steps: as the first step, <k>*</k><k>8</k><k>3</k> repeats the steps that <b>follow</b> it, up to the next 8 or the end.</p>
-    <p class="dim">No number means 2. Repeats do not go inside other repeats.</p>
+  <note k="sec" t="Repeating steps with 8">
+    <p><b>After</b> some steps, <k>*</k><k>8</k><k>4</k> runs the steps before it <b>4 times in all</b>.</p>
+    <p>As the <b>first</b> step, <k>*</k><k>8</k><k>3</k> repeats the steps that <b>follow</b> it, up to the next 8 or the end.</p>
+    <p class="dim">With no number, it repeats 2 times. Repeats do not go inside other repeats.</p>
   </note>
-  <note k="sec" t="Run another program: 2">
-    <p><k>*</k><k>2</k><k>5</k> as a step runs the whole program in slot 5, then carries on with the next step. Build a dance from smaller programs.</p>
+  <note k="sec" t="Running another program with 2">
+    <p>As a step, <k>*</k><k>2</k><k>5</k> runs the whole program in slot 5 and then carries on with the next step. That way you can build a dance from smaller programs.</p>
     <p class="dim">An empty slot is skipped.</p>
   </note>
 </div>
 <div class="cols">
-  <note k="sec" t="Add to a saved program">
-    <p><k>*</k><k>*</k><k>*</k><k>*</k> and the slot digit, <b>quickly</b> (within 2 seconds): a wiggle and a nod, and the program is loaded. Add steps, finish, and save with the same digit.</p>
+  <note k="sec" t="Adding to a saved program">
+    <p>When you press <k>*</k><k>*</k><k>*</k><k>*</k> and the slot digit <b>quickly</b> (within 2 seconds), the robot wiggles, nods and loads that program. You can then add steps, finish and save with the same digit.</p>
   </note>
-  <note k="sec" t="The circle: 0">
-    <p><k>*</k><k>0</k> drives a circle 1 m across, always. As a step, <k>*</k><k>0</k><k>6</k><k>0</k> drives a circle 60 cm across.</p>
+  <note k="sec" t="Driving a circle with 0">
+    <p><k>*</k><k>0</k> always drives a circle 1 m across. As a step, <k>*</k><k>0</k><k>6</k><k>0</k> drives one 60 cm across.</p>
   </note>
 </div>
 <h2>What its moves mean</h2>
 <table class="tbl">
   <tr><th>Move</th><th>Looks like</th><th>Means</th><th>You see it when</th></tr>
-  <tr><td><b>Wiggle</b></td><td>quick left-right, left-right</td><td>"I am listening"</td><td>Program mode starts, a finished program waits for a slot, light teaching starts</td></tr>
-  <tr><td><b>Nod</b></td><td>a quick bump forward and back</td><td>"Got it"</td><td>Each step, a saved program, light teaching done</td></tr>
-  <tr><td><b>Tick</b></td><td>one quick twitch</td><td>"Counted that"</td><td><k>#</k><k>#</k> heard, each flashlight shine while teaching</td></tr>
-  <tr><td><b>No</b></td><td>one slow shake of the head</td><td>"No"</td><td>Empty slot, program full, canceled, a weak light sensor</td></tr>
+  <tr><td><b>Wiggle</b></td><td>quick left-right, left-right</td><td>"I am listening"</td><td>program mode starts, a program waits for a slot, or teaching starts.</td></tr>
+  <tr><td><b>Nod</b></td><td>a quick bump forward and back</td><td>"Got it"</td><td>it hears a step, saves a program, or finishes teaching.</td></tr>
+  <tr><td><b>Tick</b></td><td>one quick twitch</td><td>"Counted that"</td><td>it hears <k>#</k><k>#</k>, or sees a flashlight shine while learning.</td></tr>
+  <tr><td><b>No</b></td><td>one slow shake of the head</td><td>"No"</td><td>a slot is empty, a program is full or canceled, or a light sensor is weak.</td></tr>
 </table>
 <note k="help" t="It did not do what I typed">
   <ul>
-    <li>No nod after a step? The robot did not hear it. Point closer and press it again.</li>
-    <li>Drove instead of listening? It was not in program mode: start with <k>*</k><k>*</k><k>*</k> and wait for the wiggle.</li>
-    <li>Forgot the <k>*</k> before an arrow step? The arrow starts a new step anyway. An extra <k>*</k> is forgiven. A lone star is forgotten after 5 seconds.</li>
-    <li>More: <ref to="trouble-remote" t>.</li>
+    <li>If there is no nod after a step, the robot did not hear it, so you can press it again from closer.</li>
+    <li>If it drove, it was not in program mode, which starts with <k>*</k><k>*</k><k>*</k> and a wiggle.</li>
+    <li>A missing <k>*</k> before an arrow step is fine, because the arrow starts a new step anyway. An extra <k>*</k> is forgiven, and a lone star is forgotten after 5 seconds.</li>
+    <li><ref to="trouble-remote" t> has more help.</li>
   </ul>
 </note>
 </page>
 
-<page id="remote-ideas" title="Programs to try" sub="Type them in, try them with OK, change the numbers." toc="Example programs and challenges">
-<p class="seq-key">Every program, the whole way through, left to right:
+<page id="remote-ideas" title="Programs to try" sub="You can type these in, try them with OK and then change the numbers." toc="There are example programs and challenges to try.">
+<p class="seq-key">Every program goes in the same order, from left to right:
   <span class="sq sq-go">Start <k>*</k><k>*</k><k>*</k></span>
   <span class="sq sq-step">Steps, one box each</span>
   <span class="sq sq-go">Finish <k>*</k><k>*</k><k>*</k></span>
@@ -118,19 +118,19 @@
   <div class="seq-row"><p><b>Look around:</b> <span class="dim">turn left 90, right 180, left 90</span></p><p><seq slot="6">*1 *3180 *1</seq></p></div>
   <div class="seq-row"><p><b>Dance:</b> <span class="dim">the square (slot 1), a spin, the crab box (slot 2)</span></p><p><seq slot="7">*21 *3360 *22</seq></p></div>
 </div>
-<p class="small">Try with <k>OK</k> as often as you like before saving. Saving replaces what was in that slot. Saved programs stay when it is switched off. <b>Any key</b> stops a run.</p>
+<p class="small">You can try a program with <k>OK</k> as often as you like before saving it. Saving replaces what was in that slot, and saved programs stay when the robot is switched off. <b>Any key</b> stops a run.</p>
 <div class="cols">
   <note k="sec" t="Challenges">
     <ul>
-      <li>Drive a square <b>without turning</b>: the robot always faces the same way.</li>
-      <li>Park in a box made of books, from the door of the room.</li>
-      <li>A figure 8 around two cups.</li>
-      <li>Write the first letter of your name on the floor.</li>
+      <li>Can you drive a square <b>without turning</b>, so the robot always faces the same way?</li>
+      <li>Can you park in a box made of books, starting from the door of the room?</li>
+      <li>Can you drive a figure 8 around two cups?</li>
+      <li>Can you write the first letter of your name on the floor?</li>
     </ul>
   </note>
   <note k="tip" t="When it is a little off">
     <p>A square that does not close, or a 1 m line that ends up 90 cm long, is normal for a robot that has not been tuned for your floor. <ref to="cal-why" t> fixes it with a phone in a few minutes.</p>
-    <p>The Blockly page makes the same programs with blocks and saves them in these slots: <ref to="blockly-start" t>.</p>
+    <p>The Blockly page makes the same programs with blocks and saves them in these slots (<ref to="blockly-start" t>).</p>
   </note>
 </div>
 </page>

@@ -1,54 +1,54 @@
-<section-meta n="9" name="Load the program" blurb="Put the robot's program on its Arduino with the free Arduino IDE, and talk to it over USB.">
+<section-meta n="9" name="Load the program" blurb="The free Arduino IDE puts the robot's program on its Arduino and lets you talk to it over USB.">
 
-<page id="upload-which" title="The program" sub="The robot's Arduino runs one program (a sketch): programming.ino." toc="programming.ino, what it does, and where to get it">
+<page id="upload-which" title="The program" sub="The robot's Arduino runs one program (a sketch), called programming.ino." toc="This page explains what programming.ino does and where to get it.">
 <table class="tbl">
-  <tr><th style="width:38%">programming.ino does</th><th>How</th></tr>
-  <tr><td>Remote driving and remote programs</td><td>The IR remote: section 4</td></tr>
-  <tr><td>Light bot</td><td><k>#</k> <k>#</k> <k>1</k> and <k>#</k> <k>#</k> <k>2</k>: section 5</td></tr>
-  <tr><td>Sticks, Blockly, Calibration</td><td>Over Bluetooth or USB: sections 6 to 8</td></tr>
-  <tr><td>Stops before it bumps into things</td><td>The distance sensor, always on</td></tr>
-  <tr><td>Empty slots stay empty</td><td><k>*</k> and a slot you never saved: a slow "no"</td></tr>
+  <tr><th style="width:38%">What programming.ino does</th><th>How</th></tr>
+  <tr><td>Remote driving and remote programs</td><td>The IR remote runs them (section 4).</td></tr>
+  <tr><td>Light bot</td><td><k>#</k> <k>#</k> <k>1</k> and <k>#</k> <k>#</k> <k>2</k> start it (section 5).</td></tr>
+  <tr><td>Sticks, Blockly, Calibration</td><td>They work over Bluetooth or USB (sections 6 to 8).</td></tr>
+  <tr><td>Stops before it bumps into things</td><td>The distance sensor is always on.</td></tr>
+  <tr><td>Empty slots stay empty</td><td><k>*</k> and a slot you never saved gives a slow "no".</td></tr>
 </table>
 <note k="tip" t="Loading it again is safe">
-  <p>Saved programs, the calibration and the robot's name are kept on the robot, apart from the program. Load a new copy of programming.ino and nothing is lost.</p>
+  <p>Saved programs, the calibration and the robot's name are kept on the robot, apart from the program. When you load a new copy of programming.ino, nothing is lost.</p>
 </note>
 <h2>Get the code</h2>
 <div class="linkrow"><qr url="https://robotics.makerlabkids.com/programming/programming.ino"><p class="small"><b>programming.ino</b><br><span class="url">robotics.makerlabkids.com/<wbr>programming/<wbr>programming.ino</span></p></div>
-<p>Save the file. The Arduino IDE wants each sketch in a folder of the same name (programming.ino in a folder called <b>programming</b>); it offers to make the folder when you open the file: say yes.</p>
+<p>First, save the file. The Arduino IDE wants each sketch in a folder of the same name (programming.ino in a folder called <b>programming</b>). It offers to make the folder when you open the file, and you should say yes.</p>
 <note k="adult" t="Which version is on my robot?">
-  <p>Open the Serial Monitor (<ref to="serial-monitor">): the robot prints its name and version when it starts, like <code>programming v0.10.88</code>. The Blockly page shows it too, once connected.</p>
+  <p>The Serial Monitor (<ref to="serial-monitor">) shows it, because the robot prints its name and version when it starts, like <code>programming v0.10.88</code>. The Blockly page shows it too, once connected.</p>
 </note>
 </page>
 
-<page id="upload-steps" title="Upload with the Arduino IDE" sub="A computer (Windows, Mac, Linux or a Chromebook with Linux) and a USB cable." toc="Install, board, port, upload">
+<page id="upload-steps" title="Upload with the Arduino IDE" sub="You need a computer (Windows, Mac, Linux or a Chromebook with Linux) and a USB cable." toc="This page covers installing, picking the board and port, and uploading.">
 <div class="steps c2">
-  <figure class="step"><h3><span class="num">1</span> Install the IDE</h3><p class="cap">Download <b>Arduino IDE 2</b> from <span class="url">arduino.cc/<wbr>en/software</span> and install it. It is free.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Open the sketch</h3><p class="cap"><b>File, Open</b>, and pick programming.ino. No extra libraries are needed.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Plug in</h3><p class="cap">USB cable from the computer to the <b>Arduino's</b> USB plug (the square or flat one on the board under the shield). Robot switch off is fine: USB powers the Arduino.</p></figure>
-  <figure class="step"><h3><span class="num">4</span> Board: Arduino Uno</h3><p class="cap"><b>Tools, Board, Arduino AVR Boards, Arduino Uno</b>. Or pick it in the box at the top of the window.</p></figure>
-  <figure class="step"><h3><span class="num">5</span> Port</h3><p class="cap"><b>Tools, Port</b>: the one that appears when you plug in. Windows: COM3, COM4 ... Mac: /dev/cu.usbserial... or /dev/cu.usbmodem... Linux: /dev/ttyUSB0 or /dev/ttyACM0.</p></figure>
-  <figure class="step"><h3><span class="num">6</span> Upload</h3><p class="cap">The <b>arrow</b> button at the top left. It compiles (a minute the first time), then uploads. <b>Done uploading</b> at the bottom: finished.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Install the IDE</h3><p class="cap"><b>Arduino IDE 2</b> is free. You download it from <span class="url">arduino.cc/<wbr>en/software</span> and install it.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Open the sketch</h3><p class="cap">You choose <b>File, Open</b>, and pick programming.ino. No extra libraries are needed.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Plug in</h3><p class="cap">The USB cable goes from the computer to the <b>Arduino's</b> USB plug (the square or flat one on the board under the shield). The robot can stay switched off, because USB powers the Arduino.</p></figure>
+  <figure class="step"><h3><span class="num">4</span> Board: Arduino Uno</h3><p class="cap">You choose <b>Tools, Board, Arduino AVR Boards, Arduino Uno</b>, or pick it in the box at the top of the window.</p></figure>
+  <figure class="step"><h3><span class="num">5</span> Port</h3><p class="cap">Under <b>Tools, Port</b>, the right port is the one that appears when you plug in. On Windows it is COM3, COM4 ..., on a Mac /dev/cu.usbserial... or /dev/cu.usbmodem..., and on Linux /dev/ttyUSB0 or /dev/ttyACM0.</p></figure>
+  <figure class="step"><h3><span class="num">6</span> Upload</h3><p class="cap">The <b>arrow</b> button at the top left compiles the sketch (a minute the first time), then uploads it. When <b>Done uploading</b> shows at the bottom, it is finished.</p></figure>
 </div>
 <div class="cols">
   <photo h="1.6in">The Arduino IDE window with Arduino Uno and the port picked, the Upload arrow marked</photo>
   <note k="check" t="Check it">
-    <p>Unplug, switch the robot on, and hold <k>&#9650;</k> on the remote. Or open the Serial Monitor first and watch it say hello (<ref to="serial-monitor">).</p>
+    <p>After you unplug and switch the robot on, holding <k>&#9650;</k> on the remote should drive it. The Serial Monitor also shows the robot saying hello (<ref to="serial-monitor">).</p>
     <p>The saved programs and the calibration are still there.</p>
   </note>
 </div>
 <note k="warn" t="Close the web pages first">
-  <p>Only one program can use the USB port at a time. If the Blockly, Calibration or Sticks page is connected with <b>Serial</b>, press Disconnect (or close the tab) before uploading, and close the Serial Monitor.</p>
+  <p>Only one program can use the USB port at a time. If the Blockly, Calibration or Sticks page is connected with <b>Serial</b>, press Disconnect (or close the tab) before uploading, and close the Serial Monitor too.</p>
 </note>
 </page>
 
-<page id="serial-monitor" title="Talk to the robot over USB" sub="The Serial Monitor shows everything the robot says, and you can type commands." toc="The Serial Monitor, what the robot says, simple commands">
+<page id="serial-monitor" title="Talk to the robot over USB" sub="The Serial Monitor shows everything the robot says, and you can type commands." toc="This page covers the Serial Monitor, what the robot says, and simple commands.">
 <div class="cols">
   <div>
     <ol>
-      <li>USB cable in, the right port picked.</li>
-      <li><b>Tools, Serial Monitor</b> (or the magnifier at the top right).</li>
-      <li>Set it to <b>9600 baud</b>. Line ending: <b>Newline</b>.</li>
-      <li>Press the Arduino's reset button, or switch the robot off and on.</li>
+      <li>The USB cable is plugged in and the right port is picked.</li>
+      <li>You open <b>Tools, Serial Monitor</b> (or click the magnifier at the top right).</li>
+      <li>You set it to <b>9600 baud</b>, with <b>Newline</b> as the line ending.</li>
+      <li>You press the Arduino's reset button, or switch the robot off and on.</li>
     </ol>
     <p>About two seconds later it says hello:</p>
     <pre class="mono small">programming v0.10.88
@@ -59,20 +59,20 @@ ready</pre>
   <div>
     <h2>It tells you what it hears</h2>
     <p>Press a remote key and you see <code>ir: up</code>, <code>ir: *</code> ... Run a program and every step shows up: <code>run: slot 1</code>, <code>step 1: forward 50 cm</code>, <code>run: done</code>.</p>
-    <p class="dim">No <code>ir:</code> line when you press a key? The robot does not hear the remote: <ref to="trouble-remote" t>.</p>
+    <p class="dim">If no <code>ir:</code> line shows when you press a key, the robot does not hear the remote (<ref to="trouble-remote" t>).</p>
   </div>
 </div>
 <table class="tbl">
-  <tr><th>Type</th><th>It answers</th><th>Use it to</th></tr>
-  <tr><td><code>?</code></td><td>the list of commands, then <code>ready</code></td><td>check the robot is listening</td></tr>
-  <tr><td><code>u</code></td><td><code>U,412</code>: the sonar in mm (<code>-1</code> = nothing seen, or no sonar)</td><td>test the distance sensor</td></tr>
-  <tr><td><code>b</code></td><td><code>B,dir,max,left,right</code>: light, 0 to 1000</td><td>test the light sensors</td></tr>
-  <tr><td><code>p?;</code></td><td>each slot's program as letters, like <code>P,1,f50,t90,n4</code></td><td>see what is saved</td></tr>
-  <tr><td><code>k?;</code></td><td>version, name and the motion numbers</td><td>check the version and calibration</td></tr>
-  <tr><td><code>x</code></td><td><code>stop</code></td><td>stop anything</td></tr>
+  <tr><th>You type</th><th>It answers</th><th>What it does</th></tr>
+  <tr><td><code>?</code></td><td>the list of commands, then <code>ready</code></td><td>checks that the robot is listening</td></tr>
+  <tr><td><code>u</code></td><td><code>U,412</code>: the sonar in mm (<code>-1</code> = nothing seen, or no sonar)</td><td>tests the distance sensor</td></tr>
+  <tr><td><code>b</code></td><td><code>B,dir,max,left,right</code>: light, 0 to 1000</td><td>tests the light sensors</td></tr>
+  <tr><td><code>p?;</code></td><td>each slot's program as letters, like <code>P,1,f50,t90,n4</code></td><td>shows what is saved</td></tr>
+  <tr><td><code>k?;</code></td><td>version, name and the motion numbers</td><td>checks the version and calibration</td></tr>
+  <tr><td><code>x</code></td><td><code>stop</code></td><td>stops anything</td></tr>
 </table>
 <div class="cols wide-right">
   <photo h="1.5in">The Serial Monitor at 9600 baud, showing the robot's hello and a few remote keys</photo>
-  <p>The same console is at the bottom right of the Blockly page, over Bluetooth or USB, and it takes the same commands. Every command: <ref to="ref-commands">.</p>
+  <p>The same console is at the bottom right of the Blockly page, over Bluetooth or USB, and it takes the same commands. <ref to="ref-commands"> lists every command.</p>
 </div>
 </page>

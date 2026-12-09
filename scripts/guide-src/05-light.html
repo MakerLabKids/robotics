@@ -1,42 +1,42 @@
-<section-meta n="5" name="Light bot" blurb="Chase a flashlight like a moth, or run from it like a cockroach.">
+<section-meta n="5" name="Light bot" blurb="The robot can chase a flashlight like a moth or run from it like a cockroach.">
 
-<page id="light-use" title="Follow the light, run from it" sub="Two light sensors at the front corners let the robot see a flashlight. Everything starts from the remote." toc="Moth mode, cockroach mode, teaching the flashlight">
+<page id="light-use" title="Follow the light, run from it" sub="Two light sensors at the front corners let the robot see a flashlight, and everything starts from the remote." toc="The robot has a moth mode and a cockroach mode, and it learns your flashlight first.">
 <div class="cols">
   <note k="sec" t="Moth: follow the light">
     <p class="big"><k>#</k> <k>#</k> <k>1</k></p>
-    <p>A tick after the second <k>#</k>, then a wiggle: teach it your flashlight (below). Then shine the light at its nose and walk away. It turns toward the brighter side and comes after you. Take the light away and it stops.</p>
-    <p class="dim">The distance sensor stops it about 25 cm before it reaches you. It keeps turning to face the light.</p>
+    <p>The robot ticks after the second <k>#</k> and wiggles, and then you teach it your flashlight (below). If you shine the light at its nose and walk away, it turns toward the brighter side and follows you. Without the light, it stops.</p>
+    <p class="dim">The distance sensor stops it about 25 cm before it reaches you, but it keeps turning to face the light.</p>
   </note>
   <note k="sec" t="Cockroach: run from the light">
     <p class="big"><k>#</k> <k>#</k> <k>2</k></p>
-    <p>Teach it the same way. Then shine the flashlight at it: it backs away, turning so it keeps watching the light. Take the light away and it stops.</p>
-    <p class="dim">Backing up, it cannot see behind itself. Mind the stairs.</p>
+    <p>You teach it the same way. When you shine the flashlight at it, it backs away, turning to keep watching the light. Without the light, it stops.</p>
+    <p class="dim">When it backs up, it cannot see behind itself, so keep it away from stairs.</p>
   </note>
 </div>
-<h2>Teach it your flashlight (every time a light mode starts)</h2>
+<h2>Teaching it your flashlight each time a light mode starts</h2>
 <fig src="light-teach.svg" alt="Teaching the flashlight in four steps: 1 shine on one light sensor, the robot ticks; 2 take the light away; 3 shine on the other sensor, a tick; 4 take the light away, the robot nods and is ready." h="1.8in">
 <div class="cols">
   <div>
     <ol>
-      <li>Shine on <b>one</b> sensor, close and straight down its tube. Either side first. A <b>tick</b>.</li>
-      <li>Take the light <b>away</b>: point it at the ceiling, or switch it off.</li>
-      <li>Shine on the <b>other</b> sensor. A <b>tick</b>.</li>
-      <li>Light away. A <b>nod</b>: it is ready.</li>
+      <li>You shine the light on <b>one</b> sensor, close and straight down its tube. Either side can go first, and the robot gives a <b>tick</b>.</li>
+      <li>You take the light <b>away</b> by pointing it at the ceiling or switching it off.</li>
+      <li>You shine the light on the <b>other</b> sensor, and the robot gives another <b>tick</b>.</li>
+      <li>You take the light away again. The robot <b>nods</b> to show it is ready.</li>
     </ol>
   </div>
   <div>
     <note k="tip" t="Why it asks every time">
-      <p>No two sensors are exactly alike. The teaching makes them match, so the robot drives straight at the light. It also learns what "no flashlight" looks like from the floor under it, so <b>start on the lightest floor</b> it will drive on.</p>
+      <p>No two sensors are exactly alike. The teaching makes them match, so the robot drives straight at the light. It also learns what "no flashlight" looks like from the floor under it, so it is best to <b>start on the lightest floor</b> it will drive on.</p>
     </note>
-    <p><k>OK</k> during the teaching skips it and uses what it learned last time.</p>
+    <p>Pressing <k>OK</k> during the teaching skips it, and the robot uses what it learned last time.</p>
   </div>
 </div>
 <div class="cols">
-  <note k="check" t="Stop">
+  <note k="check" t="Stopping">
     <p><b>Any key</b> on the remote stops a light mode.</p>
   </note>
   <note k="tip" t="No remote?">
-    <p>With the robot sitting still, flash the light on the left sensor, the right, the left, the right, all within 5 seconds. It nods and starts following.</p>
+    <p>With the robot sitting still, you can flash the light on the left sensor, the right, the left and the right within 5 seconds. It nods and starts following.</p>
   </note>
 </div>
 </page>

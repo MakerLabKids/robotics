@@ -239,7 +239,7 @@ def book_contents():
         return max(first, total - first)
     split = min(range(1, len(blocks)), key=longer)
     parts = [blocks[:split], blocks[split:]]
-    sub = "Page 9-2 is page 2 of section 9. This copy: guide 0.1.{{BUILD}}, December 2026."
+    sub = "Page 9-2 means page 2 of section 9. This is guide 0.1.{{BUILD}}, December 2026."
     out = []
     for i, bl in enumerate(parts):
         title = "Contents" if i == 0 else "Contents, continued"

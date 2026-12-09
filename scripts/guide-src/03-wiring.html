@@ -1,34 +1,34 @@
-<section-meta n="3" name="Plug in the sensors" blurb="The IR receiver, Bluetooth, the distance sensor and the two light sensors: where each wire goes.">
+<section-meta n="3" name="Plug in the sensors" blurb="This section shows where the wires go for the IR receiver, Bluetooth, the distance sensor and the two light sensors.">
 
-<page id="wire-map" title="Where everything plugs in" sub="Four parts, all on the motor shield. Switch the robot off before you plug or unplug anything." toc="The analog header: one picture of every plug">
+<page id="wire-map" title="Where everything plugs in" sub="All four parts plug into the motor shield while the robot is switched off." toc="One picture shows every plug on the analog header.">
 <div class="cols wide-left">
   <fig src="hdr-all.svg" alt="The analog header from above, board edge at the bottom: six columns A0 to A5, rows +5V, Gnd and A. Bluetooth, in blue, makes an L at A0 and A1: TXD on A0, RXD on A1. The distance sensor, in green, an L at A2 and A3: Echo on A2, Trig on A3. The left light sensor, in gold, fills the A4 column, the right one, in purple, the A5 column." h="2.45in">
   <div>
-    <p>Three of the four parts plug into the <b>analog header</b>: three rows of pins at the edge of the motor shield.</p>
+    <p>Three of the four parts plug into the <b>analog header</b>, which is three rows of pins at the edge of the motor shield.</p>
     <ul>
-      <li>Top row: all <b>+5V</b> (power)</li>
-      <li>Middle row: all <b>Gnd</b> (ground)</li>
-      <li>Bottom row, at the board edge: <b>A0 to A5</b>, one job each</li>
+      <li>The top row is all <b>+5V</b> (power).</li>
+      <li>The middle row is all <b>Gnd</b> (ground).</li>
+      <li>The bottom row, at the board edge, is <b>A0 to A5</b>, and each of those pins has one job.</li>
     </ul>
     <p>Each color in the picture is one part, with the same color in the table.</p>
   </div>
 </div>
 <table class="tbl wires">
   <tr><th style="width:24%">Part</th><th>Each pin of the part goes to</th><th style="width:9%">Page</th></tr>
-  <tr><td><span class="sw" style="--c:#1f62c4"></span><b>Bluetooth</b> (HC-06)</td><td>VCC to <b>+5V</b> and GND to <b>Gnd</b>, both in the A0 column; TXD to <b>A0</b>; RXD to <b>A1</b></td><td><ref to="addon-bt"></td></tr>
-  <tr><td><span class="sw" style="--c:#0d8a5f"></span><b>Distance sensor</b></td><td>VCC to <b>+5V</b> and GND to <b>Gnd</b>, both in the A2 column; Echo to <b>A2</b>; Trig to <b>A3</b></td><td><ref to="addon-sonar"></td></tr>
-  <tr><td><span class="sw" style="--c:#966800"></span><b>Left light sensor</b></td><td>Its 3-wire plug on the whole <b>A4</b> column: +5V, Gnd, A4</td><td><ref to="addon-ldr"></td></tr>
-  <tr><td><span class="sw" style="--c:#8e44ad"></span><b>Right light sensor</b></td><td>Its 3-wire plug on the whole <b>A5</b> column: +5V, Gnd, A5</td><td><ref to="addon-ldr"></td></tr>
-  <tr><td><b>IR receiver</b></td><td>Not on this header: <b>SER1</b>, S to S, + to the middle pin, - to -</td><td><ref to="addon-ir"></td></tr>
-  <tr><td><b>Motors</b> (4)</td><td>The screw terminals: M1 back left, M2 back right, M3 front right, M4 front left</td><td><ref to="build-wires"></td></tr>
-  <tr><td><b>Batteries</b></td><td>Bare wires: the <b>EXT_PWR</b> screw terminal. Round plug: the Arduino's power jack</td><td><ref to="build-wires"></td></tr>
+  <tr><td><span class="sw" style="--c:#1f62c4"></span><b>Bluetooth</b> (HC-06)</td><td>VCC goes to <b>+5V</b> and GND to <b>Gnd</b>, both in the A0 column. TXD goes to <b>A0</b> and RXD to <b>A1</b>.</td><td><ref to="addon-bt"></td></tr>
+  <tr><td><span class="sw" style="--c:#0d8a5f"></span><b>Distance sensor</b></td><td>VCC goes to <b>+5V</b> and GND to <b>Gnd</b>, both in the A2 column. Echo goes to <b>A2</b> and Trig to <b>A3</b>.</td><td><ref to="addon-sonar"></td></tr>
+  <tr><td><span class="sw" style="--c:#966800"></span><b>Left light sensor</b></td><td>Its 3-wire plug covers the whole <b>A4</b> column (+5V, Gnd and A4).</td><td><ref to="addon-ldr"></td></tr>
+  <tr><td><span class="sw" style="--c:#8e44ad"></span><b>Right light sensor</b></td><td>Its 3-wire plug covers the whole <b>A5</b> column (+5V, Gnd and A5).</td><td><ref to="addon-ldr"></td></tr>
+  <tr><td><b>IR receiver</b></td><td>It plugs into <b>SER1</b> instead, with S on S, + in the middle and - on -.</td><td><ref to="addon-ir"></td></tr>
+  <tr><td><b>Motors</b> (4)</td><td>They go to the screw terminals. M1 is back left, M2 back right, M3 front right and M4 front left.</td><td><ref to="build-wires"></td></tr>
+  <tr><td><b>Batteries</b></td><td>Bare wires go to the <b>EXT_PWR</b> screw terminal. A round plug goes into the Arduino's power jack.</td><td><ref to="build-wires"></td></tr>
 </table>
 <div class="cols">
   <div class="stack">
   <note k="tip" t="Wire colors do not matter">
-    <p>Your jumper wires can be any colors. What matters is where each end goes. Follow one wire at a time from the part to the shield with your finger.</p>
+    <p>Your jumper wires can be any colors. What matters is where each end goes. It helps to follow one wire at a time from the part to the shield with your finger.</p>
   </note>
-  <note k="warn" t="Off first">
+  <note k="warn" t="Switch it off first">
     <p>A wire that touches the wrong pin while the power is on can reset the robot, or worse.</p>
   </note>
   </div>
@@ -36,12 +36,12 @@
 </div>
 </page>
 
-<page id="addon-ir" title="IR receiver" sub="The part that hears the remote. Three wires to the SER1 header." toc="IR receiver on SER1">
+<page id="addon-ir" title="IR receiver" sub="This is the part that hears the remote. It connects to the SER1 header with three wires." toc="The IR receiver plugs into SER1.">
 <fig src="ir-ser1.svg" alt="Three wires from the motor shield's SER1 header to the IR receiver: S to S, + to +, minus to minus. The receiver's dark bulb faces out." h="1.8in">
 <div class="steps c3">
   <figure class="step"><h3><span class="num">1</span> Find SER1</h3><p class="cap">Two small 3-pin headers on the motor shield are labeled <b>SER1</b> and <b>SERVO_2</b>. The receiver uses <b>SER1</b>. Its middle pin is always <b>+</b>.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Three wires</h3><p class="cap">Read the labels on the receiver. <b>S</b> (or OUT) goes to S, <b>+</b> (or VCC) to the middle pin, <b>-</b> (or GND) to the last pin.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Let it see</h3><p class="cap">The <b>dark bulb</b> is the eye. Tape the receiver where nothing covers it, bulb pointing up and back, toward where you stand.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Connect three wires</h3><p class="cap">The receiver's pins are labeled. <b>S</b> (or OUT) goes to S, <b>+</b> (or VCC) to the middle pin, and <b>-</b> (or GND) to the last pin.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Give it a clear view</h3><p class="cap">The <b>dark bulb</b> is its eye. The receiver works best taped where nothing covers it, with the bulb pointing up and back toward where you stand.</p></figure>
 </div>
 <div class="cols">
   <photo h="2.1in">SER1 and SERVO_2 on the shield, up close, with the labels readable</photo>
@@ -49,21 +49,21 @@
 </div>
 <div class="cols">
   <note k="check" t="Try it">
-    <p>Switch on, point the remote at the robot and <b>hold</b> <k>&#9650;</k>. It drives forward until you let go. Many receivers have a tiny light that blinks with each key press.</p>
+    <p>To test it, you switch the robot on, point the remote at it and <b>hold</b> <k>&#9650;</k>. The robot should drive forward until you let go. Many receivers have a tiny light that blinks with each key press.</p>
   </note>
   <note k="help" t="Nothing happens?">
     <ul>
-      <li>Is the remote's coin cell in, and its plastic tab pulled out? (<ref to="remote-drive">)</li>
-      <li>S, + and - each on the matching pin? + is the middle one.</li>
-      <li>On SER1, not SERVO_2?</li>
-      <li>Still nothing: <ref to="trouble-remote" t>.</li>
+      <li>Is the remote's coin cell in, and has its plastic tab been pulled out? (<ref to="remote-drive">)</li>
+      <li>Are S, + and - each on the matching pin? The + pin is the middle one.</li>
+      <li>Is it on SER1, not SERVO_2?</li>
+      <li>If it still does nothing, see <ref to="trouble-remote" t>.</li>
     </ul>
   </note>
 </div>
-<p class="dim">Any remote works with any robot. In a room full of robots, stand close to yours and point at it.</p>
+<p class="dim">Any remote works with any robot, so in a room full of robots it helps to stand close to yours and point at it.</p>
 </page>
 
-<page id="addon-bt" title="Bluetooth" sub="For driving from a phone (Sticks) and programming from a computer (Blockly)." toc="Bluetooth: an L at A0 and A1">
+<page id="addon-bt" title="Bluetooth" sub="Bluetooth lets you drive from a phone (Sticks) and program from a computer (Blockly)." toc="The Bluetooth module makes an L at A0 and A1.">
 <div class="cols wide-left">
   <fig src="hdr-bt.svg" alt="The analog header: the Bluetooth L. VCC on +5V and GND on Gnd in the A0 column, TXD on A0 and RXD on A1 along the board edge." h="2.1in">
   <table class="tbl">
@@ -75,27 +75,27 @@
   </table>
 </div>
 <div class="steps c3">
-  <figure class="step"><h3><span class="num">1</span> Wires through</h3><p class="cap">The module sits under the robot, in the hole between the sonar bracket and the Arduino. Push the four plugs up through the hole from below, about halfway. A quarter turn of each plug helps them fit.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Make the L</h3><p class="cap">On the shield the four wires make an <b>L</b>: +5V, Gnd and A0 down the A0 column, then A1 beside A0.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Match the names</h3><p class="cap">Follow each wire to the module and read the names printed on it. VCC, GND, TXD and RXD each go on their own wire, as in the table.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Push the wires through</h3><p class="cap">The module sits under the robot, in the hole between the sonar bracket and the Arduino. The four plugs go up through the hole from below, about halfway. A quarter turn of each plug helps it fit.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Make the L</h3><p class="cap">On the shield, the four wires make an <b>L</b>. +5V, Gnd and A0 go down the A0 column, and A1 goes beside A0.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Match the names</h3><p class="cap">Each wire leads to a name printed on the module. VCC, GND, TXD and RXD each have their own wire, as the table shows.</p></figure>
 </div>
 <div class="cols">
   <photo h="2.1in">The Bluetooth module in its hole, seen from the side</photo>
   <note k="check" t="Its light tells you">
     <ul>
-      <li><b>Blinking fast:</b> it has power and is waiting for a phone or computer.</li>
-      <li><b>On steady:</b> connected.</li>
-      <li><b>Off:</b> no power. Check VCC and GND.</li>
+      <li>When it <b>blinks fast</b>, it has power and is waiting for a phone or computer.</li>
+      <li>When it is <b>on steady</b>, it is connected.</li>
+      <li>When it is <b>off</b>, it has no power, so VCC and GND need checking.</li>
     </ul>
-    <p>Next: connect and drive, <ref to="bt-connect">.</p>
+    <p>The next step is to connect and drive (<ref to="bt-connect">).</p>
   </note>
 </div>
-<note k="warn" t="TXD and RXD swapped">
-  <p>The light blinks and the phone connects, but the robot does nothing. TXD goes to <b>A0</b> and RXD to <b>A1</b>. Swap them and try again: nothing breaks.</p>
+<note k="warn" t="TXD and RXD swapped?">
+  <p>If the light blinks and the phone connects but the robot does nothing, TXD and RXD may be swapped. TXD goes to <b>A0</b> and RXD to <b>A1</b>. Swapping them back is safe, because nothing breaks.</p>
 </note>
 </page>
 
-<page id="addon-sonar" title="Distance sensor" sub="The two round eyes at the front. The robot stops before it bumps into things." toc="Distance sensor: an L at A2 and A3">
+<page id="addon-sonar" title="Distance sensor" sub="The two round eyes at the front measure distance, so the robot stops before it bumps into things." toc="The distance sensor makes an L at A2 and A3.">
 <div class="cols wide-left">
   <fig src="hdr-sonar.svg" alt="The analog header: the distance sensor L. VCC on +5V and GND on Gnd in the A2 column, Echo on A2 and Trig on A3 along the board edge." h="2.1in">
   <table class="tbl">
@@ -108,34 +108,34 @@
 </div>
 <div class="steps c3">
   <figure class="step"><h3><span class="num">1</span> Follow the wires</h3><p class="cap">The four wires start just behind the sonar, run back over the plate and under the Arduino, and come up to the shield.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Make the L</h3><p class="cap">An <b>L</b> right next to the Bluetooth one: +5V, Gnd and A2 down the A2 column, then A3 beside A2.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Check the names</h3><p class="cap">The sonar's pins are labeled VCC, Trig, Echo, GND. <b>Echo</b> goes to A2, <b>Trig</b> to A3.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Make the L</h3><p class="cap">It makes an <b>L</b> right next to the Bluetooth one. +5V, Gnd and A2 go down the A2 column, and A3 goes beside A2.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Check the names</h3><p class="cap">The sonar's pins are labeled VCC, Trig, Echo and GND. <b>Echo</b> goes to A2, and <b>Trig</b> goes to A3.</p></figure>
 </div>
 <div class="cols">
   <note k="check" t="Try it">
-    <p>Hold <k>&#9650;</k> on the remote and put your hand in front of the robot. It stops about <b>25 cm</b> (10 inches) away, and will not drive forward until your hand moves. Backing up and turning still work.</p>
+    <p>To test it, you hold <k>&#9650;</k> on the remote and put your hand in front of the robot. It stops about <b>25 cm</b> (10 inches) away and will not drive forward until your hand moves. Backing up and turning still work.</p>
   </note>
   <note k="sec" t="How it sees">
-    <p>Trig sends a click of sound too high to hear. Echo listens for it to bounce back: the longer the wait, the farther away. Soft or thin things (a sock, a chair leg) are hard for it to see.</p>
+    <p>Trig sends a click of sound that is too high to hear. Echo listens for it to bounce back, and the longer the wait, the farther away the object is. Soft or thin things, like a sock or a chair leg, are hard for it to see.</p>
   </note>
 </div>
 <div class="cols">
   <note k="warn" t="An unplugged sonar looks like an empty room">
-    <p>If a wire is off, the robot does not complain: it just never stops. Do the hand test whenever the robot has been taken apart or carried around.</p>
+    <p>If a wire is off, the robot does not complain. It just never stops. The hand test is worth doing whenever the robot has been taken apart or carried around.</p>
   </note>
   <photo h="2.1in">The sonar wires from the side: from the sonar, under the Arduino, up to the shield</photo>
 </div>
 </page>
 
-<page id="addon-ldr" title="Light sensors" sub="Two small eyes for light, one at each front corner. They make the light bot work." toc="Light sensors on A4 and A5">
+<page id="addon-ldr" title="Light sensors" sub="Two small light sensors, one at each front corner, make the light bot work." toc="The light sensors plug into A4 and A5.">
 <div class="cols wide-right">
   <fig src="hdr-ldr.svg" alt="The analog header: the two light sensor plugs, the left one on the A4 column and the right one on A5, each covering all three rows." h="1.9in">
   <fig src="ldr-plug.svg" alt="The light sensor's three-wire plug from the side: its top wire on +5V, the middle one on Gnd, the light-colored wire on the A row at the board edge." h="1.7in">
 </div>
 <div class="steps c3">
-  <figure class="step"><h3><span class="num">1</span> Left on A4, right on A5</h3><p class="cap">Each sensor has a 3-wire plug. The <b>left</b> sensor goes on the <b>A4</b> column, the <b>right</b> one on <b>A5</b>, covering all three rows.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Which way round</h3><p class="cap">The plug's <b>light-colored wire</b> (white, yellow or orange) goes on the bottom row, at the <b>board edge</b>. The other two then land on +5V and Gnd.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Aim them</h3><p class="cap">Tape each sensor at its front corner, pointing <b>down at the floor</b> about an inch in front of the wheel. A short tube (a piece of straw, or rolled black tape) helps each one see only its own side.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Left on A4, right on A5</h3><p class="cap">Each sensor has a 3-wire plug. The <b>left</b> sensor goes on the <b>A4</b> column and the <b>right</b> one on <b>A5</b>, and each plug covers all three rows.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Which way it goes</h3><p class="cap">The plug's <b>light-colored wire</b> (white, yellow or orange) goes on the bottom row, at the <b>board edge</b>. The other two wires then land on +5V and Gnd.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Aim them at the floor</h3><p class="cap">Each sensor is taped at its front corner and points <b>down at the floor</b>, about an inch in front of the wheel. A short tube (a piece of straw, or rolled black tape) helps each one see only its own side.</p></figure>
 </div>
 <div class="cols">
   <photo h="2.1in">The two light sensor plugs on A4 and A5, light-colored wire at the edge</photo>
@@ -143,10 +143,10 @@
 </div>
 <div class="cols">
   <note k="tip" t="Plug will not go on?">
-    <p>The pins on this header are spaced a little apart. Gently bend the three pins of the column toward each other until the plug slides on.</p>
+    <p>The pins on this header are spaced a little apart. If you gently bend the three pins of the column toward each other, the plug slides on.</p>
   </note>
   <note k="check" t="Try it">
-    <p>Press <k>#</k> <k>#</k> <k>1</k> and teach it your flashlight (<ref to="light-use">). If it turns away from the light, the plugs are on the wrong columns: left is A4.</p>
+    <p>To test them, you press <k>#</k> <k>#</k> <k>1</k> and teach the robot your flashlight (<ref to="light-use">). If it turns away from the light, the plugs are on the wrong columns. The left one belongs on A4.</p>
   </note>
 </div>
 </page>

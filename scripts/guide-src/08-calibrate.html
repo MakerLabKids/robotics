@@ -1,38 +1,39 @@
-<section-meta n="8" name="Calibrate" blurb="Square turns, a true and straight meter, a straight slide: tuned from a phone in a few minutes.">
+<section-meta n="8" name="Calibrate" blurb="A few minutes with a phone tune the robot for square turns, a true and straight meter, and a straight slide.">
 
-<page id="cal-why" title="Tune your robot" sub="Every robot is a little different, and so is every floor. The Calibration page fixes both." toc="When to tune, what you need, the order">
+<page id="cal-why" title="Tune your robot" sub="Every robot is a little different, and so is every floor. The Calibration page fixes both." toc="This page explains when to tune, what you need, and the order.">
 <div class="cols wide-left">
   <div>
-    <h2>Tune it when</h2>
+    <h2>When to tune it</h2>
+    <p>The robot needs tuning when:</p>
     <ul>
       <li>a square program does not come back to where it started;</li>
       <li>"forward 100 cm" goes 90 cm, or 110;</li>
       <li>it <b>drifts</b> to one side when it should drive straight;</li>
       <li>it slides crooked, or two wheels barely turn when it slides;</li>
-      <li>it moves to a new floor: carpet and smooth floors are very different.</li>
+      <li>it moves to a new floor, because carpet and smooth floors are very different.</li>
     </ul>
     <h2>Small errors add up</h2>
-    <p>A turn 15 degrees too far is 30 off after two corners and <b>60 off</b> after four (the picture). Sides too short or too long make the square too small or too big. A drift bends every side the same way. Fix the turn first.</p>
+    <p>A turn 15 degrees too far is 30 off after two corners and <b>60 off</b> after four (the picture). Sides too short or too long make the square too small or too big. A drift bends every side the same way. That is why the turn gets fixed first.</p>
   </div>
   <div class="stack"><fig src="cal-square.svg" alt="A square program with only its turn off: every right turn goes 15 degrees too far, so it is 15, 30, 45 degrees off after each corner and ends pointing 60 degrees off, away from where it started." h="2.1in">
   <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/tune"><p class="small"><b>Calibration</b><br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/tune</span></p></div></div>
 </div>
 <div class="cols">
-  <note k="need" t="You need">
+  <note k="need" t="What you need">
     <ul>
-      <li>The robot, charged, with Bluetooth plugged in (or a USB cable)</li>
-      <li>A phone or computer that can connect (<ref to="device-which">)</li>
-      <li>Clear floor, about 1.5 m long</li>
-      <li>Masking tape and a tape measure or meter stick</li>
+      <li>The robot needs charged batteries and Bluetooth plugged in (or a USB cable).</li>
+      <li>You need a phone or computer that can connect (<ref to="device-which">).</li>
+      <li>You need a clear floor about 1.5 m long.</li>
+      <li>You need masking tape and a tape measure or meter stick.</li>
     </ul>
   </note>
-  <note k="check" t="In this order">
+  <note k="check" t="The order">
     <ol>
-      <li><b>Turn</b> a square corner (<ref to="cal-turn">)</li>
-      <li><b>Drive 1 meter</b>: how far, and how straight (<ref to="cal-meter">)</li>
-      <li><b>Slide</b> sideways (<ref to="cal-slide">)</li>
+      <li>The robot learns to <b>turn</b> a square corner (<ref to="cal-turn">).</li>
+      <li>It learns to <b>drive 1 meter</b> the right distance, straight (<ref to="cal-meter">).</li>
+      <li>It learns to <b>slide</b> sideways (<ref to="cal-slide">).</li>
     </ol>
-    <p>Each fix is checked by running the test again. Two or three rounds is normal.</p>
+    <p>Each fix is checked by running the test again. Two or three rounds are normal.</p>
   </note>
 </div>
 <div class="cols">
@@ -40,62 +41,62 @@
     <p>Every fix is saved on the robot itself. It stays when you switch off, and loading a new copy of the program keeps it too. The remote, Sticks and Blockly all use it.</p>
   </note>
   <note k="warn" t="Charge first">
-    <p>Tired batteries make the robot slow and weak. Tuning it on low cells sets it up wrong for when they are full again.</p>
+    <p>Tired batteries make the robot slow and weak. If you tune it on low cells, it will be set up wrong when they are full again.</p>
   </note>
 </div>
-<p>Connect the same way as for Sticks: <ref to="bt-connect">. The red <b>STOP</b> at the bottom of the page, or any key on the remote, stops the robot at any time.</p>
+<p>You connect the same way as for Sticks (<ref to="bt-connect">). The red <b>STOP</b> at the bottom of the page, or any key on the remote, stops the robot at any time.</p>
 </page>
 
-<page id="cal-turn" title="1. Turn a square corner" sub="Four right turns should bring it all the way around." toc="Card 1: the turn">
+<page id="cal-turn" title="1. Turn a square corner" sub="Four right turns should bring it all the way around." toc="Card 1 tunes the turn.">
 <fig src="cal-turn.svg" alt="Turn test: the robot starts with its nose along a line and turns right four times. If it ends up pointing a little past the line, it turned too far; you match the picture on the page to it." h="2.1in">
 <div class="cols wide-left"><div class="stack">
 <div class="steps c1">
-  <figure class="step"><h3><span class="num">1</span> On a line</h3><p class="cap">Nose along a straight line: a floor tile line or a strip of tape.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Turn right 4 times</h3><p class="cap">Press the orange button. Four quarter turns should bring it back onto the line.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Match the picture</h3><p class="cap">Turn the picture on the page with <b>Left</b> and <b>Right</b> until it points where the robot points. Then <b>Fix it</b>.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Start on a line</h3><p class="cap">The robot's nose points along a straight line, such as a floor tile line or a strip of tape.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Turn right 4 times</h3><p class="cap">The orange button starts the test. Four quarter turns should bring the robot back onto the line.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Match the picture</h3><p class="cap">You turn the picture on the page with <b>Left</b> and <b>Right</b> until it points where the robot points, and then press <b>Fix it</b>.</p></figure>
 </div>
   <note k="check" t="Check it">
-    <p>Put it back on the line and turn 4 times again. Within a few degrees of the line is great: the floor and the batteries change it a little every time.</p>
+    <p>The robot goes back on the line and turns 4 times again. A few degrees off the line is great, because the floor and the batteries change it a little every time.</p>
   </note>
-  <note k="tip" t="One turn">
+  <note k="tip" t="A single turn">
     <p><b>One turn</b> does a single quarter turn, to see it up close. <b>Undo my turn fixes</b> puts back what the robot had when you connected.</p>
   </note>
   <note k="help" t="It turns a different amount every time">
-    <p>Low batteries, a wheel rubbing on the plate, or hair wound around an axle. Charge, then check each wheel spins freely by hand with the robot off.</p>
+    <p>The cause is low batteries, a wheel rubbing on the plate, or hair wound around an axle. Charged and switched off, each wheel should spin freely by hand.</p>
   </note>
 </div>
 <img class="shot sm" style="--h:5.6in" src="/img/tune-turn.png" alt="The Calibration page's turn card: Turn right 4 times and One turn, a picture of the robot to turn with Left and Right until it matches, Fix it, and Undo my turn fixes.">
 </div>
 </page>
 
-<page id="cal-meter" title="2. Drive 1 meter, straight" sub="One drive, two measurements: how far forward, and how far to the side. One fix for both." toc="Card 2: distance and drift, one run">
+<page id="cal-meter" title="2. Drive 1 meter, straight" sub="One drive gives two measurements, how far forward and how far to the side, and one fix covers both." toc="Card 2 tunes distance and drift in one run.">
 <div class="cols wide-right">
   <fig src="cal-meter.svg" alt="One meter test: the robot starts with its front on the start line. Measure how far its front went, and how far the middle of its front ended up to the side of the straight line ahead." h="3.6in">
   <div>
     <ol>
-      <li>Tape a <b>start line</b>, and another line <b>1 meter</b> (100 cm) away. A strip of tape straight ahead from the middle of the start line helps you see drift.</li>
-      <li>Robot's <b>front on the start line</b>, pointing straight at the far line, clear floor ahead.</li>
-      <li>Press <b>Drive 1 meter</b>.</li>
-      <li>Before you move it, measure <b>two things</b>:
+      <li>You tape a <b>start line</b> and another line <b>1 meter</b> (100 cm) away. A strip of tape straight ahead from the middle of the start line helps you see drift.</li>
+      <li>The robot's <b>front sits on the start line</b>, pointing straight at the far line, with clear floor ahead.</li>
+      <li>You press <b>Drive 1 meter</b>.</li>
+      <li>Before you move the robot, you measure <b>two things</b>:
         <ul>
-          <li><b>How far forward:</b> from the start line to the robot's front. Set it with <b>-5 -1 +1 +5</b>.</li>
-          <li><b>How far to the side:</b> from the straight line ahead to the middle of its front. Set it with <b>&larr;</b> and <b>&rarr;</b> (left or right, in cm).</li>
+          <li><b>How far forward</b> is from the start line to the robot's front. The <b>-5 -1 +1 +5</b> buttons set it.</li>
+          <li><b>How far to the side</b> is from the straight line ahead to the middle of its front. The <b>&larr;</b> and <b>&rarr;</b> buttons set it (left or right, in cm).</li>
         </ul></li>
-      <li>Press <b>Fix it</b> once: it fixes both.</li>
-      <li>Drive again to check.</li>
+      <li>You press <b>Fix it</b> once, and it fixes both.</li>
+      <li>Another drive checks the fix.</li>
     </ol>
   </div>
 </div>
 <div class="cols wide-left"><div class="stack">
   <note k="sec" t="What the fixes change">
-    <p>For the distance, every speed gets faster or slower so 100 cm is 100 cm. Turns and slides stay exactly as they were.</p>
+    <p>For the distance, every speed gets faster or slower so that 100 cm is 100 cm. Turns and slides stay exactly as they were.</p>
     <p>For the drift, the wheels on one side get a little stronger and the other side a little weaker, by the same amount. The robot keeps its speed and stops curving. <b>Undo my 1 meter fixes</b> takes back both.</p>
   </note>
   <note k="help" t="Still drifting after three fixes?">
     <ul>
-      <li>A wheel on the wrong corner, or on backwards (<ref to="build-motors-wheels">).</li>
-      <li>A wheel rubbing, or a motor wire loose: lift the robot and drive, and look.</li>
-      <li>One motor much weaker than the others. Swapping it may be the answer.</li>
+      <li>A wheel may be on the wrong corner, or on backwards (<ref to="build-motors-wheels">).</li>
+      <li>A wheel may be rubbing, or a motor wire may be loose. You can see it if you lift the robot and drive.</li>
+      <li>One motor may be much weaker than the others, and swapping it may be the answer.</li>
     </ul>
   </note>
 </div>
@@ -103,7 +104,7 @@
 </div>
 </page>
 
-<page id="cal-slide" title="3. Slide sideways" sub="Sliding works the wheels in two pairs. Give each pair the power it needs." toc="Card 3: the slide pairs">
+<page id="cal-slide" title="3. Slide sideways" sub="Each of the two wheel pairs needs the right power." toc="Card 3 tunes the slide pairs.">
 <div class="cols">
   <fig src="cal-pairs.svg" alt="The robot from above with its two wheel pairs: orange is front left and back right, blue is front right and back left." h="2.2in">
   <div>
@@ -112,15 +113,15 @@
 </div>
 <div class="cols wide-left"><div class="stack">
 <div class="steps c1">
-  <figure class="step"><h3><span class="num">1</span> Slide and watch</h3><p class="cap">Press <b>Slide right</b> (or left) and watch the wheels, not the robot.</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Help the weak pair</h3><p class="cap">Two wheels barely turning? Press <b>More orange</b> or <b>More blue</b> for their color, and slide again.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Creeping?</h3><p class="cap">All four turn, but it crept forward or back while it slid? Answer the page's question: it gives a little more to the pair that needs it.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Slide and watch</h3><p class="cap">You press <b>Slide right</b> or left and watch the wheels.</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Help the weak pair</h3><p class="cap">If two wheels barely turn, press <b>More orange</b> or <b>More blue</b> for their color, and slide again.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Fix a creep</h3><p class="cap">Sometimes all four wheels turn, but the robot creeps forward or back. The page asks which, and your answer gives a little more to the pair that needs it.</p></figure>
 </div>
-  <note k="check" t="Done when">
-    <p>All four wheels work, and it slides straight sideways, right and left. <b>Even</b> gives both pairs the same; <b>Undo</b> goes back to how it slid when you connected.</p>
+  <note k="check" t="When it is done">
+    <p>All four wheels work, and the robot slides straight sideways, right and left. <b>Even</b> gives both pairs the same, and <b>Undo</b> goes back to how it slid when you connected.</p>
   </note>
   <note k="help" t="It will not slide at all">
-    <p>It drives forward fine but goes nowhere or turns when it slides: the L and R wheels are on the wrong corners (<ref to="build-motors-wheels">). No setting fixes that.</p>
+    <p>If it drives forward fine but goes nowhere or turns when it slides, the L and R wheels are on the wrong corners (<ref to="build-motors-wheels">). No setting fixes that.</p>
   </note>
 </div>
 <img class="shot sm" style="--h:5.2in" src="/img/tune-slide.png" alt="The Calibration page's slide card: Slide left and Slide right, More orange, Even, More blue, a bar showing the two pairs' shares, and the question whether it crept forward or back.">

@@ -1,6 +1,6 @@
-<section-meta n="6" name="Phone and computer" blurb="Connect over Bluetooth, and drive with two thumbs on a phone.">
+<section-meta n="6" name="Phone and computer" blurb="You can connect to the robot over Bluetooth and drive it with two thumbs on a phone.">
 
-<page id="device-which" title="Which phone or computer?" sub="The robot talks to web pages in Chrome. Nothing to install." toc="Which devices work, and for what">
+<page id="device-which" title="Which phone or computer?" sub="The robot talks to web pages in Chrome, so there is nothing to install." toc="This page shows which devices work, and for what.">
 <table class="tbl">
   <tr><th>Device</th><th>Drive (Sticks)</th><th>Blockly: try on screen</th><th>Blockly: run on the robot</th><th>Calibrate (Tune)</th></tr>
   <tr><td><b>Android phone or tablet</b>, Chrome</td><td>Yes, Bluetooth</td><td>Yes</td><td>Yes, Bluetooth</td><td>Yes</td></tr>
@@ -14,69 +14,69 @@
     <p>Apple does not let web pages talk to Bluetooth or USB devices, in any browser on an iPhone or iPad. An iPhone can still show this guide, the Blockly simulator and the remote, which needs no phone at all.</p>
   </note>
   <note k="tip" t="A computer is best for Blockly">
-    <p>Blocks are small on a phone. A phone is great for Sticks; a computer, Chromebook or tablet is better for building programs.</p>
+    <p>Blocks are small on a phone. A phone works well for Sticks, but a computer, Chromebook or tablet is better for building programs.</p>
   </note>
 </div>
 <h2>The pages</h2>
 <div class="cols c3">
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/sticks"><p class="small"><b>Sticks</b>: drive from a phone<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/sticks</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/blocks"><p class="small"><b>Blockly</b>: build programs<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/blocks</span></p></div>
-  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/tune"><p class="small"><b>Calibration</b>: tune turns and distance<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/tune</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/sticks"><p class="small"><b>Sticks</b> drives from a phone.<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/sticks</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/blocks"><p class="small"><b>Blockly</b> builds programs.<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/blocks</span></p></div>
+  <div class="linkrow stack"><qr url="https://robotics.makerlabkids.com/mecanum/tune"><p class="small"><b>Calibration</b> tunes turns and distance.<br><span class="url">robotics.makerlabkids.com/<wbr>mecanum/tune</span></p></div>
 </div>
 <note k="sec" t="Bluetooth or a USB cable">
-  <p><b>Bluetooth</b> needs the module plugged in (<ref to="addon-bt">) and works across the room. A <b>USB cable</b> from a computer to the Arduino works without the module, but the robot has to stay next to the computer: good for checking things on a table, not for driving.</p>
+  <p><b>Bluetooth</b> needs the module plugged in (<ref to="addon-bt">), and it works across the room. A <b>USB cable</b> from a computer to the Arduino works without the module, but the robot has to stay next to the computer. That is good for checking things on a table, but not for driving.</p>
 </note>
 </page>
 
-<page id="bt-connect" title="Connect over Bluetooth" sub="The same two buttons on the Sticks, Blockly and Calibration pages." toc="Connecting, and finding your robot in a full room">
+<page id="bt-connect" title="Connect over Bluetooth" sub="Sticks, Blockly and Calibration all use the same two buttons." toc="This page explains how to connect and how to find your robot in a full room.">
 <div class="steps c2">
-  <figure class="step"><h3><span class="num">1</span> Switch the robot on</h3><p class="cap">The light on the Bluetooth module <b>blinks fast</b>: it is waiting for a phone. Steady means someone is already connected; dark means no power to the module (<ref to="addon-bt">).</p></figure>
-  <figure class="step"><h3><span class="num">2</span> Open the page in Chrome</h3><p class="cap">Scan the code on <ref to="device-which"> or type the address. The first time, the phone may ask to turn on Bluetooth or Location: say yes.</p></figure>
-  <figure class="step"><h3><span class="num">3</span> Press Bluetooth, pick your robot</h3><p class="cap">A list pops up. Every class robot <b>already has its own name</b>: pick <b>your robot's name</b>, then Pair. Not sure? Hold the phone right next to your robot: yours has the <b>most signal bars</b>.</p></figure>
-  <figure class="step"><h3><span class="num">4</span> Check it is yours</h3><p class="cap">The red dot turns green. Push a stick a tiny bit. Your robot moved? Go. Someone else's moved? Press Disconnect and pick again.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Switch the robot on</h3><p class="cap">When the light on the Bluetooth module <b>blinks fast</b>, it is waiting for a phone. A steady light means someone is already connected, and a dark one means the module has no power (<ref to="addon-bt">).</p></figure>
+  <figure class="step"><h3><span class="num">2</span> Open the page in Chrome</h3><p class="cap">You can scan the code on <ref to="device-which"> or type the address. The first time, the phone may ask to turn on Bluetooth or Location, and you should say yes.</p></figure>
+  <figure class="step"><h3><span class="num">3</span> Press Bluetooth and pick your robot</h3><p class="cap">A list pops up. Every class robot <b>already has its own name</b>, so you pick <b>your robot's name</b> and then Pair. If you are not sure, hold the phone right next to your robot: yours has the <b>most signal bars</b>.</p></figure>
+  <figure class="step"><h3><span class="num">4</span> Check that it is yours</h3><p class="cap">The red dot turns green. Next, push a stick a tiny bit. If your robot moves, you are ready. If someone else's robot moves, press Disconnect and pick again.</p></figure>
 </div>
 <div class="cols">
   <fig src="bt-list.svg" alt="The phone's Bluetooth list with three robots: Comet, Pixel and one called HC-06 (a new module nobody has named yet). Pick your robot's name, here Pixel, the one with the most signal bars when the phone is right next to it. Then press Pair." h="2.3in">
   <note k="help" t="Not in the list?">
     <ol>
-      <li>Press Cancel, then <b>Show every Bluetooth device</b> under the buttons, and look for your robot's name again.</li>
-      <li>Still missing: open the phone's <b>Settings, Bluetooth</b>, tap your robot's name and pair. PIN <b>1234</b>, or 0000. Then go back and press <b>Serial</b> instead of Bluetooth.</li>
+      <li>You can press Cancel, then <b>Show every Bluetooth device</b> under the buttons, and look for your robot's name again.</li>
+      <li>If it is still missing, open the phone's <b>Settings, Bluetooth</b>, tap your robot's name and pair. The PIN is <b>1234</b> or 0000. Then go back and press <b>Serial</b> instead of Bluetooth.</li>
     </ol>
   </note>
 </div>
 <div class="cols">
-  <note k="check" t="Connect once">
-    <p>Sticks, Blockly and Calibration share one connection: go from one to the next with the menu and your robot stays connected.</p>
+  <note k="check" t="You connect once">
+    <p>Sticks, Blockly and Calibration share one connection. When you go from one to the next with the menu, your robot stays connected.</p>
   </note>
-  <note k="tip" t="Done? Disconnect">
-    <p>One phone drives one robot. Nobody else can connect until you press <b>Disconnect</b>. A connected robot leaves everybody's list.</p>
+  <note k="tip" t="Disconnect when you are done">
+    <p>One phone drives one robot, and nobody else can connect until you press <b>Disconnect</b>. A connected robot drops off everybody else's list.</p>
   </note>
 <note k="adult" t="Many robots in one room">
-  <p>Every class robot is already named, so kids pick their robot's name. A module that shows as <b>HC-06</b> (its factory name) is new and not named yet: name it on the Rename page before class. Two robots with the same name: pick the strongest signal and check with a small push of a stick.</p>
+  <p>Every class robot is already named, so kids pick their robot's name. A module that shows as <b>HC-06</b> (its factory name) is new and needs a name from the Rename page before class. If two robots have the same name, pick the strongest signal and check with a small push of a stick.</p>
 </note>
 </div>
 </page>
 
-<page id="bt-drive" title="Drive with Sticks" sub="Turn the phone sideways and press Full screen. Two thumbs, any direction." toc="The two sticks, Digital mode, STOP">
+<page id="bt-drive" title="Drive with Sticks" sub="With the phone sideways and Full screen on, two thumbs drive the robot in any direction." toc="This page explains the two sticks, Digital mode and STOP.">
 <fig src="sticks.svg" alt="The phone sideways with two sticks. Left thumb: up is faster, down is slower and all the way down stops, left and right turn. Right thumb: up is forward, down is back, left and right slide sideways." h="2.8in">
 <div class="cols">
   <div>
     <ul>
-      <li><b>Right thumb</b>: which way to go. In between the arrows goes diagonally.</li>
-      <li><b>Left thumb</b>: left and right turn; up is faster, down is slower, the very bottom is stop.</li>
-      <li><b>Both thumbs at once</b>: slide and turn at the same time. Only a mecanum robot can do that.</li>
-      <li><b>Lift your thumbs</b> and the robot stops. Where your thumb lands becomes the middle of the stick.</li>
-      <li><b>STOP</b> at the top right stops it right now.</li>
+      <li>The <b>right thumb</b> picks which way to go. In between the arrows, the robot goes diagonally.</li>
+      <li>The <b>left thumb</b> turns left and right. Up is faster, down is slower, and the very bottom stops.</li>
+      <li>With <b>both thumbs at once</b>, the robot slides and turns at the same time. Only a mecanum robot can do that.</li>
+      <li>When you <b>lift your thumbs</b>, the robot stops. Where your thumb lands becomes the middle of the stick.</li>
+      <li>The <b>STOP</b> button at the top right stops it right away.</li>
     </ul>
   </div>
   <div>
     <img class="shot" src="/img/sticks-light.png" alt="The Sticks page: Full screen, the connection dot, Analog and Digital, Bluetooth, Serial and STOP along the top, and two large round sticks.">
-    <p class="small dim">Digital at the top turns the sticks into buttons: six slanted directions on the right, forward, back and turn on the left, and four speeds in its corners. Analog brings the smooth sticks back.</p>
+    <p class="small dim">Digital at the top turns the sticks into buttons. The right side has six slanted directions, and the left side has forward, back and turn, with four speeds in its corners. Analog brings the smooth sticks back.</p>
   </div>
 </div>
 <div class="cols">
   <note k="check" t="It looks after itself">
-    <p>It will not drive forward into a wall: the distance sensor stops it about 25 cm away. If the phone goes quiet or out of range, the robot stops within half a second.</p>
+    <p>The robot will not drive forward into a wall, because the distance sensor stops it about 25 cm away. If the phone goes quiet or out of range, the robot stops within half a second.</p>
   </note>
   <note k="tip" t="The remote still works">
     <p>The remote keeps working the whole time you drive with Sticks.</p>
