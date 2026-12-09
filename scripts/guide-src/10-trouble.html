@@ -167,12 +167,12 @@
 <table class="tbl">
   <tr><th style="width:34%">What the robot does</th><th>What to try</th></tr>
   <tr><td>It wiggles, then never ticks.</td><td>It counts a shine only after no light, and the same sensor twice counts once, so the sensors take turns.</td></tr>
-  <tr><td>It shakes "no" during the teaching.</td><td>One sensor barely saw the light, so it needs another shine, closer and straight down its tube. If it is still weak, the robot goes anyway, and a grown-up should know which side.</td></tr>
+  <tr><td>It shakes "no" during the teaching.</td><td>One sensor barely saw the light, so it needs another shine, closer and from straight above. If it is still weak, the robot goes anyway, and a grown-up should know which side.</td></tr>
   <tr><td>It keeps driving after the light is gone.</td><td>It learned "no flashlight" on a darker floor, so the lighter floor looks like light. Starting again on the lightest floor fixes it.</td></tr>
   <tr><td>It goes the wrong way, away from the light.</td><td>Left and right are swapped. The <b>left</b> sensor goes on <b>A4</b> and the right on A5 (<ref to="addon-ldr">).</td></tr>
   <tr><td>It nods, then ignores the flashlight.</td><td>The <b>b</b> check below shows whether the sensors work.</td></tr>
   <tr><td>It needs a brighter and brighter flashlight.</td><td>Weak batteries dim a flashlight, and many flashlights look like daylight. You can turn the others away or start again.</td></tr>
-  <tr><td>It reacts to the room, not the flashlight.</td><td>The tubes on the sensors help, and so does a brighter flashlight. Sunlight from a window is very bright to it.</td></tr>
+  <tr><td>It reacts to the room, not the flashlight.</td><td>A brighter flashlight helps, and so does keeping the sensors bent down toward the floor. Sunlight from a window is very bright to it.</td></tr>
   <tr><td>It never moves, and it nods for <k>#</k><k>#</k><k>1</k>.</td><td>The plugs are not on the A row. The light-colored wire goes at the board edge.</td></tr>
 </table>
 <div class="cols wide-right">
@@ -240,7 +240,7 @@
   <note k="sec" t="Screw terminals (motors, batteries)">
     <ol>
       <li>First, loosen the screw on top a few turns.</li>
-      <li>Push the <b>bare copper</b> all the way in. If too little copper shows, a grown-up can strip a little more.</li>
+      <li>Push the <b>bare copper</b> in up to the insulation, but not past it. If too little copper shows, a grown-up can strip a little more.</li>
       <li>Tighten the screw, then <b>tug</b> the wire. It must not move.</li>
       <li>No copper should stick out where it can touch the next wire.</li>
     </ol>
@@ -264,8 +264,10 @@
   </note>
 </div>
 <div class="cols">
-  <photo h="2.2in" src="/img/guide-photo-loose-plug.jpg">Three plugs on the header: the middle one sits loose above the pins, and the other two are pushed fully down.</photo>
-  <photo h="2.2in">A screw terminal with a wire held by its insulation (wrong) and one by bare copper (right)</photo>
+  <div><photo h="2.2in" src="/img/guide-photo-loose-plug.jpg">Three plugs on the header: the middle one sits loose above the pins, and the other two are pushed fully down.</photo>
+  <p class="small"><b>Loose:</b> the middle plug sits above its pins, while the other two are pushed fully down.</p></div>
+  <div><photo h="2.2in" src="/img/guide-photo-terminal-wrong.jpg">The wrong way: the red wire, ringed in yellow, is pushed in so far that the screw holds its insulation.</photo>
+  <p class="small"><b>Wrong:</b> the red wire (ringed) went in so far that the screw holds its plastic, and the wire even holds the terminal up. The black wire looks odd but is fine. <ref to="build-wires"> shows the right way.</p></div>
 </div>
 <note k="help" t="After any fix">
   <p>The wheel test (<ref to="build-test">) and the hand test (<ref to="addon-sonar">) show whether everything works. If nothing helps, you can email <b>robotics@makerlabkids.com</b> with what it does, the last chart question, and a photo.</p>

@@ -85,7 +85,7 @@
 </div>
 </page>
 
-<page id="build-wires" title="Motor and battery wires" sub="In step 9, every wire goes into the right screw and is held by its bare copper." toc="Step 9 shows which motor goes where.">
+<page id="build-wires" title="Motor and battery wires" sub="In step 9, each wire goes under its own screw by its bare copper." toc="Step 9 shows which motor goes where.">
 <div class="cols wide-left">
   <fig src="motor-terminals.svg" alt="The motor shield from above: left terminal block M1 back left on the top two screws, M2 back right on the bottom two; right block M4 front left on top, M3 front right at the bottom; the middle screws stay empty." h="3in">
   <div>
@@ -103,7 +103,7 @@
 <p class="danger">The nearest screws are the wrong ones! Each motor's wires go to the terminal in the table, which is NOT the one closest to that motor. If they are wired to the nearest terminal, the robot acts as if it were turned 90 degrees: forward goes sideways, turns and slides go wrong, and the remote, Sticks, Blockly and calibration all seem broken. Please check every motor against the table.</p>
 <div class="steps">
   <figure class="step"><h3><span class="num">a</span> Loosen the screw</h3><p class="cap">Turning the screw on top of the terminal a few turns to the left opens the little window inside.</p></figure>
-  <figure class="step"><h3><span class="num">b</span> Put the bare wire in</h3><p class="cap">The <b>bare copper</b> end goes all the way in. If the copper is short, a grown-up can strip a little more insulation.</p></figure>
+  <figure class="step"><h3><span class="num">b</span> Put the bare wire in</h3><p class="cap">The <b>bare copper</b> end goes in until the insulation reaches the terminal, and no farther: the screw must press on copper, not plastic.</p></figure>
   <figure class="step"><h3><span class="num">c</span> Tighten and tug</h3><p class="cap">After tightening the screw, <b>tug the wire gently</b>. It must not move, because a wire held only by its plastic soon falls out.</p></figure>
 </div>
 <div class="cols">
@@ -114,7 +114,8 @@
       <li>The <b>round barrel plug</b> goes into the Arduino's <b>power jack</b>, next to its USB plug. It powers the Arduino.</li>
     </ul>
   </note>
-  <photo h="1.6in">Motor wires in a screw terminal: bare copper under the screw, not insulation</photo>
+  <div><photo h="1.4in" src="/img/guide-photo-terminal-right.jpg">The right way: the red wire's bare copper sits under the screw, ringed in yellow.</photo>
+  <p class="small"><b>Right:</b> the red wire's bare copper is under the screw (ringed). <ref to="trouble-fixes"> shows the wrong way.</p></div>
 </div>
 <p>Red and black do not have to be in a particular order on a motor. If a wheel turns backward in the test on the next page, you swap that motor's two wires.</p>
 </page>
