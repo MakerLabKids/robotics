@@ -6,7 +6,8 @@ const source = fs.readFileSync(path.join(__dirname, "..", "mecanum", "vendor", "
 const qrcode = new Function(source + "\nreturn qrcode;")();
 const url = process.argv[2];
 const code = qrcode(0, "M");
-code.addData(url, "Byte");
+// all capitals, digits and $%*+-./: (like HTTP://MKRLBS.COM/18650): QR alphanumeric mode, fewer and bigger squares
+code.addData(url, /^[0-9A-Z $%*+\-.\/:]+$/.test(url) ? "Alphanumeric" : "Byte");
 code.make();
 const n = code.getModuleCount();
 const quiet = 4;
