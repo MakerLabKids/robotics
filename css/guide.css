@@ -253,7 +253,7 @@ img.shot { object-fit: contain; align-self: flex-start; }
 .gloss dt { font-family: var(--head); font-weight: 700; break-after: avoid; margin-top: 6px; }
 .gloss dd { margin: 0 0 2px; break-before: avoid; }
 .tbl.parts td { vertical-align: middle; }
-.tbl.parts .qr { width: 0.85in; height: 0.85in; }
+.tbl.parts .qr { width: 0.72in; height: 0.72in; }
 .tbl.roster td { height: 0.42in; }
 .tbl.roster th { font-size: 0.85em; }
 .tbl.cmds { font-size: 0.86em; }
