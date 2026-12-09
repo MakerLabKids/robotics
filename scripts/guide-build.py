@@ -24,6 +24,8 @@
 #   <qr url="https://...">                         a QR code (SVG)
 #   <photo h="1.2in">What the photo shows</photo>  a place for a photo the user takes
 #   <k>*</k>                                       a remote key
+#   <seq slot="1">*▲50 *3 *84</seq>                the whole remote sequence, each part boxed in its own
+#       color: start *** / each step / finish *** / try OK / save: slot digit ** / run: * slot digit
 #   <flow> <q go="yes|no|none">question <yes>..</yes> <no>..</no></q> ... </flow>
 #       go = the answer that leads on to the next question (drawn going down); the other
 #       answer ends the search (drawn to the right). "none" = both end it (last question).
@@ -172,9 +174,22 @@ def expand(body, page_id):
         a = _attrs(m.group(1))
         return '<fieldset class="note %s"><legend>%s</legend>%s</fieldset>' % (a.get("k", ""), a.get("t", ""), m.group(2))
     body = re.sub(r"<note(\s[^>]*)>(.*?)</note>", note, body, flags=re.S)
+    def seq(m):
+        slot = _attrs(m.group(1))["slot"]
+        def box(kind, keys):
+            return '<span class="sq sq-%s">%s</span>' % (kind, "".join(keys))
+        def keys(text):
+            return ["<k>%s</k>" % c for c in text]
+        slotkey = '<span class="key slot">%s</span>' % slot
+        parts = [box("go", keys("***"))]
+        parts += [box("step", keys(step)) for step in m.group(2).split()]
+        parts += [box("go", keys("***")), box("try", ["<k>OK</k>"]),
+                  box("save", [slotkey] + keys("**")), box("run", keys("*") + [slotkey])]
+        return '<span class="keyseq">%s</span>' % " ".join(parts)
+    body = re.sub(r"<seq(\s[^>]*)>(.*?)</seq>", seq, body, flags=re.S)
     body = re.sub(r"<k>(.*?)</k>", lambda m: '<span class="key %s">%s</span>' % (KEY_CLASS.get(m.group(1), ""), m.group(1)), body)
     body = re.sub(r"<flow>(.*?)</flow>", lambda m: flow(m.group(1), page_id), body, flags=re.S)
-    if re.search(r"<(note|ref|fig|qr|photo|flow|q|yes|no|k)[\s>]", body):
+    if re.search(r"<(note|ref|fig|qr|photo|flow|q|yes|no|k|seq)[\s>]", body):
         fail(page_id + ": shorthand left unexpanded (check nesting)")
     return body
 

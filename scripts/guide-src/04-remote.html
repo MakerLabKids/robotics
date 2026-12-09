@@ -57,9 +57,9 @@
     <p><k>#</k> throws the program away: a slow "no" shake, and you start over. Nothing is saved until <k>*</k> <k>*</k> after a slot digit.</p>
   </note>
 </div>
-<note k="sec" t="Example: a square, with keys">
-  <p><k>*</k><k>*</k><k>*</k> &nbsp; <k>*</k><k>&#9650;</k><k>5</k><k>0</k> &nbsp; <k>*</k><k>3</k> &nbsp; <k>*</k><k>8</k><k>4</k> &nbsp; <k>*</k><k>*</k><k>*</k> &nbsp; <k>OK</k> (try it) &nbsp; <k>1</k> <k>*</k><k>*</k> (save in slot 1)</p>
-  <p class="dim">Forward 50, turn right 90, then repeat those two 4 times in all.</p>
+<note k="sec" t="Example: a square, every key">
+  <p><seq slot="1">*▲50 *3 *84</seq></p>
+  <p class="dim">Start, forward 50, turn right 90, repeat 4 times in all, finish, try it, save in slot 1, run slot 1. <ref to="remote-ideas" t> has more, with the colors explained.</p>
 </note>
 </page>
 
@@ -101,34 +101,36 @@
 </note>
 </page>
 
-<page id="remote-ideas" title="Programs to try" sub="Type them in, try them with OK, change the numbers." toc="Example programs and challenges" class="loose">
-<table class="tbl">
-  <tr><th>Program</th><th>Steps</th><th>Keys (after <k>*</k><k>*</k><k>*</k>)</th></tr>
-  <tr><td><b>Square</b></td><td>forward 50, turn right, 4 times</td><td><k>*</k><k>&#9650;</k><k>5</k><k>0</k> <k>*</k><k>3</k> <k>*</k><k>8</k><k>4</k></td></tr>
-  <tr><td><b>Crab box</b></td><td>slide right 40, forward 40, slide left 40, back 40</td><td><k>*</k><k>&#9654;</k><k>4</k><k>0</k> <k>*</k><k>&#9650;</k><k>4</k><k>0</k> <k>*</k><k>&#9664;</k><k>4</k><k>0</k> <k>*</k><k>&#9660;</k><k>4</k><k>0</k></td></tr>
-  <tr><td><b>Out and back</b></td><td>forward 60, turn around, twice</td><td><k>*</k><k>&#9650;</k><k>6</k><k>0</k> <k>*</k><k>3</k><k>1</k><k>8</k><k>0</k> <k>*</k><k>8</k></td></tr>
-  <tr><td><b>Triangle</b></td><td>forward 50, turn right 120, 3 times</td><td><k>*</k><k>&#9650;</k><k>5</k><k>0</k> <k>*</k><k>3</k><k>1</k><k>2</k><k>0</k> <k>*</k><k>8</k><k>3</k></td></tr>
-  <tr><td><b>Stairs</b></td><td>forward 15, slide right 15, 4 times</td><td><k>*</k><k>&#9650;</k><k>1</k><k>5</k> <k>*</k><k>&#9654;</k><k>1</k><k>5</k> <k>*</k><k>8</k><k>4</k></td></tr>
-  <tr><td><b>Look around</b></td><td>turn left 90, right 180, left 90</td><td><k>*</k><k>1</k> <k>*</k><k>3</k><k>1</k><k>8</k><k>0</k> <k>*</k><k>1</k></td></tr>
-  <tr><td><b>Dance</b></td><td>a square, a spin, the crab box (saved in slots 1 and 2)</td><td><k>*</k><k>2</k><k>1</k> <k>*</k><k>3</k><k>3</k><k>6</k><k>0</k> <k>*</k><k>2</k><k>2</k></td></tr>
-</table>
-<p>Then finish with <k>*</k><k>*</k><k>*</k>, try with <k>OK</k>, save with a digit and <k>*</k><k>*</k>.</p>
+<page id="remote-ideas" title="Programs to try" sub="Type them in, try them with OK, change the numbers." toc="Example programs and challenges">
+<p class="seq-key">Every program, the whole way through, left to right:
+  <span class="sq sq-go">Start <k>*</k><k>*</k><k>*</k></span>
+  <span class="sq sq-step">Steps, one box each</span>
+  <span class="sq sq-go">Finish <k>*</k><k>*</k><k>*</k></span>
+  <span class="sq sq-try">Try <k>OK</k></span>
+  <span class="sq sq-save">Save: <span class="key slot">#</span> slot, then <k>*</k><k>*</k></span>
+  <span class="sq sq-run">Run: <k>*</k> then <span class="key slot">#</span> slot</span></p>
+<div class="seqs">
+  <div class="seq-row"><p><b>Square:</b> <span class="dim">forward 50, turn right, 4 times</span></p><p><seq slot="1">*▲50 *3 *84</seq></p></div>
+  <div class="seq-row"><p><b>Crab box:</b> <span class="dim">slide right 40, forward 40, slide left 40, back 40</span></p><p><seq slot="2">*▶40 *▲40 *◀40 *▼40</seq></p></div>
+  <div class="seq-row"><p><b>Out and back:</b> <span class="dim">forward 60, turn around, twice</span></p><p><seq slot="3">*▲60 *3180 *8</seq></p></div>
+  <div class="seq-row"><p><b>Triangle:</b> <span class="dim">forward 50, turn right 120, 3 times</span></p><p><seq slot="4">*▲50 *3120 *83</seq></p></div>
+  <div class="seq-row"><p><b>Stairs:</b> <span class="dim">forward 15, slide right 15, 4 times</span></p><p><seq slot="5">*▲15 *▶15 *84</seq></p></div>
+  <div class="seq-row"><p><b>Look around:</b> <span class="dim">turn left 90, right 180, left 90</span></p><p><seq slot="6">*1 *3180 *1</seq></p></div>
+  <div class="seq-row"><p><b>Dance:</b> <span class="dim">the square (slot 1), a spin, the crab box (slot 2)</span></p><p><seq slot="7">*21 *3360 *22</seq></p></div>
+</div>
+<p class="small">Try with <k>OK</k> as often as you like before saving. Saving replaces what was in that slot. Saved programs stay when it is switched off. <b>Any key</b> stops a run.</p>
 <div class="cols">
   <note k="sec" t="Challenges">
     <ul>
       <li>Drive a square <b>without turning</b>: the robot always faces the same way.</li>
       <li>Park in a box made of books, from the door of the room.</li>
       <li>A figure 8 around two cups.</li>
-      <li>Go around a chair and come back to the start.</li>
       <li>Write the first letter of your name on the floor.</li>
     </ul>
   </note>
   <note k="tip" t="When it is a little off">
     <p>A square that does not close, or a 1 m line that ends up 90 cm long, is normal for a robot that has not been tuned for your floor. <ref to="cal-why" t> fixes it with a phone in a few minutes.</p>
-    <p>Carpet and smooth floors are different: tune it where it drives most.</p>
+    <p>The Blockly page makes the same programs with blocks and saves them in these slots: <ref to="blockly-start" t>.</p>
   </note>
 </div>
-<note k="sec" t="Program it from a phone or computer instead">
-  <p>Every program the remote can make, the Blockly page can make too, with blocks you can see, and it can store them in the same slots for the remote to run: <ref to="blockly-start" t>.</p>
-</note>
 </page>
