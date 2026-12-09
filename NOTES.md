@@ -175,12 +175,18 @@ Waiting on the user:
   `_redirects` until then; give each its own line and put the amazon.com/dp URL in the
   page's "(to come)" spots.
 - Photos: every `<photo>` spot in scripts/guide-src (grep '<photo') says what to shoot.
-- Questions still open: SER1 pin order on the kit's shield (S, +, - assumed, S toward the
-  board edge?); does the IR receiver board have a blink LED; the PWR jumper (the guide no
-  longer mentions it).
-- The drift fix (Tune 0.1.10: one 1 m run, distance and drift answered together, one Fix;
-  wheel gains km10-13, f = 2 x 130 mm x drift / (distance it really went)^2) is untested
-  on a real robot: one run with a known drift, then check the second run is straight.
+- Answered (the user, 2026-12-09): SER1 is a standard servo header, - + S, with - at the
+  board's outside edge and S on the inside (guide 3-1, 3-2, 10-3, 11-2). The IR receiver
+  board has a red LED that flashes while a remote key is pressed or held: the first check
+  in the remote chart (10-3). The power is two plugs from the battery box (bare wires to
+  EXT_PWR, barrel to the Arduino); the shield's PWR jumper is not in the guide.
+- The drift fix works on a real robot (the user, 2026-12-09). Sideways (slide) calibration
+  is dropped: no more work on it. The NITECORE NL1823 cells (Micro Center 691042, behind
+  MKRLBS.COM/18650) fit. The guide stays visible to search engines (no noindex).
+- Parts page (11-4): every code is the user's MKRLBS.COM short link in capitals (the
+  kit = MECANUM, then 18650, CHARGER, CR2032, DUPONT, IRKIT, HC06, HC-SR04), store
+  address under each. The short links are the user's to re-point; the codes never change.
+- In chat, every URL is a full https:// link (CLAUDE.md, Working Style).
 - temp/guide-text/troubleshooting.md section 5: the "not seen in class" list to test.
 
 The user wants one printed guide for the robot: assembly, assembly troubleshooting,

@@ -19,7 +19,7 @@
   <tr><td><span class="sw" style="--c:#0d8a5f"></span><b>Distance sensor</b></td><td>VCC goes to <b>+5V</b> and GND to <b>Gnd</b>, both in the A2 column. Echo goes to <b>A2</b> and Trig to <b>A3</b>.</td><td><ref to="addon-sonar"></td></tr>
   <tr><td><span class="sw" style="--c:#966800"></span><b>Left light sensor</b></td><td>Its 3-wire plug covers the whole <b>A4</b> column (+5V, Gnd and A4).</td><td><ref to="addon-ldr"></td></tr>
   <tr><td><span class="sw" style="--c:#8e44ad"></span><b>Right light sensor</b></td><td>Its 3-wire plug covers the whole <b>A5</b> column (+5V, Gnd and A5).</td><td><ref to="addon-ldr"></td></tr>
-  <tr><td><b>IR receiver</b></td><td>It plugs into <b>SER1</b> instead, with S on S, + in the middle and - on -.</td><td><ref to="addon-ir"></td></tr>
+  <tr><td><b>IR receiver</b></td><td>It plugs into <b>SER1</b>, with - at the board edge.</td><td><ref to="addon-ir"></td></tr>
   <tr><td><b>Motors</b> (4)</td><td>They go to the screw terminals. M1 is back left, M2 back right, M3 front right and M4 front left.</td><td><ref to="build-wires"></td></tr>
   <tr><td><b>Batteries</b></td><td>Bare wires go to the <b>EXT_PWR</b> screw terminal. A round plug goes into the Arduino's power jack.</td><td><ref to="build-wires"></td></tr>
 </table>
@@ -39,7 +39,7 @@
 <page id="addon-ir" title="IR receiver" sub="This is the part that hears the remote. It connects to the SER1 header with three wires." toc="The IR receiver plugs into SER1.">
 <fig src="ir-ser1.svg" alt="Three wires from the motor shield's SER1 header to the IR receiver: S to S, + to +, minus to minus. The receiver's dark bulb faces out." h="1.8in">
 <div class="steps c3">
-  <figure class="step"><h3><span class="num">1</span> Find SER1</h3><p class="cap">Two small 3-pin headers on the motor shield are labeled <b>SER1</b> and <b>SERVO_2</b>. The receiver uses <b>SER1</b>. Its middle pin is always <b>+</b>.</p></figure>
+  <figure class="step"><h3><span class="num">1</span> Find SER1</h3><p class="cap">Two small 3-pin headers on the motor shield are labeled <b>SER1</b> and <b>SERVO_2</b>. The receiver uses <b>SER1</b>. Its pins go <b>- + S</b>, with - at the board edge.</p></figure>
   <figure class="step"><h3><span class="num">2</span> Connect three wires</h3><p class="cap">The receiver's pins are labeled. <b>S</b> (or OUT) goes to S, <b>+</b> (or VCC) to the middle pin, and <b>-</b> (or GND) to the last pin.</p></figure>
   <figure class="step"><h3><span class="num">3</span> Give it a clear view</h3><p class="cap">The <b>dark bulb</b> is its eye. The receiver works best where nothing covers it, with the bulb pointing up and back toward where you stand.</p></figure>
 </div>
@@ -49,7 +49,7 @@
 </div>
 <div class="cols">
   <note k="check" t="Try it">
-    <p>To test it, you switch the robot on, point the remote at it and <b>hold</b> <k>&#9650;</k>. The robot should drive forward until you let go. Many receivers have a tiny light that blinks with each key press.</p>
+    <p>To test it, you switch the robot on, point the remote at it and <b>hold</b> <k>&#9650;</k>. The robot should drive forward until you let go. Its <b>red light</b> flashes while a key is pressed, so you know it hears the remote.</p>
   </note>
   <note k="help" t="Nothing happens?">
     <ul>

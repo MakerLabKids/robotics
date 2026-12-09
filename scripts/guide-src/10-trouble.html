@@ -56,7 +56,7 @@
 <page id="trouble-remote" title="The remote" sub="The remote points at the receiver from about a meter away." toc="This chart covers the remote and odd remote behavior.">
 <flow>
 <q go="yes">Is there a coin cell in the remote, the way the tray shows, with no plastic tab sticking out?<yes>That is fine. The next question is below.</yes><no>The remote needs a CR2032 (or CR2025), and the plastic tab must be pulled out (<ref to="remote-drive">).</no></q>
-<q go="yes">Is the IR receiver on <b>SER1</b>, with S to S, + to the middle pin and - to -?<yes>That is fine.</yes><no>Its three wires need fixing, as <ref to="addon-ir"> shows.</no></q>
+<q go="yes">When you press a key, does the <b>red light</b> on the receiver board flash?<yes>That is fine: the receiver hears the remote.</yes><no>Its wires on <b>SER1</b> need checking: - at the board edge, + in the middle, S inside (<ref to="addon-ir">).</no></q>
 <q go="yes">When you tap <k>&#9650;</k> three times, does the robot move a little each time?<yes>That is fine.</yes><no>Try a remote that works, closer and out of sunlight. If the Serial Monitor (<ref to="serial-monitor">) shows no <code>ir:</code> line, the robot does not hear it, and the receiver wiring is wrong.</no></q>
 <q go="yes">When you <b>hold</b> <k>&#9650;</k>, does it keep driving until you let go?<yes>That is fine.</yes><no>The coin cell is too weak for holding a key and needs changing.</no></q>
 <q go="none" down="no">Did the arrows stop driving right after a <b>wiggle</b>?<yes>It is in program mode. <k>#</k> gives a slow "no", and the arrows drive again.</yes><no>The remote is fine. See the table below.</no></q>
