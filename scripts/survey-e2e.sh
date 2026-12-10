@@ -1,0 +1,91 @@
+#!/bin/bash
+# Survey results e2e: runs the robotics Worker with `wrangler dev` on a LOCAL, throwaway D1 (a copy of
+# wrangler.jsonc without "remote": true, so the real survey database is never touched), starting from
+# the table as it was before the test column existed, then checks the counts, the click-through lists,
+# marking tests and the CSV. wrangler dev runs in its own process group, killed whole at the end.   Usage: scripts/survey-e2e.sh [port]   (default 8219)
+set -u
+cd "$(dirname "$0")/.."
+PORT=${1:-8219}; B="http://127.0.0.1:$PORT"; K=localtest
+CFG=.survey-test.jsonc; STATE=$(mktemp -d)
+grep -v '"remote": true' wrangler.jsonc | sed 's/"database_id": \(".*"\),/"database_id": \1/' > "$CFG"
+cleanup() { [ -n "${DEV:-}" ] && kill -- -"$DEV" 2>/dev/null; rm -f "$CFG"; rm -rf "$STATE"; }
+trap cleanup EXIT
+fail=0; ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }
+has() { echo "$1" | grep -q -- "$2" && ok "$3" || bad "$3"; }
+hasnt() { echo "$1" | grep -q -- "$2" && bad "$3" || ok "$3"; }
+
+# The tables as the survey first made them (no test column), with one response already in.
+npx -y wrangler@4 d1 execute mlk-parent-survey --local -c "$CFG" --persist-to "$STATE" --command \
+  "CREATE TABLE responses (id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, answers TEXT NOT NULL);
+   INSERT INTO responses (day, answers) VALUES ('2026-12-01', '{\"q3\":\"2\",\"q5\":\"Ideal — my child got plenty of hands-on help and attention\"}');
+   CREATE TABLE contacts (email TEXT PRIMARY KEY, name TEXT NOT NULL) WITHOUT ROWID;" > /dev/null || { echo "FAIL d1 setup"; exit 1; }
+
+setsid npx -y wrangler@4 dev -c "$CFG" --persist-to "$STATE" --ip 127.0.0.1 --port "$PORT" --var "SURVEY_RESULTS_KEY:$K" > "$STATE/dev.log" 2>&1 &
+DEV=$!
+curl -s -o /dev/null "$B/" && { echo "FAIL port $PORT already in use"; exit 1; }
+for i in $(seq 1 60); do curl -s -o /dev/null "$B/survey" && break; sleep 1; done
+curl -s "$B/survey" | grep -q 'Section 5' && ok "form page" || { bad "form page"; tail -20 "$STATE/dev.log"; exit 1; }
+
+IDEAL='Ideal — my child got plenty of hands-on help and attention'
+CROWD='Too crowded — my child had to wait too long for help or parts'
+post() { curl -s -o /dev/null -w '%{http_code}' "$B/survey/submit" "$@"; }
+# #2 real; #3 test words in a comment; #4 real answers, test words only in the early-bird name; then a real name alone.
+[ "$(post --data-urlencode q3=1 --data-urlencode "q5=$IDEAL" --data-urlencode 'q8=The <b>line follower</b>')" = 200 ] && ok "submit #2" || bad "submit #2"
+[ "$(post --data-urlencode q3=1 --data-urlencode "q5=$CROWD" --data-urlencode 'q10=just a Test, TEST,  test here')" = 200 ] && ok "submit #3" || bad "submit #3"
+[ "$(post --data-urlencode q3=5 --data-urlencode "q5=$IDEAL" --data-urlencode 'contact_name=Test Test Test' --data-urlencode 'contact_email=t@example.com')" = 200 ] && ok "submit #4" || bad "submit #4"
+post --data-urlencode 'contact_name=Pat Real' --data-urlencode 'contact_email=pat@example.com' > /dev/null
+
+R=$(curl -s "$B/survey/results?key=$K")
+has "$R" '<b>4</b> responses counted' "old row kept after the test column is added: 4 counted"
+has "$R" '2 entries look like a test' "flag: the comment and the early-bird name"
+has "$R" 'Average 2.3 of 5 from 4 answers' "q3 average over all four (2,1,1,5)"
+has "$R" 'responses?key=localtest&q=q3&v=1">2</a>' "q3 = 1 count is a link (2)"
+has "$R" '18. Early-bird list (2)' "early-bird list has 2"
+has "$R" '&lt;b&gt;line follower&lt;/b&gt; <a class="see"' "written answer escaped, links to its survey"
+hasnt "$R" 'marked as a test' "nothing marked yet"
+
+L=$(curl -s "$B/survey/results/responses?key=$K&q=q3&v=1")
+has "$L" 'answered “1 (Needs improvement)” to 3.' "list says which answer"
+has "$L" 'id="r2"' "q3 = 1 lists #2"; has "$L" 'id="r3"' "q3 = 1 lists #3"; hasnt "$L" 'id="r4"' "q3 = 1 leaves out #4"
+has "$L" "$CROWD" "a listed survey shows its other answers (q5)"
+has "$L" '<tr class="hl"><th>3.' "the clicked question is picked out"
+has "$L" 'name="back" value="/survey/results/responses?key=localtest&amp;q=q3&amp;v=1#r3"' "button comes back to the same survey (#r3)"
+F=$(curl -s "$B/survey/results/responses?key=$K&show=flagged")
+has "$F" 'id="r3"' "flagged list has #3"; hasnt "$F" 'id="r2"' "flagged list leaves out #2"
+has "$F" 't@example.com' "flagged list has the test early-bird name"
+
+loc=$(curl -s -D - -o /dev/null "$B/survey/results/mark" --data-urlencode "key=$K" \
+  --data-urlencode id=3 --data-urlencode test=1 --data-urlencode "back=/survey/results/responses?key=$K&q=q3&v=1" | tr -d '\r' | grep -i '^location:')
+[[ "$loc" == *"/survey/results/responses?key=$K&q=q3&v=1" ]] && ok "mark #3: back to the same list" || bad "mark #3 ($loc)"
+c=$(curl -s -o /dev/null -w '%{http_code}' "$B/survey/results/mark" --data-urlencode key=wrong --data-urlencode id=2 --data-urlencode test=1)
+[ "$c" = 403 ] && ok "mark with a wrong key: 403" || bad "wrong key mark ($c)"
+loc=$(curl -s -o /dev/null -w '%{redirect_url}' "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode id=99 --data-urlencode test=1 --data-urlencode 'back=https://evil.example/')
+[[ "$loc" == "$B/survey/results?key=$K" ]] && ok "back to another site refused" || bad "open redirect ($loc)"
+curl -s -o /dev/null "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode email=t@example.com --data-urlencode test=1
+
+R=$(curl -s "$B/survey/results?key=$K")
+has "$R" '<b>3</b> responses counted' "#3 marked: 3 counted"
+has "$R" '1 response marked as a test is kept but not counted' "says one is marked"
+has "$R" 'Average 2.7 of 5 from 3 answers' "average without #3 (2,1,5)"
+has "$R" 'responses?key=localtest&q=q3&v=1">1</a>' "q3 = 1 count now 1"
+hasnt "$R" 'look like a test' "no flags left"
+has "$R" '18. Early-bird list (1)' "test name off the list"
+has "$R" 'Marked as a test, kept but not on the list (1)' "test name kept below"
+L=$(curl -s "$B/survey/results/responses?key=$K&q=q3&v=1")
+has "$L" '1 response counted, 1 marked as a test (further down)' "list splits counted and test"
+has "$L" 'TEST: not counted' "test badge"; has "$L" '>Not a test</button>' "unmark button"
+T=$(curl -s "$B/survey/results/responses?key=$K&show=test")
+has "$T" 'id="r3"' "test list has #3"; hasnt "$T" 'id="r2"' "test list only tests"
+
+CSV=$(curl -s "$B/survey/results.csv?key=$K")
+[ "$(echo "$CSV" | grep -c '^"[0-9]')" = 4 ] && ok "csv keeps all 4 rows" || bad "csv rows"
+has "$CSV" '^"3","[0-9-]*","yes",""' "csv: #3 Test = yes"
+has "$CSV" '"Test (not counted)","Looks like a test"' "csv test columns"
+hasnt "$CSV" 'example.com' "csv has no contacts"
+
+curl -s -o /dev/null "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode id=3 --data-urlencode test=0
+R=$(curl -s "$B/survey/results?key=$K")
+has "$R" '<b>4</b> responses counted' "unmarked: 4 counted again"
+has "$R" '1 entry looks like a test' "#3 flagged again after unmarking"
+c=$(curl -s -o /dev/null -w '%{http_code}' "$B/survey/results/responses?key=nope"); [ "$c" = 403 ] && ok "list needs the key" || bad "list key ($c)"
+exit $fail

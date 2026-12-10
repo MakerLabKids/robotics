@@ -12,3 +12,4 @@ __pycache__/
 .env
 logs/
 field-cert/
+.survey-test.jsonc
