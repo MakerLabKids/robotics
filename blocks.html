@@ -5,7 +5,7 @@
 <script src="/robot-client.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.45 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.46 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -689,7 +689,7 @@ code { font-family: var(--mono-font); font-size: 0.92em; }
 
 /* ============================ CONFIG ============================ */
 
-var EDITOR_VERSION = '0.1.43';
+var EDITOR_VERSION = '0.1.46';
 var EDITOR_COMPATIBILITY_NOTE = 'for mecanum_holonomic 0.10.12+ and programming.ino';
 var BLOCKLY_MEDIA_PATH = 'vendor/blockly/media/';
 var PUBLISHED_PAGE_ADDRESS = 'https://robotics.makerlabkids.com/blocks.html';
@@ -1530,7 +1530,7 @@ function simulatedImu(what) {
 
 
 /* ---------------------------- simulator maps ---------------------------- */
-/* Ten floors to choose from (Map, under the simulator). Each one builds its walls,
+/* The floors to choose from (Map, under the simulator). Each one builds its walls,
    doors, floor tiles, lamp and goal star; from map 4 on something is different every
    run (RUN and Back to start build the map again), so only a program that uses its
    sensors gets there every time. Distances in mm: right is +right, forward is +forward,
@@ -1611,6 +1611,22 @@ function mazeWalls(edges) {   // a 3 x 3 maze of 800 mm cells: ['v', column, row
   });
 }
 
+// The cardboard box (maps 13 and 14): 600 mm inside, 20 mm walls, a 320 mm hole in the near
+// wall to come in and one in the side wall (side 1 right, -1 left) to go out. The robot stops
+// with its nose 145 mm from the far wall (its middle 115 + 145 = 260 mm from it), which is
+// the middle of the side hole; 500 mm after the turn it is out of the box, on the star.
+function buildCardboardBox(map, side) {
+  var half = 300, back = 600, hole = 160, wall = 20;
+  var exitAt = back - SIMULATED_ROBOT_LENGTH_MM / 2 - 145;
+  map.walls.push(
+    wallBox(-half - wall, back, half + wall, back + wall),                    // the far wall
+    wallBox(-half - wall, -wall, -hole, 0), wallBox(hole, -wall, half + wall, 0),   // the near wall, the hole in
+    wallBox(-side * half, 0, -side * (half + wall), back),                   // the side with no hole
+    wallBox(side * half, 0, side * (half + wall), exitAt - hole),             // the side with the hole out
+    wallBox(side * half, exitAt + hole, side * (half + wall), back));
+  map.goal = { rightMm: side * 500, forwardMm: exitAt, radiusMm: 120, mustStop: true, noBumps: true };
+}
+
 var SIMULATOR_MAPS = [
   { id: 'square', name: '1. Square room', room: [1600, 1600], start: [0, 0], tapeLoop: true, lampDraggable: true,
     task: 'Drive a square. Then try the lamp (Sensors: light) and the loop of tape (Sensors: line).',
@@ -1687,7 +1703,13 @@ var SIMULATOR_MAPS = [
       map.posts = [-700, 0, 700].map(function (forward, index) { return { rightMm: 0, forwardMm: forward, side: index % 2 ? 1 : -1, passed: 0 }; });
       map.posts.forEach(function (post) { map.walls.push(wallBox(post.rightMm - 40, post.forwardMm - 40, post.rightMm + 40, post.forwardMm + 40)); });
       map.goal = { rightMm: 0, forwardMm: 1350, radiusMm: 150, noBumps: true, needsSlalom: true };
-    } }
+    } },
+  { id: 'boxright', name: '13. Box corner, exit right', room: [1600, 1600], start: [0, -500],
+    task: 'A cardboard box with a hole to come in and a hole on the right side to go out. Drive in until the sonar sees the far wall 145 mm away, turn right 90 degrees, and drive 500 mm out to the star. No bumps.',
+    build: function (map) { buildCardboardBox(map, 1); } },
+  { id: 'boxleft', name: '14. Box corner, exit left', room: [1600, 1600], start: [0, -500],
+    task: 'The same box turned around: the way out is on the left side. Drive in until the sonar sees the far wall 145 mm away, turn left 90 degrees, and drive 500 mm out to the star. No bumps.',
+    build: function (map) { buildCardboardBox(map, -1); } }
 ];
 
 // The challenges (Challenges and Challenges with Code, over the program tabs): every map's own
@@ -1702,6 +1724,8 @@ var CHALLENGES = [
   { id: 'corners', map: 'square', name: 'Four corners', blurb: 'visit every corner of the room',
     task: 'Visit all four corners of the room (get within 30 cm of each), in any order. No bumps.',
     check: function (map, progress) { return Object.keys(progress.corners).length === 4 && map.bumps === 0; } },
+  { id: 'boxright', map: 'boxright', name: 'Box corner, exit right', blurb: 'sonar to 145 mm, turn right, out', codeLast: true },
+  { id: 'boxleft', map: 'boxleft', name: 'Box corner, exit left', blurb: 'sonar to 145 mm, turn left, out', codeLast: true },
   { id: 'box', map: 'box', blurb: 'go around the box to the star' },
   { id: 'roundtrip', map: 'box', name: 'Round trip', blurb: 'to the star behind the box, and back',
     task: 'Go around the box to the star, then come back and stop where you started.',
@@ -4918,6 +4942,13 @@ function mapSolutionState(mapId) {
     case 'box': steps = [turn(-1, 90), drive(0, 450), turn(1, 90), drive(0, 1200), turn(1, 90), drive(0, 450)]; break;
     case 'roundtrip': steps = [turn(-1, 90), drive(0, 450), turn(1, 90), drive(0, 1200), turn(1, 90), drive(0, 450),
       turn(1, 180), drive(0, 450), turn(-1, 90), drive(0, 1200), turn(-1, 90), drive(0, 450)]; break;
+    case 'boxright': case 'boxleft': steps = [   // (in until the far wall is 145 mm away, turn, out 500 mm)
+      { type: 'robot_keep_driving', fields: { DIRECTION: 'forward' }, inputs: { POWER: slot(40) } },
+      { type: 'controls_whileUntil', fields: { MODE: 'UNTIL' }, inputs: { BOOL: { block: seesCloser(145) }, DO: { block: { type: 'robot_wait', inputs: { SECONDS: slot(0.02) } } } } },
+      { type: 'robot_stop' },
+      turn(mapId === 'boxright' ? 1 : -1, 90),
+      drive(0, 500)
+    ]; break;
     case 'parking': steps = [drive(0, 1230), turn(1, 90), drive(0, 720)]; break;   // (up level with the bay, turn, drive in)
     case 'slalom': steps = [drive(0, 350), turn(-1, 90), drive(0, 350), turn(1, 90), drive(0, 700), turn(1, 90), drive(0, 700), turn(-1, 90), drive(0, 700),
       turn(-1, 90), drive(0, 700), turn(1, 90), drive(0, 700), turn(1, 90), drive(0, 350), turn(-1, 90), drive(0, 300)]; break;
@@ -5784,7 +5815,9 @@ function openChallengesMenu(anchorButton, withCode) {
   var lists = window.matchMedia('(max-width: 600px)').matches && !withCode ? [false, true] : [withCode];
   lists.forEach(function (code) {
     entries.push({ heading: code ? (lists.length > 1 ? 'Challenges with Code: the map and a program that solves it' : 'The map and a program that solves it') : 'The map and its task, and an empty tab for your program' });
-    CHALLENGES.forEach(function (challenge) {
+    // (with code, the ones marked codeLast go at the bottom: their answer is not the first thing seen)
+    var listed = code ? CHALLENGES.filter(function (challenge) { return !challenge.codeLast; }).concat(CHALLENGES.filter(function (challenge) { return challenge.codeLast; })) : CHALLENGES;
+    listed.forEach(function (challenge) {
       entries.push({ label: challenge.number + '. ' + challenge.name, detail: code && lists.length > 1 ? 'with code' : challenge.blurb, action: function pickThisChallenge() { pickChallenge(challenge.id, code); } });
     });
   });

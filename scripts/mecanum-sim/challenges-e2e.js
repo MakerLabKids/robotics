@@ -55,7 +55,15 @@ function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAI
   await page.click("#challengesButton");
   await sleep(200);
   const entries = await page.evaluate(() => Array.from(document.querySelectorAll("#popupMenu button")).map((b) => b.firstChild.textContent));
-  check(entries.length === 14 && entries[1] === "2. Four corners" && entries[13] === "14. Slalom", "Challenges lists " + entries.length + ": " + entries.slice(0, 3).join(", ") + " ... " + entries[13]);
+  check(entries.length === 16 && entries[1] === "2. Four corners" && entries[2] === "3. Box corner, exit right" && entries[3] === "4. Box corner, exit left" && entries[15] === "16. Slalom", "Challenges lists " + entries.length + ": " + entries.slice(0, 4).join(", ") + " ... " + entries[15]);
+  await page.evaluate(() => closePopupMenu());
+  await page.click("#challengesCodeButton");
+  await sleep(200);
+  const codeEntries = await page.evaluate(() => Array.from(document.querySelectorAll("#popupMenu button")).map((b) => b.firstChild.textContent));
+  check(codeEntries.length === 16 && codeEntries[2] === "5. Star behind the box" && codeEntries[13] === "16. Slalom" && codeEntries[14] === "3. Box corner, exit right" && codeEntries[15] === "4. Box corner, exit left", "Challenges with Code: the box corners at the bottom: ... " + codeEntries.slice(12).join(", "));
+  await page.evaluate(() => closePopupMenu());
+  await page.click("#challengesButton");
+  await sleep(200);
   await page.evaluate(() => Array.from(document.querySelectorAll("#popupMenu button"))[1].click());
   await sleep(300);
   const picked = await page.evaluate(() => ({ map: chosenMapDefinition().id, task: document.getElementById("simulatorTask").textContent, tab: activeProgram().name,
@@ -94,6 +102,8 @@ function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAI
   await tryWrong("corners", [["drive", 0, 600], ["drive", 90, 600], ["drive", 180, 1200], ["drive", 270, 1200]], "three corners only");
   await tryWrong("square", [["drive", 0, 500], ["turn", 1, 90], ["drive", 0, 500], ["turn", 1, 90], ["drive", 0, 500], ["turn", 1, 90]], "three sides of the square");
   await tryWrong("roundtrip", [["drive", 270, 450], ["drive", 0, 1200], ["drive", 90, 450]], "to the star but not back");
+  await tryWrong("boxright", [["drive", 0, 340], ["turn", -1, 90], ["drive", 0, 500]], "turned left in the exit-right box");
+  await tryWrong("boxleft", [["drive", 0, 340], ["turn", 1, 90], ["drive", 0, 500]], "turned right in the exit-left box");
   await tryWrong("parking", [["drive", 0, 1230], ["turn", 1, 90], ["drive", 0, 1000]], "drove into the back of the bay");
   await tryWrong("slalom", [["drive", 0, 350], ["drive", 90, 350], ["drive", 0, 700], ["drive", 270, 700], ["drive", 0, 700], ["drive", 90, 700], ["drive", 0, 700], ["drive", 270, 350], ["drive", 0, 300]], "right, left, right (the wrong sides)", /should be its left/);
 
@@ -105,8 +115,8 @@ function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAI
   // ---- links
   await open(BASE + "?challenge=slalom&program=solution&speed=60");
   const linked = await page.evaluate(() => ({ map: chosenMapDefinition().id, challenge: activeChallenge() && activeChallenge().id, tab: activeProgram().name, task: document.getElementById("simulatorTask").textContent }));
-  check(linked.map === "slalom" && linked.challenge === "slalom" && linked.tab === "Solution 14. Slalom" && /^Challenge 14\. Slalom/.test(linked.task), "?challenge=slalom&program=solution: the map, the task, the solution tab");
-  check(madeIt(await run(90), "Challenge 14, Slalom"), "  and RUN: Made it");
+  check(linked.map === "slalom" && linked.challenge === "slalom" && linked.tab === "Solution 16. Slalom" && /^Challenge 16\. Slalom/.test(linked.task), "?challenge=slalom&program=solution: the map, the task, the solution tab");
+  check(madeIt(await run(90), "Challenge 16, Slalom"), "  and RUN: Made it");
   await open(BASE + "?challenge=2");
   check(await page.evaluate(() => activeChallenge() && activeChallenge().id === "corners"), "?challenge=2: Four corners");
   const copied = await page.evaluate(() => { pickChallenge("roundtrip", true); return copySetupLink(); });
@@ -171,9 +181,9 @@ function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAI
   await sleep(300);
   const phoneEntries = await page.evaluate(() => Array.from(document.querySelectorAll("#popupMenu .menu-heading")).map((h) => h.textContent));
   check(!phone.codeShown && phone.rows === 1 && phoneEntries.length === 2 && /Challenges with Code/.test(phoneEntries[1]), "phone: the buttons on one row, Challenges holds both lists: " + phoneEntries.join(" / "));
-  await page.evaluate(() => Array.from(document.querySelectorAll("#popupMenu button"))[14 + 13].click());
+  await page.evaluate(() => Array.from(document.querySelectorAll("#popupMenu button"))[16 + 13].click());
   await sleep(300);
-  check(await page.evaluate(() => activeProgram().name === "Solution 14. Slalom"), "  its last entry: Slalom with code");
+  check(await page.evaluate(() => activeProgram().name === "Solution 16. Slalom"), "  Slalom with code (above the box corners)");
 
   check(errors.length === 0, "no page errors " + JSON.stringify(errors));
   await browser.close();
