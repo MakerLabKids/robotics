@@ -136,14 +136,14 @@ function installFakes() {
   };
   const framePath = () => inPage(() => location.pathname);
   // go to another page the way a kid does: tap its link in the page's own menu
-  const tapLink = async (href) => {
+  const tapLink = async (href, lands = href) => {
     const f = pageFrame();
     await f.evaluate((h) => {
       const a = [...document.querySelectorAll('a[href]')].find((el) => el.getAttribute('href') === h);
       if (!a) throw new Error('no link to ' + h);
       a.click();
     }, href);
-    await waitFor(async () => (await framePath()) === href && (await inPage(() => document.readyState)) === 'complete', 'the frame to show ' + href);
+    await waitFor(async () => (await framePath()) === lands && (await inPage(() => document.readyState)) === 'complete', 'the frame to show ' + lands);
     await sleep(400);
   };
 
@@ -236,8 +236,8 @@ function installFakes() {
   check(moving(await pwm()), 'Bluetooth: a move from Blockly drives the robot');
   await inPage(() => sendStopToRobot());
   await sleep(500);
-  await tapLink('/mecanum/bluetooth');     // Blockly's menu: Sticks is the Bluetooth section
-  await tapLink('/mecanum/sticks');
+  // Blockly's menu: Sticks goes to /mecanum/robot#/mecanum/sticks; in the frame that shell becomes the page
+  await tapLink('/mecanum/robot#/mecanum/sticks', '/mecanum/sticks');
   await waitFor(() => inPage(() => Boolean(link) && link.kind === 'ble'), 'Sticks on the same Bluetooth link');
   await tapLink('/mecanum/tune');
   await waitFor(() => inPage(() => Boolean(link) && robot.numbers !== null), 'Tune read the numbers over Bluetooth', 15000);

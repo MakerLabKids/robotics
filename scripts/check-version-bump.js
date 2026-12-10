@@ -10,7 +10,8 @@
 // Build-number bumps only (0.10.82 -> 0.10.83). A new minor or major line is
 // reported as a warning, not a failure: it is allowed, but only when the user
 // asked for it (see CLAUDE.md), so look twice. A file with no version in it
-// (index.html, holonomic.html) is not checked. New files pass.
+// (index.html, holonomic.html) is not checked. New files pass. A page whose only change is
+// the shared nav or footer (written by site-nav.js) needs no bump.
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -53,6 +54,11 @@ function listFiles() {
   return out.filter((f) => !f.startsWith('archive/') && !f.startsWith('vendor/') && !f.startsWith('mecanum/v/'));
 }
 
+// the nav and footer site-nav.js copies into every page are not the page's own content
+function withoutNav(text) {
+  return text.replace(/<!-- mlk-nav[\s\S]*?<!-- \/mlk-nav -->/, '').replace(/<!-- mlk-foot -->[\s\S]*?<!-- \/mlk-foot -->/, '');
+}
+
 const failures = [];
 const warnings = [];
 const sketchVersions = {};
@@ -70,6 +76,7 @@ for (const file of listFiles()) {
   }
   if (!newVersion) continue;                        // a page without a version in its title
   if (before === null || before === now) continue;  // new, or unchanged
+  if (withoutNav(before) === withoutNav(now)) continue;   // only the shared nav/footer (site-nav.js) changed
   const oldVersion = versionOf(file, before);
   if (!oldVersion) continue;
   if (oldVersion === newVersion) {
