@@ -235,7 +235,7 @@ def book_contents():
         return max(first, total - first)
     split = min(range(1, len(blocks)), key=longer)
     parts = [blocks[:split], blocks[split:]]
-    sub = "Page 9-2 means page 2 of section 9. This is guide 0.1.{{BUILD}}, December 2026."
+    sub = "Page 9-2 means page 2 of section 9. This is guide {{VERSION}}, December 2026."
     out = []
     for i, bl in enumerate(parts):
         title = "Contents" if i == 0 else "Contents, continued"
@@ -273,8 +273,12 @@ for i, pg in enumerate(pages):
 
 # ---- the document, with a build number that moves only when the content does ----
 old = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
-vm = re.search(r"<title>Robotics Guide 0\.1\.(\d+)", old)
-build = int(vm.group(1)) if vm else 0
+# VERSION is the edition (1.0 = the first printing, 2026-12-09); the last number is the build,
+# which moves only when the content does and starts again at 0 when VERSION changes
+VERSION = "1.0"
+vm = re.search(r"<title>Robotics Guide (\d+\.\d+)\.(\d+)", old)
+new_edition = not vm or vm.group(1) != VERSION
+build = 0 if new_edition else int(vm.group(2))
 
 
 def document(build_no):
@@ -284,34 +288,39 @@ def document(build_no):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="The companion guide for students who built and programmed a mecanum robot in a Maker Lab Kids class: build, drive, program and fix it. Printable, two-sided, US letter.">
-<title>Robotics Guide 0.1.%d - Maker Lab Kids</title>
+<title>Robotics Guide %s - Maker Lab Kids</title>
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="/css/guide.css">
 <link rel="stylesheet" href="/css/nav.css">
 </head>
 <body class="guide">
 <main>
-<div class="guide-bar"><span><b>Robotics guide 0.1.%d</b></span><a href="/resources/robotics-guide.pdf">PDF to print</a><span class="dim">Print two-sided (flip on the long edge), US letter, at 100%%.</span></div>
+<div class="guide-bar"><span><b>Robotics guide %s</b></span><a href="/resources/robotics-guide.pdf">PDF to print</a><span class="dim">Print two-sided (flip on the long edge), US letter, at 100%%.</span></div>
 %s
 </main>
 </body>
 </html>
-""" % (build_no, build_no, "\n".join(out).replace("{{BUILD}}", str(build_no)))
+""" % (v(build_no), v(build_no), "\n".join(out).replace("{{VERSION}}", v(build_no)))
+
+
+def v(build_no):
+    return "%s.%d" % (VERSION, build_no)
 
 
 def strip(doc):
     doc = re.sub(r"<!-- mlk-nav.*?<!-- /mlk-nav -->\n?", "", doc, flags=re.S)
     doc = re.sub(r"\n?<!-- mlk-foot -->.*?<!-- /mlk-foot -->", "", doc, flags=re.S)
-    return re.sub(r"0\.1\.\d+", "", doc)
+    return re.sub(r"\b\d+\.\d+\.\d+\b(?= - Maker Lab Kids</title>|</b></span>|, December)", "", doc)
 
 
 new = document(build)
-if strip(new) != strip(old):
-    build += 1
+if new_edition or strip(new) != strip(old):
+    if not new_edition:
+        build += 1
     new = document(build)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     open(OUT, "w", encoding="utf-8").write(new)
-    print("guide-build: wrote guide/index.html, Robotics Guide 0.1.%d, %d pages (%d sheets)" % (build, len(pages), len(pages) // 2))
+    print("guide-build: wrote guide/index.html, Robotics Guide %s, %d pages (%d sheets)" % (v(build), len(pages), len(pages) // 2))
     subprocess.run(["node", os.path.join(ROOT, "scripts", "site-nav.js")], check=True, stdout=subprocess.DEVNULL)
 else:
-    print("guide-build: no change (0.1.%d, %d pages)" % (build, len(pages)))
+    print("guide-build: no change (%s, %d pages)" % (v(build), len(pages)))
