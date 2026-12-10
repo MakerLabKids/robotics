@@ -49,7 +49,9 @@ function served(pathname) {
 function land(address) {
   let pathname = address.split("#")[0].split("?")[0];
   for (let hop = 0; hop < 4; hop++) {
-    const next = redirect(pathname);
+    let next = redirect(pathname);
+    // Cloudflare's html handling: /sticks/ goes to /sticks when sticks.html exists
+    if (next === null && pathname.length > 1 && pathname.endsWith("/") && fs.existsSync(path.join(root, pathname.slice(0, -1) + ".html"))) next = pathname.slice(0, -1);
     if (next === null) break;
     pathname = next.split("#")[0];
   }
@@ -73,11 +75,14 @@ for (const file of before) {
   if (/README\.md$/.test(file)) continue;
   expect("/" + file, "under mecanum/ until 2026-12-10");
   if (file.endsWith(".html")) expect("/" + file.slice(0, -5), "under mecanum/ until 2026-12-10");
+  if (file.endsWith(".html") && !file.endsWith("index.html")) expect("/" + file.slice(0, -5) + "/", "with a slash on the end, as phones and QR apps send it");
 }
 expect("/mecanum/", "the Workshop app", "/app");
 expect("/mecanum", "the Workshop app", "/app");
 expect("/mecanum/robot", "the shell", "/robot");
 expect("/mecanum/sticks", "printed QR code", "/sticks");
+expect("/mecanum/sticks/", "printed QR code with a slash on the end", "/sticks");
+expect("/mecanum/lessons/04-calibration/", "a numbered lesson with a slash on the end");
 for (const [numbered, name] of [["01-robot-or-not", "robot-or-not"], ["04-calibration", "calibration"], ["10-trade-offs", "trade-offs"]]) {
   expect("/mecanum/lessons/" + numbered, "a numbered lesson", "/lessons/" + name);
   expect("/mecanum/lessons/" + numbered + ".html", "a numbered lesson", "/lessons/" + name);

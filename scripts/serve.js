@@ -59,7 +59,9 @@ function redirectFor(pathname) {
 }
 function answer(request, response) {
   const [pathname, query] = request.url.split(/\?(.*)/s);
-  const moved = redirectFor(pathname);
+  let moved = redirectFor(pathname);
+  // as Cloudflare's html handling: /sticks/ goes to /sticks when sticks.html exists
+  if (moved === null && pathname.length > 1 && pathname.endsWith("/") && fs.existsSync(path.join(root, decodeURIComponent(pathname.slice(0, -1)) + ".html"))) moved = { to: pathname.slice(0, -1), status: 307 };
   if (moved !== null) {
     response.writeHead(moved.status, { Location: moved.to + (query ? "?" + query : ""), "Cache-Control": "no-store" });
     response.end();
