@@ -95,9 +95,12 @@ in resources/).
   vendor/blockly, vendor/js-interpreter, vendor/qrcode; the local lafvin/ folder moved up too.
   The user's condition: the printed guide 1.0.0 must not break. Its QR codes and text say
   robotics.makerlabkids.com/mecanum/sticks etc., so `_redirects` has one exact rule per moved
-  file (with and without .html) and /mecanum/ to /app (keep these for good). NOT one /mecanum/* rule:
-  Cloudflare checks * rules before exact ones (seen live), so it swallowed the numbered-lesson rules.
-  `node scripts/check-redirects.js` (in test:site) follows every old address the way Cloudflare does, and robot.html maps an old /mecanum/ in its # part.
+  file (with and without .html) and /mecanum/ to /app (keep these for good). Every * rule sits at the END of
+  _redirects: Cloudflare (wrangler's constructRedirects) counts every rule after the first * rule as a
+  wildcard rule, allows 100, and checks the exact rules above them first. With old * rules near the top
+  the ~100 /mecanum/ rules became 104 wildcard rules and two deploys failed (052c838, 02cd1ac; the build
+  result is on GitHub: api.github.com/repos/MakerLabKids/robotics/commits/<sha>/check-runs).
+  `node scripts/check-redirects.js` (in test:site) checks that layout and follows every old address, and robot.html maps an old /mecanum/ in its # part.
   The old 2WD rule /lessons/* became one rule per numbered 2WD lesson, since /lessons/ is now the
   mecanum lessons. The guide's text and the resources/ PDFs were left as printed (they redirect);
   change their links at the next printing. The Sticks nav item goes straight to /robot#/sticks.
