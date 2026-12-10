@@ -149,7 +149,9 @@ step (nod; 7 9 diagonals, 5 pause s, 8 repeat times: after its steps, or before 
 digit + `* *` saves, `* <digit>` runs (an empty slot is empty: a "no"), `* 0` the 1 m
 circle, `* * * * <digit>` adds to a saved slot, `#` cancels, OK after `* * *` tries the
 draft, `# # 1` / `# # 2` the light modes. Slot text letters: f b l r q e t p n g (g = run
-that slot). HC-SR04 (A2/A3 as shipped) stops forward motion under 250 mm. Over
+that slot). HC-SR04 (A2/A3 as shipped): readings only since 0.10.89 (SONAR_SAFETY_STOP false, the user:
+"remove the safeties"; it stopped forward motion under 250 mm, so the Blocks box challenges
+'drive until 145 mm' could never finish); light following still stops short of the torch. Over
 USB/Bluetooth it takes m moves, v keep-driving, u sonar, b light, p slot lines, i remote
 keys and the k motion commands. It reads the motion numbers saved on the robot (set by the
 Tune page), so uploading it keeps the calibration and the saved slots. Bluetooth is how

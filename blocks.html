@@ -5,7 +5,7 @@
 <script src="/robot-client.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
 <meta name="robots" content="noindex">
-<title>Mecanum Blocks 0.1.46 - Maker Lab Kids</title>
+<title>Mecanum Blocks 0.1.47 - Maker Lab Kids</title>
 <style>
 :root {
   --bench: #e8ecef;
@@ -1301,12 +1301,16 @@ function createRobotBackend(control) {
       await control.delay(120);
     }
     var timeoutMilliseconds = expectedMoveMilliseconds(distanceMm, turnDegrees) * 2.5 + 6000;
+    // "move: ABORTED" ends a move too (x, a remote key, or the sonar on firmware before 0.10.89):
+    // waiting on for "move: done" after it left the program stuck until the timeout.
     var moveFinished = waitForRobotLine(control, function isMoveDone(line) {
-      return line.indexOf('move: done') !== -1;
+      return line.indexOf('move: done') !== -1 || line.indexOf('move: ABORTED') !== -1;
     }, timeoutMilliseconds);
     await sendToRobot(moveCommandText(bearingDegrees, distanceMm, turnDegrees));
     var doneLine = await moveFinished;
-    if (doneLine === null) {
+    if (doneLine !== null && doneLine.indexOf('move: ABORTED') !== -1) {
+      addConsoleLine('warning', 'The robot stopped before the end of ' + describeMove(bearingDegrees, distanceMm, turnDegrees) + '. Carrying on with the next block.');
+    } else if (doneLine === null) {
       addConsoleLine('warning', 'No "move: done" from the robot after ' + Math.round(timeoutMilliseconds / 1000) + ' s for ' + describeMove(bearingDegrees, distanceMm, turnDegrees) + '. Carrying on with the next block.');
     }
   }

@@ -1,4 +1,4 @@
-// programming.ino   (v0.10.88 - the mecanum robot programmed from the kit's IR remote AND over
+// programming.ino   (v0.10.89 - the mecanum robot programmed from the kit's IR remote AND over
 //                    Bluetooth: drive it from a phone, write a program on a computer and send
 //                    it to the robot; L293D shield, Bluetooth on A0/A1 as shipped, IR receiver
 //                    on IR_RECEIVER_PIN, light sensors on A4/A5)
@@ -71,8 +71,8 @@
 //                  (0..1000, brighter = higher; the Blocks page's bs reads it too)
 //   v<f>,<r>,<s>;  keep driving forward / right / clockwise at -100..100 % of full
 //                  speed (the Blocks page's keep-driving and the two-stick controller);
-//                  stops unless repeated within VECTOR_TIMEOUT_MS. No reply. The sonar
-//                  zeroes the forward part when something is ahead.
+//                  stops unless repeated within VECTOR_TIMEOUT_MS. No reply. (Until 0.10.88
+//                  the sonar zeroed the forward part when something was ahead: SONAR_SAFETY_STOP.)
 //   m<bearing>,<mm>,<turn>;  a move exactly as mecanum_holonomic drives it
 //   k?;  km<i>=<v>;  kw;  kd;  kN<name>;   the motion numbers and the Bluetooth name (as calibration.ino);
 //                  k? also answers K,name,<name>, and the boot lines include ir: name <name>
@@ -84,7 +84,7 @@
 #include <Arduino.h>
 #include <avr/eeprom.h>
 
-#define FIRMWARE_VERSION "0.10.88"   // same line as mecanum_holonomic (bump both together)
+#define FIRMWARE_VERSION "0.10.89"   // same line as mecanum_holonomic (bump both together)
 #define SKETCH_NAME "programming"
 
 // A program step (the IR sketch's own): which way, and how far / how many degrees
@@ -153,7 +153,7 @@ const unsigned long IR_RELEASE_MS = 250;        // the remote repeats every 108 
 const unsigned long IR_STAR_TIMEOUT_MS = 5000;  // a lone * (or # #) is forgotten after this; 3 s was too short for kids
 
 // ===========================================================================
-// CONFIG - HC-SR04 sonar (A3 trig / A2 echo as shipped): a stop, nothing more
+// CONFIG - HC-SR04 sonar (A3 trig / A2 echo as shipped): readings for programs
 // ===========================================================================
 // The sonar is on (since 0.10.87, for the Blocks "if" lessons): Echo A2, Trig A3.
 // USE_LIGHT_BACK 1 puts a third LDR on A3 looking straight back instead (see
@@ -162,7 +162,13 @@ const unsigned long IR_STAR_TIMEOUT_MS = 5000;  // a lone * (or # #) is forgotte
 #define USE_SONAR (!USE_LIGHT_BACK)
 const byte SONAR_ECHO_PIN = A2;
 const byte SONAR_TRIG_PIN = A3;
-const int SONAR_STOP_MM = 250;                  // anything nearer ahead stops the robot
+// SONAR_SAFETY_STOP: false since 0.10.89 (the user: "remove the safeties"). With it on, anything
+// nearer than SONAR_STOP_MM ahead stopped every forward drive and move, so a program that waits
+// for the sonar to say 145 mm (the Blocks box-corner challenges) never got there: the robot
+// stopped itself at 250 and the program waited forever. Programs and drivers do their own
+// stopping now. true brings the old stop back for remote, phone and program driving.
+const bool SONAR_SAFETY_STOP = false;
+const int SONAR_STOP_MM = 250;                  // the safety stop's distance; also where light following stops short of the torch
 const bool SONAR_STOPS_EVERYTHING = false;      // false: only forward motion (so it can back away); true: every move
 const unsigned long SONAR_PERIOD_MS = 60;       // how often it looks while moving
 const unsigned long SONAR_TIMEOUT_US = 25000;   // round trip, ~4.3 m (the u reading)
@@ -177,7 +183,8 @@ const unsigned long SONAR_START_US = 6000;      // how long the echo may take to
 // (LIGHT_BRIGHT_READS_HIGH false, since 0.10.83; the other way round, LDR to
 // 5V and resistor to GND, reads higher: set it true). Everything above
 // lightRead() sees "brighter = higher". A4 / A5 are free here, so the sonar
-// stays on A2 / A3 and still stops the robot short of whoever holds the torch.
+// stays on A2 / A3 and still stops the robot short of whoever holds the torch
+// (that one stays with the safety stop off: it is how light following behaves).
 // The robot compares each LDR with the room's own light (it keeps learning
 // that while it sees no torch), so two LDRs that read a bit differently are fine.
 const byte LIGHT_LEFT_PIN = A4;                 // front left corner, looking 45 degrees left
@@ -843,7 +850,8 @@ char irKeyLetter(byte code) {
 }
 
 // ===========================================================================
-// SONAR - true when something is nearer than SONAR_STOP_MM
+// SONAR - sonarSeesStop(): something nearer than SONAR_STOP_MM; wallAhead(): the
+// same, but only while SONAR_SAFETY_STOP is on (it is off since 0.10.89)
 // ===========================================================================
 // One ping; mm, or -1 for no echo within timeoutUs. Trig goes back to an
 // input afterwards. Blocks for the echo (at most timeoutUs).
@@ -875,7 +883,7 @@ long sonarMm(unsigned long timeoutUs) {
 // short timeout: anything farther than the stop distance is "clear").
 unsigned long sonarLookedAt = 0;
 bool sonarBlocked = false;
-bool wallAhead() {
+bool sonarSeesStop() {
 #if USE_SONAR
   if (millis() - sonarLookedAt >= SONAR_PERIOD_MS || sonarLookedAt == 0) {
     sonarLookedAt = millis();
@@ -886,6 +894,10 @@ bool wallAhead() {
 #else
   return false;
 #endif
+}
+
+bool wallAhead() {
+  return SONAR_SAFETY_STOP && sonarSeesStop();
 }
 
 // ===========================================================================
@@ -1029,7 +1041,7 @@ bool runCalledSlot(byte slot) {
   return finished;
 }
 
-// Run steps one after another; any key, x or the sonar stops the lot (false).
+// Run steps one after another; any key or x stops the lot (false); so does the sonar, with SONAR_SAFETY_STOP on.
 // An 8 (repeat) AFTER some steps sends the run back to the step after the
 // previous 8 (or the start) until it has gone round that many times in all.
 // An 8 with no steps before it (first, or right after another 8) repeats the
@@ -1677,7 +1689,7 @@ void lightTick() {
   float side = (extra[1] - extra[0]) / (extra[0] + extra[1]);
   float speed = LIGHT_SPEED_MM_PER_SEC * (1 - 0.6 * fabs(side));
   movingForward = lightMode == 1;
-  if (movingForward && wallAhead()) speed = 0;     // close enough: just keep facing it
+  if (movingForward && sonarSeesStop()) speed = 0;     // close enough: just keep facing it
   driveBody(lightMode == 1 ? speed : -speed, 0, side * LIGHT_SPIN_RAD_PER_SEC);
 }
 
@@ -1993,9 +2005,13 @@ void setup() {
   out.print(F("ir: receiver on pin "));
   out.print(IR_RECEIVER_PIN);
 #if USE_SONAR
-  out.print(F(", sonar stop at "));
-  out.print(SONAR_STOP_MM);
-  out.println(F(" mm"));
+  if (SONAR_SAFETY_STOP) {
+    out.print(F(", sonar stop at "));
+    out.print(SONAR_STOP_MM);
+    out.println(F(" mm"));
+  } else {
+    out.println(F(", sonar stop off"));
+  }
 #else
   out.println(F(", no sonar: back light sensor on A3"));
 #endif
