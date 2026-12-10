@@ -65,7 +65,7 @@ export const SECTIONS = [
         options: ['Late May (right after school lets out)', 'June', 'July', 'Early August (before school starts)'] },
       // One option per Spring 2027 after-school program (the offerings flyer), named as the flyer names it,
       // except robotics: the class just finished Intro to Robotics, so it is More Robotics.
-      { id: 'q17', type: 'many', label: 'Which camp themes would your child be most excited about? (Select all that apply)',
+      { id: 'q17', type: 'many', label: 'Which summer camp themes would your child be most excited about? (Select all that apply)',
         options: ['More Robotics (more sensors and more programming: take on harder mazes and obstacle courses)',
           'Advanced Mechatronics (soldering, servos and stepper motors: build an Egg Bot and a Draw Bot)',
           'Creative Electronics (Bug Bots, LED candles, and paper circuits from scratch; soldering for older kids)',
