@@ -40,9 +40,7 @@
 /lessons/14-design-your-own-behaviour.html /archive/2wd/lessons/14-design-your-own-behaviour 301
 /lessons/15-show-and-tell /archive/2wd/lessons/15-show-and-tell 301
 /lessons/15-show-and-tell.html /archive/2wd/lessons/15-show-and-tell 301
-/robot_kernel/* /archive/2wd/robot_kernel/:splat 301
 /robot_kernel.ino /archive/robot_kernel-0.1.13.ino 301
-/flyers/* /archive/flyers/:splat 301
 
 # Mecanum lessons lost their numbers (2026-10-22); they moved from /mecanum/lessons/ to /lessons/ (2026-12-10)
 /mecanum/lessons/01-robot-or-not /lessons/robot-or-not 301
@@ -65,17 +63,11 @@
 /mecanum/lessons/09-robots-go-wrong.html /lessons/robots-go-wrong 301
 /mecanum/lessons/10-trade-offs /lessons/trade-offs 301
 /mecanum/lessons/10-trade-offs.html /lessons/trade-offs 301
-# Parts links printed in the user guide (section 11): the guide's parts page until each gets its store link
-/parts/* /guide/#ref-parts 302
-
-# The remote-only sketch retired to /archive/ir/ (2026-12-08)
-/ir/* /archive/ir/:splat 301
 
 # Every page moved out of /mecanum/ to the site root (2026-12-10). The printed guide 1.0.0 and the PDF
 # sheets in resources/ link to /mecanum/... (QR codes too): these keep them working. One exact rule per
-# moved file, not one /mecanum/* rule: Cloudflare checks * rules before exact ones, so a /mecanum/* would
-# take the numbered-lesson rules above. The shell's old links (/mecanum/robot#/mecanum/sticks) keep their
-# # part; robot.html drops the old prefix.
+# moved file (exact rules, checked before any * rule, so the numbered-lesson rules above win). The
+# shell's old links (/mecanum/robot#/mecanum/sticks) keep their # part; robot.html drops the old prefix.
 /mecanum /app 301
 /mecanum/ /app 301
 /mecanum/index /app 301
@@ -153,5 +145,17 @@
 /mecanum/versions.json /versions.json 301
 /mecanum/wiring /wiring 301
 /mecanum/wiring.html /wiring 301
+
+# Wildcard rules, all here at the end (2026-12-10). Cloudflare treats every rule after the first * rule as
+# a wildcard rule too, allows at most 100 of those, and checks the exact rules above first. A * rule
+# higher up turned the ~100 /mecanum/ rules into wildcard rules and the deploy failed.
+# the 2WD robot's old folders
+/robot_kernel/* /archive/2wd/robot_kernel/:splat 301
+/flyers/* /archive/flyers/:splat 301
+# parts links printed in the user guide (section 11): the guide's parts page until each gets its store link
+/parts/* /guide/#ref-parts 302
+# the remote-only sketch retired to /archive/ir/ (2026-12-08)
+/ir/* /archive/ir/:splat 301
+# the moved folders' files
 /mecanum/hardware/* /hardware/:splat 301
 /mecanum/vendor/* /vendor/:splat 301

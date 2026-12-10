@@ -28,14 +28,23 @@ function answerSoccer(request, response) {
 const redirects = fs.readFileSync(path.join(root, "_redirects"), "utf8").split("\n")
   .map((line) => line.trim()).filter((line) => line && !line.startsWith("#"))
   .map((line) => line.split(/\s+/)).map(([from, to, status]) => ({ from, to, status: parseInt(status || "302", 10) }));
-// as Cloudflare does it: every * rule first (in order; the * matches at least one character), then the exact ones
+// as Cloudflare does it (wrangler's constructRedirects): the exact rules above the first * rule are checked
+// first; every rule from the first * rule on is checked after them, in order. _redirects keeps every * rule
+// at the end (scripts/check-redirects.js checks that).
+function matches(rule, pathname) {
+  if (!rule.from.includes("*")) return rule.from === pathname ? rule.to : null;
+  const prefix = rule.from.slice(0, rule.from.indexOf("*"));
+  return pathname.startsWith(prefix) ? rule.to.replace(":splat", pathname.slice(prefix.length)) : null;
+}
 function redirectFor(pathname) {
-  for (const rule of redirects) {
-    if (!rule.from.endsWith("*")) continue;
-    const prefix = rule.from.slice(0, -1);
-    if (pathname.startsWith(prefix) && pathname.length > prefix.length) return { to: rule.to.replace(":splat", pathname.slice(prefix.length)), status: rule.status };
+  const firstStar = redirects.findIndex((rule) => rule.from.includes("*"));
+  const exact = firstStar < 0 ? redirects : redirects.slice(0, firstStar);
+  const rest = firstStar < 0 ? [] : redirects.slice(firstStar);
+  for (const rule of exact.concat(rest)) {
+    const to = matches(rule, pathname);
+    if (to !== null) return { to, status: rule.status };
   }
-  return redirects.find((rule) => rule.from === pathname) || null;
+  return null;
 }
 http.createServer(function (request, response) {
   const [pathname, query] = request.url.split(/\?(.*)/s);

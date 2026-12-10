@@ -1,6 +1,5 @@
-// Old links must keep working. Follows _redirects the way Cloudflare applies them (every * rule first,
-// in order, its * matching at least one character; then the exact rules) and checks that each address
-// ends on a real file:
+// Old links must keep working. Checks _redirects is laid out so Cloudflare deploys it and reads it as
+// meant, then follows it the way Cloudflare does and checks that each address ends on a real file:
 //  - every robotics.makerlabkids.com address in the printed guide (guide/index.html), which has QR codes
 //    to /mecanum/... (printed 2026-12-09, before the pages moved to the site root on 2026-12-10)
 //  - every file that was under mecanum/ until 2026-12-10, with and without .html
@@ -15,14 +14,27 @@ const rules = fs.readFileSync(path.join(root, "_redirects"), "utf8").split("\n")
   .map((line) => line.trim()).filter((line) => line && !line.startsWith("#"))
   .map((line) => line.split(/\s+/)).map(([from, to]) => ({ from, to }));
 
+// Cloudflare (wrangler's constructRedirects): exact rules above the first * rule are "static", checked
+// first; every rule from the first * rule on is "dynamic" (an exact one too), checked after, in order, and
+// there may be at most 100 of them. So _redirects keeps every * rule at the end.
+let failures = 0;
+const firstStar = rules.findIndex((rule) => rule.from.includes("*"));
+const dynamic = firstStar < 0 ? [] : rules.slice(firstStar);
+const exactAfterStar = dynamic.filter((rule) => !rule.from.includes("*"));
+if (exactAfterStar.length) {
+  failures++;
+  console.log("FAIL _redirects: exact rules below the first * rule count as wildcard rules (move them up): " + exactAfterStar.map((rule) => rule.from).join(", "));
+}
+if (dynamic.length > 100) { failures++; console.log("FAIL _redirects: " + dynamic.length + " wildcard rules, Cloudflare allows 100 (the deploy fails)"); }
+if (rules.length - dynamic.length > 2000) { failures++; console.log("FAIL _redirects: more than 2000 exact rules"); }
+
 function redirect(pathname) {
-  for (const rule of rules) {
-    if (!rule.from.endsWith("*")) continue;
-    const prefix = rule.from.slice(0, -1);
-    if (pathname.startsWith(prefix) && pathname.length > prefix.length) return rule.to.replace(":splat", pathname.slice(prefix.length));
+  for (const rule of rules.slice(0, firstStar < 0 ? rules.length : firstStar).concat(dynamic)) {
+    if (!rule.from.includes("*")) { if (rule.from === pathname) return rule.to; continue; }
+    const prefix = rule.from.slice(0, rule.from.indexOf("*"));
+    if (pathname.startsWith(prefix)) return rule.to.replace(":splat", pathname.slice(prefix.length));
   }
-  const exact = rules.find((rule) => rule.from === pathname);
-  return exact ? exact.to : null;
+  return null;
 }
 
 // the file a path serves, as Cloudflare's html handling does (and scripts/serve.js)
@@ -44,7 +56,6 @@ function land(address) {
   return { pathname, file: served(pathname) };
 }
 
-let failures = 0;
 function expect(address, why, wanted) {
   const { pathname, file } = land(address);
   if (!file || (wanted && pathname !== wanted)) {
