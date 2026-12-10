@@ -1,8 +1,10 @@
 // The robotics site's Worker: the static files as before (the ASSETS binding),
 // plus /api/soccer, the robot soccer game (worker/soccer.js), whose state lives
-// in one Durable Object so every phone sees the same game.
+// in one Durable Object so every phone sees the same game,
+// plus /survey, the anonymous parent survey (worker/survey.js, answers in D1).
 import { DurableObject } from "cloudflare:workers";
 import { newGame, handleSoccer } from "./soccer.js";
+import { handleSurvey } from "./survey.js";
 
 export class SoccerGame extends DurableObject {
   async fetch(request) {
@@ -21,6 +23,9 @@ export default {
     const url = new URL(request.url);
     if (url.pathname === "/api/soccer") {
       return env.SOCCER.get(env.SOCCER.idFromName("class")).fetch(request);
+    }
+    if (url.pathname === "/survey" || url.pathname.startsWith("/survey/")) {
+      return handleSurvey(request, env);
     }
     return env.ASSETS.fetch(request);
   }
