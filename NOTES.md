@@ -186,6 +186,8 @@ Waiting on the user:
 - Parts page (11-4): every code is the user's MKRLBS.COM short link in capitals (the
   kit = MECANUM, then 18650, CHARGER, CR2032, DUPONT, IRKIT, HC06, HC-SR04), store
   address under each. The short links are the user's to re-point; the codes never change.
+- PRINTED (the user, 2026-12-09): guide 0.1.98, 56 pages, commit 8724c64. Later changes are
+  for the next printing; say which printed page they change.
 - In chat, every URL is a full https:// link (CLAUDE.md, Working Style).
 - Back cover (the user, 2026-12-09): a marketing page of our other programs, the 25 tiles of
   https://makerlabkids.com/showandtell/ (photo + title, never the item / sub-section counts),
