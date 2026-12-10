@@ -52,7 +52,7 @@ function firmwarePwmFor(share, cal) {
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${PORT}/app.html`, { waitUntil: 'load' });
   await page.exposeFunction('simWrite', (bytes) => sim.stdin.write(Buffer.from(bytes)));
   sim.stdout.on('data', (chunk) => {
     simLog += chunk.toString();
