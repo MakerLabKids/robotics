@@ -39,6 +39,10 @@ async function ensureSchema(env) {
 }
 
 export async function handleSurvey(request, env) {
+  return secure(await route(request, env));
+}
+
+async function route(request, env) {
     const url = new URL(request.url);
     const path = url.pathname.replace(/\/+$/, '') || '/';
     try {
@@ -161,9 +165,9 @@ function loginPage(url) {
 function linker(key) {
   const k = encodeURIComponent(key);
   return {
-    home: `/survey/results?key=${k}`,
-    list: (params = {}) => '/survey/results/responses?key=' + k +
-      Object.entries(params).map(([a, b]) => `&${a}=${encodeURIComponent(b)}`).join(''),
+    home: esc(`/survey/results?key=${k}`),
+    list: (params = {}) => esc('/survey/results/responses?key=' + k +
+      Object.entries(params).map(([a, b]) => `&${a}=${encodeURIComponent(b)}`).join('')),
   };
 }
 
@@ -181,7 +185,7 @@ async function results(url, env) {
 
   let body = `<p><b>${counted.length}</b> response${counted.length === 1 ? '' : 's'} counted.
     <a href="${L.list()}">See every response in full</a> ·
-    <a href="/survey/results.csv?key=${encodeURIComponent(key)}">Download as a spreadsheet (CSV)</a></p>
+    <a href="${esc('/survey/results.csv?key=' + encodeURIComponent(key))}">Download as a spreadsheet (CSV)</a></p>
     <p class="muted">Click any count or answer to see the whole surveys that gave it.</p>`;
   if (flagged) {
     body += `<p class="flag">${plural(flagged, 'entry', 'entries')} ${flagged === 1 ? 'looks' : 'look'} like a test
@@ -207,7 +211,7 @@ async function results(url, env) {
         for (const o of opts) {
           const href = L.list({ q: q.id, v: o });
           body += `<tr><td><a href="${href}">${esc(ANSWER_LABEL(q, o))}</a></td><td class="n"><a href="${href}">${counts[o]}</a></td>
-            <td class="bar"><span style="width:${(100 * counts[o]) / max}%"></span></td></tr>`;
+            <td class="bar"><span class="w${5 * Math.round((20 * counts[o]) / max)}"></span></td></tr>`;
         }
         body += '</table>';
         if (q.type === 'scale' && answered.length) {
@@ -225,7 +229,7 @@ async function results(url, env) {
 
   const real = contacts.filter((c) => !c.test);
   const fake = contacts.filter((c) => c.test);
-  const back = L.home + '#early';
+  const back = `/survey/results?key=${encodeURIComponent(key)}#early`;
   body += `<h2 id="early">${CONTACT_N}. Early-bird list (${real.length})</h2>
     <p class="muted">Kept apart from the answers above, sorted by email; there is no way to tell which response is whose.</p>`;
   body += real.length
@@ -356,7 +360,11 @@ async function resultsCsv(url, env) {
     cols.push({ id: q.id, head: (q.n ? q.n + '. ' : '') + q.label });
     if ((q.options || []).includes('Other:')) cols.push({ id: q.id + '_other', head: (q.n || '') + '. Other' });
   }
-  const cell = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const cell = (v) => {
+    let t = String(v ?? '');
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;   // a parent's answer is never a formula in Excel or Sheets
+    return `"${t.replace(/"/g, '""')}"`;
+  };
   const lines = [['Response', 'Date', 'Test (not counted)', 'Looks like a test', ...cols.map((c) => c.head)].map(cell).join(',')];
   for (const r of rows) {
     lines.push([r.id, r.day, r.test ? 'yes' : '', r.flagged ? 'yes' : '',
@@ -424,7 +432,12 @@ function page(title, body, wide = false) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>${esc(title)}</title>
-<style>
+<style>${css(wide)}</style></head><body><main><header class="brand"><img src="/img/mlk-lockup.webp" width="720" height="238" alt="Maker Lab Kids"></header><h1>${esc(title)}</h1>${body}</main></body></html>`;
+}
+
+// The page's whole style sheet; its SHA-256 is in the Content-Security-Policy, so no other style runs.
+function css(wide) {
+  return `
   :root { --ink:#1d2433; --muted:#5d6678; --line:#d9dde5; --accent:#e8731a; --bg:#f6f7f9; }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
@@ -466,6 +479,7 @@ function page(title, body, wide = false) {
   table.tally td.n { width:3em; text-align:right; font-weight:600; }
   table.tally td.bar { width:30%; }
   table.tally td.bar span { display:block; height:12px; border-radius:6px; background:var(--accent); min-width:2px; }
+${Array.from({ length: 21 }, (_, i) => `  td.bar span.w${5 * i} { width:${5 * i}%; }`).join('\n')}
   table.tally a { color:inherit; }
   table.tally td.n a { display:block; }
   table.tally td.act { text-align:right; white-space:nowrap; }
@@ -492,7 +506,36 @@ function page(title, body, wide = false) {
   table.answers td .text { font-weight:400; white-space:pre-wrap; }
   table.answers tr.hl { background:#fdebd9; }
   ul { margin:6px 0; padding-left:20px; } li { margin:4px 0; white-space:pre-wrap; }
-</style></head><body><main><header class="brand"><img src="/img/mlk-lockup.webp" width="720" height="238" alt="Maker Lab Kids"></header><h1>${esc(title)}</h1>${body}</main></body></html>`;
+`;
+}
+
+// Security headers. The site's static files get theirs from _headers, but Cloudflare does not add those
+// to what a Worker answers, so the survey sets its own, stricter ones: no script at all, only the two
+// style sheets above (by hash), images from this site, forms posting back here, never framed, and no
+// referrer (the results password is in the address).
+let styleSrc = null;
+async function styleHashes() {
+  if (!styleSrc) {
+    const hash = async (t) => btoa(String.fromCharCode(...new Uint8Array(
+      await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)))));
+    styleSrc = (await Promise.all([css(false), css(true)].map(hash))).map((h) => `'sha256-${h}'`).join(' ');
+  }
+  return styleSrc;
+}
+
+async function secure(res) {
+  const h = new Headers(res.headers);
+  h.set('Content-Security-Policy', `default-src 'none'; img-src 'self'; style-src ${await styleHashes()}; ` +
+    "form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+  h.set('X-Frame-Options', 'DENY');
+  h.set('Referrer-Policy', 'no-referrer');
+  h.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), bluetooth=(), interest-cohort=()');
+  h.set('X-Content-Type-Options', 'nosniff');
+  h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
+  h.set('Cross-Origin-Opener-Policy', 'same-origin');
+  h.set('X-Robots-Tag', 'noindex, nofollow');
+  if (!h.has('cache-control')) h.set('cache-control', 'no-store');
+  return new Response(res.body, { status: res.status, headers: h });
 }
 
 function html(s, status = 200) {

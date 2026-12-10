@@ -45,7 +45,7 @@ R=$(curl -s "$B/survey/results?key=$K")
 has "$R" '<b>4</b> responses counted' "old row kept after the test column is added: 4 counted"
 has "$R" '2 entries look like a test' "flag: the comment and the early-bird name"
 has "$R" 'Average 2.3 of 5 from 4 answers' "q3 average over all four (2,1,1,5)"
-has "$R" 'responses?key=localtest&q=q3&v=1">2</a>' "q3 = 1 count is a link (2)"
+has "$R" 'responses?key=localtest&amp;q=q3&amp;v=1">2</a>' "q3 = 1 count is a link (2)"
 has "$R" '17. Early-bird list (2)' "early-bird list has 2"
 has "$R" '&lt;b&gt;line follower&lt;/b&gt; <a class="see"' "written answer escaped, links to its survey"
 hasnt "$R" 'marked as a test' "nothing marked yet"
@@ -73,7 +73,7 @@ R=$(curl -s "$B/survey/results?key=$K")
 has "$R" '<b>3</b> responses counted' "#3 marked: 3 counted"
 has "$R" '1 response marked as a test is kept but not counted' "says one is marked"
 has "$R" 'Average 2.7 of 5 from 3 answers' "average without #3 (2,1,5)"
-has "$R" 'responses?key=localtest&q=q3&v=1">1</a>' "q3 = 1 count now 1"
+has "$R" 'responses?key=localtest&amp;q=q3&amp;v=1">1</a>' "q3 = 1 count now 1"
 hasnt "$R" 'look like a test' "no flags left"
 has "$R" '17. Early-bird list (1)' "test name off the list"
 has "$R" 'Marked as a test, kept but not on the list (1)' "test name kept below"
@@ -94,4 +94,50 @@ R=$(curl -s "$B/survey/results?key=$K")
 has "$R" '<b>4</b> responses counted' "unmarked: 4 counted again"
 has "$R" '1 entry looks like a test' "#3 flagged again after unmarking"
 c=$(curl -s -o /dev/null -w '%{http_code}' "$B/survey/results/responses?key=nope"); [ "$c" = 403 ] && ok "list needs the key" || bad "list key ($c)"
+# ---- security headers, on every kind of answer ----
+hdrs() { curl -s -D - -o /dev/null "$@" | tr -d '\r'; }
+for u in "/survey" "/survey/results" "/survey/results?key=$K" "/survey/results/responses?key=$K" "/survey/results.csv?key=$K" "/survey/nope"; do
+  H=$(hdrs "$B$u")
+  echo "$H" | grep -qi "^content-security-policy: default-src 'none'; img-src 'self'; style-src 'sha256-" &&
+  echo "$H" | grep -qi "frame-ancestors 'none'" && echo "$H" | grep -qi '^x-frame-options: DENY' &&
+  echo "$H" | grep -qi '^referrer-policy: no-referrer' && echo "$H" | grep -qi '^permissions-policy: camera=()' &&
+  echo "$H" | grep -qi '^x-content-type-options: nosniff' && ok "security headers on $u" || bad "security headers on $u"
+done
+H=$(hdrs "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode id=2 --data-urlencode test=0)
+echo "$H" | grep -qi '^x-frame-options: DENY' && ok "security headers on the mark redirect" || bad "headers on mark"
+for u in "/survey" "/survey/results?key=$K"; do
+  CSP=$(hdrs "$B$u" | grep -i '^content-security-policy:')
+  SH=$(curl -s "$B$u" | python3 scripts/survey-style-hash.py)
+  echo "$CSP" | grep -qF "$SH" && ok "the CSP lets $u's own style sheet run ($SH)" || bad "style hash $u ($SH not in CSP)"
+done
+for u in "/survey" "/survey/results?key=$K" "/survey/results/responses?key=$K"; do
+  P=$(curl -s "$B$u")
+  echo "$P" | grep -q 'style="\|<script' && bad "$u has an inline style or script" || ok "$u: no inline style or script"
+done
+
+# ---- answers written to attack whoever reads the results ----
+post --data-urlencode 'q8=<script>alert(1)</script>' --data-urlencode 'q10="><img src=x onerror=alert(2)>' \
+  --data-urlencode "q11==HYPERLINK(\"http://evil.example\",\"click\")" --data-urlencode 'q15=Other:' \
+  --data-urlencode "q15_other=' onmouseover=alert(3) x='" --data-urlencode 'q7_grade=@SUM(1+1)' \
+  --data-urlencode 'contact_name=<svg onload=alert(4)> test test test' --data-urlencode 'contact_email=x@y.example"><b>bold' > /dev/null
+for u in "/survey/results?key=$K" "/survey/results/responses?key=$K" "/survey/results/responses?key=$K&show=flagged"; do
+  P=$(curl -s "$B$u")
+  echo "$P" | grep -q '<script>alert\|<img src=x\|<svg onload\|<b>bold' && bad "raw markup from an answer on $u" || ok "no raw markup from answers on $u"
+done
+P=$(curl -s "$B/survey/results?key=$K")
+has "$P" '&lt;script&gt;alert(1)&lt;/script&gt;' "a script answer shows as text"
+has "$P" '&quot;&gt;&lt;img src=x onerror=alert(2)&gt;' "an attribute-breaking answer shows as text"
+has "$P" '&#39; onmouseover=alert(3) x=&#39;' "an Other: answer is escaped"
+P=$(curl -s "$B/survey/results?key=$K#early")
+has "$P" '&lt;svg onload=alert(4)&gt;' "an early-bird name is escaped"
+has "$P" 'x@y.example&quot;&gt;&lt;b&gt;bold' "an early-bird email is escaped (in the list and the mark button)"
+P=$(curl -s "$B/survey/results/responses?key=$K&q=q3&v=%3Cscript%3Ealert(5)%3C/script%3E")
+echo "$P" | grep -q '<script>alert(5)' && bad "the address's answer is not escaped" || ok "an answer in the address is escaped"
+P=$(curl -s "$B/survey/results/responses?key=%22%3E%3Cscript%3Ealert(6)%3C/script%3E")
+echo "$P" | grep -q '<script>alert(6)' && bad "a key in the address is not escaped" || ok "a wrong key in the address is never echoed"
+CSV=$(curl -s "$B/survey/results.csv?key=$K")
+has "$CSV" "\"'=HYPERLINK(\"\"http://evil.example\"\",\"\"click\"\")\"" "csv: a formula answer starts with ' (not run by Excel)"
+has "$CSV" "\"'@SUM(1+1)\"" "csv: an @ answer starts with '"
+c=$(curl -s -o /dev/null -w '%{http_code}' "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode id=2 --data-urlencode test=1 --data-urlencode $'back=/survey/results\r\nSet-Cookie: x=1')
+[ "$c" != 303 ] || [ -z "$(hdrs "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode id=2 --data-urlencode test=0 --data-urlencode $'back=/survey/results\r\nSet-Cookie: x=1' | grep -i '^set-cookie')" ] && ok "no header injection through back" || bad "header injection"
 exit $fail
