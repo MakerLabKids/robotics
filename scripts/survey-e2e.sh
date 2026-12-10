@@ -39,6 +39,7 @@ has "$FORM" 'Section 2: Curriculum' "curriculum is section 2"
 has "$FORM" '<legend id="q17-label">15. Which camp themes' "camp themes is now 15"
 has "$FORM" '<legend>Want early-bird' "early-bird sign-up has no number"
 has "$FORM" 'aria-labelledby="q8-label"' "text boxes are named by their question"
+hasnt "$FORM" 'Intro to Robotics' "robotics option is More Robotics, not Intro"
 has "$FORM" '<legend id="q15-label">13. What area(s) of town are most convenient for a camp location? (Select all that apply)' "question 13 reworded"
 has "$FORM" '<meta name="description"' "meta description"
 hasnt "$FORM" 'name="robots"' "the form may be listed by search engines"
@@ -51,7 +52,7 @@ curl -s "$B/survey/results" | grep -q 'name="robots" content="noindex"' && ok "r
 t=$(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$B/img/mlk-lockup-340.webp"); [[ "$t" == "200 "* ]] && ok "small logo served ($t)" || bad "small logo ($t)"
 t=$(curl -s -o /dev/null -w '%{http_code}' "$B/img/mlk-lockup-680.webp"); [ "$t" = 200 ] && ok "2x logo served" || bad "2x logo ($t)"
 has "$FORM" '<span class="t">CSI &amp; Cybersleuths (fingerprints' "option text in its own span (wraps beside the box)"
-for t in 'Intro to Robotics' 'Advanced Mechatronics' 'Creative Electronics' 'Basic Engineering' 'Things That Fly!' '3D Design &amp; Printing' 'Intro to AI' 'CSI &amp; Cybersleuths'; do
+for t in 'More Robotics' 'Advanced Mechatronics' 'Creative Electronics' 'Basic Engineering' 'Things That Fly!' '3D Design &amp; Printing' 'Intro to AI' 'CSI &amp; Cybersleuths'; do
   has "$FORM" "<span class=\"t\">$t (" "camp themes list the program: $t"
 done
 has "$FORM" 'name="q17_mix" value="A blend: STEM with art and design mixed in (STEAM)"' "STEM/STEAM/art mix follow-up"
