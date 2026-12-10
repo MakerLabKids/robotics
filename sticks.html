@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15181c">
-<title>Mecanum Sticks 0.1.22 - Maker Lab Kids</title>
+<title>Mecanum Sticks 0.1.23 - Maker Lab Kids</title>
 <style>
   :root {
     --bg: #15181c;
@@ -104,6 +104,7 @@
   .soccer-clock { font-family: var(--mono); font-weight: 900; font-size: 34px; min-width: 4.2ch; text-align: center; }
   .soccer-name { font-size: 13px; color: #e0c8f0; }
   .soccer-banner.running .soccer-phase { color: var(--green); }
+  .soccer-banner.starting .soccer-phase { color: #ffd23f; font-size: 1.3em; }
   .soccer-banner.paused .soccer-phase, .soccer-banner.lost .soccer-phase { color: #ffd23f; }
   .soccer-banner.over .soccer-phase { color: var(--red); }
   body.soccer-locked .pads { opacity: 0.35; }
@@ -948,6 +949,10 @@ fullscreenButton.addEventListener("click", function () {
 // times: the Bluetooth link can drop a command). The last 5 seconds flash.
 // The referee (code "supersecret", checked by the server) sets the time,
 // starts, pauses, stops and sees who has joined. Server: worker/soccer.js.
+// Fair: every phone starts and stops at the same moment. The server sets Start 3 s ahead
+// (the phones count down) and Pause / Stop 1 s ahead, on its own clock; each phone works out
+// the server's clock (soccer.offset, from the quickest of the last answers) and acts at
+// that moment, not when it happens to hear about it.
 // ---------------------------------------------------------------------------
 
 var SOCCER_URL = "/api/soccer";
@@ -955,7 +960,37 @@ var SOCCER_POLL_MS = 500;
 var SOCCER_LOST_MS = 2500;
 var SOCCER_ID_KEY = "mecanumSoccerId";
 var SOCCER_NAME_KEY = "mecanumSoccerName";
-var soccer = { joined: false, referee: null, state: null, heardAt: 0, timer: null, wasLocked: false, available: false };
+var soccer = { joined: false, referee: null, state: null, heardAt: 0, timer: null, wasLocked: false, available: false, offset: 0, samples: [] };
+
+// The server's clock: one answer that took rtt ms says the server read serverNow about
+// halfway through. The quickest of the last 12 answers is the best guess.
+function soccerHeard(state, sentAt, receivedAt) {
+  soccer.state = state;
+  soccer.heardAt = receivedAt;
+  if (typeof state.serverNow !== "number") { return; }
+  soccer.samples.push({ rtt: receivedAt - sentAt, offset: state.serverNow - (sentAt + receivedAt) / 2 });
+  if (soccer.samples.length > 12) { soccer.samples.shift(); }
+  soccer.offset = soccer.samples.reduce(function (best, sample) { return sample.rtt < best.rtt ? sample : best; }).offset;
+}
+function soccerServerNow() { return Date.now() + soccer.offset; }
+
+// The game as it is at this moment on the server's clock: { phase, remainingMs, countdownMs }.
+// phase: setup, starting, running, paused, over.
+function soccerNow() {
+  var state = soccer.state;
+  if (!state) { return null; }
+  if (typeof state.startsAt !== "number") {
+    return { phase: state.phase, remainingMs: state.remainingMs, countdownMs: 0 };
+  }
+  var t = soccerServerNow();
+  var left = state.remainingAtStartMs;
+  if (typeof state.pendingAt === "number" && t >= state.pendingAt && state.pendingAt < state.startsAt + left) {
+    return { phase: state.pendingPhase, remainingMs: Math.max(0, left - Math.max(0, state.pendingAt - state.startsAt)), countdownMs: 0 };
+  }
+  if (t < state.startsAt) { return { phase: "starting", remainingMs: left, countdownMs: state.startsAt - t }; }
+  var remaining = Math.max(0, left - (t - state.startsAt));
+  return { phase: remaining > 0 ? "running" : "over", remainingMs: remaining, countdownMs: 0 };
+}
 
 function soccerId() {
   var id = storageGet(SOCCER_ID_KEY);
@@ -964,23 +999,24 @@ function soccerId() {
 }
 
 function soccerRemainingMs() {
-  if (!soccer.state) { return 0; }
-  if (soccer.state.phase !== "running") { return soccer.state.remainingMs; }
-  return Math.max(0, soccer.state.remainingMs - (Date.now() - soccer.heardAt));
+  var now = soccerNow();
+  return now ? now.remainingMs : 0;
 }
 
 function soccerLocked() {
   if (!soccer.joined) { return false; }
   var fresh = Date.now() - soccer.heardAt < SOCCER_LOST_MS;
-  return !(soccer.state && soccer.state.phase === "running" && fresh && soccerRemainingMs() > 0);
+  var now = soccerNow();
+  return !(now && now.phase === "running" && fresh && now.remainingMs > 0);
 }
 
 function clockText(ms) {
-  var seconds = Math.ceil(ms / 1000);
+  var seconds = Math.ceil(Math.max(0, ms) / 1000);
   return Math.floor(seconds / 60) + ":" + ("0" + (seconds % 60)).slice(-2);
 }
 
-function soccerPhaseWords(phase) {
+function soccerPhaseWords(phase, countdownMs) {
+  if (phase === "starting") { return "Get ready: " + Math.max(1, Math.ceil(countdownMs / 1000)); }
   return { setup: "Wait for the start", running: "GO!", paused: "Paused", over: "Game over" }[phase] || "...";
 }
 
@@ -988,12 +1024,12 @@ function showSoccer() {
   var banner = document.getElementById("soccerBanner");
   var locked = soccerLocked();
   var lost = soccer.joined && Date.now() - soccer.heardAt >= SOCCER_LOST_MS;
-  var remaining = soccerRemainingMs();
-  var phase = soccer.state ? soccer.state.phase : "";
-  if (soccer.joined && phase === "running" && remaining <= 0) { phase = "over"; }
+  var now = soccerNow();
+  var remaining = now ? now.remainingMs : 0;
+  var phase = now ? now.phase : "";
   banner.hidden = !soccer.joined;
   banner.className = "soccer-banner " + (lost ? "lost" : phase);
-  document.getElementById("soccerPhase").textContent = lost ? "No word from the referee" : soccerPhaseWords(phase);
+  document.getElementById("soccerPhase").textContent = lost ? "No word from the referee" : soccerPhaseWords(phase, now ? now.countdownMs : 0);
   document.getElementById("soccerClock").textContent = soccer.state ? clockText(remaining) : "-:--";
   document.body.classList.toggle("soccer-joined", soccer.joined);
   document.body.classList.toggle("soccer-locked", locked);
@@ -1020,10 +1056,10 @@ function soccerAsk(leaving) {
 
 function soccerPoll() {
   if (!soccer.joined) { return; }
+  var sentAt = Date.now();
   soccerAsk(false).then(function (state) {
     if (!soccer.joined) { return; }
-    soccer.state = state;
-    soccer.heardAt = Date.now();
+    soccerHeard(state, sentAt, Date.now());
   }).catch(function () { /* no answer: soccerLocked() locks after SOCCER_LOST_MS */ });
 }
 
@@ -1055,11 +1091,12 @@ function leaveSoccer() {
 function refereeSend(action, extra) {
   var body = { code: soccer.referee, action: action };
   Object.keys(extra || {}).forEach(function (key) { body[key] = extra[key]; });
+  var sentAt = Date.now();
   return fetch(SOCCER_URL, { method: "POST", cache: "no-store", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
     .then(function (response) { return response.json().then(function (answer) { return { ok: response.ok, answer: answer }; }); })
     .then(function (result) {
       document.getElementById("refError").textContent = result.ok ? "" : result.answer.error;
-      if (result.ok) { soccer.state = result.answer; soccer.heardAt = Date.now(); showReferee(); }
+      if (result.ok) { soccerHeard(result.answer, sentAt, Date.now()); showReferee(); }
       return result;
     })
     .catch(function () { document.getElementById("refError").textContent = "No answer from the server."; return { ok: false, answer: {} }; });
@@ -1067,14 +1104,16 @@ function refereeSend(action, extra) {
 
 function showReferee() {
   var state = soccer.state;
-  document.getElementById("refPhase").textContent = state ? { setup: "Ready: set the time, then Start", running: "Running", paused: "Paused", over: "Game over" }[state.phase] : "-";
+  var now = soccerNow();
+  var pending = state && typeof state.pendingAt === "number" && soccerServerNow() < state.pendingAt ? (state.pendingPhase === "over" ? ": stopping" : ": pausing") : "";
+  document.getElementById("refPhase").textContent = now ? ({ setup: "Ready: set the time, then Start", starting: "Starting in " + Math.max(1, Math.ceil(now.countdownMs / 1000)), running: "Running", paused: "Paused", over: "Game over" }[now.phase] || "-") + pending : "-";
   document.getElementById("refClock").textContent = state ? clockText(soccerRemainingMs()) : "-:--";
   if (!state) { return; }
   document.getElementById("refStart").textContent = state.phase === "paused" ? "Resume" : "Start";
   document.getElementById("refStart").disabled = !(state.phase === "setup" || state.phase === "paused");
-  document.getElementById("refPause").disabled = state.phase !== "running";
+  document.getElementById("refPause").disabled = !(state.phase === "running" || state.phase === "starting") || pending !== "";
   document.getElementById("refStop").disabled = state.phase === "over";
-  document.getElementById("refSetTime").disabled = state.phase === "running";
+  document.getElementById("refSetTime").disabled = state.phase === "running" || state.phase === "starting";
   var players = state.players || [];
   document.getElementById("refCount").textContent = players.length;
   var list = document.getElementById("refPlayers");
@@ -1135,7 +1174,7 @@ document.getElementById("refPause").addEventListener("click", function () { refe
 document.getElementById("refStop").addEventListener("click", function () { refereeSend("stop"); });
 document.getElementById("refReset").addEventListener("click", function () { refereeSend("reset"); });
 document.getElementById("refClear").addEventListener("click", function () { if (window.confirm("Take everyone off the list? Players still in the game come back within a second.")) { refereeSend("clear"); } });
-setInterval(showSoccer, 100);
+setInterval(showSoccer, 50);   // (the moment to start or stop is checked 20 times a second)
 // The button only shows where the game server answers (a copy of the page with no server has no soccer).
 fetch(SOCCER_URL, { cache: "no-store" }).then(function (response) { return response.ok ? response.json() : null; })
   .then(function (state) { soccer.available = Boolean(state && state.phase); showSoccer(); })

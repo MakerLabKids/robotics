@@ -14,9 +14,20 @@ const URL = (process.env.SOCCER_BASE || "http://127.0.0.1:" + port) + "/sticks";
 let failures = 0;
 function check(ok, message) { console.log((ok ? "ok   " : "FAIL ") + message); if (!ok) failures++; }
 
-async function openPage(browser, answers) {
+// skewMs: this phone's clock is that far off (the server's clock is the one that counts).
+// lockLog: every change of the lock, at the real time (performance.timeOrigin + now, not skewed).
+async function openPage(browser, answers, skewMs) {
   const context = await browser.createBrowserContext();   // its own storage: every phone has its own player id
   const page = await context.newPage();
+  await page.evaluateOnNewDocument((skew) => {
+    if (skew) { const real = Date.now.bind(Date); Date.now = () => real() + skew; }
+    window.lockLog = [];
+    let last = null;
+    setInterval(() => {
+      const locked = Boolean(document.body && document.body.classList.contains("soccer-locked"));
+      if (locked !== last) { window.lockLog.push({ locked, at: performance.timeOrigin + performance.now() }); last = locked; }
+    }, 5);
+  }, skewMs || 0);
   page.errors = [];
   page.on("pageerror", (e) => page.errors.push(String(e)));
   page.on("dialog", (d) => { const answer = answers.shift(); answer === undefined ? d.dismiss() : d.accept(answer); });
@@ -26,8 +37,8 @@ async function openPage(browser, answers) {
   return page;
 }
 
-async function makePlayer(browser, name) {
-  const page = await openPage(browser, [name]);
+async function makePlayer(browser, name, skewMs) {
+  const page = await openPage(browser, [name], skewMs);
   await page.evaluate(() => {
     window.sentToRobot = [];
     link = { kind: "ble", label: "TestBot", write: (bytes) => { window.sentToRobot.push(new TextDecoder().decode(bytes)); return Promise.resolve(); }, close: () => {} };
@@ -39,6 +50,9 @@ async function makePlayer(browser, name) {
   return page;
 }
 
+// when this phone last locked (true) or unlocked (false), real time in ms
+const lastChange = (page, locked) => page.evaluate((locked) => { const list = window.lockLog.filter((e) => e.locked === locked); return list.length ? list[list.length - 1].at : null; }, locked);
+const realNow = (page) => page.evaluate(() => performance.timeOrigin + performance.now());
 const sent = (page) => page.evaluate(() => { const list = window.sentToRobot.slice(); window.sentToRobot.length = 0; return list; });
 const driving = (list) => list.some((text) => /^v(?!0,0,0;)/.test(text));
 const looks = (page) => page.evaluate(() => ({
@@ -66,7 +80,7 @@ const looks = (page) => page.evaluate(() => ({
   await refClick("refReset");
 
   const zippy = await makePlayer(browser, "Zippy");
-  const bolt = await makePlayer(browser, "Bolt");
+  const bolt = await makePlayer(browser, "Bolt", 7000);   // Bolt's phone clock is 7 s fast
   let z = await looks(zippy);
   check(z.joined && z.background !== "rgb(21, 24, 28)", "a joined phone changes color: " + z.background);
   check(z.locked && /Wait for the start/.test(z.phase), "before the start the sticks are locked: " + z.phase + " " + z.clock);
@@ -79,16 +93,25 @@ const looks = (page) => page.evaluate(() => ({
   // set the time, start
   await referee.evaluate(() => { document.getElementById("refMinutes").value = 0; document.getElementById("refSeconds").value = 12; });
   await refClick("refSetTime");
+  const pressedAt = await realNow(referee);
   await refClick("refStart");
-  await sleep(1200);
+  await sleep(900);
   z = await looks(zippy);
-  check(!z.locked && /GO/.test(z.phase), "Start: the sticks drive: " + z.phase + " " + z.clock);
+  const b0 = await looks(bolt);
+  check(z.locked && b0.locked && /Get ready: [123]/.test(z.phase) && /Get ready: [123]/.test(b0.phase), "Start: a 3 s countdown, still locked: " + z.phase + " / " + b0.phase);
+  await sent(zippy);
+  check(!driving(await sent(zippy)), "  nothing but stop during the countdown");
+  await sleep(2700);
+  z = await looks(zippy);
+  check(!z.locked && /GO/.test(z.phase), "then the sticks drive: " + z.phase + " " + z.clock);
+  const goZ = await lastChange(zippy, false), goB = await lastChange(bolt, false);
+  check(Math.abs(goZ - goB) < 150 && Math.abs(goZ - pressedAt - 3000) < 600, "  both phones go together (one clock 7 s fast): " + Math.round(Math.abs(goZ - goB)) + " ms apart, " + Math.round(goZ - pressedAt) + " ms after Start");
   check(driving(await sent(zippy)) && driving(await sent(bolt)), "  and both robots get drive commands");
   check(await referee.evaluate(() => document.getElementById("refSetTime").disabled), "  the time cannot be changed while running");
 
   // pause: locked, stop sent, the clock stands still
   await refClick("refPause");
-  await sleep(1000);
+  await sleep(1600);
   await sent(zippy);
   const pausedAt = (await looks(zippy)).clock;
   await sleep(1500);
@@ -97,7 +120,7 @@ const looks = (page) => page.evaluate(() => ({
   check(z.locked && /Paused/.test(z.phase) && z.clock === pausedAt, "Pause: locked and the clock stops at " + z.clock);
   check(!driving(whilePaused), "  no drive commands while paused");
   await refClick("refStart");   // Resume
-  await sleep(600);
+  await sleep(3500);
   check(!(await looks(zippy)).locked, "Resume: driving again");
 
   // the last 5 seconds flash, then game over locks
@@ -115,13 +138,16 @@ const looks = (page) => page.evaluate(() => ({
   check(/Game over/.test(refPhase), "the referee sees Game over");
 
   // Stop during a game
-  await refClick("refReset"); await refClick("refStart"); await sleep(800);
+  await refClick("refReset"); await refClick("refStart"); await sleep(3600);
   check(!(await looks(bolt)).locked, "Reset, Start: driving");
-  await refClick("refStop"); await sleep(800);
-  check((await looks(bolt)).locked, "Stop: locked at once");
+  const stopAt = await realNow(referee);
+  await refClick("refStop"); await sleep(1500);
+  check((await looks(bolt)).locked && (await looks(zippy)).locked, "Stop: locked");
+  const stopZ = await lastChange(zippy, true), stopB = await lastChange(bolt, true);
+  check(Math.abs(stopZ - stopB) < 150 && Math.abs(stopZ - stopAt - 1000) < 600, "  both phones stop together: " + Math.round(Math.abs(stopZ - stopB)) + " ms apart, " + Math.round(stopZ - stopAt) + " ms after Stop");
 
   // no word from the server: locked
-  await refClick("refReset"); await refClick("refStart"); await sleep(800);
+  await refClick("refReset"); await refClick("refStart"); await sleep(3600);
   await bolt.setRequestInterception(true);
   bolt.on("request", (request) => (request.url().includes("/api/soccer") ? request.abort() : request.continue()));
   await sleep(3200);
