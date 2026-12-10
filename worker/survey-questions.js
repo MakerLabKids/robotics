@@ -63,12 +63,29 @@ export const SECTIONS = [
         options: ['Holly Springs', 'Woodstock', 'Canton', 'Towne Lake / Sixes Road area', 'Hickory Flat / East Cherokee', 'Other:'] },
       { id: 'q16', type: 'many', label: 'Which summer months are you most likely to book camps? (Select all that apply)',
         options: ['Late May (right after school lets out)', 'June', 'July', 'Early August (before school starts)'] },
+      // One option per Spring 2027 after-school program (the offerings flyer), named as the flyer names it.
       { id: 'q17', type: 'many', label: 'Which camp themes would your child be most excited about? (Select all that apply)',
-        options: ['Robotics & Autonomous Challenges (sensors, obstacle courses, friendly competitions)',
+        options: ['Intro to Robotics (program a robot with sensors to run mazes and obstacle courses)',
+          'Advanced Mechatronics (soldering, servos and stepper motors: build an Egg Bot and a Draw Bot)',
+          'Creative Electronics (Bug Bots, LED candles, and paper circuits from scratch; soldering for older kids)',
+          'Basic Engineering (trusses, linkages, catapults, and mechanisms from everyday materials)',
+          'Things That Fly! (rockets, motorized airplanes, mini-drones, and parachutes)',
+          '3D Design & Printing (design in TinkerCAD, print it, and take it home)',
           'Coding & Microcontrollers (Scratch, Python, Arduino, Raspberry Pi)',
-          '3D Design & 3D Printing Lab (design, prototype, and take home custom prints)',
-          'Engineering & Physics Builders (catapults, trebuchets, rockets, structural builds)',
-          'CSI / Forensic Science Mystery Lab', 'Other:'] },
+          'Intro to AI (using AI safely, for art, music, and writing code)',
+          'CSI & Cybersleuths (fingerprints, ink chromatography, secret ciphers, and digital clues)',
+          'Other:'],
+        // Answers given before the options were renamed (2026-12-10) count under the new name.
+        renamed: {
+          'Robotics & Autonomous Challenges (sensors, obstacle courses, friendly competitions)': 'Intro to Robotics (program a robot with sensors to run mazes and obstacle courses)',
+          '3D Design & 3D Printing Lab (design, prototype, and take home custom prints)': '3D Design & Printing (design in TinkerCAD, print it, and take it home)',
+          'Engineering & Physics Builders (catapults, trebuchets, rockets, structural builds)': 'Basic Engineering (trusses, linkages, catapults, and mechanisms from everyday materials)',
+          'CSI / Forensic Science Mystery Lab': 'CSI & Cybersleuths (fingerprints, ink chromatography, secret ciphers, and digital clues)',
+        } },
+      // Art next to the mostly-STEM list: one easy pick, asked of everyone.
+      { id: 'q17_mix', sub: true, type: 'one', label: 'Our camps lean toward science, tech, and engineering. What mix would your child enjoy most?',
+        options: ['Mostly STEM: building, coding, and robots', 'A blend: STEM with art and design mixed in (STEAM)',
+          'More art: drawing, crafts, digital art, and design'] },
     ],
   },
 ];

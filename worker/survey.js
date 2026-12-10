@@ -147,12 +147,22 @@ async function loadAll(env) {
   const contacts = (await db.prepare('SELECT name, email, test FROM contacts ORDER BY email').all()).results;
   return {
     rows: rows.map((r) => {
-      const answers = JSON.parse(r.answers);
+      const answers = renameOld(JSON.parse(r.answers));
       const test = !!r.test;
       return { id: r.id, day: r.day, answers, test, flagged: !test && looksLikeTest(Object.values(answers)) };
     }),
     contacts: contacts.map((c) => ({ ...c, test: !!c.test, flagged: !c.test && looksLikeTest([c.name, c.email]) })),
   };
+}
+
+// An option renamed after answers came in (q.renamed: old text -> new) is counted under its new text.
+function renameOld(answers) {
+  for (const q of ITEMS) {
+    if (!q.renamed || answers[q.id] === undefined) continue;
+    const fix = (x) => q.renamed[x] ?? x;
+    answers[q.id] = Array.isArray(answers[q.id]) ? [...new Set(answers[q.id].map(fix))] : fix(answers[q.id]);
+  }
+  return answers;
 }
 
 function loginPage(url) {

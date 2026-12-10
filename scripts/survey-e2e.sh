@@ -49,7 +49,11 @@ echo "$H" | grep -qi '^x-robots-tag: noindex' && ok "results page stays unlisted
 curl -s "$B/survey/results" | grep -q 'name="robots" content="noindex"' && ok "results page meta noindex" || bad "results meta"
 t=$(curl -s -o /dev/null -w '%{http_code} %{size_download}' "$B/img/mlk-lockup-340.webp"); [[ "$t" == "200 "* ]] && ok "small logo served ($t)" || bad "small logo ($t)"
 t=$(curl -s -o /dev/null -w '%{http_code}' "$B/img/mlk-lockup-680.webp"); [ "$t" = 200 ] && ok "2x logo served" || bad "2x logo ($t)"
-has "$FORM" '<span class="t">CSI / Forensic Science Mystery Lab</span>' "option text in its own span (wraps beside the box)"
+has "$FORM" '<span class="t">CSI &amp; Cybersleuths (fingerprints' "option text in its own span (wraps beside the box)"
+for t in 'Intro to Robotics' 'Advanced Mechatronics' 'Creative Electronics' 'Basic Engineering' 'Things That Fly!' '3D Design &amp; Printing' 'Intro to AI' 'CSI &amp; Cybersleuths'; do
+  has "$FORM" "<span class=\"t\">$t (" "camp themes list the program: $t"
+done
+has "$FORM" 'name="q17_mix" value="A blend: STEM with art and design mixed in (STEAM)"' "STEM/STEAM/art mix follow-up"
 IDEAL='Ideal — my child got plenty of hands-on help and attention'
 CROWD='Too crowded — my child had to wait too long for help or parts'
 post() { curl -s -o /dev/null -w '%{http_code}' "$B/survey/submit" "$@"; }
@@ -162,4 +166,12 @@ H=$(curl -s -D - -o /dev/null -H 'accept-encoding: gzip' "$B/survey" | tr -d '\r
 echo "$H" | grep -qi '^content-encoding: gzip' && ok "form page sent gzipped" || bad "no gzip"
 curl -s --compressed "$B/survey" | grep -q 'Section 4: Summer 2027' && ok "gzipped page reads back whole" || bad "gzip body"
 curl -s --compressed "$B/survey/results.csv?key=$K" | grep -q '"Test (not counted)"' && ok "gzipped csv reads back" || bad "gzip csv"
+# An answer saved under a camp theme's old name is counted under its new name.
+node --input-type=module -e "
+const { ITEMS } = await import('$PWD/worker/survey-questions.js');
+const q = ITEMS.find((i) => i.id === 'q17');
+for (const [was, now] of Object.entries(q.renamed)) if (!q.options.includes(now)) { console.log('FAIL renamed to a missing option: ' + now); process.exit(1); }
+console.log('ok   every renamed camp theme points at a current option');
+" || fail=1
+grep -q 'answers = renameOld(JSON.parse' worker/survey.js && ok "saved answers pass through renameOld" || bad "renameOld not used"
 exit $fail
