@@ -73,7 +73,7 @@ export const SECTIONS = [
   },
 ];
 
-// The last question (CONTACT_N) is drawn separately: it is stored in its own table, never joined to the answers.
+// The early-bird sign-up (no number: it is not one of the survey's questions) is drawn separately: it is stored in its own table, never joined to the answers.
 export const CONTACT_LABEL = 'Want early-bird access when Summer 2027 camp registration opens in late January?';
 export const CONTACT_NOTE = 'Optional. Your name and email are saved separately from your answers above, so your survey stays anonymous.';
 
@@ -85,4 +85,3 @@ SECTIONS.forEach((s, i) => {
 });
 
 export const ITEMS = SECTIONS.flatMap((s) => s.items);
-export const CONTACT_N = Math.max(...ITEMS.map((q) => q.n || 0)) + 1;

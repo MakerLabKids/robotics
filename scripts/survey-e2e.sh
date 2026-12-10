@@ -10,6 +10,8 @@ CFG=.survey-test.jsonc; STATE=$(mktemp -d)
 grep -v '"remote": true' wrangler.jsonc | sed 's/"database_id": \(".*"\),/"database_id": \1/' > "$CFG"
 cleanup() { [ -n "${DEV:-}" ] && kill -- -"$DEV" 2>/dev/null; rm -f "$CFG"; rm -rf "$STATE"; }
 trap cleanup EXIT
+# The Workers runtime gzips the survey's text answers (they say Content-Encoding: gzip), so read them as a browser does.
+curl() { command curl --compressed "$@"; }
 fail=0; ok() { echo "ok   $1"; }; bad() { echo "FAIL $1"; fail=1; }
 has() { echo "$1" | grep -q -- "$2" && ok "$3" || bad "$3"; }
 hasnt() { echo "$1" | grep -q -- "$2" && bad "$3" || ok "$3"; }
@@ -35,7 +37,7 @@ has "$FORM" '<legend id="q4-label">1. How did you feel about the physical' "clas
 has "$FORM" '<legend id="q2-label">4. How did the class start time' "start time is now 4, last of section 1"
 has "$FORM" 'Section 2: Curriculum' "curriculum is section 2"
 has "$FORM" '<legend id="q17-label">15. Which camp themes' "camp themes is now 15"
-has "$FORM" '<legend>16. Want early-bird' "early-bird is now 16"
+has "$FORM" '<legend>Want early-bird' "early-bird sign-up has no number"
 has "$FORM" 'aria-labelledby="q8-label"' "text boxes are named by their question"
 has "$FORM" '<meta name="description"' "meta description"
 hasnt "$FORM" 'name="robots"' "the form may be listed by search engines"
@@ -62,7 +64,7 @@ has "$R" '<b>4</b> responses counted' "old row kept after the test column is add
 has "$R" '2 entries look like a test' "flag: the comment and the early-bird name"
 has "$R" 'Average 2.3 of 5 from 4 answers' "q4 average over all four (2,1,1,5)"
 has "$R" 'responses?key=localtest&amp;q=q4&amp;v=1">2</a>' "q4 = 1 count is a link (2)"
-has "$R" '16. Early-bird list (2)' "early-bird list has 2"
+has "$R" 'Early-bird list (2)' "early-bird list has 2"
 has "$R" '&lt;b&gt;line follower&lt;/b&gt; <a class="see"' "written answer escaped, links to its survey"
 hasnt "$R" 'marked as a test' "nothing marked yet"
 
@@ -91,7 +93,7 @@ has "$R" '1 response marked as a test is kept but not counted' "says one is mark
 has "$R" 'Average 2.7 of 5 from 3 answers' "average without #3 (2,1,5)"
 has "$R" 'responses?key=localtest&amp;q=q4&amp;v=1">1</a>' "q4 = 1 count now 1"
 hasnt "$R" 'look like a test' "no flags left"
-has "$R" '16. Early-bird list (1)' "test name off the list"
+has "$R" 'Early-bird list (1)' "test name off the list"
 has "$R" 'Marked as a test, kept but not on the list (1)' "test name kept below"
 L=$(curl -s "$B/survey/results/responses?key=$K&q=q4&v=1")
 has "$L" '1 response counted, 1 marked as a test (further down)' "list splits counted and test"
@@ -156,4 +158,8 @@ has "$CSV" "\"'=HYPERLINK(\"\"http://evil.example\"\",\"\"click\"\")\"" "csv: a 
 has "$CSV" "\"'@SUM(1+1)\"" "csv: an @ answer starts with '"
 c=$(curl -s -o /dev/null -w '%{http_code}' "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode id=2 --data-urlencode test=1 --data-urlencode $'back=/survey/results\r\nSet-Cookie: x=1')
 [ "$c" != 303 ] || [ -z "$(hdrs "$B/survey/results/mark" --data-urlencode "key=$K" --data-urlencode id=2 --data-urlencode test=0 --data-urlencode $'back=/survey/results\r\nSet-Cookie: x=1' | grep -i '^set-cookie')" ] && ok "no header injection through back" || bad "header injection"
+H=$(curl -s -D - -o /dev/null -H 'accept-encoding: gzip' "$B/survey" | tr -d '\r')
+echo "$H" | grep -qi '^content-encoding: gzip' && ok "form page sent gzipped" || bad "no gzip"
+curl -s --compressed "$B/survey" | grep -q 'Section 4: Summer 2027' && ok "gzipped page reads back whole" || bad "gzip body"
+curl -s --compressed "$B/survey/results.csv?key=$K" | grep -q '"Test (not counted)"' && ok "gzipped csv reads back" || bad "gzip csv"
 exit $fail

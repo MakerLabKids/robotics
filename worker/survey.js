@@ -11,7 +11,7 @@
 // Nothing identifying is stored: no IP, no browser details, no cookies, the date only.
 // Test: scripts/survey-e2e.sh (a local throwaway database, never the real one).
 
-import { TITLE, INTRO, SECTIONS, ITEMS, CONTACT_LABEL, CONTACT_NOTE, CONTACT_N } from './survey-questions.js';
+import { TITLE, INTRO, SECTIONS, ITEMS, CONTACT_LABEL, CONTACT_NOTE } from './survey-questions.js';
 
 const MAX_RESPONSES = 300;   // far above the ~10 expected; stops a script filling the database
 const MAX_TEXT = 4000;       // characters per text answer
@@ -42,7 +42,8 @@ export async function handleSurvey(request, env) {
   const res = await route(request, env);
   // Only the survey form itself may be listed by search engines; results and the rest never.
   const path = new URL(request.url).pathname.replace(/\/+$/, '');
-  return secure(res, path === '/survey' && request.method === 'GET' && res.status === 200);
+  const out = await secure(res, path === '/survey' && request.method === 'GET' && res.status === 200);
+  return compress(out, request);
 }
 
 async function route(request, env) {
@@ -233,7 +234,7 @@ async function results(url, env) {
   const real = contacts.filter((c) => !c.test);
   const fake = contacts.filter((c) => c.test);
   const back = `/survey/results?key=${encodeURIComponent(key)}#early`;
-  body += `<h2 id="early">${CONTACT_N}. Early-bird list (${real.length})</h2>
+  body += `<h2 id="early">Early-bird list (${real.length})</h2>
     <p class="muted">Kept apart from the answers above, sorted by email; there is no way to tell which response is whose.</p>`;
   body += real.length
     ? '<table class="tally">' + real.map((c) => `<tr${c.flagged ? ' class="flagged"' : ''}><td>${esc(c.name)}</td><td>${esc(c.email)}</td>
@@ -394,7 +395,7 @@ function formPage() {
     for (const q of s.items) body += field(q);
   }
   body += `<h2>Stay in the loop</h2>
-    <fieldset class="q"><legend>${CONTACT_N}. ${esc(CONTACT_LABEL)}</legend>
+    <fieldset class="q"><legend>${esc(CONTACT_LABEL)}</legend>
       <p class="muted">${esc(CONTACT_NOTE)}</p>
       <label class="text">Parent name <input type="text" name="contact_name" maxlength="200" autocomplete="name"></label>
       <label class="text">Email <input type="email" name="contact_email" maxlength="200" autocomplete="email"></label>
@@ -543,6 +544,17 @@ async function secure(res, indexable = false) {
   h.set('Cross-Origin-Opener-Policy', 'same-origin');
   if (indexable) h.delete('X-Robots-Tag'); else h.set('X-Robots-Tag', 'noindex, nofollow');
   if (!h.has('cache-control')) h.set('cache-control', 'no-store, no-transform');
+  return new Response(res.body, { status: res.status, headers: h });
+}
+
+// no-transform (above) also stops Cloudflare compressing, so the survey asks the Workers runtime to:
+// a Content-Encoding header on a plain body makes the runtime gzip it (and serve it plain to a
+// client that cannot take gzip). Text answers only.
+function compress(res, request) {
+  if (!res.body || !/^text\//.test(res.headers.get('content-type') || '')) return res;
+  const h = new Headers(res.headers);
+  h.set('content-encoding', 'gzip');
+  h.delete('content-length');
   return new Response(res.body, { status: res.status, headers: h });
 }
 
