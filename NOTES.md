@@ -88,6 +88,16 @@ in resources/).
 
 ## Where things stand
 
+- **Offline app and soccer field mode (2026-12-10, the user's request after the class internet
+  died mid-soccer).** The site installs as an app (manifest.webmanifest, opens /robot#/sticks;
+  sw.js keeps every page seen, network first, never /api/ or /survey); registered by the shell
+  (robot-host.js) and Home, not in test browsers unless ?sw=1. Soccer is fair: Start counts down
+  3 s to a start on the server's clock, Pause/Stop take effect 1 s later, each phone works out the
+  server's clock (Sticks 0.1.23). Field mode: `serve.js 443 --cert --key --http 80` on a laptop on a
+  no-internet travel router whose DNS points field.robotics.makerlabkids.com at it; cert from
+  `scripts/field-cert.sh` (acme.sh, Cloudflare DNS). Guide: scripts/field-mode.md. Waiting on the
+  user: which router, and CF_Token (DNS edit) in .env; then make the first cert and try it with real
+  phones. Not yet seen on a real phone. Tests: offline-e2e, field-e2e, soccer-e2e.
 - **Pages out of mecanum/ (2026-12-10, the user's request).** Every page is at the site root
   (/sticks, /blocks, /tune, /wiring, /ir, /lessons/, the shell /robot#/sticks); the Workshop app
   (was /mecanum/ itself) is /app (app.html, versions.json at the root, snapshots in v/<version>/

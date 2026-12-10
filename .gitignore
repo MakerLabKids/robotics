@@ -11,3 +11,4 @@ lafvin/
 __pycache__/
 .env
 logs/
+field-cert/

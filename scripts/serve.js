@@ -1,11 +1,21 @@
 // Local preview that serves the site the way the Worker does: _redirects first (exact rules and
 // /folder/* with :splat, in order), then /x serves x.html, a folder serves its index.html.
 // Run: node serve.js [port]   (default 8220)
+//
+// Field mode (robot soccer with no internet, scripts/field-mode.md): the same site and the
+// same soccer game over https with a real certificate, so the phones on the field's Wi-Fi
+// keep Web Bluetooth (it needs https) and all hear the one referee:
+//   node serve.js 443 --cert <fullchain.pem> --key <privkey.pem> [--http 80]
+// --http also answers plain http on that port by sending the phone to the https address.
 const http = require("http");
+const https = require("https");
 const fs = require("fs");
 const path = require("path");
 const root = path.resolve(__dirname, "..");
-const port = parseInt(process.argv[2] || "8220", 10);
+const args = process.argv.slice(2);
+function option(name) { const at = args.indexOf(name); return at >= 0 ? args[at + 1] : null; }
+const port = parseInt(args[0] && !args[0].startsWith("--") ? args[0] : "8220", 10);
+const certFile = option("--cert"), keyFile = option("--key"), httpPort = option("--http");
 const types = { ".html": "text/html", ".css": "text/css", ".js": "application/javascript", ".png": "image/png",
   ".svg": "image/svg+xml", ".json": "application/json", ".pdf": "application/pdf", ".ino": "text/plain",
   ".mp3": "audio/mpeg", ".gif": "image/gif", ".ico": "image/x-icon", ".cur": "image/x-icon", ".stl": "model/stl",
@@ -47,7 +57,7 @@ function redirectFor(pathname) {
   }
   return null;
 }
-http.createServer(function (request, response) {
+function answer(request, response) {
   const [pathname, query] = request.url.split(/\?(.*)/s);
   const moved = redirectFor(pathname);
   if (moved !== null) {
@@ -63,4 +73,17 @@ http.createServer(function (request, response) {
   if (!file.startsWith(root) || !fs.existsSync(file)) { response.writeHead(404); response.end("404 " + wanted); return; }
   response.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
   fs.createReadStream(file).pipe(response);
-}).listen(port, "0.0.0.0", function () { console.log("http://127.0.0.1:" + port + "/"); });
+}
+if (certFile && keyFile) {
+  https.createServer({ cert: fs.readFileSync(certFile), key: fs.readFileSync(keyFile) }, answer)
+    .listen(port, "0.0.0.0", function () { console.log("field mode: https on port " + port + " for every address of this computer"); });
+  if (httpPort) {
+    http.createServer(function (request, response) {
+      const host = String(request.headers.host || "").replace(/:\d+$/, "");
+      response.writeHead(301, { Location: "https://" + host + (port === 443 ? "" : ":" + port) + request.url });
+      response.end();
+    }).listen(parseInt(httpPort, 10), "0.0.0.0", function () { console.log("http on port " + httpPort + " sends phones to https"); });
+  }
+} else {
+  http.createServer(answer).listen(port, "0.0.0.0", function () { console.log("http://127.0.0.1:" + port + "/"); });
+}

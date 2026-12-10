@@ -27,6 +27,11 @@ static assets; the Worker script (worker/index.js) answers only /api/*: robot so
 (worker/soccer.js, state in one Durable Object, referee code "supersecret" checked there, never in a
 page). `scripts/serve.js` answers /api/soccer the same way for local testing. `_headers` sets a
 Content-Security-Policy without unsafe-eval: never add eval or new Function to a page.
+The site is an installable app that works offline (manifest.webmanifest, sw.js: network
+first, a kept copy offline; change its VERSION when its PRECACHE list changes). Robot soccer
+with no internet: field mode, scripts/field-mode.md (serve.js over https on a laptop on a
+no-internet router). Soccer starts and stops on the server's clock (Start 3 s ahead, Pause/Stop
+1 s ahead) so every robot moves at the same moment: keep that in worker/soccer.js and sticks.html.
 `.assetsignore` lists the repo files the site does not serve (this file, READMEs,
 scripts/, the git folder). Retired pages and files go in `archive/`, not the bin.
 
