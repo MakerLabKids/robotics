@@ -39,6 +39,7 @@ has "$FORM" 'Section 2: Curriculum' "curriculum is section 2"
 has "$FORM" '<legend id="q17-label">15. Which camp themes' "camp themes is now 15"
 has "$FORM" '<legend>Want early-bird' "early-bird sign-up has no number"
 has "$FORM" 'aria-labelledby="q8-label"' "text boxes are named by their question"
+has "$FORM" '<legend id="q15-label">13. What area(s) of town are most convenient for a camp location? (Select all that apply)' "question 13 reworded"
 has "$FORM" '<meta name="description"' "meta description"
 hasnt "$FORM" 'name="robots"' "the form may be listed by search engines"
 H=$(curl -s -D - -o /dev/null "$B/survey" | tr -d '\r')

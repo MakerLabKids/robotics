@@ -59,7 +59,7 @@ export const SECTIONS = [
         options: ['Morning half-day (e.g., 9:00 AM – 12:00 PM)', 'Afternoon half-day (e.g., 1:00 PM – 4:00 PM)',
           'Full-day camp (e.g., 9:00 AM – 3:00 PM or 4:00 PM)',
           'Optional before-care or after-care (8:00 AM drop-off / 5:00 PM pickup) would be helpful'] },
-      { id: 'q15', type: 'many', label: 'Which area(s) would be most convenient for camp drop-off and pickup? (Select all that apply)',
+      { id: 'q15', type: 'many', label: 'What area(s) of town are most convenient for a camp location? (Select all that apply)',
         options: ['Holly Springs', 'Woodstock', 'Canton', 'Towne Lake / Sixes Road area', 'Hickory Flat / East Cherokee', 'Other:'] },
       { id: 'q16', type: 'many', label: 'Which summer months are you most likely to book camps? (Select all that apply)',
         options: ['Late May (right after school lets out)', 'June', 'July', 'Early August (before school starts)'] },
