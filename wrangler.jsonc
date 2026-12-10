@@ -3,16 +3,38 @@
 // _headers and _redirects still apply). The Worker script only answers /api/*: the robot soccer
 // game (worker/soccer.js), whose state is one Durable Object.
 {
-  "name": "robotics",
-  "main": "worker/index.js",
-  "compatibility_date": "2025-09-01",
-  "assets": {
-    "directory": ".",
-    "binding": "ASSETS",
-    "run_worker_first": ["/api/*"]
-  },
-  "durable_objects": {
-    "bindings": [{ "name": "SOCCER", "class_name": "SoccerGame" }]
-  },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SoccerGame"] }]
+	"name": "robotics",
+	"main": "worker/index.js",
+	"compatibility_date": "2025-09-01",
+	"assets": {
+		"directory": ".",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*"
+		]
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "SOCCER",
+				"class_name": "SoccerGame"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"SoccerGame"
+			]
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "mlk_parent_survey",
+			"database_name": "mlk-parent-survey",
+			"database_id": "87b9f0ce-be1c-4d17-b627-146989564c92",
+			"remote": true
+		}
+	]
 }
