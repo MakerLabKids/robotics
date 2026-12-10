@@ -8,7 +8,8 @@ const root = path.resolve(__dirname, "..");
 const port = parseInt(process.argv[2] || "8220", 10);
 const types = { ".html": "text/html", ".css": "text/css", ".js": "application/javascript", ".png": "image/png",
   ".svg": "image/svg+xml", ".json": "application/json", ".pdf": "application/pdf", ".ino": "text/plain",
-  ".mp3": "audio/mpeg", ".gif": "image/gif", ".ico": "image/x-icon", ".cur": "image/x-icon", ".stl": "model/stl" };
+  ".mp3": "audio/mpeg", ".gif": "image/gif", ".ico": "image/x-icon", ".cur": "image/x-icon", ".stl": "model/stl",
+  ".webmanifest": "application/manifest+json" };
 // /api/soccer as the Worker answers it (worker/soccer.js), the game kept in memory
 let soccer = null;
 const soccerGame = { game: null };

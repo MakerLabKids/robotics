@@ -1,0 +1,23 @@
+{
+  "id": "/robot-app",
+  "name": "Maker Lab Kids Robots",
+  "short_name": "MLK Robots",
+  "description": "Sticks (with robot soccer), Blockly and Tune for the Maker Lab Kids robot. Works with no internet once it is installed.",
+  "start_url": "/robot#/sticks",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#15181c",
+  "theme_color": "#15181c",
+  "icons": [
+    { "src": "/img/app/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/img/app/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Sticks", "short_name": "Sticks", "url": "/robot#/sticks", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Blockly", "short_name": "Blockly", "url": "/robot#/blocks", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Tune", "short_name": "Tune", "url": "/robot#/tune", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Home", "short_name": "Home", "url": "/", "icons": [{ "src": "/img/app/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

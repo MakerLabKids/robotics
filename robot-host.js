@@ -172,3 +172,9 @@
 
   window.mlkRobotHost = host;
 })();
+
+// The site's service worker (sw.js): the robot pages and the soccer referee page keep working
+// with no internet once they have been opened here. Not in a test browser, unless ?sw=1.
+if ("serviceWorker" in navigator && (!navigator.webdriver || /[?&]sw=1(&|$)/.test(location.search))) {
+  navigator.serviceWorker.register("/sw.js").catch(function () { /* not https, or not allowed: the pages work as before */ });
+}
