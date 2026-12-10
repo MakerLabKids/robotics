@@ -1,7 +1,7 @@
 # Writes two printable sheets in the style of Debugging with Blockly:
-#   mecanum/blockly-subroutines.html  "Subroutines in Blockly": make your own (name, inputs,
+#   blockly-subroutines.html  "Subroutines in Blockly": make your own (name, inputs,
 #                                     giving back a number, folding), then the ready-made ones
-#   mecanum/square-if.html            "Square IF, step by step": the example program block by
+#   square-if.html            "Square IF, step by step": the example program block by
 #                                     block, in the open and in a corner
 # Pictures: img/subs-<name>.png and img/sqif-<name>.png, and the console lines in
 # scripts/blockly-subs-console.json, all from scripts/blockly-subs-shots.js (the console lines
@@ -20,8 +20,8 @@ ROOT = os.path.join(HERE, "..")
 sys.path.insert(0, HERE)
 from robot_svg import bot_top  # noqa: E402
 
-SUBS_PAGE = os.path.join(ROOT, "mecanum", "blockly-subroutines.html")
-SQIF_PAGE = os.path.join(ROOT, "mecanum", "square-if.html")
+SUBS_PAGE = os.path.join(ROOT, "blockly-subroutines.html")
+SQIF_PAGE = os.path.join(ROOT, "square-if.html")
 SUBS_VERSION = "0.1.0"
 SQIF_VERSION = "0.1.0"
 CONSOLE = json.load(open(os.path.join(HERE, "blockly-subs-console.json"), encoding="utf-8"))
@@ -236,7 +236,7 @@ def build_subs():
                 "How to make and use subroutines in the Blockly editor for the mecanum robot: naming a stack of blocks, inputs, giving back a number, folding, and the ready-made subroutines for the sonar, light and finding a gap.",
                 "", [
                     sheet("Subroutines in Blockly",
-                          'Build it once, use it often. <span class="print-link">Print it: <a href="../resources/blockly-subroutines.pdf">PDF</a>. Open <a href="/mecanum/blocks">Blockly</a>. Next: <a href="/mecanum/square-if">Square IF, step by step</a>.</span>',
+                          'Build it once, use it often. <span class="print-link">Print it: <a href="../resources/blockly-subroutines.pdf">PDF</a>. Open <a href="/blocks">Blockly</a>. Next: <a href="/square-if">Square IF, step by step</a>.</span>',
                           'A long program is hard to read and hard to fix. Cut it into <b>jobs</b>, give each job a <b>name</b>: that is a subroutine. '
                           'Every picture here is from the real Blockly page, and the console lines are what the simulator said. Cards marked <span class="tag tag-key">try this</span> are the ones to try first.',
                           page1),
@@ -321,7 +321,7 @@ SQIF = [
     ("On the real robot", None, None,
      'Connect, <b>Run on: Robot</b>, RUN. Same blocks, real sonar. The console shows what it decided. Watch the robot and the console together.', "", "", ""),
     ("Make it a subroutine", None, None,
-     'Put the <b>repeat</b> inside a subroutine <b>square if</b> with an input <b>size</b>, and use it everywhere. See <a href="/mecanum/blockly-subroutines">Subroutines in Blockly</a>.', "", "", ""),
+     'Put the <b>repeat</b> inside a subroutine <b>square if</b> with an input <b>size</b>, and use it everywhere. See <a href="/blockly-subroutines">Subroutines in Blockly</a>.', "", "", ""),
 ]
 
 
@@ -332,7 +332,7 @@ def build_sqif():
                 "The Square IF example in the Blockly editor for the mecanum robot, block by block: repeat, if and else with the sonar, and why the turn is outside the if. With its path in the open and in a corner.",
                 "", [
                     sheet("Square IF, step by step",
-                          'A 200 mm square that skips a side when something is in the way. <span class="print-link">Print it: <a href="../resources/square-if.pdf">PDF</a>. Open <a href="/mecanum/blocks">Blockly</a>, <b>Examples &#9662;</b>, <b>Square IF</b>.</span>',
+                          'A 200 mm square that skips a side when something is in the way. <span class="print-link">Print it: <a href="../resources/square-if.pdf">PDF</a>. Open <a href="/blocks">Blockly</a>, <b>Examples &#9662;</b>, <b>Square IF</b>.</span>',
                           'Every round: <b>look</b> (is something closer than 250 mm?), <b>decide</b> (drive or not), <b>turn</b>. '
                           'Try it in the simulator first: drag the robot into a corner, facing the wall, then RUN. The console lines here are what the simulator said.',
                           cards),
@@ -343,4 +343,4 @@ with open(SUBS_PAGE, "w", encoding="utf-8") as f:
     f.write(build_subs())
 with open(SQIF_PAGE, "w", encoding="utf-8") as f:
     f.write(build_sqif())
-print("wrote mecanum/blockly-subroutines.html and mecanum/square-if.html")
+print("wrote blockly-subroutines.html and square-if.html")

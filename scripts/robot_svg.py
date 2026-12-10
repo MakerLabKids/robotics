@@ -3,7 +3,7 @@
 
 def bot_top(cx, cy, angle, scale=0.5, ldrs=True, uid="bot"):
     """Our mecanum bot from above, nose up before rotating by angle degrees: the same
-    drawing as the Blocks page's simulator (drawRobotPicture in mecanum/blocks.html,
+    drawing as the Blocks page's simulator (drawRobotPicture in blocks.html,
     in millimeters), plus the two light sensors on the front corners."""
     P = dict(track=156, wheelbase=128, wheel_d=64, wheel_w=35, plate_w=116, plate_l=222,
              yellow="#f6c21c", roller="#15181c", plate="#262b33", teal="#0d8a99", shield="#1b4fa6",

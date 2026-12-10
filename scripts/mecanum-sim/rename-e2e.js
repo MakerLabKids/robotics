@@ -1,4 +1,4 @@
-// End-to-end: mecanum/rename.html with rename/rename.ino in simavr (no Bluetooth module in the
+// End-to-end: rename.html with rename/rename.ino in simavr (no Bluetooth module in the
 // simulator, so a rename is saved for the next power-on). Run: node scripts/mecanum-sim/rename-e2e.js
 const { spawn, execSync } = require('child_process');
 const os = require('os');
@@ -28,7 +28,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/rename.html`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${PORT}/rename.html`, { waitUntil: 'load' });
   await page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* none */ } });
   await page.exposeFunction('simWrite', (bytes) => sim.stdin.write(Buffer.from(bytes)));
   sim.stdout.on('data', (chunk) => { simLog += chunk.toString(); page.evaluate((b) => handleIncomingBytes(new Uint8Array(b)), [...chunk]).catch(() => {}); });

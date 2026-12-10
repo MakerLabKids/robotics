@@ -1,4 +1,4 @@
-// Screenshots for Blockly tips and tricks (mecanum/blockly-tips.html): small programs, some
+// Screenshots for Blockly tips and tricks (blockly-tips.html): small programs, some
 // with a menu, a gear bubble or a dropdown open. img/blockly-tips-<name>.png, light, no grid.
 // Run: node scripts/blockly-tips-shots.js, then python3 scripts/blockly-tips.py
 const path = require("path");
@@ -16,7 +16,7 @@ const only = process.argv.slice(2);
   const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
   await page.evaluateOnNewDocument(() => { try { localStorage.clear(); } catch (e) { /* fresh */ } });
   await page.setViewport({ width: 1400, height: 1000, deviceScaleFactor: 2 });
-  await page.goto("http://127.0.0.1:8216/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:8216/blocks", { waitUntil: "load" });
   await sleep(1500);
   await page.addStyleTag({ content: ".blocklyMainBackground { fill: #fff !important; } .blocklyScrollbarHorizontal, .blocklyScrollbarVertical, .blocklyZoom, .blocklyTrash { display: none !important; }" });
   const names = await page.evaluate(() => {

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Robot 0.1.2 - Maker Lab Kids</title>
+<link rel="icon" href="/favicon.png">
+<meta name="description" content="Sticks, Blockly and Tune for the Maker Lab Kids robot, with one Bluetooth connection that stays connected from page to page.">
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #fff; }
+  @media (prefers-color-scheme: dark) { html, body { background: #14171c; } }
+  #page { display: block; border: 0; width: 100%; height: 100%; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<script src="/robot-host.js"></script>
+</head>
+<body>
+<h1 class="sr">Robot pages with one connection</h1>
+<p class="sr">Sticks, Blockly and Tune open here, one at a time, and the robot stays connected while you go from one to the next.</p>
+<iframe id="page" title="Robot page"></iframe>
+<noscript><p>These pages need JavaScript: <a href="/sticks">Sticks</a>, <a href="/blocks">Blockly</a>, <a href="/tune">Tune</a>.</p></noscript>
+<script>
+// The shell: one page that keeps the robot's Bluetooth or USB link (robot-host.js)
+// and shows the robot pages in a frame. The address is /robot#<the page's address>,
+// kept in step with the page in the frame, so reload and bookmarks land on the same page.
+(function () {
+  "use strict";
+  var DEFAULT_PAGE = "/sticks";
+  var frame = document.getElementById("page");
+  var host = window.mlkRobotHost;
+
+  // A shell inside a shell (a link to /robot from a page in the frame): be the page instead.
+  try {
+    if (window.parent !== window && window.parent.mlkRobotHost) {
+      location.replace(wanted());
+      return;
+    }
+  } catch (error) { /* not ours: carry on */ }
+
+  host.attach(frame);
+
+  // only addresses on this site, never "//elsewhere"
+  function wanted() {
+    var path = "";
+    try { path = decodeURIComponent(location.hash.slice(1)); } catch (error) { path = ""; }
+    // the pages were under /mecanum/ until 2026-12-10: an old link (/mecanum/robot#/mecanum/sticks,
+    // sent here by _redirects with its # part) still lands on the page
+    path = path.replace(/^\/mecanum\/(index(\.html)?)?$/, "/app").replace(/^\/mecanum\//, "/");
+    return /^\/(?![\/\\])/.test(path) ? path : DEFAULT_PAGE;
+  }
+  function framePath() {
+    try {
+      var l = frame.contentWindow.location;
+      return l.pathname + l.search + l.hash;
+    } catch (error) {
+      return "";
+    }
+  }
+
+  frame.addEventListener("load", function () {
+    var path = framePath();
+    if (!path) {
+      return;
+    }
+    if (path !== "about:blank") {
+      history.replaceState(null, "", "/robot#" + path);
+    }
+    var doc = frame.contentDocument;
+    document.title = (doc && doc.title) || "Robot - Maker Lab Kids";
+    if (!doc) {
+      return;
+    }
+    // Links off this site leave the shell (other sites do not open in a frame): close
+    // the link first, as the robot pages do (Chrome on Android crashes otherwise).
+    doc.addEventListener("click", function (event) {
+      var a = event.target && event.target.closest ? event.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || event.defaultPrevented) {
+        return;
+      }
+      var url;
+      try { url = new URL(a.href, doc.baseURI); } catch (error) { return; }
+      if (url.origin === location.origin) {
+        return;
+      }
+      event.preventDefault();
+      var hadLink = Boolean(host.kind());
+      host.closeAll();
+      setTimeout(function () { location.href = url.href; }, hadLink ? 250 : 0);
+    });
+  });
+
+  window.addEventListener("hashchange", function () {
+    if (wanted() !== framePath()) {
+      frame.contentWindow.location.replace(wanted());
+    }
+  });
+  window.addEventListener("pagehide", function () { host.closeAll(); });
+
+  frame.src = wanted();
+})();
+</script>
+</body>
+</html>

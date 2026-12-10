@@ -1,5 +1,5 @@
 // maps-e2e: runs a solution on each Blockly simulator map, built from the subroutine
-// toolbox (toolboxExampleState in mecanum/blocks.html), with the maps' random choices
+// toolbox (toolboxExampleState in blocks.html), with the maps' random choices
 // pinned, and checks that every run reaches the star. Also checks that lazy programs
 // do not (they bump the wall or the door). node scripts/mecanum-sim/maps-e2e.js
 const path = require("path");
@@ -36,7 +36,7 @@ const CASES = [
   const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
   page.on("dialog", (d) => d.dismiss());
   await page.setViewport({ width: 1300, height: 900 });
-  await page.goto("http://127.0.0.1:" + port + "/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:" + port + "/blocks", { waitUntil: "load" });
   await sleep(1500);
   let failures = 0;
   for (const [mapId, randoms, main, seconds, lazy] of CASES) {

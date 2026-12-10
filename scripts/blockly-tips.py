@@ -1,4 +1,4 @@
-# Writes mecanum/blockly-tips.html, "Blockly tips and tricks": a printable two-page sheet in
+# Writes blockly-tips.html, "Blockly tips and tricks": a printable two-page sheet in
 # the step-sheet style of Programming with Blockly. Page 1: the basics and variables (start
 # one with a number, math, text or a sensor). Page 2: subroutines, the gears and the menus
 # that are easy to miss. The cards marked hidden are the ones nobody finds by looking.
@@ -10,7 +10,7 @@ import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-PAGE = os.path.join(ROOT, "mecanum", "blockly-tips.html")
+PAGE = os.path.join(ROOT, "blockly-tips.html")
 VERSION = "0.1.1"
 
 KEYS = [
@@ -177,7 +177,7 @@ def build():
 <div class="sheet">
   <div class="top">
     <img src="../img/lockup.png" alt="Maker Lab Kids" width="300" height="99">
-    <div><h1>Blockly tips and tricks</h1><div class="sub">The basics, variables, and the handy things nobody finds by looking. <span class="print-link">Print it: <a href="../resources/blockly-tips.pdf">PDF</a>. New to Blockly? <a href="/mecanum/blockly-guide">Programming with Blockly</a>. When it goes wrong: <a href="/mecanum/blockly-debug">Debugging with Blockly</a>.</span></div></div>
+    <div><h1>Blockly tips and tricks</h1><div class="sub">The basics, variables, and the handy things nobody finds by looking. <span class="print-link">Print it: <a href="../resources/blockly-tips.pdf">PDF</a>. New to Blockly? <a href="/blockly-guide">Programming with Blockly</a>. When it goes wrong: <a href="/blockly-debug">Debugging with Blockly</a>.</span></div></div>
   </div>
   <div class="note"><b>Click</b> a block to pick it. <b>Right-click</b> it for its menu. A <b>gear</b> changes its shape, a <b>triangle</b> is a list
   to choose from, a <b>?</b> is a note. Cards marked <span class="hidden">hidden</span> are tricks you only find if someone shows you.</div>
@@ -203,4 +203,4 @@ def build():
 
 with open(PAGE, "w", encoding="utf-8") as f:
     f.write(build())
-print("wrote mecanum/blockly-tips.html")
+print("wrote blockly-tips.html")

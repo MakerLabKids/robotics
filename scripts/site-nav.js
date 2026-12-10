@@ -10,48 +10,48 @@ const root = path.resolve(__dirname, "..");
 // The live site: what the current class has covered.
 const NAV = [
   ["/", "Home"],
-  ["/mecanum/remote-guide", "IR Remote"],
-  ["/mecanum/light", "Light bot"],
-  ["/mecanum/robot#/mecanum/sticks", "Sticks"],
-  ["/mecanum/tune", "Calibration"],
-  ["/mecanum/wiring", "Wiring"],
-  ["/mecanum/blocks", "Blockly"],
-  ["/mecanum/lessons/", "Lessons"]
+  ["/remote-guide", "IR Remote"],
+  ["/light", "Light bot"],
+  ["/robot#/sticks", "Sticks"],
+  ["/tune", "Calibration"],
+  ["/wiring", "Wiring"],
+  ["/blocks", "Blockly"],
+  ["/lessons/", "Lessons"]
 ];
 
 // This week's lesson: its nav item breathes (a slow orange glow, css/nav.css) on
 // every page but its own. "" for none.
-const FEATURED = "/mecanum/blocks";
+const FEATURED = "/blocks";
 
 // Set aside until the class gets there: reachable from /archive/, not the nav.
 const SET_ASIDE = [
-  ["/mecanum/", "Workshop app"],
-  ["/mecanum/calibration", "Calibrate"],
-  ["/mecanum/rename", "Rename"],
-  ["/mecanum/holonomic", "Holonomic notes"],
+  ["/app", "Workshop app"],
+  ["/calibration", "Calibrate"],
+  ["/rename", "Rename"],
+  ["/holonomic", "Holonomic notes"],
   ["/archive/", "Archive"]
 ];
 
 // A section's own pages, shown as a subnav under the bar on each of them.
 const SECTIONS = {
   ir: { title: "IR Remote", pages: [
-    ["/mecanum/remote-guide", "Remote guide"],
-    ["/mecanum/ir", "Programming with IR Remote"],
-    ["/mecanum/square", "Program a square"],
-    ["/mecanum/challenges", "Challenges"]
+    ["/remote-guide", "Remote guide"],
+    ["/ir", "Programming with IR Remote"],
+    ["/square", "Program a square"],
+    ["/challenges", "Challenges"]
   ] },
   light: { title: "Light bot", pages: [
-    ["/mecanum/light", "How to use the Light Bot"],
-    ["/mecanum/light-build", "How to build a light sensor"]
+    ["/light", "How to use the Light Bot"],
+    ["/light-build", "How to build a light sensor"]
   ] },
   wiring: { title: "Wiring", pages: [
-    ["/mecanum/wiring", "Every wire"],
-    ["/mecanum/sonar-build", "Plug in the distance sensor"]
+    ["/wiring", "Every wire"],
+    ["/sonar-build", "Plug in the distance sensor"]
   ] },
   bluetooth: { title: "Bluetooth", pages: [
-    ["/mecanum/bluetooth-build", "Plug in the module"],
-    ["/mecanum/bluetooth", "How to connect"],
-    ["/mecanum/sticks", "Drive with Sticks"]
+    ["/bluetooth-build", "Plug in the module"],
+    ["/bluetooth", "How to connect"],
+    ["/sticks", "Drive with Sticks"]
   ] }
 };
 
@@ -59,34 +59,34 @@ const SECTIONS = {
 //           tool: narrow screens get a Back link only (to back, or the archive), noFoot }
 const PAGES = {
   "index.html": { active: "/" },
-  "mecanum/remote-guide.html": { active: "/mecanum/remote-guide", section: "ir", here: "/mecanum/remote-guide" },
-  "mecanum/ir.html": { active: "/mecanum/remote-guide", section: "ir", here: "/mecanum/ir" },
-  "mecanum/square.html": { active: "/mecanum/remote-guide", section: "ir", here: "/mecanum/square" },
-  "mecanum/challenges.html": { active: "/mecanum/remote-guide", section: "ir", here: "/mecanum/challenges" },
-  "mecanum/light.html": { active: "/mecanum/light", section: "light", here: "/mecanum/light" },
-  "mecanum/light-build.html": { active: "/mecanum/light", section: "light", here: "/mecanum/light-build" },
-  "mecanum/bluetooth-build.html": { active: "/mecanum/robot#/mecanum/sticks", section: "bluetooth", here: "/mecanum/bluetooth-build" },
-  "mecanum/bluetooth.html": { active: "/mecanum/robot#/mecanum/sticks", section: "bluetooth", here: "/mecanum/bluetooth" },
-  "mecanum/sticks.html": { active: "/mecanum/robot#/mecanum/sticks", section: "bluetooth", here: "/mecanum/sticks", tool: true, back: "/mecanum/bluetooth", noFoot: true },
-  "mecanum/tune.html": { active: "/mecanum/tune" },
-  "mecanum/wiring.html": { active: "/mecanum/wiring", section: "wiring", here: "/mecanum/wiring" },
-  "mecanum/sonar-build.html": { active: "/mecanum/wiring", section: "wiring", here: "/mecanum/sonar-build" },
-  "mecanum/blocks.html": { active: "/mecanum/blocks", noFoot: true },
-  "mecanum/blockly-guide.html": { active: "/mecanum/blocks" },
-  "mecanum/blockly-tour.html": { active: "/mecanum/blocks" },
-  "mecanum/blockly-tips.html": { active: "/mecanum/blocks" },
-  "mecanum/blockly-debug.html": { active: "/mecanum/blocks" },
-  "mecanum/blockly-subroutines.html": { active: "/mecanum/blocks" },
-  "mecanum/square-if.html": { active: "/mecanum/blocks" },
+  "remote-guide.html": { active: "/remote-guide", section: "ir", here: "/remote-guide" },
+  "ir.html": { active: "/remote-guide", section: "ir", here: "/ir" },
+  "square.html": { active: "/remote-guide", section: "ir", here: "/square" },
+  "challenges.html": { active: "/remote-guide", section: "ir", here: "/challenges" },
+  "light.html": { active: "/light", section: "light", here: "/light" },
+  "light-build.html": { active: "/light", section: "light", here: "/light-build" },
+  "bluetooth-build.html": { active: "/robot#/sticks", section: "bluetooth", here: "/bluetooth-build" },
+  "bluetooth.html": { active: "/robot#/sticks", section: "bluetooth", here: "/bluetooth" },
+  "sticks.html": { active: "/robot#/sticks", section: "bluetooth", here: "/sticks", tool: true, back: "/bluetooth", noFoot: true },
+  "tune.html": { active: "/tune" },
+  "wiring.html": { active: "/wiring", section: "wiring", here: "/wiring" },
+  "sonar-build.html": { active: "/wiring", section: "wiring", here: "/sonar-build" },
+  "blocks.html": { active: "/blocks", noFoot: true },
+  "blockly-guide.html": { active: "/blocks" },
+  "blockly-tour.html": { active: "/blocks" },
+  "blockly-tips.html": { active: "/blocks" },
+  "blockly-debug.html": { active: "/blocks" },
+  "blockly-subroutines.html": { active: "/blocks" },
+  "square-if.html": { active: "/blocks" },
   "guide/index.html": { active: "/guide/" },
-  "mecanum/index.html": { setAside: "/mecanum/" },
-  "mecanum/calibration.html": { setAside: "/mecanum/calibration", tool: true },
-  "mecanum/rename.html": { setAside: "/mecanum/rename" },
-  "mecanum/holonomic.html": { setAside: "/mecanum/holonomic" },
+  "app.html": { setAside: "/app" },
+  "calibration.html": { setAside: "/calibration", tool: true },
+  "rename.html": { setAside: "/rename" },
+  "holonomic.html": { setAside: "/holonomic" },
   "archive/index.html": { setAside: "/archive/" }
 };
-for (const name of fs.readdirSync(path.join(root, "mecanum/lessons"))) {
-  if (name.endsWith(".html")) PAGES["mecanum/lessons/" + name] = { active: "/mecanum/lessons/" };
+for (const name of fs.readdirSync(path.join(root, "lessons"))) {
+  if (name.endsWith(".html")) PAGES["lessons/" + name] = { active: "/lessons/" };
 }
 
 function link(href, label, current) {

@@ -1,8 +1,8 @@
 // Prints an SVG QR code for a URL, using the site's own copy of qrcode.js.
-// Run: node scripts/qr-svg.js https://robotics.makerlabkids.com/mecanum/light
+// Run: node scripts/qr-svg.js https://robotics.makerlabkids.com/light
 const fs = require("fs");
 const path = require("path");
-const source = fs.readFileSync(path.join(__dirname, "..", "mecanum", "vendor", "qrcode", "qrcode.js"), "utf8");
+const source = fs.readFileSync(path.join(__dirname, "..", "vendor", "qrcode", "qrcode.js"), "utf8");
 const qrcode = new Function(source + "\nreturn qrcode;")();
 const url = process.argv[2];
 const code = qrcode(0, "M");

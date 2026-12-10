@@ -1,4 +1,4 @@
-// Screenshots for the Blockly tour (mecanum/blockly-tour.html): the whole editor with a
+// Screenshots for the Blockly tour (blockly-tour.html): the whole editor with a
 // sample program and map 7, plus close-ups, light, and where each labeled part is
 // (scripts/blockly-tour-points.json: percent of each picture, for the numbered markers).
 // Run: node scripts/blockly-tour-shots.js, then python3 scripts/blockly-tour.py
@@ -21,7 +21,7 @@ const WIDTH = 1400, HEIGHT = 1000, SCALE = 2;
     try { localStorage.clear(); } catch (e) { /* fresh */ }
   });
   await page.setViewport({ width: WIDTH, height: HEIGHT, deviceScaleFactor: SCALE });
-  await page.goto("http://127.0.0.1:8215/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:8215/blocks", { waitUntil: "load" });
   await sleep(1500);
   // (no site menu and no dark title bar: less ink, and they are not part of Blockly)
   await page.evaluate(() => { document.querySelector(".mlk-nav").style.display = "none"; document.querySelector(".page-name").closest("header").style.display = "none"; document.body.style.gridTemplateRows = "auto auto minmax(0, 1fr)"; window.dispatchEvent(new Event("resize")); });

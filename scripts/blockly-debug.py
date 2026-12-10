@@ -1,4 +1,4 @@
-# Writes mecanum/blockly-debug.html, "Debugging with Blockly": a printable two-page sheet in
+# Writes blockly-debug.html, "Debugging with Blockly": a printable two-page sheet in
 # the style of Blockly tips and tricks. Page 1: finding a bug (the console, say, read a sensor
 # once, start clean, undefined, simulator first, one change at a time). Page 2: organizing a
 # program (subroutines, input names, shared variables, tabs) and asking the real robot
@@ -17,7 +17,7 @@ import struct
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-PAGE = os.path.join(ROOT, "mecanum", "blockly-debug.html")
+PAGE = os.path.join(ROOT, "blockly-debug.html")
 VERSION = "0.1.0"
 CONSOLE = json.load(open(os.path.join(HERE, "blockly-debug-console.json"), encoding="utf-8"))
 
@@ -225,7 +225,7 @@ def build():
 <div class="sheet">
   <div class="top">
     <img src="../img/lockup.png" alt="Maker Lab Kids" width="300" height="99">
-    <div><h1>Debugging with Blockly</h1><div class="sub">Finding out why the robot did not do what you meant. <span class="print-link">Print it: <a href="../resources/blockly-debug.pdf">PDF</a>. More: <a href="/mecanum/blockly-tips">Blockly tips and tricks</a>.</span></div></div>
+    <div><h1>Debugging with Blockly</h1><div class="sub">Finding out why the robot did not do what you meant. <span class="print-link">Print it: <a href="../resources/blockly-debug.pdf">PDF</a>. More: <a href="/blockly-tips">Blockly tips and tricks</a>.</span></div></div>
   </div>
   <div class="note">A <b>bug</b> is the difference between what you think the program does and what it really does.
   Do not guess: make the program <b>tell you</b>. It talks in the <b>Console</b>, next to the simulator.
@@ -252,4 +252,4 @@ def build():
 
 with open(PAGE, "w", encoding="utf-8") as f:
     f.write(build())
-print("wrote mecanum/blockly-debug.html")
+print("wrote blockly-debug.html")

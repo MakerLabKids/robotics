@@ -1,4 +1,4 @@
-# Writes mecanum/square.html: a one-page, step by step guide to programming a square
+# Writes square.html: a one-page, step by step guide to programming a square
 # from the IR remote, with a picture of what each step makes the robot do.
 # Run: python3 scripts/square-figs.py && node scripts/site-nav.js
 import math
@@ -222,11 +222,11 @@ page = f'''<!DOCTYPE html>
   <div class="tips">
     <div><b>Point and go slow.</b> Aim the remote at the robot's black eye. Press one key at a time and wait for the wiggle or nod.</div>
     <div><b>Made a mistake?</b> Press <span class="key" style="border-color:var(--red);color:var(--red)">#</span> to cancel, then start again at step 1.</div>
-    <div><b>Not quite a square?</b> Every robot is a little different. Calibrate it on the <a href="/mecanum/tune">Calibration</a> page.</div>
+    <div><b>Not quite a square?</b> Every robot is a little different. Calibrate it on the <a href="/tune">Calibration</a> page.</div>
   </div>
 </div>
 </body>
 </html>
 '''
-open(os.path.join(ROOT, "mecanum", "square.html"), "w").write(page)
-print("wrote mecanum/square.html")
+open(os.path.join(ROOT, "square.html"), "w").write(page)
+print("wrote square.html")

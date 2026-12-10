@@ -1,8 +1,8 @@
-# Writes mecanum/blockly-guide.html, "Programming with Blockly": a printable guide in the
+# Writes blockly-guide.html, "Programming with Blockly": a printable guide in the
 # step-sheet style (Program a square, the build sheets). Page 1: twelve first steps with
 # pictures of real Blockly programs (img/blockly-guide-*.png, made by
 # temp/shot-guide-blocks.js). Page 2: the ten simulator maps, drawn here from the same
-# numbers as SIMULATOR_MAPS in mecanum/blocks.html (keep them in step), each with its goal
+# numbers as SIMULATOR_MAPS in blocks.html (keep them in step), each with its goal
 # and the blocks that help.
 # Run: python3 scripts/blockly-guide.py, then node scripts/site-nav.js
 import os
@@ -14,7 +14,7 @@ sys.path.insert(0, HERE)
 from robot_svg import bot_top  # noqa: E402
 
 ROOT = os.path.join(HERE, "..")
-PAGE = os.path.join(ROOT, "mecanum", "blockly-guide.html")
+PAGE = os.path.join(ROOT, "blockly-guide.html")
 VERSION = "0.1.3"
 
 WALL = "#8f98a3"
@@ -130,7 +130,7 @@ MAPS = [
 ]
 
 STEPS = [
-    ("Open Blockly", None, 'On a computer: <a href="/mecanum/blocks">robotics.makerlabkids.com/mecanum/blocks</a>. Pick <b>Simulator</b>. The pretend robot is on the right.', "qr"),
+    ("Open Blockly", None, 'On a computer: <a href="/blocks">robotics.makerlabkids.com/blocks</a>. Pick <b>Simulator</b>. The pretend robot is on the right.', "qr"),
     ("Your first move", "first", 'Drag <b>drive forward</b> from <b>Moves</b> and snap it under <b>when RUN is pressed</b>. Press <b>RUN</b>.', None),
     ("Add a turn", "turn", 'Snap <b>turn right 90°</b> under it. Click a number to change it. Run it again.', None),
     ("Repeat", "square", 'A square is 4 times "drive, turn". <b>repeat</b> (in <b>Loops</b>) does it for you.', None),
@@ -155,8 +155,8 @@ def png_size(name):
 
 
 def qr_svg():
-    source = open(os.path.join(ROOT, "mecanum", "bluetooth-build.html"), encoding="utf-8").read()
-    match = re.search(r'<svg class="qr" viewBox="0 0 41 41" role="img" aria-label="QR code for https://robotics.makerlabkids.com/mecanum/blocks".*?</svg>', source, re.S)
+    source = open(os.path.join(ROOT, "bluetooth-build.html"), encoding="utf-8").read()
+    match = re.search(r'<svg class="qr" viewBox="0 0 41 41" role="img" aria-label="QR code for https://robotics.makerlabkids.com/blocks".*?</svg>', source, re.S)
     return match.group(0)
 
 
@@ -257,7 +257,7 @@ def build():
 <div class="sheet">
   <div class="top">
     <img src="../img/lockup.png" alt="Maker Lab Kids" width="300" height="99">
-    <div><h1>Programming with Blockly</h1><div class="sub">In the simulator first. Simple things first. <span class="print-link">Print it: <a href="../resources/blockly-guide.pdf">PDF</a>. What every part of the screen is: <a href="/mecanum/blockly-tour">The Blockly screen</a>. Tricks: <a href="/mecanum/blockly-tips">Blockly tips and tricks</a>. When it goes wrong: <a href="/mecanum/blockly-debug">Debugging with Blockly</a>.</span></div></div>
+    <div><h1>Programming with Blockly</h1><div class="sub">In the simulator first. Simple things first. <span class="print-link">Print it: <a href="../resources/blockly-guide.pdf">PDF</a>. What every part of the screen is: <a href="/blockly-tour">The Blockly screen</a>. Tricks: <a href="/blockly-tips">Blockly tips and tricks</a>. When it goes wrong: <a href="/blockly-debug">Debugging with Blockly</a>.</span></div></div>
   </div>
   <div class="note">Every program starts under <b>when RUN is pressed</b>. Press <b>RUN</b> to try it, <b>STOP</b> to stop it,
   <b>Back to start</b> to put the robot back. Mistakes are fine: change one thing and run it again.</div>
@@ -288,4 +288,4 @@ def build():
 
 with open(PAGE, "w", encoding="utf-8") as f:
     f.write(build())
-print("wrote mecanum/blockly-guide.html")
+print("wrote blockly-guide.html")

@@ -40,7 +40,7 @@ async function laptop(browser) {
   const page = await browser.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
   await page.setViewport({ width: 1366, height: 768 });
-  await page.goto("http://127.0.0.1:" + port + "/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:" + port + "/blocks", { waitUntil: "load" });
   await sleep(1500);
   await page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* fresh */ } });
   await page.reload({ waitUntil: "load" });
@@ -132,7 +132,7 @@ async function phone(browser) {
   const page = await browser.newPage();
   const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
   await page.setViewport({ width: 390, height: 844, isMobile: true, hasTouch: true });
-  await page.goto("http://127.0.0.1:" + port + "/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:" + port + "/blocks", { waitUntil: "load" });
   await sleep(1500);
   await page.evaluate(() => { try { localStorage.clear(); } catch (e) { /* fresh */ } });
   await page.reload({ waitUntil: "load" });
@@ -190,7 +190,7 @@ async function phone(browser) {
 async function sideways(browser) {
   const page = await browser.newPage();
   await page.setViewport({ width: 844, height: 390, isMobile: true, hasTouch: true });
-  await page.goto("http://127.0.0.1:" + port + "/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:" + port + "/blocks", { waitUntil: "load" });
   await sleep(1500);
   const nav = await box(page, ".mlk-nav");
   const blocks = await box(page, "#blocklyArea");

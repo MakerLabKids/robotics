@@ -1,6 +1,6 @@
 // Screenshots and real console lines for two printable sheets:
-//   Using subroutines in Blockly (mecanum/blockly-subroutines.html, scripts/blockly-subs.py)
-//   Square IF, step by step       (mecanum/square-if.html, scripts/square-if.py)
+//   Using subroutines in Blockly (blockly-subroutines.html, scripts/blockly-subs.py)
+//   Square IF, step by step       (square-if.html, scripts/square-if.py)
 // Each scene is a small program (or a part of the page): its picture goes to
 // img/<scene>.png; scenes with run: true also run on the simulator (fastest speed, map and
 // random choices pinned) and what the console said goes to scripts/blockly-subs-console.json,
@@ -25,7 +25,7 @@ const CONSOLE_FILE = path.join(__dirname, "blockly-subs-console.json");
   page.on("dialog", (d) => d.dismiss());
   await page.evaluateOnNewDocument(() => { try { localStorage.clear(); } catch (e) { /* fresh */ } });
   await page.setViewport({ width: 1400, height: 1000, deviceScaleFactor: 2 });
-  await page.goto("http://127.0.0.1:8212/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:8212/blocks", { waitUntil: "load" });
   await sleep(1500);
   await page.addStyleTag({ content: ".blocklyMainBackground { fill: #fff !important; } .blocklyScrollbarHorizontal, .blocklyScrollbarVertical, .blocklyZoom, .blocklyTrash { display: none !important; }" });
   const names = await page.evaluate(() => {

@@ -2,7 +2,12 @@
 
 This repository is robotics.makerlabkids.com: the robot workshop pages and firmware
 that used to live under /abot/ on makerlabkids.com. The site root here is what
-/abot/ was there, so `mecanum/ir.html` is https://robotics.makerlabkids.com/mecanum/ir.html.
+/abot/ was there. The pages sit at the site root, so `ir.html` is https://robotics.makerlabkids.com/ir.
+Until 2026-12-10 they were under mecanum/ (/mecanum/ir); `_redirects` sends every /mecanum/* address
+to /* and /mecanum/ to /app (the Workshop app, app.html), and robot.html drops an old /mecanum/ from
+its # part. The printed guide 1.0.0 and the PDF sheets in resources/ still say /mecanum/...: keep
+those redirects for good. A root page and a sketch folder can share a name (calibration.html and
+calibration/): /calibration serves the page (Cloudflare, scripts/serve.js and test-site.js agree).
 Links to the main site are absolute (https://makerlabkids.com/...).
 
 **Read NOTES.md next**: where things stand, open items, the robot troubleshooting log,
@@ -10,8 +15,8 @@ setting up a fresh container, and how the user likes to work. Keep it current.
 
 This repository is the source (since 2026-10-21): edit and commit here. The main
 repo's `_redirects` sends makerlabkids.com/abot/* here; there is no staging step any more.
-Large local-only files (the assembly video, the kit PDFs, mecanum/lafvin/) sit in this
-folder but are gitignored. `mecanum/wiring.html` is the wiring page (robot + LDRs):
+Large local-only files (the assembly video, the kit PDFs, lafvin/) sit in this
+folder but are gitignored. `wiring.html` is the wiring page (robot + LDRs):
 keep it in step with the pin plan in the sketches.
 
 Static site, no build. A Cloudflare Worker named robotics deploys main from the GitHub repository
@@ -33,11 +38,11 @@ like a schedule. Three tiers:
   Programming with IR Remote = ir.html, Program a square, Challenges), Light bot
   (moth mode `# # 1`, cockroach mode `# # 2`), Sticks (labeled Bluetooth until 2026-11-10; its subnav is
   still titled Bluetooth; since 2026-11-05: Plug in the module, How to connect,
-  mecanum/bluetooth.html, and Drive with Sticks, mecanum/sticks.html), Calibration
-  (mecanum/tune.html, its own top-level item since 2026-11-10, no subnav; the set-aside
-  Calibrate page is a different one), Wiring, Blockly (mecanum/blocks.html, labeled Blocks until 2026-11-10; taught
+  bluetooth.html, and Drive with Sticks, sticks.html), Calibration
+  (tune.html, its own top-level item since 2026-11-10, no subnav; the set-aside
+  Calibrate page is a different one), Wiring, Blockly (blocks.html, labeled Blocks until 2026-11-10; taught
   since 2026-11-10: the lead tile on Home, programs run or saved over Bluetooth), Lessons (talking points: no numbers, no order, no "next week").
-- **Set aside (comes back later):** the Workshop app (mecanum/index.html),
+- **Set aside (comes back later):** the Workshop app (app.html),
   Calibrate, Rename, Holonomic notes. They stay where they are, out of the nav, with a
   "Set aside for now" subnav and a row on /archive/.
 - **Retired:** the 2WD robot in archive/2wd/, its flyers in archive/flyers/. `_redirects`
@@ -46,7 +51,7 @@ like a schedule. Three tiers:
 Every page gets the same nav bar and footer from `scripts/site-nav.js` (markup copied
 between marker comments, styled by css/nav.css). Change the nav there and run
 `node scripts/site-nav.js`; `npm run test:site` fails if a page's copy drifts. A new
-page needs an entry in its PAGES list. Nav links use clean URLs (/mecanum/ir).
+page needs an entry in its PAGES list. Nav links use clean URLs (/ir).
 `FEATURED` there is this week's lesson: its nav item breathes (slow orange glow, still
 under reduced motion) on every page but its own; "" turns it off.
 
@@ -56,7 +61,7 @@ under reduced motion) on every page but its own; "" turns it off.
 - `img/mecanumbot-3q.svg` and `img/mecanumbot-3q-light.svg` (with the two front light sensors):
   a stylized front-quarter drawing for instruction pages, made by `scripts/draw-bot3q.py`.
 - From above: `bot_top()` in `scripts/ldr-figs.py` is the Blocks simulator's drawing
-  (`drawRobotPicture` in mecanum/blocks.html) as SVG. Use these, not new one-off robots.
+  (`drawRobotPicture` in blocks.html) as SVG. Use these, not new one-off robots.
 
 ## Mecanum calibration sketch
 
@@ -80,21 +85,21 @@ Before changing the app for it, freeze the outgoing app so robots still on
 the old line get the app that matches them:
 
 ```bash
-node scripts/snapshot-mecanum-app.js          # copies the app to mecanum/v/<version>/, lists it in versions.json
+node scripts/snapshot-mecanum-app.js          # copies the app to v/<version>/, lists it in versions.json
 # ...change the app, raise FIRMWARE_COMPAT to the new line...
 node scripts/snapshot-mecanum-app.js --list   # refresh the current app's entry and latestFirmware
 ```
 
 At connect the app compares the robot's firmware with its FIRMWARE_COMPAT
 line and, if it does not fit, offers the matching app from
-`mecanum/versions.json`. Run `--list` after any firmware version bump.
+`versions.json`. Run `--list` after any firmware version bump.
 
-`rename/rename.ino` + `mecanum/rename.html` name a robot: the HC-06
+`rename/rename.ino` + `rename.html` name a robot: the HC-06
 module gets the robot's name (AT+NAME, no line end). Over USB it renames on
 the spot; over Bluetooth it saves the name (EEPROM 1040) and renames at the
 next power-on. Flash rename.ino, rename, flash mecanum_holonomic.ino back.
 
-`mecanum/calibration.html` is the step-by-step page for calibration.ino
+`calibration.html` is the step-by-step page for calibration.ino
 (written for a second grader): one step open at a time (connect, name + floor,
 smallest push, how fast, drive straight, distance check), no sensors needed
 (the gyro is an optional extra), each step shows its numbers and whether the
@@ -112,12 +117,12 @@ the rerun is reported as flaky).
 empty slots and a `# # #` calibration from the remote), was retired by the user's
 decision on 2026-12-08: it is in `archive/ir/` (a row on /archive/; `_redirects` sends
 /ir/* there). programming.ino is the one IR + Bluetooth sketch; calibration is the Tune
-page. Do not offer ir.ino on a page; mecanum/ir.html (the Programming with IR Remote
+page. Do not offer ir.ino on a page; ir.html (the Programming with IR Remote
 page) is about programming.ino.
 
-## Distance sensor sheet (mecanum/sonar-build.html)
+## Distance sensor sheet (sonar-build.html)
 
-`mecanum/sonar-build.html` (2026-11-10, Wiring subnav "Plug in the distance sensor") is the
+`sonar-build.html` (2026-11-10, Wiring subnav "Plug in the distance sensor") is the
 one-page printable sheet for the HC-SR04, in the Bluetooth sheet's style: a side view (step 2) shows the wires starting just behind the sonar, over the chassis, under the Arduino, looping up into the driver board; the sonar's four
 wires make an L at A2 (+5V, Gnd, A2 = Echo down the A2 column, A3 = Trig beside it), next
 to the Bluetooth L at A0/A1; the LDRs stay on A4/A5. Shield pictures and step 6's robot:
@@ -153,14 +158,14 @@ lose keys). It shares the motor/motion code with mecanum_holonomic.ino and calib
 (script-mode simavr, in run-all): `node scripts/mecanum-sim/remote-e2e.js` (the remote
 grammar, sonar, light modes, Bluetooth; was ir-e2e.js) and `node
 scripts/mecanum-sim/programming-e2e.js` (Bluetooth programming; saves a motion number and
-a slot, then "uploads" programming.ino again to show both survive). Page: `mecanum/ir.html`
+a slot, then "uploads" programming.ino again to show both survive). Page: `ir.html`
 (kid instructions + instructor console, version in its title). Simulator note: simavr
 forces a pulled-up INPUT high on every PORT write, so the IR pin is a plain INPUT (the
 receiver drives its line). Status and next steps: NOTES.md, "programming.ino".
 
 ## Blockly simulator maps and the subroutine toolbox (2026-11-10)
 
-mecanum/blocks.html has ten simulator maps (Map, under the simulator; SIMULATOR_MAPS):
+blocks.html has ten simulator maps (Map, under the simulator; SIMULATOR_MAPS):
 square room, star behind the box, hallway, stop at the wall, stop on the dark tile, find
 the light, find the gap, the door, red light green light, the maze. From map 4 on the map
 is built again on every RUN / Back to start with random choices (wall distance, dark tile,
@@ -176,9 +181,9 @@ Links (2026-12-03, LINKS section): `?map= &room= &program= &view=big &zoom=close
 (Keep this room, Copy link to this setup). Map randomness goes through mapRandom() (seeded by
 the room number); tests pin it with `mapTestDraws`, never Math.random. Test: links-e2e.
 
-## Tune the robot (mecanum/tune.html)
+## Tune the robot (tune.html)
 
-`mecanum/tune.html` (2026-11-05) calibrates a robot running programming.ino from
+`tune.html` (2026-11-05) calibrates a robot running programming.ino from
 a phone over Bluetooth, with NO firmware of its own: it runs test moves (`m`), changes a
 motion number (`km<i>=<v>;`) and saves it (`kw;`). Three cards: turn (four right 90s, the
 kid turns a picture to match, spin efficiency x (360 + error) / 360), 1 meter (since
@@ -196,10 +201,10 @@ drawing). Test: `node scripts/mecanum-sim/tune-e2e.js [bt]` (in run-all).
 
 Web Bluetooth and Web Serial connections belong to the page that made them and die when
 it navigates, so going from Sticks to Blockly used to mean connecting again. Now
-`mecanum/robot.html` (the shell, /mecanum/robot#<page address>) shows the robot pages in a
-full-screen frame and keeps the one link: `mecanum/robot-host.js` owns the serial port (one
+`robot.html` (the shell, /robot#<page address>) shows the robot pages in a
+full-screen frame and keeps the one link: `robot-host.js` owns the serial port (one
 reader, one writer, bytes handed to the page in the frame) or the Bluetooth LE device.
-`mecanum/robot-client.js` is the FIRST script on every page that connects (sticks.html,
+`robot-client.js` is the FIRST script on every page that connects (sticks.html,
 blocks.html, tune.html, ir.html): in the shell it replaces navigator.serial and
 navigator.bluetooth with stand-ins that lead to the shell's objects (and takes the page's
 listeners off them on pagehide), sets window.mlkShell, and each page calls

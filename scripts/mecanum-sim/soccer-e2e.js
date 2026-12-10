@@ -1,4 +1,4 @@
-// soccer-e2e: robot soccer on the Sticks page (mecanum/sticks.html) with the game
+// soccer-e2e: robot soccer on the Sticks page (sticks.html) with the game
 // server of scripts/serve.js (worker/soccer.js). A referee and two players in three
 // browser pages. Each player's robot link is a recorder and its sticks are held at
 // half speed forward, so what reaches the "robot" shows the lockout.
@@ -10,7 +10,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const port = "8215";
 // SOCCER_BASE=http://127.0.0.1:8221 runs it against `wrangler dev` (the real Worker) instead of serve.js
 const server = process.env.SOCCER_BASE ? { kill() {} } : spawn("node", [path.join(__dirname, "..", "serve.js"), port], { cwd: path.join(__dirname, ".."), stdio: "ignore" });
-const URL = (process.env.SOCCER_BASE || "http://127.0.0.1:" + port) + "/mecanum/sticks";
+const URL = (process.env.SOCCER_BASE || "http://127.0.0.1:" + port) + "/sticks";
 let failures = 0;
 function check(ok, message) { console.log((ok ? "ok   " : "FAIL ") + message); if (!ok) failures++; }
 

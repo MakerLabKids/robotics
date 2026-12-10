@@ -1,4 +1,4 @@
-// Links that set up the Blockly page (mecanum/blocks.html, LINKS): ?map= &room= &program=
+// Links that set up the Blockly page (blocks.html, LINKS): ?map= &room= &program=
 // &view=big &zoom= &speed= &start= &menu=off, the room number under the map, Keep this room,
 // Copy link to this setup, and that a link's settings are for that visit only.
 // Run: node scripts/mecanum-sim/links-e2e.js
@@ -7,7 +7,7 @@ const { spawn } = require("child_process");
 const puppeteer = require(path.join(__dirname, "..", "node_modules", "puppeteer"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PORT = 8214;
-const BASE = "http://127.0.0.1:" + PORT + "/mecanum/blocks";
+const BASE = "http://127.0.0.1:" + PORT + "/blocks";
 let failures = 0;
 function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAIL ") + what); }
 

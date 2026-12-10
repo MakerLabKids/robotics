@@ -1,5 +1,6 @@
-// Local preview that serves the site the way the Worker does: /x serves x.html,
-// a folder serves its index.html. Run: node serve.js [port]   (default 8220)
+// Local preview that serves the site the way the Worker does: _redirects first (exact rules and
+// /folder/* with :splat, in order), then /x serves x.html, a folder serves its index.html.
+// Run: node serve.js [port]   (default 8220)
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
@@ -24,12 +25,33 @@ function answerSoccer(request, response) {
     response.end(JSON.stringify(result.body));
   });
 }
+const redirects = fs.readFileSync(path.join(root, "_redirects"), "utf8").split("\n")
+  .map((line) => line.trim()).filter((line) => line && !line.startsWith("#"))
+  .map((line) => line.split(/\s+/)).map(([from, to, status]) => ({ from, to, status: parseInt(status || "302", 10) }));
+function redirectFor(pathname) {
+  for (const rule of redirects) {
+    if (rule.from.endsWith("/*")) {
+      const prefix = rule.from.slice(0, -1);
+      if (pathname.startsWith(prefix)) return { to: rule.to.replace(":splat", pathname.slice(prefix.length)), status: rule.status };
+    } else if (rule.from === pathname) {
+      return rule;
+    }
+  }
+  return null;
+}
 http.createServer(function (request, response) {
+  const [pathname, query] = request.url.split(/\?(.*)/s);
+  const moved = redirectFor(pathname);
+  if (moved !== null) {
+    response.writeHead(moved.status, { Location: moved.to + (query ? "?" + query : ""), "Cache-Control": "no-store" });
+    response.end();
+    return;
+  }
   if (request.url.split("?")[0] === "/api/soccer" && soccer) { answerSoccer(request, response); return; }
   const wanted = decodeURIComponent(request.url.split("?")[0]);
   let file = path.join(root, wanted);
-  if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
-  else if (!fs.existsSync(file) && fs.existsSync(file + ".html")) file = file + ".html";
+  if (!wanted.endsWith("/") && fs.existsSync(file + ".html")) file = file + ".html";   // /calibration: the page, not the sketch folder
+  else if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
   if (!file.startsWith(root) || !fs.existsSync(file)) { response.writeHead(404); response.end("404 " + wanted); return; }
   response.writeHead(200, { "Content-Type": types[path.extname(file)] || "application/octet-stream", "Cache-Control": "no-store" });
   fs.createReadStream(file).pipe(response);

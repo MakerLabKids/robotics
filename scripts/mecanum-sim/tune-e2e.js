@@ -1,4 +1,4 @@
-// End-to-end: the Tune page (mecanum/tune.html) against the real firmware in
+// End-to-end: the Tune page (tune.html) against the real firmware in
 // simavr, with programming.ino on the robot. Run: node scripts/mecanum-sim/tune-e2e.js [bt]
 // The page's link is a bridge to the simulator's UART, the buttons are
 // clicked as a kid would, and the numbers are read back from the robot's own
@@ -44,7 +44,7 @@ const near = (a, b, tolerance) => Math.abs(a - b) <= (tolerance || 0.002);
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
   page.on('dialog', (dialog) => dialog.accept());
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/tune.html`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${PORT}/tune.html`, { waitUntil: 'load' });
   await page.exposeFunction('simWrite', (bytes) => sim.stdin.write(Buffer.from(bytes)));
   sim.stdout.on('data', (chunk) => {
     simLog += chunk.toString();

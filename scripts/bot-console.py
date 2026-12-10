@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Talk to a robot over USB from the container: the bench version of the
-instructor console on mecanum/ir.html.
+instructor console on ir.html.
 
 Needs pyserial and the host's /dev mounted at /dev/host (see NOTES.md). Run it
 with the venv that has pyserial:

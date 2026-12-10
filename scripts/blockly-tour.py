@@ -1,4 +1,4 @@
-# Writes mecanum/blockly-tour.html, "The Blockly screen": page 1 is the whole Blockly
+# Writes blockly-tour.html, "The Blockly screen": page 1 is the whole Blockly
 # editor with a numbered marker on every part and what it does; page 2 has close-ups
 # (the simulator, a block and its right-click menu, the console) with more callouts.
 # The screenshots and the marker positions come from node scripts/blockly-tour-shots.js
@@ -9,7 +9,7 @@ import os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(HERE, "..")
-PAGE = os.path.join(ROOT, "mecanum", "blockly-tour.html")
+PAGE = os.path.join(ROOT, "blockly-tour.html")
 VERSION = "0.1.0"
 POINTS = json.load(open(os.path.join(HERE, "blockly-tour-points.json")))
 B = POINTS["full"]["boxes"]
@@ -204,7 +204,7 @@ HTML = """<!DOCTYPE html>
 <div class="sheet">
   <div class="top">
     <img src="../img/lockup.png" alt="Maker Lab Kids" width="300" height="99">
-    <div><h1>The Blockly screen</h1><div class="sub">What everything is and what it does. <span class="print-link">Print it: <a href="../resources/blockly-tour.pdf">PDF</a>. Next: <a href="/mecanum/blockly-guide">Programming with Blockly</a>.</span></div></div>
+    <div><h1>The Blockly screen</h1><div class="sub">What everything is and what it does. <span class="print-link">Print it: <a href="../resources/blockly-tour.pdf">PDF</a>. Next: <a href="/blockly-guide">Programming with Blockly</a>.</span></div></div>
   </div>
   %(page1_svg)s
   %(page1_legend)s
@@ -248,4 +248,4 @@ HTML = """<!DOCTYPE html>
 with open(PAGE, "w", encoding="utf-8") as f:
     f.write(HTML % dict(version=VERSION, style=STYLE, page1_svg=page1_svg, page1_legend=page1_legend, sim_svg=sim_svg, sim_legend=sim_legend,
                         block_svg=block_svg, menu_svg=menu_svg, block_legend=block_legend, console_svg=console_svg, console_legend=console_legend))
-print("wrote mecanum/blockly-tour.html")
+print("wrote blockly-tour.html")

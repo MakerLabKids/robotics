@@ -1,4 +1,4 @@
-// Challenges and Challenges with Code (mecanum/blocks.html, CHALLENGES): every challenge's
+// Challenges and Challenges with Code (blocks.html, CHALLENGES): every challenge's
 // solution says "Made it" in the simulator (random maps: two rooms), wrong programs do not,
 // the menus open the map, the task and the tab, Code Samples is the old Examples, and
 // ?challenge= links (with program=solution) open the same.
@@ -8,7 +8,7 @@ const { spawn } = require("child_process");
 const puppeteer = require(path.join(__dirname, "..", "node_modules", "puppeteer"));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PORT = 8215;
-const BASE = "http://127.0.0.1:" + PORT + "/mecanum/blocks";
+const BASE = "http://127.0.0.1:" + PORT + "/blocks";
 let failures = 0;
 function check(ok, what) { if (!ok) failures++; console.log((ok ? "ok   " : "FAIL ") + what); }
 

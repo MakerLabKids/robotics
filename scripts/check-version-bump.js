@@ -51,7 +51,7 @@ function versionOf(file, text) {
 function listFiles() {
   // every tracked (or staged) .ino and .html, except the archive and vendor copies
   const out = git(['ls-files', '--', '*.ino', '*.html']).split('\n').filter(Boolean);
-  return out.filter((f) => !f.startsWith('archive/') && !f.startsWith('vendor/') && !f.startsWith('mecanum/v/'));
+  return out.filter((f) => !f.startsWith('archive/') && !f.startsWith('vendor/') && !f.startsWith('v/'));
 }
 
 // the nav and footer site-nav.js copies into every page are not the page's own content

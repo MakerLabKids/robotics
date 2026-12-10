@@ -1,4 +1,4 @@
-// Screenshots and real console lines for Debugging with Blockly (mecanum/blockly-debug.html).
+// Screenshots and real console lines for Debugging with Blockly (blockly-debug.html).
 // Each scene is a small program: its picture goes to img/blockly-debug-<name>.png; scenes
 // with run: true are also run on the simulator (fastest speed, map and random choices
 // pinned) and what the console said goes to scripts/blockly-debug-console.json, so the
@@ -22,7 +22,7 @@ const CONSOLE_FILE = path.join(__dirname, "blockly-debug-console.json");
   page.on("dialog", (d) => d.dismiss());
   await page.evaluateOnNewDocument(() => { try { localStorage.clear(); } catch (e) { /* fresh */ } });
   await page.setViewport({ width: 1400, height: 1000, deviceScaleFactor: 2 });
-  await page.goto("http://127.0.0.1:8211/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:8211/blocks", { waitUntil: "load" });
   await sleep(1500);
   await page.addStyleTag({ content: ".blocklyMainBackground { fill: #fff !important; } .blocklyScrollbarHorizontal, .blocklyScrollbarVertical, .blocklyZoom, .blocklyTrash { display: none !important; }" });
   const names = await page.evaluate(() => {

@@ -5,8 +5,8 @@ temp/
 .DS_Store
 *.mp4
 *.pdf
-mecanum/lafvin/
-mecanum/.cache/
+lafvin/
+.cache/
 !resources/*.pdf
 __pycache__/
 .env

@@ -1,5 +1,5 @@
 # Draws the two motor shield pictures of the distance sensor sheet and puts them into
-# mecanum/sonar-build.html, between its marker comments:
+# sonar-build.html, between its marker comments:
 #   <!-- sonar:board -->...<!-- /sonar:board -->     the shield from above: where the analog header is
 #   <!-- sonar:header -->...<!-- /sonar:header -->   close-up of the header with the sonar's L
 #   <!-- sonar:bot -->...<!-- /sonar:bot -->         step 6's robot (robot_svg.bot_top, the shared drawing)
@@ -15,7 +15,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from robot_svg import bot_top   # noqa: E402  (the shared robot from above)
 
-PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mecanum", "sonar-build.html")
+PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "sonar-build.html")
 MARK = "#e65100"
 # (wire colors in the pictures only: the text never names one, the kids' wires are any color)
 SONAR = [(2, 0, "#d42a2a"), (2, 1, "#161616"), (2, 2, "#2fa84f"), (3, 2, "#8e44c9")]   # column, row, dot
@@ -108,4 +108,4 @@ for name, drawing in (("board", board_overview()), ("header", header_closeup()),
 
 with open(PAGE, "w", encoding="utf-8") as f:
     f.write(source)
-print("wrote the shield drawings into mecanum/sonar-build.html")
+print("wrote the shield drawings into sonar-build.html")

@@ -76,8 +76,8 @@ for (const page of pages) {
     // "/x" is relative to the website's root: this folder.
     const bare = reference.split("#")[0];
     let target = bare.indexOf("/") === 0 ? path.join(root, bare) : path.resolve(path.dirname(page), bare);
-    if (fs.existsSync(target) && fs.statSync(target).isDirectory()) { target = path.join(target, "index.html"); }
-    if (!fs.existsSync(target) && fs.existsSync(target + ".html")) { target = target + ".html"; }   // pretty URLs: /mecanum/ir serves ir.html
+    if (!bare.endsWith("/") && fs.existsSync(target + ".html")) { target = target + ".html"; }   // pretty URLs: /ir serves ir.html, /calibration the page (not the sketch folder)
+    else if (fs.existsSync(target) && fs.statSync(target).isDirectory()) { target = path.join(target, "index.html"); }
     if (!fs.existsSync(target)) {
       fail(relative + " links to a missing file: " + reference);
       brokenLinks++;

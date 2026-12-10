@@ -1,4 +1,4 @@
-// End-to-end: the Mecanum Sticks page (mecanum/sticks.html) against the
+// End-to-end: the Mecanum Sticks page (sticks.html) against the
 // real firmware in simavr. Run: node scripts/mecanum-sim/sticks-e2e.js [bt] [programming]
 // (the sketch on the robot: mecanum_holonomic unless programming is given).
 // Real multi-touch goes in through the DevTools protocol, the page's link is
@@ -43,7 +43,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.setViewport({ width: 844, height: 390, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/sticks.html`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${PORT}/sticks.html`, { waitUntil: 'load' });
   await page.exposeFunction('simWrite', (bytes) => sim.stdin.write(Buffer.from(bytes)));
   sim.stdout.on('data', (chunk) => {
     simLog += chunk.toString();

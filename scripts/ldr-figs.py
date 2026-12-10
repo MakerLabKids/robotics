@@ -1,5 +1,5 @@
 # Draws the light sensor build steps (resistor, LDR, Z fold, board, robot) and puts them
-# between the <!-- ldr-steps --> markers in mecanum/light-build.html.
+# between the <!-- ldr-steps --> markers in light-build.html.
 # Run: python3 scripts/ldr-figs.py
 import math
 import os
@@ -368,7 +368,7 @@ def chase_view():
 def use_page_qr():
     """The QR code to How to use the Light Bot, made by scripts/qr-svg.js."""
     here = os.path.dirname(os.path.abspath(__file__))
-    svg = subprocess.run(["node", os.path.join(here, "qr-svg.js"), "https://robotics.makerlabkids.com/mecanum/light"],
+    svg = subprocess.run(["node", os.path.join(here, "qr-svg.js"), "https://robotics.makerlabkids.com/light"],
                          capture_output=True, text=True, check=True).stdout
     return '<div class="print-only step-qr">' + svg + '</div>'
 
@@ -541,7 +541,7 @@ html = f'''<!-- ldr-steps: drawn by scripts/ldr-figs.py -->
       <figure>
         <h3 class="step-title">15. Chase the light</h3>
         {figure("chase")}
-        <figcaption>Get a flashlight and try it out: <a href="/mecanum/light">How to use the
+        <figcaption>Get a flashlight and try it out: <a href="/light">How to use the
         Light Bot</a>.</figcaption>
         {use_page_qr()}
       </figure>
@@ -549,7 +549,7 @@ html = f'''<!-- ldr-steps: drawn by scripts/ldr-figs.py -->
   </section>
 <!-- /ldr-steps -->'''
 
-page = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mecanum", "light-build.html")
+page = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "light-build.html")
 s = open(page).read()
 s = re.sub(r"<!-- ldr-steps[\s\S]*?<!-- /ldr-steps -->", lambda m: html, s)
 open(page, "w").write(s)

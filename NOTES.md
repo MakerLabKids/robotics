@@ -39,7 +39,7 @@ before running it.
 **Not enabled for this container as of 2026-11-02.** There is no `/dev/host`, no
 `/dev/bus/usb` and no `/dev/ttyUSB*` in here, and `arduino-cli board list` finds nothing,
 so a plugged-in robot is invisible: everything has to go through the human (flash, then
-read the instructor console on mecanum/ir.html in their own browser).
+read the instructor console on ir.html in their own browser).
 
 The human's other projects (the picos, the wormhole container) do have it, so it is a
 conf change plus a recreate, not new machinery. What those containers get:
@@ -81,13 +81,28 @@ Other facts:
 
 Gitignored local-only files (not on GitHub; copied over by hand if at all): the kit's
 assembly video (`Assembly Tutorial Video.mp4`), the kit PDF (`Mecanum Wheels Robot Car Kit (1).pdf`),
-`mecanum/lafvin/` (the vendor's sample code), `ir/temp/` (the Blocks editor's original
+`lafvin/` (the vendor's sample code), `ir/temp/` (the Blocks editor's original
 zip and the web-session conversation it came from), `temp/` (scratch, including the
 source PDFs of the assembly instructions and wiring diagram; the published copies are
 in resources/).
 
 ## Where things stand
 
+- **Pages out of mecanum/ (2026-12-10, the user's request).** Every page is at the site root
+  (/sticks, /blocks, /tune, /wiring, /ir, /lessons/, the shell /robot#/sticks); the Workshop app
+  (was /mecanum/ itself) is /app (app.html, versions.json at the root, snapshots in v/<version>/
+  with `<base href="/">`); mecanum/README.md is WORKSHOP-APP.md; Blockly's vendor files are in
+  vendor/blockly, vendor/js-interpreter, vendor/qrcode; the local lafvin/ folder moved up too.
+  The user's condition: the printed guide 1.0.0 must not break. Its QR codes and text say
+  robotics.makerlabkids.com/mecanum/sticks etc., so `_redirects` sends /mecanum/* to /:splat and
+  /mecanum/ to /app (keep these for good), and robot.html maps an old /mecanum/ in its # part.
+  The old 2WD rule /lessons/* became one rule per numbered 2WD lesson, since /lessons/ is now the
+  mecanum lessons. The guide's text and the resources/ PDFs were left as printed (they redirect);
+  change their links at the next printing. The Sticks nav item goes straight to /robot#/sticks.
+  scripts/serve.js now follows _redirects. A nav-only change to a page needs no build bump
+  (check-version-bump.js ignores the mlk-nav/mlk-foot blocks).
+  A stale serve.js on port 8290 from an earlier session answered the e2e tests with old code:
+  if a suite sees odd 404s, `ps aux | grep serve.js`.
 - **ir.ino retired 2026-12-08** (the user's decision: "dated and takes up space"): moved to
   archive/ir/ (a row on /archive/, `_redirects` /ir/* there). Its only extras, the nine
   built-in demo programs and the `# # #` remote calibration, are no longer wanted.
@@ -112,7 +127,7 @@ in resources/).
   program line over Bluetooth arrives whole** (log entry 8). **0.10.86: a step that runs
   another saved program** (`* 2 <slot>` on the remote, `g<slot>` in a program line; see
   "programming.ino", "Programs that run programs").
-- Pages: every page's version lives in its title (`grep -o '<title>[^<]*' mecanum/*.html`);
+- Pages: every page's version lives in its title (`grep -o '<title>[^<]*' *.html`);
   this file no longer copies them, because the copies went stale. A nav change (scripts/site-nav.js) rewrites every page, so every versioned page
   needs its build number raised in the same commit (title, plus APP_VERSION / EDITOR_VERSION
   where a page has one, the title in scripts/square-figs.py, then
@@ -387,7 +402,7 @@ Blockly guide and maps (2026-11-10). The user: an intro to programming with Bloc
 simulator, simple things first, and 10 maps from simple to hard where sensors and logic are
 needed (walls that appear and disappear, tiles that change), in the step-sheet style; plus a
 set of useful subroutines (simple and tunable) "not right in their face". Done:
-mecanum/blockly-guide.html (Programming with Blockly 0.1.0, two printed pages, PDF
+blockly-guide.html (Programming with Blockly 0.1.0, two printed pages, PDF
 resources/blockly-guide.pdf; `python3 scripts/blockly-guide.py`, block pictures
 `node temp/shot-guide-blocks.js`, PDF `node temp/print-guide.js`), the maps and the toolbox
 in Blockly (see CLAUDE.md), maps-e2e. Linked from Home and Blockly's Help. Not tried by kids
@@ -395,7 +410,7 @@ yet; the maps' difficulty and the toolbox's numbers are guesses to tune after cl
 
 The Blockly screen (2026-11-10, the user: "a full page overview of the blockly environment -
 label what everything is ... then a secondary page with additional callout details"):
-mecanum/blockly-tour.html (0.1.0, two printed pages, resources/blockly-tour.pdf). Page 1: the
+blockly-tour.html (0.1.0, two printed pages, resources/blockly-tour.pdf). Page 1: the
 whole editor (no site nav or title bar) with 25 numbered markers and a legend; page 2:
 close-ups of the simulator (A-K), a block and its right-click menu (a-k), the console's line
 kinds (1-11), tips. Remake: `node scripts/blockly-tour-shots.js` (screenshots + marker
@@ -407,7 +422,7 @@ shots whenever the editor's layout changes.
 Blockly tips and tricks (2026-11-12, the user: "a general blockly programming tips/guide. Use
 variables. Initialize them with text or math. right click to duplicate blocks. click on the gear
 in subroutines to set values ... especially all the things that are hidden or hard to discover.
-As well as the basics."): mecanum/blockly-tips.html (0.1.0, two printed pages,
+As well as the basics."): blockly-tips.html (0.1.0, two printed pages,
 resources/blockly-tips.pdf), 24 cards, the hard-to-find ones tagged HIDDEN. Page 1: loose blocks,
 Ctrl+drag / X pulls one block out, Duplicate (D), keys, number slots, variables started with a
 number, math, text, a sensor, change by, rename/delete. Page 2: subroutines, the gear (inputs),
@@ -421,7 +436,7 @@ Blockly guide tile, Blockly 0.1.26's Help and the guide (0.1.2).
 Debugging with Blockly (2026-11-12, the user: "a debugging guide. Both general debugging and
 our specific flavor" - say with the same variable the program uses, reset variables at the
 start, clear the console, console commands like u, organizing with subroutines, and "should they
-or should they not shadow variable names in subroutines?"): mecanum/blockly-debug.html (0.1.0,
+or should they not shadow variable names in subroutines?"): blockly-debug.html (0.1.0,
 two printed pages, resources/blockly-debug.pdf). Measured in the simulator (Blockly 0.1.26):
 every RUN starts all variables empty (say shows "undefined", change by starts at 0); a drive
 whose slot holds an unset variable or text is SKIPPED with no warning; a subroutine input
@@ -472,7 +487,7 @@ in "if" blocks. Done: firmware 0.10.87 (ir.ino + programming.ino: USE_LIGHT_BACK
 sonar on, Echo A2 / Trig A3; all four shared sketches bumped; ir 30150 B, programming
 26322 B), Blockly 0.1.18 (sonar first in the distance blocks' dropdown, the wall examples
 use the sonar, new live example "Look first": repeat 10, if sonar closer than 300 mm turn
-right 90, else forward 200), the sheet mecanum/sonar-build.html + resources/sonar-sheet.pdf,
+right 90, else forward 200), the sheet sonar-build.html + resources/sonar-sheet.pdf,
 wiring / light / ir pages without the back LDR. The robots must be reflashed with 0.10.87
 for the sonar. NOT checked on a real robot: the sonar reading over Bluetooth while a Blockly
 program runs (half-duplex: one command at a time), and whether the kit already wired the
@@ -486,14 +501,14 @@ everyone is good and there is time, the Bluetooth modules go on and loaner phone
 for the first time. Nothing Bluetooth has run on a real robot or a real phone yet, so:
 try ONE bot and ONE loaner phone before class (Android, Chrome 138 or newer, pair the module
 in the phone's Bluetooth settings with PIN 1234 or 0000, then the Sticks page,
-robotics.makerlabkids.com/mecanum/sticks, "Serial", pick the module). Every module
+robotics.makerlabkids.com/sticks, "Serial", pick the module). Every module
 arrives with the same name (HC-05 / HC-06): name them first (`kN<name>;` over USB, then
 power off and on; never confirmed on an HC-06) or pair one bot at a time with the others
 switched off. iPhones cannot connect. The light code has not changed since 0.10.84.
 
 Bluetooth sheet (2026-11-05). The user liked the light sensor build sheet ("nice graphics
 and step by step") and asked for the same for Bluetooth, to print for class:
-**mecanum/bluetooth-build.html** (How to Plug In Bluetooth, one letter page, first in the
+**bluetooth-build.html** (How to Plug In Bluetooth, one letter page, first in the
 Bluetooth subnav as "Plug in the module") and its print-ready copy
 **resources/bluetooth-sheet.pdf**. Where the wires are (the user, 2026-11-05): a hole in
 the chassis BETWEEN the sonar bracket and the Arduino / driver tower, not under the
@@ -526,7 +541,7 @@ strafe well: two wheels (a diagonal pair) are barely turning while the other two
 furiously spinning."
 - Room: programming.ino is 25942 bytes (80%, 6314 free), 904 bytes of RAM free. None of
   it was needed: the sketches already take `m` test moves, `km<i>=<v>;`, `kw;`, `kd;` over
-  Bluetooth, so the calibration is a page, **mecanum/tune.html** (Tune the robot 0.1.0, in
+  Bluetooth, so the calibration is a page, **tune.html** (Tune the robot 0.1.0, in
   the Bluetooth subnav). No firmware change, no reflash, works on ir.ino and
   programming.ino as they are (0.10.86 tested).
 - 1 Turn: "Turn right 4 times" (four `m0,0,90;`), then the kid turns a picture of the
@@ -570,7 +585,7 @@ Not done yet (next steps, in order):
    Blocks on a computer, including a 16-step slot and STOP during a run.
 2. DONE 2026-11-05 for phone driving (the user: "how do we connect with bluetooth or
    drive with sticks... that needs to be enabled now"): "Bluetooth" is in the nav, with
-   a kid page mecanum/bluetooth.html (How to connect: the Bluetooth button first, no PIN;
+   a kid page bluetooth.html (How to connect: the Bluetooth button first, no PIN;
    robot not in the list = pair in Settings with 1234 / 0000, then Serial; how the sticks
    work; troubleshooting; a QR code to Sticks) and Sticks itself (out of "set aside", its
    narrow-screen Back link goes to the guide). The connect steps come from what the user
@@ -584,7 +599,7 @@ Not done yet (next steps, in order):
    second (plug in the module, connect, Sticks), the sketch card says ir.ino /
    programming.ino 0.10.86. Blocks is no longer a tease. Same day the nav changed: the
    "Bluetooth" item is labeled "Sticks" (same link, subnav still "Bluetooth"), and
-   "Calibration" is a top-level item for mecanum/tune.html, out of the Bluetooth subnav.
+   "Calibration" is a top-level item for tune.html, out of the Bluetooth subnav.
    And Blocks breathes in the nav as this week's lesson (FEATURED in site-nav.js; move or
    clear it when the lesson changes). "Programming" left the top nav: the "IR Remote" item
    (was "Remote guide") is a section with Remote guide, Programming with IR Remote (ir.html)
@@ -654,7 +669,7 @@ Not done yet (next steps, in order):
 
 Blockly 0.1.29 (2026-12-03): the user reported that "the shared code" (a loops + sonar
 example) reached only their own computer. Cause: it was an uncommitted edit in
-mecanum/blocks.html, so the live site never had it. What everyone sees is only what is
+blocks.html, so the live site never had it. What everyone sees is only what is
 pushed: the + New demos and examples are in the page source; a kid's tabs live in that
 browser's localStorage only. The Robot chip used to say "Robot: shared", which read as
 "shared with everyone"; it is now "Tabs: this computer" (the set with no robot name), its
@@ -826,7 +841,7 @@ Robots and firmware:
    rewired connector, LDR and resistor and it still only "sometimes sees the light", and
    they could not get cleanly through the calibration. Open: whether that bot's LDRs are
    wired and soldered right, so 0.10.82 ships the tools to tell: a live light-sensor
-   readout on the instructor console of mecanum/ir.html ("Watch the light sensors": it
+   readout on the instructor console of ir.html ("Watch the light sensors": it
    asks `b` over and over and shows left, right and back with the range each has covered)
    and a tick plus "light: # # - press 1 to follow, 2 to run away" when `# #` is armed,
    so a dropped `#` is not mistaken for the 5 s window running out. Ask what the readings
@@ -860,7 +875,7 @@ Site and tests:
    fresh container: `npm run test:mecanum` is 6 of 12 failed, and the six are exactly
    these three in both usb and bt. The other six (calpage usb/bt, program usb/bt, blocks
    usb, ir usb) pass, so that is what a healthy run looks like right now.
-9. mecanum/README.md still points at /arduinobot/remote.html, which lives on
+9. WORKSHOP-APP.md still points at /arduinobot/remote.html, which lives on
    makerlabkids.com, not here.
 10. The older 2WD pages under arduinobot/ are still in the makerlabkids repo (not this one).
 
@@ -895,7 +910,7 @@ item for the guide, or a code fix).
    frames of a held key (hold-to-drive needs repeats, IR_RELEASE_MS 250). Tapping still
    works every time, which makes it look like a robot bug. Fix: new remote battery
    (probably a CR2025 coin cell, not checked against the kit). CLOSED: troubleshooting
-   item (row in mecanum/ir.html since 0.1.18).
+   item (row in ir.html since 0.1.18).
 2. 2026-10-30, light follower bots (0.10.80): start fine, then keep driving with no
    flashlight. Cause: the room-light level froze while the light was "seen", so a brighter
    floor counted as the flashlight; also mismatched LDRs. CLOSED: code fix in 0.10.81

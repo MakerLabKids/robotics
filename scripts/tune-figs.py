@@ -1,5 +1,5 @@
 # Puts the shared top-view robot drawing (robot_svg.bot_top, the Blocks
-# simulator's robot) into mecanum/tune.html, between its marker comments:
+# simulator's robot) into tune.html, between its marker comments:
 #   <!-- bot:dial -->...<!-- /bot:dial -->     the robot the turn dial rotates
 #   <!-- bot:slide -->...<!-- /bot:slide -->   the robot under the wheel-pair outlines
 # Run: python3 scripts/tune-figs.py   (safe to rerun; standard library only)
@@ -10,7 +10,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from robot_svg import bot_top
 
-PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mecanum", "tune.html")
+PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tune.html")
 
 with open(PAGE, encoding="utf-8") as f:
     source = f.read()
@@ -24,4 +24,4 @@ for name in ("dial", "slide"):
 
 with open(PAGE, "w", encoding="utf-8") as f:
     f.write(source)
-print("wrote the robot drawings into mecanum/tune.html")
+print("wrote the robot drawings into tune.html")

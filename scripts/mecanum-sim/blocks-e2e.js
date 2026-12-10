@@ -52,7 +52,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   page.on('pageerror', (e) => pageErrors.push(e.message));
   const dialogs = [];
   page.on('dialog', (d) => { dialogs.push(d.message()); d.dismiss(); });
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/blocks.html`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${PORT}/blocks.html`, { waitUntil: 'load' });
   await sleep(1500);
   // 0.1.30: a fresh computer starts with one empty tab; the demos are under Examples
   const fresh = await page.evaluate(() => programStore.programs.map((p) => p.name));

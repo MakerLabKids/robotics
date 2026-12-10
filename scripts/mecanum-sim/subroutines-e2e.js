@@ -1,4 +1,4 @@
-// subroutines-e2e: the ready-made subroutines (readyMadeSubroutineLibrary in mecanum/blocks.html).
+// subroutines-e2e: the ready-made subroutines (readyMadeSubroutineLibrary in blocks.html).
 // 1. The bottom of the Subroutines category lists them, folded, under their group labels.
 // 2. A mouse drag of one into the program lands it unfolded.
 // 3. Every one runs in the simulator, called with sensible inputs, to its end without an error.
@@ -35,7 +35,7 @@ const CALLS = {
   const errors = []; page.on("pageerror", (e) => errors.push(String(e)));
   page.on("dialog", (d) => d.dismiss());
   await page.setViewport({ width: 1300, height: 900 });
-  await page.goto("http://127.0.0.1:" + port + "/mecanum/blocks", { waitUntil: "load" });
+  await page.goto("http://127.0.0.1:" + port + "/blocks", { waitUntil: "load" });
   await sleep(1500);
 
   const library = await page.evaluate(() => readyMadeSubroutineLibrary().subroutines.map((s) => ({ name: s.name, group: s.group, inputs: s.inputs, returns: s.definition.type === "procedures_defreturn" })));

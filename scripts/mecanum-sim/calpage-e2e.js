@@ -1,4 +1,4 @@
-// End-to-end: mecanum/calibration.html (calibrating by hand, one number at a time) against
+// End-to-end: calibration.html (calibrating by hand, one number at a time) against
 // calibration/calibration.ino in simavr. Step 2, start power: Find it (Yes / No answers only),
 // then Check the code. Run: node scripts/mecanum-sim/calpage-e2e.js [bt]
 const { spawn, execSync } = require('child_process');
@@ -35,7 +35,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/calibration.html`, { waitUntil: 'load' });
+  await page.goto(`http://127.0.0.1:${PORT}/calibration.html`, { waitUntil: 'load' });
   await page.exposeFunction('simWrite', (bytes) => sim.stdin.write(Buffer.from(bytes)));
   sim.stdout.on('data', (chunk) => {
     simLog += chunk.toString();
@@ -290,7 +290,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   check(await page.evaluate(() => /Stopped/.test(document.getElementById('startWorking').textContent)), 'STOP ends the test');
 
   // (clicks in this test scroll the page themselves, so the page's own code is checked instead)
-  const pageSource = require('fs').readFileSync(path.join(root, 'mecanum', 'calibration.html'), 'utf8');
+  const pageSource = require('fs').readFileSync(path.join(root, 'calibration.html'), 'utf8');
   check(!/scrollIntoView|scrollTo\(|\.focus\(/.test(pageSource), 'the page never scrolls or moves the cursor by itself');
   check(!(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)), 'no horizontal scroll at 390 px');
   check(pageErrors.length === 0, 'no page errors' + (pageErrors.length ? ': ' + pageErrors.join(' | ') : ''));

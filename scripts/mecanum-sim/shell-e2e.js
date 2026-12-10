@@ -1,4 +1,4 @@
-// End-to-end: the robot shell (mecanum/robot.html + robot-host.js + robot-client.js).
+// End-to-end: the robot shell (robot.html + robot-host.js + robot-client.js).
 // One connection, made on one page, must survive going from page to page: Sticks -> Blockly
 // -> Tune -> Programming with IR Remote -> Sticks, over a serial port and over Bluetooth LE,
 // with programming.ino in simavr answering. The fake port and the fake Bluetooth device live
@@ -152,9 +152,9 @@ function installFakes() {
   check(/programming v\d+\.\d+\.\d+/.test(simLog), 'robot booted (programming.ino)');
 
   // ---- A robot page opened on its own moves into the shell ----
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/sticks`, { waitUntil: 'load' });
-  await waitFor(async () => pageFrame() && (await framePath()) === '/mecanum/sticks', 'Sticks in the shell');
-  check(new URL(page.url()).pathname === '/mecanum/robot' && new URL(page.url()).hash === '#/mecanum/sticks', 'Sticks opened on its own is now /mecanum/robot#/mecanum/sticks: ' + page.url());
+  await page.goto(`http://127.0.0.1:${PORT}/sticks`, { waitUntil: 'load' });
+  await waitFor(async () => pageFrame() && (await framePath()) === '/sticks', 'Sticks in the shell');
+  check(new URL(page.url()).pathname === '/robot' && new URL(page.url()).hash === '#/sticks', 'Sticks opened on its own is now /robot#/sticks: ' + page.url());
   check(await page.evaluate(() => document.title) === await inPage(() => document.title), 'the shell takes the page\'s title: ' + await page.evaluate(() => document.title));
   check(await inPage(() => Boolean(window.mlkShell) && window.mlkShell.kind() === ''), 'Sticks knows it is in the shell, nothing connected yet');
 
@@ -174,8 +174,8 @@ function installFakes() {
   check(simLog.length > heardBefore, 'the robot answered');
 
   // ---- to Blockly: still connected, no list, no second open ----
-  await tapLink('/mecanum/blocks');
-  check(new URL(page.url()).hash === '#/mecanum/blocks', 'the address follows the page: ' + page.url());
+  await tapLink('/blocks');
+  check(new URL(page.url()).hash === '#/blocks', 'the address follows the page: ' + page.url());
   await waitFor(() => inPage(() => robotLink.isConnected && robotLink.kind === 'serial'), 'Blockly connected without asking');
   check(await fake('fake.serialRequests') === 1 && await fake('fake.serialOpens') === 1 && await fake('fake.serialCloses') === 0,
     'Blockly: the same port, never asked for or opened again, never closed');
@@ -190,7 +190,7 @@ function installFakes() {
   await sleep(500);
 
   // ---- to Tune: reads the robot's numbers over the same link ----
-  await tapLink('/mecanum/tune');
+  await tapLink('/tune');
   await waitFor(() => inPage(() => Boolean(link) && robot.numbers !== null), 'Tune connected and read the robot\'s numbers', 15000);
   check(await inPage(() => Math.abs(robot.numbers[6] - 0.612) < 0.002), 'Tune read the turn number from the robot: ' + await inPage(() => robot.numbers && robot.numbers[6]));
   check(await fake('fake.serialOpens') === 1 && await fake('fake.serialCloses') === 0, 'Tune: still the first open, never closed');
@@ -200,13 +200,13 @@ function installFakes() {
   await waitFor(() => inPage(() => busy === ''), 'the turn to end', 10000);
 
   // ---- to Programming with IR Remote, then back to Sticks ----
-  await tapLink('/mecanum/remote-guide');
+  await tapLink('/remote-guide');
   check(!(await inPage(() => Boolean(window.mlkShell))), 'a page without a robot link (the Remote guide) shows in the shell too');
-  await page.evaluate(() => { location.hash = '#/mecanum/ir'; });
-  await waitFor(async () => (await framePath()) === '/mecanum/ir', 'the address bar moves the frame (Programming with IR Remote)');
+  await page.evaluate(() => { location.hash = '#/ir'; });
+  await waitFor(async () => (await framePath()) === '/ir', 'the address bar moves the frame (Programming with IR Remote)');
   await waitFor(() => inPage(() => Boolean(link)), 'Programming with IR Remote connected without asking');
-  await page.evaluate(() => { location.hash = '#/mecanum/sticks'; });
-  await waitFor(async () => (await framePath()) === '/mecanum/sticks', 'back to Sticks');
+  await page.evaluate(() => { location.hash = '#/sticks'; });
+  await waitFor(async () => (await framePath()) === '/sticks', 'back to Sticks');
   await waitFor(() => inPage(() => Boolean(link) && link.kind === 'usb'), 'Sticks connected again without asking');
   check(await fake('fake.serialRequests') === 1 && await fake('fake.serialOpens') === 1 && await fake('fake.serialCloses') === 0,
     'five pages, one port: asked for once, opened once (the Uno reset once), never closed');
@@ -220,7 +220,7 @@ function installFakes() {
   await pageFrame().click('#connectUsbButton');
   await waitFor(() => fake('fake.serialCloses === 1'), 'Disconnect closes the port');
   check(await page.evaluate(() => window.mlkRobotHost.kind()) === '', 'the shell has no link after Disconnect');
-  await tapLink('/mecanum/blocks');
+  await tapLink('/blocks');
   await sleep(500);
   check(!(await inPage(() => robotLink.isConnected)), 'Blockly after a Disconnect: not connected');
 
@@ -236,12 +236,12 @@ function installFakes() {
   check(moving(await pwm()), 'Bluetooth: a move from Blockly drives the robot');
   await inPage(() => sendStopToRobot());
   await sleep(500);
-  // Blockly's menu: Sticks goes to /mecanum/robot#/mecanum/sticks; in the frame that shell becomes the page
-  await tapLink('/mecanum/robot#/mecanum/sticks', '/mecanum/sticks');
+  // Blockly's menu: Sticks goes to /robot#/sticks; in the frame that shell becomes the page
+  await tapLink('/robot#/sticks', '/sticks');
   await waitFor(() => inPage(() => Boolean(link) && link.kind === 'ble'), 'Sticks on the same Bluetooth link');
-  await tapLink('/mecanum/tune');
+  await tapLink('/tune');
   await waitFor(() => inPage(() => Boolean(link) && robot.numbers !== null), 'Tune read the numbers over Bluetooth', 15000);
-  await tapLink('/mecanum/blocks');
+  await tapLink('/blocks');
   await waitFor(() => inPage(() => robotLink.isConnected && robotLink.kind === 'bluetooth'), 'Blockly back on the same Bluetooth link');
   check(await fake('fake.bleRequests') === 1 && await fake('fake.bleConnects') === 1 && await fake('fake.bleDisconnects') === 0,
     'four pages, one Bluetooth device: asked for once, connected once, never dropped');
@@ -255,11 +255,11 @@ function installFakes() {
   await waitFor(() => fake('fake.bleDisconnects === 1'), 'Disconnect drops Bluetooth');
 
   // ---- USB unplugged while Tune is open: the page hears it, the shell lets go ----
-  await page.evaluate(() => { fake.mode = 'serial'; location.hash = '#/mecanum/sticks'; });
-  await waitFor(async () => (await framePath()) === '/mecanum/sticks', 'Sticks again');
+  await page.evaluate(() => { fake.mode = 'serial'; location.hash = '#/sticks'; });
+  await waitFor(async () => (await framePath()) === '/sticks', 'Sticks again');
   await pageFrame().click('#connectUsbButton');
   await waitFor(() => inPage(() => Boolean(link) && link.kind === 'usb'), 'Sticks connected over serial again');
-  await tapLink('/mecanum/tune');
+  await tapLink('/tune');
   await waitFor(() => inPage(() => Boolean(link) && robot.numbers !== null), 'Tune on the new serial link', 15000);
   await page.evaluate(() => { fake.controller.error(new Error('The device has been lost.')); fake.portOpen = false; fake.port.fire('disconnect', { type: 'disconnect' }); });
   await waitFor(() => inPage(() => !link), 'Tune notices the robot is gone');
@@ -289,14 +289,22 @@ function installFakes() {
   await page.setRequestInterception(false);
 
   // ---- the shell never frames another site ----
-  await page.goto(`http://127.0.0.1:${PORT}/mecanum/robot#/mecanum/blocks`, { waitUntil: 'load' });
-  await waitFor(async () => (await framePath()) === '/mecanum/blocks', 'the shell on Blockly');
-  check(await page.evaluate(() => { location.hash = '#//evil.example/x'; return true; }) && await waitFor(async () => (await framePath()) === '/mecanum/sticks', 'an address off the site falls back to Sticks'), 'the shell never frames another site');
+  await page.goto(`http://127.0.0.1:${PORT}/robot#/blocks`, { waitUntil: 'load' });
+  await waitFor(async () => (await framePath()) === '/blocks', 'the shell on Blockly');
+  check(await page.evaluate(() => { location.hash = '#//evil.example/x'; return true; }) && await waitFor(async () => (await framePath()) === '/sticks', 'an address off the site falls back to Sticks'), 'the shell never frames another site');
+
+  // ---- links from before 2026-12-10 (the printed guide's QR codes): /mecanum/... still lands on the page ----
+  await page.goto(`http://127.0.0.1:${PORT}/mecanum/robot#/mecanum/tune`, { waitUntil: 'load' });
+  await waitFor(async () => (await framePath()) === '/tune', 'an old shell link (/mecanum/robot#/mecanum/tune) on Tune');
+  check(new URL(page.url()).pathname === '/robot' && new URL(page.url()).hash === '#/tune', 'an old shell link becomes /robot#/tune: ' + page.url());
+  await page.goto(`http://127.0.0.1:${PORT}/mecanum/sticks`, { waitUntil: 'load' });
+  await waitFor(async () => (await framePath()) === '/sticks', 'the printed /mecanum/sticks on Sticks');
+  check(new URL(page.url()).pathname === '/robot' && new URL(page.url()).hash === '#/sticks', 'the printed /mecanum/sticks becomes /robot#/sticks: ' + page.url());
 
   // ---- ?shell=0 and a test browser stay on their own ----
   const solo = await browser.newPage();
-  await solo.goto(`http://127.0.0.1:${PORT}/mecanum/tune?shell=0`, { waitUntil: 'load' });
-  check(new URL(solo.url()).pathname === '/mecanum/tune', '?shell=0: Tune stays on its own');
+  await solo.goto(`http://127.0.0.1:${PORT}/tune?shell=0`, { waitUntil: 'load' });
+  check(new URL(solo.url()).pathname === '/tune', '?shell=0: Tune stays on its own');
   await solo.close();
 
   check(pageErrors.length === 0, 'no page errors' + (pageErrors.length ? ': ' + pageErrors.join(' | ') : ''));

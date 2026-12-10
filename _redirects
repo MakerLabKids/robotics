@@ -9,34 +9,73 @@
 /cheatsheet.html /archive/2wd/cheatsheet 301
 /setup /archive/2wd/setup 301
 /setup.html /archive/2wd/setup 301
-/lessons/* /archive/2wd/lessons/:splat 301
+# (the 2WD lessons, one by one: /lessons/ itself is the mecanum lessons since 2026-12-10)
+/lessons/01-robot-or-not /archive/2wd/lessons/01-robot-or-not 301
+/lessons/01-robot-or-not.html /archive/2wd/lessons/01-robot-or-not 301
+/lessons/02-driving-and-the-remote /archive/2wd/lessons/02-driving-and-the-remote 301
+/lessons/02-driving-and-the-remote.html /archive/2wd/lessons/02-driving-and-the-remote 301
+/lessons/03-sensors /archive/2wd/lessons/03-sensors 301
+/lessons/03-sensors.html /archive/2wd/lessons/03-sensors 301
+/lessons/04-calibration /archive/2wd/lessons/04-calibration 301
+/lessons/04-calibration.html /archive/2wd/lessons/04-calibration 301
+/lessons/05-first-program /archive/2wd/lessons/05-first-program 301
+/lessons/05-first-program.html /archive/2wd/lessons/05-first-program 301
+/lessons/06-loops /archive/2wd/lessons/06-loops 301
+/lessons/06-loops.html /archive/2wd/lessons/06-loops 301
+/lessons/07-if-sensor /archive/2wd/lessons/07-if-sensor 301
+/lessons/07-if-sensor.html /archive/2wd/lessons/07-if-sensor 301
+/lessons/08-line-following /archive/2wd/lessons/08-line-following 301
+/lessons/08-line-following.html /archive/2wd/lessons/08-line-following 301
+/lessons/09-avoid-and-seek /archive/2wd/lessons/09-avoid-and-seek 301
+/lessons/09-avoid-and-seek.html /archive/2wd/lessons/09-avoid-and-seek 301
+/lessons/10-maze-race /archive/2wd/lessons/10-maze-race 301
+/lessons/10-maze-race.html /archive/2wd/lessons/10-maze-race 301
+/lessons/11-speed-and-traction /archive/2wd/lessons/11-speed-and-traction 301
+/lessons/11-speed-and-traction.html /archive/2wd/lessons/11-speed-and-traction 301
+/lessons/12-when-sensors-lie /archive/2wd/lessons/12-when-sensors-lie 301
+/lessons/12-when-sensors-lie.html /archive/2wd/lessons/12-when-sensors-lie 301
+/lessons/13-two-robots-one-room /archive/2wd/lessons/13-two-robots-one-room 301
+/lessons/13-two-robots-one-room.html /archive/2wd/lessons/13-two-robots-one-room 301
+/lessons/14-design-your-own-behaviour /archive/2wd/lessons/14-design-your-own-behaviour 301
+/lessons/14-design-your-own-behaviour.html /archive/2wd/lessons/14-design-your-own-behaviour 301
+/lessons/15-show-and-tell /archive/2wd/lessons/15-show-and-tell 301
+/lessons/15-show-and-tell.html /archive/2wd/lessons/15-show-and-tell 301
 /robot_kernel/* /archive/2wd/robot_kernel/:splat 301
 /robot_kernel.ino /archive/robot_kernel-0.1.13.ino 301
 /flyers/* /archive/flyers/:splat 301
 
-# Mecanum lessons lost their numbers (2026-10-22)
-/mecanum/lessons/01-robot-or-not /mecanum/lessons/robot-or-not 301
-/mecanum/lessons/01-robot-or-not.html /mecanum/lessons/robot-or-not 301
-/mecanum/lessons/02-sensing /mecanum/lessons/sensing 301
-/mecanum/lessons/02-sensing.html /mecanum/lessons/sensing 301
-/mecanum/lessons/03-open-and-closed-loop /mecanum/lessons/open-and-closed-loop 301
-/mecanum/lessons/03-open-and-closed-loop.html /mecanum/lessons/open-and-closed-loop 301
-/mecanum/lessons/04-calibration /mecanum/lessons/calibration 301
-/mecanum/lessons/04-calibration.html /mecanum/lessons/calibration 301
-/mecanum/lessons/05-moving-in-new-ways /mecanum/lessons/moving-in-new-ways 301
-/mecanum/lessons/05-moving-in-new-ways.html /mecanum/lessons/moving-in-new-ways 301
-/mecanum/lessons/06-feedback-tuning /mecanum/lessons/feedback-tuning 301
-/mecanum/lessons/06-feedback-tuning.html /mecanum/lessons/feedback-tuning 301
-/mecanum/lessons/07-buses-and-addresses /mecanum/lessons/buses-and-addresses 301
-/mecanum/lessons/07-buses-and-addresses.html /mecanum/lessons/buses-and-addresses 301
-/mecanum/lessons/08-failing-safely /mecanum/lessons/failing-safely 301
-/mecanum/lessons/08-failing-safely.html /mecanum/lessons/failing-safely 301
-/mecanum/lessons/09-robots-go-wrong /mecanum/lessons/robots-go-wrong 301
-/mecanum/lessons/09-robots-go-wrong.html /mecanum/lessons/robots-go-wrong 301
-/mecanum/lessons/10-trade-offs /mecanum/lessons/trade-offs 301
-/mecanum/lessons/10-trade-offs.html /mecanum/lessons/trade-offs 301
+# Mecanum lessons lost their numbers (2026-10-22); they moved from /mecanum/lessons/ to /lessons/ (2026-12-10)
+/mecanum/lessons/01-robot-or-not /lessons/robot-or-not 301
+/mecanum/lessons/01-robot-or-not.html /lessons/robot-or-not 301
+/mecanum/lessons/02-sensing /lessons/sensing 301
+/mecanum/lessons/02-sensing.html /lessons/sensing 301
+/mecanum/lessons/03-open-and-closed-loop /lessons/open-and-closed-loop 301
+/mecanum/lessons/03-open-and-closed-loop.html /lessons/open-and-closed-loop 301
+/mecanum/lessons/04-calibration /lessons/calibration 301
+/mecanum/lessons/04-calibration.html /lessons/calibration 301
+/mecanum/lessons/05-moving-in-new-ways /lessons/moving-in-new-ways 301
+/mecanum/lessons/05-moving-in-new-ways.html /lessons/moving-in-new-ways 301
+/mecanum/lessons/06-feedback-tuning /lessons/feedback-tuning 301
+/mecanum/lessons/06-feedback-tuning.html /lessons/feedback-tuning 301
+/mecanum/lessons/07-buses-and-addresses /lessons/buses-and-addresses 301
+/mecanum/lessons/07-buses-and-addresses.html /lessons/buses-and-addresses 301
+/mecanum/lessons/08-failing-safely /lessons/failing-safely 301
+/mecanum/lessons/08-failing-safely.html /lessons/failing-safely 301
+/mecanum/lessons/09-robots-go-wrong /lessons/robots-go-wrong 301
+/mecanum/lessons/09-robots-go-wrong.html /lessons/robots-go-wrong 301
+/mecanum/lessons/10-trade-offs /lessons/trade-offs 301
+/mecanum/lessons/10-trade-offs.html /lessons/trade-offs 301
 # Parts links printed in the user guide (section 11): the guide's parts page until each gets its store link
 /parts/* /guide/#ref-parts 302
 
 # The remote-only sketch retired to /archive/ir/ (2026-12-08)
 /ir/* /archive/ir/:splat 301
+
+# Every page moved out of /mecanum/ to the site root (2026-12-10). The printed guide 1.0.0 and the PDF
+# sheets in resources/ link to /mecanum/... (QR codes too): these keep them working. The shell's
+# old links (/mecanum/robot#/mecanum/sticks) keep their # part; robot.html drops the old prefix.
+/mecanum /app 301
+/mecanum/ /app 301
+/mecanum/index /app 301
+/mecanum/index.html /app 301
+/mecanum/* /:splat 301

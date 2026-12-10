@@ -1,5 +1,5 @@
 # Draws the two motor shield pictures of the Bluetooth sheet and puts them into
-# mecanum/bluetooth-build.html, between its marker comments:
+# bluetooth-build.html, between its marker comments:
 #   <!-- bt:board -->...<!-- /bt:board -->     the shield from above: where the analog header is
 #   <!-- bt:header -->...<!-- /bt:header -->   close-up of the header with the four plugs in an L
 # They are the light sensor sheet's drawings (board_overview and header_closeup in
@@ -10,7 +10,7 @@ import os
 import re
 import sys
 
-PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mecanum", "bluetooth-build.html")
+PAGE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "bluetooth-build.html")
 MARK = "#e65100"
 # (wire colors in the pictures only: the text never names one, the kids' wires are any color)
 PLUGS = [(0, 0, "#d42a2a"), (0, 1, "#161616"), (0, 2, "#1f6fd1"), (1, 2, "#f6c21c")]   # column, row, dot
@@ -92,4 +92,4 @@ for name, drawing in (("board", board_overview()), ("header", header_closeup()))
 
 with open(PAGE, "w", encoding="utf-8") as f:
     f.write(source)
-print("wrote the shield drawings into mecanum/bluetooth-build.html")
+print("wrote the shield drawings into bluetooth-build.html")

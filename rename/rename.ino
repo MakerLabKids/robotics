@@ -1,7 +1,7 @@
-// rename.ino   (v0.2.4 - names the robot: its Bluetooth module (the kit's HC-06, or an HC-05) gets the
+// rename.ino   (v0.2.5 - names the robot: its Bluetooth module (the kit's HC-06, or an HC-05) gets the
 //               robot's name, so a room full of robots is not a list of ten "HC-06"s)
 //
-// Flash this, open mecanum/rename.html, connect with the USB cable, type
+// Flash this, open https://robotics.makerlabkids.com/rename, connect with the USB cable, type
 // the name, Rename: the module is renamed on the spot (it only takes commands
 // while nothing is connected to it over Bluetooth) and answers OKsetname.
 // Then flash mecanum_holonomic.ino again. Connected over Bluetooth instead,
@@ -39,7 +39,7 @@
 #include <avr/eeprom.h>
 #include <SoftwareSerial.h>
 
-#define FIRMWARE_VERSION "0.2.4"
+#define FIRMWARE_VERSION "0.2.5"
 #define SKETCH_NAME "rename"
 
 const byte BLUETOOTH_RX_PIN = A0;   // module TXD -> this pin

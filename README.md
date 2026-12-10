@@ -37,14 +37,16 @@ Enable the 20 MB guard once per clone: `git config core.hooksPath .githooks`.
 This repository is the source: edit and commit here. (Until 2026-10-21 these
 pages lived under /abot/ in the makerlabkids repository, which now redirects
 /abot/* to this site.) Wiring for the robot and its light sensors:
-`mecanum/wiring.html`.
+`wiring.html`.
 
 ## Where things are
 
 ```
 index.html            home
-mecanum/              the live pages (remote-guide, ir, challenges, light, wiring, blocks),
-                      lessons/, and the set-aside app, sticks, calibration, rename, holonomic
+*.html                the live pages at the site root (remote-guide, ir, challenges, light, sticks,
+                      tune, wiring, blocks, robot = the shell), lessons/, and the set-aside
+                      app.html (the Workshop app), calibration, rename, holonomic; until
+                      2026-12-10 they were under mecanum/, and _redirects sends /mecanum/* here
 programming/ mecanum_holonomic/ calibration/ rename/   the four sketches
 resources/            build PDFs (assembly instructions, wiring guide)
 archive/              /archive/: the set-aside list, the retired 2WD robot (2wd/), flyers and ir.ino (ir/)
@@ -52,6 +54,6 @@ css/                  site.css (home, lessons, archive) and nav.css (the shared 
 js/lesson-page.js     the lesson pages' script
 vendor/               Blockly, self-hosted (the Workshop app and the 2WD app use it)
 scripts/              tests and tools; site-nav.js writes the nav into every page
-_redirects            old URLs (2WD pages, numbered lessons) to their new homes
+_redirects            old URLs (/mecanum/*, 2WD pages, numbered lessons) to their new homes
 .assetsignore         repo files the site does not serve
 ```
