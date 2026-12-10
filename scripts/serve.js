@@ -28,16 +28,14 @@ function answerSoccer(request, response) {
 const redirects = fs.readFileSync(path.join(root, "_redirects"), "utf8").split("\n")
   .map((line) => line.trim()).filter((line) => line && !line.startsWith("#"))
   .map((line) => line.split(/\s+/)).map(([from, to, status]) => ({ from, to, status: parseInt(status || "302", 10) }));
+// as Cloudflare does it: every * rule first (in order; the * matches at least one character), then the exact ones
 function redirectFor(pathname) {
   for (const rule of redirects) {
-    if (rule.from.endsWith("/*")) {
-      const prefix = rule.from.slice(0, -1);
-      if (pathname.startsWith(prefix)) return { to: rule.to.replace(":splat", pathname.slice(prefix.length)), status: rule.status };
-    } else if (rule.from === pathname) {
-      return rule;
-    }
+    if (!rule.from.endsWith("*")) continue;
+    const prefix = rule.from.slice(0, -1);
+    if (pathname.startsWith(prefix) && pathname.length > prefix.length) return { to: rule.to.replace(":splat", pathname.slice(prefix.length)), status: rule.status };
   }
-  return null;
+  return redirects.find((rule) => rule.from === pathname) || null;
 }
 http.createServer(function (request, response) {
   const [pathname, query] = request.url.split(/\?(.*)/s);

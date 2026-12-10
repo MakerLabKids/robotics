@@ -72,10 +72,86 @@
 /ir/* /archive/ir/:splat 301
 
 # Every page moved out of /mecanum/ to the site root (2026-12-10). The printed guide 1.0.0 and the PDF
-# sheets in resources/ link to /mecanum/... (QR codes too): these keep them working. The shell's
-# old links (/mecanum/robot#/mecanum/sticks) keep their # part; robot.html drops the old prefix.
+# sheets in resources/ link to /mecanum/... (QR codes too): these keep them working. One exact rule per
+# moved file, not one /mecanum/* rule: Cloudflare checks * rules before exact ones, so a /mecanum/* would
+# take the numbered-lesson rules above. The shell's old links (/mecanum/robot#/mecanum/sticks) keep their
+# # part; robot.html drops the old prefix.
 /mecanum /app 301
 /mecanum/ /app 301
 /mecanum/index /app 301
 /mecanum/index.html /app 301
-/mecanum/* /:splat 301
+/mecanum/lessons/ /lessons/ 301
+/mecanum/lessons/index /lessons/ 301
+/mecanum/blockly-debug /blockly-debug 301
+/mecanum/blockly-debug.html /blockly-debug 301
+/mecanum/blockly-guide /blockly-guide 301
+/mecanum/blockly-guide.html /blockly-guide 301
+/mecanum/blockly-subroutines /blockly-subroutines 301
+/mecanum/blockly-subroutines.html /blockly-subroutines 301
+/mecanum/blockly-tips /blockly-tips 301
+/mecanum/blockly-tips.html /blockly-tips 301
+/mecanum/blocks /blocks 301
+/mecanum/blocks.html /blocks 301
+/mecanum/bluetooth-build /bluetooth-build 301
+/mecanum/bluetooth-build.html /bluetooth-build 301
+/mecanum/bluetooth /bluetooth 301
+/mecanum/bluetooth.html /bluetooth 301
+/mecanum/calibration /calibration 301
+/mecanum/calibration.html /calibration 301
+/mecanum/challenges /challenges 301
+/mecanum/challenges.html /challenges 301
+/mecanum/holonomic /holonomic 301
+/mecanum/holonomic.html /holonomic 301
+/mecanum/ir /ir 301
+/mecanum/ir.html /ir 301
+/mecanum/lessons/buses-and-addresses /lessons/buses-and-addresses 301
+/mecanum/lessons/buses-and-addresses.html /lessons/buses-and-addresses 301
+/mecanum/lessons/calibration /lessons/calibration 301
+/mecanum/lessons/calibration.html /lessons/calibration 301
+/mecanum/lessons/failing-safely /lessons/failing-safely 301
+/mecanum/lessons/failing-safely.html /lessons/failing-safely 301
+/mecanum/lessons/feedback-tuning /lessons/feedback-tuning 301
+/mecanum/lessons/feedback-tuning.html /lessons/feedback-tuning 301
+/mecanum/lessons /lessons/ 301
+/mecanum/lessons/index.html /lessons/ 301
+/mecanum/lessons/moving-in-new-ways /lessons/moving-in-new-ways 301
+/mecanum/lessons/moving-in-new-ways.html /lessons/moving-in-new-ways 301
+/mecanum/lessons/open-and-closed-loop /lessons/open-and-closed-loop 301
+/mecanum/lessons/open-and-closed-loop.html /lessons/open-and-closed-loop 301
+/mecanum/lessons/robot-or-not /lessons/robot-or-not 301
+/mecanum/lessons/robot-or-not.html /lessons/robot-or-not 301
+/mecanum/lessons/robots-go-wrong /lessons/robots-go-wrong 301
+/mecanum/lessons/robots-go-wrong.html /lessons/robots-go-wrong 301
+/mecanum/lessons/sensing /lessons/sensing 301
+/mecanum/lessons/sensing.html /lessons/sensing 301
+/mecanum/lessons/trade-offs /lessons/trade-offs 301
+/mecanum/lessons/trade-offs.html /lessons/trade-offs 301
+/mecanum/light-build /light-build 301
+/mecanum/light-build.html /light-build 301
+/mecanum/blockly-tour /blockly-tour 301
+/mecanum/blockly-tour.html /blockly-tour 301
+/mecanum/light /light 301
+/mecanum/light.html /light 301
+/mecanum/remote-guide /remote-guide 301
+/mecanum/remote-guide.html /remote-guide 301
+/mecanum/rename /rename 301
+/mecanum/rename.html /rename 301
+/mecanum/robot-client.js /robot-client.js 301
+/mecanum/robot-host.js /robot-host.js 301
+/mecanum/robot /robot 301
+/mecanum/robot.html /robot 301
+/mecanum/sonar-build /sonar-build 301
+/mecanum/sonar-build.html /sonar-build 301
+/mecanum/square-if /square-if 301
+/mecanum/square-if.html /square-if 301
+/mecanum/square /square 301
+/mecanum/square.html /square 301
+/mecanum/sticks /sticks 301
+/mecanum/sticks.html /sticks 301
+/mecanum/tune /tune 301
+/mecanum/tune.html /tune 301
+/mecanum/versions.json /versions.json 301
+/mecanum/wiring /wiring 301
+/mecanum/wiring.html /wiring 301
+/mecanum/hardware/* /hardware/:splat 301
+/mecanum/vendor/* /vendor/:splat 301

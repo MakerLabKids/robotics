@@ -94,8 +94,10 @@ in resources/).
   with `<base href="/">`); mecanum/README.md is WORKSHOP-APP.md; Blockly's vendor files are in
   vendor/blockly, vendor/js-interpreter, vendor/qrcode; the local lafvin/ folder moved up too.
   The user's condition: the printed guide 1.0.0 must not break. Its QR codes and text say
-  robotics.makerlabkids.com/mecanum/sticks etc., so `_redirects` sends /mecanum/* to /:splat and
-  /mecanum/ to /app (keep these for good), and robot.html maps an old /mecanum/ in its # part.
+  robotics.makerlabkids.com/mecanum/sticks etc., so `_redirects` has one exact rule per moved
+  file (with and without .html) and /mecanum/ to /app (keep these for good). NOT one /mecanum/* rule:
+  Cloudflare checks * rules before exact ones (seen live), so it swallowed the numbered-lesson rules.
+  `node scripts/check-redirects.js` (in test:site) follows every old address the way Cloudflare does, and robot.html maps an old /mecanum/ in its # part.
   The old 2WD rule /lessons/* became one rule per numbered 2WD lesson, since /lessons/ is now the
   mecanum lessons. The guide's text and the resources/ PDFs were left as printed (they redirect);
   change their links at the next printing. The Sticks nav item goes straight to /robot#/sticks.

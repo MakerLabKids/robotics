@@ -3,9 +3,9 @@
 This repository is robotics.makerlabkids.com: the robot workshop pages and firmware
 that used to live under /abot/ on makerlabkids.com. The site root here is what
 /abot/ was there. The pages sit at the site root, so `ir.html` is https://robotics.makerlabkids.com/ir.
-Until 2026-12-10 they were under mecanum/ (/mecanum/ir); `_redirects` sends every /mecanum/* address
-to /* and /mecanum/ to /app (the Workshop app, app.html), and robot.html drops an old /mecanum/ from
-its # part. The printed guide 1.0.0 and the PDF sheets in resources/ still say /mecanum/...: keep
+Until 2026-12-10 they were under mecanum/ (/mecanum/ir); `_redirects` sends every old /mecanum/ address
+(one exact rule per file: Cloudflare checks * rules before exact ones) to the root and /mecanum/ to /app (the Workshop app, app.html), and robot.html drops an old /mecanum/ from
+its # part; `scripts/check-redirects.js` (in test:site) checks them all. The printed guide 1.0.0 and the PDF sheets in resources/ still say /mecanum/...: keep
 those redirects for good. A root page and a sketch folder can share a name (calibration.html and
 calibration/): /calibration serves the page (Cloudflare, scripts/serve.js and test-site.js agree).
 Links to the main site are absolute (https://makerlabkids.com/...).
