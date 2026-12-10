@@ -39,7 +39,10 @@ async function ensureSchema(env) {
 }
 
 export async function handleSurvey(request, env) {
-  return secure(await route(request, env));
+  const res = await route(request, env);
+  // Only the survey form itself may be listed by search engines; results and the rest never.
+  const path = new URL(request.url).pathname.replace(/\/+$/, '');
+  return secure(res, path === '/survey' && request.method === 'GET' && res.status === 200);
 }
 
 async function route(request, env) {
@@ -348,7 +351,7 @@ async function mark(request, env) {
   }
   let back = String(form.get('back') || '');
   if (!back.startsWith('/survey/results')) back = '/survey/results?key=' + encodeURIComponent(form.get('key'));
-  return new Response(null, { status: 303, headers: { location: back, 'cache-control': 'no-store' } });
+  return new Response(null, { status: 303, headers: { location: back, 'cache-control': 'no-store, no-transform' } });
 }
 
 // The spreadsheet has every response, tests too: the Test column says which ones the results page leaves out.
@@ -374,7 +377,7 @@ async function resultsCsv(url, env) {
     headers: {
       'content-type': 'text/csv; charset=utf-8',
       'content-disposition': 'attachment; filename="parent-survey-responses.csv"',
-      'cache-control': 'no-store',
+      'cache-control': 'no-store, no-transform',
     },
   });
 }
@@ -398,11 +401,11 @@ function formPage() {
     </fieldset>
     <button type="submit" class="send">Submit survey</button>
   </form>`;
-  return page(TITLE, body);
+  return page(TITLE, body, false, true);
 }
 
 function field(q) {
-  const legend = `<legend>${q.n ? q.n + '. ' : ''}${esc(q.label)}</legend>`;
+  const legend = `<legend id="${q.id}-label">${q.n ? q.n + '. ' : ''}${esc(q.label)}</legend>`;
   let inner = '';
   if (q.type === 'one' || q.type === 'many') {
     const kind = q.type === 'one' ? 'radio' : 'checkbox';
@@ -415,9 +418,9 @@ function field(q) {
       [1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${q.id}" value="${n}"><span>${n}</span></label>`).join('') +
       `</div><span class="end">5 · ${esc(q.high)}</span></div>`;
   } else if (q.type === 'short') {
-    inner = `<input type="text" name="${q.id}" maxlength="300" class="short">`;
+    inner = `<input type="text" name="${q.id}" maxlength="300" class="short" aria-labelledby="${q.id}-label">`;
   } else {
-    inner = `<textarea name="${q.id}" rows="4" maxlength="${MAX_TEXT}"></textarea>`;
+    inner = `<textarea name="${q.id}" rows="4" maxlength="${MAX_TEXT}" aria-labelledby="${q.id}-label"></textarea>`;
   }
   return `<fieldset class="q${q.sub ? ' sub' : ''}">${legend}${inner}</fieldset>`;
 }
@@ -427,18 +430,23 @@ function thanksPage() {
     <p class="muted">You can close this page.</p>`);
 }
 
-function page(title, body, wide = false) {
+const DESCRIPTION = 'A 3-minute anonymous survey for Maker Lab Kids after-school robotics parents: ' +
+  'tell us how the fall semester went and help plan Spring and Summer 2027 camps.';
+
+function page(title, body, wide = false, index = false) {
   return `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
+${index ? '' : '<meta name="robots" content="noindex">\n'}<meta name="description" content="${esc(DESCRIPTION)}">
 <title>${esc(title)}</title>
-<style>${css(wide)}</style></head><body><main><header class="brand"><img src="/img/mlk-lockup.webp" width="720" height="238" alt="Maker Lab Kids"></header><h1>${esc(title)}</h1>${body}</main></body></html>`;
+<style>${css(wide)}</style></head><body><main><header class="brand"><img src="/img/mlk-lockup-340.webp"
+  srcset="/img/mlk-lockup-340.webp 340w, /img/mlk-lockup-680.webp 680w" sizes="(max-width: 376px) calc(100vw - 36px), 340px"
+  width="340" height="112" alt="Maker Lab Kids"></header><h1>${esc(title)}</h1>${body}</main></body></html>`;
 }
 
 // The page's whole style sheet; its SHA-256 is in the Content-Security-Policy, so no other style runs.
 function css(wide) {
   return `
-  :root { --ink:#1d2433; --muted:#5d6678; --line:#d9dde5; --accent:#e8731a; --bg:#f6f7f9; }
+  :root { --ink:#1d2433; --muted:#5d6678; --line:#d9dde5; --accent:#e8731a; --btn:#b84e0a; --bg:#f6f7f9; }
   * { box-sizing: border-box; }
   body { margin:0; font:16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color:var(--ink); background:var(--bg); }
   main { max-width:${wide ? 900 : 680}px; margin:0 auto; padding:24px 18px 60px; }
@@ -468,9 +476,9 @@ function css(wide) {
   .dots label { cursor:pointer; }
   .dots input { position:absolute; opacity:0; }
   .dots span { display:grid; place-items:center; width:44px; height:44px; border:2px solid var(--line); border-radius:50%; font-weight:600; background:#fff; }
-  .dots input:checked + span { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .dots input:checked + span { background:var(--btn); border-color:var(--btn); color:#fff; }
   .dots input:focus-visible + span { outline:3px solid #9ec5ff; }
-  button { font:inherit; font-weight:600; padding:12px 22px; border:0; border-radius:10px; background:var(--accent); color:#fff; cursor:pointer; }
+  button { font:inherit; font-weight:600; padding:12px 22px; border:0; border-radius:10px; background:var(--btn); color:#fff; cursor:pointer; }
   button.send { width:100%; font-size:1.1rem; margin-top:20px; }
   .hp { position:absolute; left:-9999px; }
   .login { display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; }
@@ -523,9 +531,9 @@ async function styleHashes() {
   return styleSrc;
 }
 
-async function secure(res) {
+async function secure(res, indexable = false) {
   const h = new Headers(res.headers);
-  h.set('Content-Security-Policy', `default-src 'none'; img-src 'self'; style-src ${await styleHashes()}; ` +
+  h.set('Content-Security-Policy', `default-src 'none'; img-src 'self'; connect-src 'self'; style-src ${await styleHashes()}; ` +
     "form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
   h.set('X-Frame-Options', 'DENY');
   h.set('Referrer-Policy', 'no-referrer');
@@ -533,13 +541,13 @@ async function secure(res) {
   h.set('X-Content-Type-Options', 'nosniff');
   h.set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   h.set('Cross-Origin-Opener-Policy', 'same-origin');
-  h.set('X-Robots-Tag', 'noindex, nofollow');
-  if (!h.has('cache-control')) h.set('cache-control', 'no-store');
+  if (indexable) h.delete('X-Robots-Tag'); else h.set('X-Robots-Tag', 'noindex, nofollow');
+  if (!h.has('cache-control')) h.set('cache-control', 'no-store, no-transform');
   return new Response(res.body, { status: res.status, headers: h });
 }
 
 function html(s, status = 200) {
-  return new Response(s, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store' } });
+  return new Response(s, { status, headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store, no-transform' } });
 }
 
 function esc(s) {
