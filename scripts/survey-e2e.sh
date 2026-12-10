@@ -26,6 +26,12 @@ curl -s -o /dev/null "$B/" && { echo "FAIL port $PORT already in use"; exit 1; }
 for i in $(seq 1 60); do curl -s -o /dev/null "$B/survey" && break; sleep 1; done
 curl -s "$B/survey" | grep -q 'Section 5' && ok "form page" || { bad "form page"; tail -20 "$STATE/dev.log"; exit 1; }
 
+FORM=$(curl -s "$B/survey")
+hasnt "$FORM" 'name="q1"' "question 1 (day of the week) is gone"; hasnt "$FORM" 'q1_days' "its days follow-up is gone"
+has "$FORM" '<legend>1. How did the class start time' "start time is now 1"
+has "$FORM" '<legend>16. Which camp themes' "camp themes is now 16"
+has "$FORM" '<legend>17. Want early-bird' "early-bird is now 17"
+has "$FORM" '<span class="t">CSI / Forensic Science Mystery Lab</span>' "option text in its own span (wraps beside the box)"
 IDEAL='Ideal — my child got plenty of hands-on help and attention'
 CROWD='Too crowded — my child had to wait too long for help or parts'
 post() { curl -s -o /dev/null -w '%{http_code}' "$B/survey/submit" "$@"; }
@@ -40,15 +46,15 @@ has "$R" '<b>4</b> responses counted' "old row kept after the test column is add
 has "$R" '2 entries look like a test' "flag: the comment and the early-bird name"
 has "$R" 'Average 2.3 of 5 from 4 answers' "q3 average over all four (2,1,1,5)"
 has "$R" 'responses?key=localtest&q=q3&v=1">2</a>' "q3 = 1 count is a link (2)"
-has "$R" '18. Early-bird list (2)' "early-bird list has 2"
+has "$R" '17. Early-bird list (2)' "early-bird list has 2"
 has "$R" '&lt;b&gt;line follower&lt;/b&gt; <a class="see"' "written answer escaped, links to its survey"
 hasnt "$R" 'marked as a test' "nothing marked yet"
 
 L=$(curl -s "$B/survey/results/responses?key=$K&q=q3&v=1")
-has "$L" 'answered “1 (Needs improvement)” to 3.' "list says which answer"
+has "$L" 'answered “1 (Needs improvement)” to 2.' "list says which answer"
 has "$L" 'id="r2"' "q3 = 1 lists #2"; has "$L" 'id="r3"' "q3 = 1 lists #3"; hasnt "$L" 'id="r4"' "q3 = 1 leaves out #4"
 has "$L" "$CROWD" "a listed survey shows its other answers (q5)"
-has "$L" '<tr class="hl"><th>3.' "the clicked question is picked out"
+has "$L" '<tr class="hl"><th>2.' "the clicked question is picked out"
 has "$L" 'name="back" value="/survey/results/responses?key=localtest&amp;q=q3&amp;v=1#r3"' "button comes back to the same survey (#r3)"
 F=$(curl -s "$B/survey/results/responses?key=$K&show=flagged")
 has "$F" 'id="r3"' "flagged list has #3"; hasnt "$F" 'id="r2"' "flagged list leaves out #2"
@@ -69,7 +75,7 @@ has "$R" '1 response marked as a test is kept but not counted' "says one is mark
 has "$R" 'Average 2.7 of 5 from 3 answers' "average without #3 (2,1,5)"
 has "$R" 'responses?key=localtest&q=q3&v=1">1</a>' "q3 = 1 count now 1"
 hasnt "$R" 'look like a test' "no flags left"
-has "$R" '18. Early-bird list (1)' "test name off the list"
+has "$R" '17. Early-bird list (1)' "test name off the list"
 has "$R" 'Marked as a test, kept but not on the list (1)' "test name kept below"
 L=$(curl -s "$B/survey/results/responses?key=$K&q=q3&v=1")
 has "$L" '1 response counted, 1 marked as a test (further down)' "list splits counted and test"

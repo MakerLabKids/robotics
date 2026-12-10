@@ -11,7 +11,7 @@
 // Nothing identifying is stored: no IP, no browser details, no cookies, the date only.
 // Test: scripts/survey-e2e.sh (a local throwaway database, never the real one).
 
-import { TITLE, INTRO, SECTIONS, ITEMS, CONTACT_LABEL, CONTACT_NOTE } from './survey-questions.js';
+import { TITLE, INTRO, SECTIONS, ITEMS, CONTACT_LABEL, CONTACT_NOTE, CONTACT_N } from './survey-questions.js';
 
 const MAX_RESPONSES = 300;   // far above the ~10 expected; stops a script filling the database
 const MAX_TEXT = 4000;       // characters per text answer
@@ -19,7 +19,7 @@ const MAX_TEXT = 4000;       // characters per text answer
 const SCHEMA = [
   // Answers: no IP, no browser info, no time of day; the date only.
   'CREATE TABLE IF NOT EXISTS responses (id INTEGER PRIMARY KEY AUTOINCREMENT, day TEXT NOT NULL, answers TEXT NOT NULL, test INTEGER NOT NULL DEFAULT 0)',
-  // Early-bird contacts (question 18): no date, no row number (WITHOUT ROWID keeps them sorted by
+  // Early-bird contacts (the last question): no date, no row number (WITHOUT ROWID keeps them sorted by
   // email, not by arrival) and no link to responses, so a name cannot be matched to a set of answers.
   'CREATE TABLE IF NOT EXISTS contacts (email TEXT PRIMARY KEY, name TEXT NOT NULL, test INTEGER NOT NULL DEFAULT 0) WITHOUT ROWID',
 ];
@@ -226,7 +226,7 @@ async function results(url, env) {
   const real = contacts.filter((c) => !c.test);
   const fake = contacts.filter((c) => c.test);
   const back = L.home + '#early';
-  body += `<h2 id="early">18. Early-bird list (${real.length})</h2>
+  body += `<h2 id="early">${CONTACT_N}. Early-bird list (${real.length})</h2>
     <p class="muted">Kept apart from the answers above, sorted by email; there is no way to tell which response is whose.</p>`;
   body += real.length
     ? '<table class="tally">' + real.map((c) => `<tr${c.flagged ? ' class="flagged"' : ''}><td>${esc(c.name)}</td><td>${esc(c.email)}</td>
@@ -383,7 +383,7 @@ function formPage() {
     for (const q of s.items) body += field(q);
   }
   body += `<h2>Stay in the loop</h2>
-    <fieldset class="q"><legend>18. ${esc(CONTACT_LABEL)}</legend>
+    <fieldset class="q"><legend>${CONTACT_N}. ${esc(CONTACT_LABEL)}</legend>
       <p class="muted">${esc(CONTACT_NOTE)}</p>
       <label class="text">Parent name <input type="text" name="contact_name" maxlength="200" autocomplete="name"></label>
       <label class="text">Email <input type="email" name="contact_email" maxlength="200" autocomplete="email"></label>
@@ -399,9 +399,9 @@ function field(q) {
   if (q.type === 'one' || q.type === 'many') {
     const kind = q.type === 'one' ? 'radio' : 'checkbox';
     inner = q.options.map((o) => o === 'Other:'
-      ? `<label class="opt"><input type="${kind}" name="${q.id}" value="Other:"> Other:
-           <input type="text" name="${q.id}_other" maxlength="300" class="other" aria-label="Other"></label>`
-      : `<label class="opt"><input type="${kind}" name="${q.id}" value="${esc(o)}"> ${esc(o)}</label>`).join('');
+      ? `<label class="opt"><input type="${kind}" name="${q.id}" value="Other:"><span class="t">Other:
+           <input type="text" name="${q.id}_other" maxlength="300" class="other" aria-label="Other"></span></label>`
+      : `<label class="opt"><input type="${kind}" name="${q.id}" value="${esc(o)}"><span class="t">${esc(o)}</span></label>`).join('');
   } else if (q.type === 'scale') {
     inner = `<div class="scale"><span class="end">1 · ${esc(q.low)}</span><div class="dots">` +
       [1, 2, 3, 4, 5].map((n) => `<label><input type="radio" name="${q.id}" value="${n}"><span>${n}</span></label>`).join('') +
@@ -441,9 +441,10 @@ function page(title, body, wide = false) {
   legend, .label { font-weight:600; padding:0; margin-bottom:8px; }
   legend { float:left; width:100%; }
   legend + * { clear:both; }
-  label.opt { display:flex; gap:10px; align-items:flex-start; padding:7px 0; cursor:pointer; flex-wrap:wrap; }
+  label.opt { display:flex; gap:10px; align-items:flex-start; padding:7px 0; cursor:pointer; }
+  label.opt .t { flex:1; min-width:0; }
   label.opt input[type=radio], label.opt input[type=checkbox] { width:20px; height:20px; margin:2px 0 0; flex:none; accent-color:var(--accent); }
-  input.other { flex:1; min-width:160px; }
+  input.other { min-width:160px; max-width:100%; }
   label.text { display:block; margin:8px 0; }
   input[type=text], input[type=email], input[type=password], textarea {
     display:block; width:100%; font:inherit; padding:9px 10px; border:1px solid var(--line); border-radius:8px; margin-top:4px; }
