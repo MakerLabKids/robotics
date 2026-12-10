@@ -53,6 +53,12 @@ function startServer() { return spawn("node", [path.join(__dirname, "serve.js"),
   check(/Blocks/.test(await frameTitle()) && blockly, "offline: Blockly opens with its workspace: " + await frameTitle());
   await page.goto(BASE + "/", { waitUntil: "load" });
   check(/Robotics/.test(await page.title()), "offline: Home: " + await page.title());
+  // the printed guide's QR codes still say /mecanum/...: followed to the kept page
+  await page.goto(BASE + "/mecanum/sticks", { waitUntil: "load" });
+  check(new URL(page.url()).pathname === "/sticks" && /Sticks/.test(await page.title()), "offline: the printed /mecanum/sticks opens the kept Sticks: " + page.url().replace(BASE, ""));
+  await page.goto(BASE + "/mecanum/robot?sw=1#/mecanum/blocks", { waitUntil: "load" });
+  await sleep(3000);
+  check(new URL(page.url()).pathname === "/robot" && /Blocks/.test(await frameTitle()), "offline: the printed /mecanum/robot#/mecanum/blocks opens Blockly in the shell: " + page.url().replace(BASE, ""));
   const soccer = await page.evaluate(() => fetch("/api/soccer").then((r) => "answered " + r.status, () => "no answer"));
   check(soccer === "no answer", "offline: /api/soccer is not kept: " + soccer);
   await page.goto(BASE + "/wiring", { waitUntil: "load" });

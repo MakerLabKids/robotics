@@ -5,7 +5,7 @@
   "private": true,
   "scripts": {
     "serve": "node serve.js 8220",
-    "test:site": "node site-nav.js --check && node test-site.js && node check-redirects.js && node check-version-bump.js",
+    "test:site": "node site-nav.js --check && node test-site.js && node check-redirects.js && node sw-redirects.js --check && node check-version-bump.js",
     "test:offline": "node offline-e2e.js",
     "test:workshop": "node test-workshop.js",
     "test:mecanum": "node mecanum-sim/run-all.js",

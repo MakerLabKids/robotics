@@ -28,7 +28,8 @@ static assets; the Worker script (worker/index.js) answers only /api/*: robot so
 page). `scripts/serve.js` answers /api/soccer the same way for local testing. `_headers` sets a
 Content-Security-Policy without unsafe-eval: never add eval or new Function to a page.
 The site is an installable app that works offline (manifest.webmanifest, sw.js: network
-first, a kept copy offline; change its VERSION when its PRECACHE list changes). Robot soccer
+first, a kept copy offline; change its VERSION when its PRECACHE list changes; it follows _redirects
+itself offline: run `node scripts/sw-redirects.js` after changing _redirects, test:site checks). Robot soccer
 with no internet: field mode, scripts/field-mode.md (serve.js over https on a laptop on a
 no-internet router). Soccer starts and stops on the server's clock (Start 3 s ahead, Pause/Stop
 1 s ahead) so every robot moves at the same moment: keep that in worker/soccer.js and sticks.html.
